@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "a13bcd4f-2f22-4b86-9f71-64f67988906c",
-  "generated_at": "2026-11-28T04:55:13.171505+00:00",
+  "analysis_id": "c1c071ca-bea5-4c9c-9a6b-c3b6231b4212",
+  "generated_at": "2026-11-29T05:00:10.807313+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -9,7 +9,7 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 60,
+  "confidence": 62,
   "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
@@ -22,71 +22,71 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "ساختار 4H نزولی و زیر EMA50 است، اما 15M و 5M صعودی/خنثی‌اند و قیمت حول VWAP فشرده شده است. شکست‌ها تأیید نشده و R/R دفاع‌پذیر برای ورود فوری وجود ندارد. با تضاد تایم‌فریم‌ها و ضعف ADX، WAIT ترجیح دارد.",
+  "reasoning": "ساختار 4H نزولی و زیر EMAهاست، اما 15M و 5M صعودی و نزدیک مقاومت 59434 هستند؛ تضاد تایم‌فریم‌ها ادامه دارد. ADX ضعیف و حجم کم اعتبار شکست‌ها را پایین می‌آورد و ورود فوری R/R دفاع‌پذیر ندارد. WAIT تا تأیید شکست 59434 یا از دست رفتن 59246/59133 ترجیح دارد.",
   "forecast": {
     "timeframes": {
       "4H": {
         "bullish": {
-          "target_zone_low": 61000.0,
-          "target_zone_high": 61630.6,
+          "target_zone_low": 60000.0,
+          "target_zone_high": 61000.0,
           "invalidation_price": 58787.9,
           "horizon_candles": 6,
-          "confidence": 40,
-          "trigger": "بسته شدن 4H بالای 61630 و بازگشت بالای EMA50.",
+          "confidence": 35,
+          "trigger": "بسته شدن 4H بالای 60000 و بازگشت بالای EMA20.",
           "breakout_level": 62234.3
         },
         "bearish": {
-          "target_zone_low": 58787.9,
-          "target_zone_high": 59464.5,
-          "invalidation_price": 61630.6,
+          "target_zone_low": 58212.8,
+          "target_zone_high": 58787.9,
+          "invalidation_price": 60000.0,
           "horizon_candles": 6,
-          "confidence": 55,
-          "trigger": "شکست و تثبیت زیر 58787 با افزایش حجم.",
-          "breakout_level": 57300.0
+          "confidence": 60,
+          "trigger": "شکست و تثبیت زیر 58943 با افزایش حجم.",
+          "breakout_level": 58100.1
         }
       },
       "15M": {
         "bullish": {
-          "target_zone_low": 60264.9,
-          "target_zone_high": 60456.2,
-          "invalidation_price": 59893.3,
+          "target_zone_low": 59434.3,
+          "target_zone_high": 59622.5,
+          "invalidation_price": 59133.7,
           "horizon_candles": 8,
           "confidence": 45,
-          "trigger": "بسته شدن 15M بالای 60264 و حفظ بالای VWAP."
+          "trigger": "بسته شدن 15M بالای 59434 و حفظ بالای VWAP."
         },
         "bearish": {
-          "target_zone_low": 59893.3,
-          "target_zone_high": 59931.6,
-          "invalidation_price": 60264.9,
+          "target_zone_low": 58960.2,
+          "target_zone_high": 59133.7,
+          "invalidation_price": 59434.3,
           "horizon_candles": 8,
           "confidence": 50,
-          "trigger": "شکست 59893 و بسته شدن زیر آن."
+          "trigger": "شکست 59246 و بسته شدن زیر آن."
         }
       },
       "5M": {
         "bullish": {
-          "target_zone_low": 60085.1,
-          "target_zone_high": 60126.9,
-          "invalidation_price": 59893.3,
+          "target_zone_low": 59434.3,
+          "target_zone_high": 59539.8,
+          "invalidation_price": 59282.76,
           "horizon_candles": 12,
-          "confidence": 50,
-          "trigger": "شکست 60085 با حجم و ادامه بالای EMA20."
+          "confidence": 55,
+          "trigger": "بسته شدن 5M بالای 59362 با حجم و ادامه بالای EMA20."
         },
         "bearish": {
-          "target_zone_low": 59931.6,
-          "target_zone_high": 59976.1,
-          "invalidation_price": 60085.1,
+          "target_zone_low": 59079.36,
+          "target_zone_high": 59246.1,
+          "invalidation_price": 59434.3,
           "horizon_candles": 12,
           "confidence": 45,
-          "trigger": "شکست 59931 و ادامه زیر EMA20."
+          "trigger": "شکست 59277 و ادامه زیر EMA20."
         }
       }
     }
   },
   "main_risks": [
-    "تضاد ساختار نزولی 4H با ساختار صعودی 15M و 5M.",
-    "حجم کم و ADX ضعیف اعتبار شکست‌ها را کاهش می‌دهد.",
-    "الگوهای دوقلوی 4H و 15M هنوز تأیید نشده‌اند."
+    "تضاد ساختار نزولی 4H با مومنتوم صعودی 5M.",
+    "شکست‌های 5M با حجم کم و ADX ضعیف تأیید نشده‌اند.",
+    "نزدیکی قیمت به مقاومت 59434 و احتمال رد شدن."
   ],
   "data_limitations": [
     "فقط کندل‌های تأییدشده OKX موجود است.",
