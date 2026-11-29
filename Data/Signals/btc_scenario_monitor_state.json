@@ -76,7 +76,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-11-29T13:51:49.550732+00:00",
+    "last_checked_at": "2026-11-29T14:44:12.920717+00:00",
     "breakout_levels": {
       "LONG": 62234.3,
       "SHORT": 58100.1
@@ -94,25 +94,25 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 59569.1,
+            "close": 59675.6,
             "ema_trend": "NEUTRAL",
-            "rsi": 62.5967071448041,
-            "macd_histogram": 114.27724974230878,
-            "candle_close_timestamp": 1795959900
+            "rsi": 63.53584784935473,
+            "macd_histogram": 115.46523023928789,
+            "candle_close_timestamp": 1795962600
           },
           "5M_MOMENTUM": {
-            "met": false,
+            "met": true,
             "known": true,
-            "close": 59447.9,
-            "ema_trend": "NEUTRAL",
-            "rsi": 60.251438634303895,
-            "macd_histogram": 51.35509754415932,
-            "candle_close_timestamp": 1795960200
+            "close": 59954.0,
+            "ema_trend": "BULLISH",
+            "rsi": 71.95331073431994,
+            "macd_histogram": 10.871561182757233,
+            "candle_close_timestamp": 1795963200
           }
         },
         "ready": false,
-        "observed_price": 59447.9,
-        "observed_timestamp": 1795960200
+        "observed_price": 59954.0,
+        "observed_timestamp": 1795963200
       },
       "SHORT": {
         "checks": {
@@ -126,25 +126,25 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 59569.1,
+            "close": 59675.6,
             "ema_trend": "NEUTRAL",
-            "rsi": 62.5967071448041,
-            "macd_histogram": 114.27724974230878,
-            "candle_close_timestamp": 1795959900
+            "rsi": 63.53584784935473,
+            "macd_histogram": 115.46523023928789,
+            "candle_close_timestamp": 1795962600
           },
           "5M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 59447.9,
-            "ema_trend": "NEUTRAL",
-            "rsi": 60.251438634303895,
-            "macd_histogram": 51.35509754415932,
-            "candle_close_timestamp": 1795960200
+            "close": 59954.0,
+            "ema_trend": "BULLISH",
+            "rsi": 71.95331073431994,
+            "macd_histogram": 10.871561182757233,
+            "candle_close_timestamp": 1795963200
           }
         },
         "ready": false,
-        "observed_price": 59447.9,
-        "observed_timestamp": 1795960200
+        "observed_price": 59954.0,
+        "observed_timestamp": 1795963200
       }
     }
   },
@@ -685,9 +685,10 @@
     "cb95c401e4646be40a52927b2a043038099bbf8d898fc28671ef6df20a075dc7",
     "ace238995e1f3e620b6f71a4875e52817cf35323800a2ff480f8b3bd33c0c7aa",
     "0c9b31a9b0e0f3820f3205c6ed14534bd3bef37464434448df25466412705be2",
-    "c86e21d1ffa4cdcbcc18d2bfbca530589040cb316a14555b0be96f4e2285259c"
+    "c86e21d1ffa4cdcbcc18d2bfbca530589040cb316a14555b0be96f4e2285259c",
+    "006070fb2beeae7172d98cfdc273e182e0c81c5a3f1fe6f7698deafedc029d14"
   ],
   "telegram_update_offset": 952764981,
   "status_updates_enabled": true,
-  "status_update_last_candle": 1795960200
+  "status_update_last_candle": 1795963200
 }
