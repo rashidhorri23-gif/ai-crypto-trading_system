@@ -27,15 +27,15 @@
         "4H": {
           "target_timestamp": 1796084700,
           "max_favorable_price": 57873.0,
-          "max_adverse_price": 59462.6,
-          "last_candle_timestamp": 1796077800,
+          "max_adverse_price": 59812.5,
+          "last_candle_timestamp": 1796081700,
           "resolved": false,
           "max_favorable_excursion_pct": 0.3908771241357563,
-          "max_adverse_excursion_pct": 2.3450906280712083
+          "max_adverse_excursion_pct": 2.9473271130342313
         }
       },
       "breakout_assessment": null
     }
   ],
-  "updated_at": "2026-11-30T22:38:23.440099+00:00"
+  "updated_at": "2026-11-30T23:40:34.122443+00:00"
 }
