@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "symbol": "BTC-USDT",
-  "generated_at": "2026-11-30T04:54:06.758771+00:00",
+  "generated_at": "2026-11-30T06:09:19.976851+00:00",
   "methodology": {
     "excursions": "MFE and MAE use confirmed 5-minute candle highs/lows after the observation or activation price.",
     "forward_return": "Direction-adjusted return at the first confirmed 5-minute close at or after each horizon.",
@@ -12,14 +12,14 @@
     "activation_rate": "Activations per 100 monitoring observations is descriptive only and is not a probability of trade success.",
     "not_a_trading_backtest": true
   },
-  "observations_count": 92,
+  "observations_count": 93,
   "near_miss_observations": {
     "LONG": 0,
     "SHORT": 0
   },
   "scenarios": {
     "LONG": {
-      "monitoring_observations": 92,
+      "monitoring_observations": 93,
       "activated_count": 0,
       "activated_observation_count": 0,
       "activations_per_100_observations": 0.0,
@@ -38,16 +38,16 @@
           "pass_rate_pct": 0.0
         },
         "15M_MOMENTUM": {
-          "known_count": 92,
+          "known_count": 93,
           "passed_count": 13,
-          "failed_count": 79,
-          "pass_rate_pct": 14.1304
+          "failed_count": 80,
+          "pass_rate_pct": 13.9785
         },
         "5M_MOMENTUM": {
-          "known_count": 92,
+          "known_count": 93,
           "passed_count": 11,
-          "failed_count": 81,
-          "pass_rate_pct": 11.9565
+          "failed_count": 82,
+          "pass_rate_pct": 11.828
         }
       },
       "horizons": {
@@ -104,7 +104,7 @@
       }
     },
     "SHORT": {
-      "monitoring_observations": 92,
+      "monitoring_observations": 93,
       "activated_count": 0,
       "activated_observation_count": 0,
       "activations_per_100_observations": 0.0,
@@ -123,16 +123,16 @@
           "pass_rate_pct": 0.0
         },
         "15M_MOMENTUM": {
-          "known_count": 92,
+          "known_count": 93,
           "passed_count": 27,
-          "failed_count": 65,
-          "pass_rate_pct": 29.3478
+          "failed_count": 66,
+          "pass_rate_pct": 29.0323
         },
         "5M_MOMENTUM": {
-          "known_count": 92,
+          "known_count": 93,
           "passed_count": 17,
-          "failed_count": 75,
-          "pass_rate_pct": 18.4783
+          "failed_count": 76,
+          "pass_rate_pct": 18.2796
         }
       },
       "horizons": {
