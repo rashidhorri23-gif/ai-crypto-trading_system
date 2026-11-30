@@ -1,6 +1,34 @@
 {
   "schema_version": "1.0",
   "symbol": "BTC-USDT",
-  "records": [],
-  "updated_at": "2026-11-30T19:37:40.931498+00:00"
+  "records": [
+    {
+      "outcome_id": "2cf12425-ea99-4b82-aba6-9f52b9694db4:SHORT:UNCONFIRMED_NEAR_MISS:1796068800",
+      "analysis_id": "2cf12425-ea99-4b82-aba6-9f52b9694db4",
+      "direction": "SHORT",
+      "kind": "UNCONFIRMED_NEAR_MISS",
+      "entry_timestamp": 1796070300,
+      "entry_at": "2026-11-30T20:25:00+00:00",
+      "entry_price": 58100.1,
+      "breakout_level": 58240.2,
+      "windows": {
+        "1H": {
+          "target_timestamp": 1796073900,
+          "max_favorable_price": 58100.1,
+          "max_adverse_price": 58100.1,
+          "last_candle_timestamp": null,
+          "resolved": false
+        },
+        "4H": {
+          "target_timestamp": 1796084700,
+          "max_favorable_price": 58100.1,
+          "max_adverse_price": 58100.1,
+          "last_candle_timestamp": null,
+          "resolved": false
+        }
+      },
+      "breakout_assessment": null
+    }
+  ],
+  "updated_at": "2026-11-30T20:27:32.075791+00:00"
 }
