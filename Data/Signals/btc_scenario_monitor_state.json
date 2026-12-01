@@ -5,7 +5,7 @@
     "generated_at": "2026-11-30T05:11:04.085223+00:00",
     "generated_at_timestamp": 1796015464.085223,
     "expires_at": 1796097600.0,
-    "status": "ACTIVE",
+    "status": "NO_SCENARIO_ACTIVATED",
     "forecast": {
       "4H": {
         "bullish": {
@@ -146,7 +146,10 @@
         "observed_price": 60334.4,
         "observed_timestamp": 1796093400
       }
-    }
+    },
+    "finalized_at": "2026-12-01T04:00:00+00:00",
+    "finalization_reason": "DAILY_WINDOW_ENDED",
+    "no_scenario_notification_sent": true
   },
   "history": [
     {
@@ -752,6 +755,157 @@
       "finalized_at": "2026-11-30T04:00:00+00:00",
       "finalization_reason": "DAILY_WINDOW_ENDED",
       "no_scenario_notification_sent": true
+    },
+    {
+      "analysis_id": "2cf12425-ea99-4b82-aba6-9f52b9694db4",
+      "generated_at": "2026-11-30T05:11:04.085223+00:00",
+      "generated_at_timestamp": 1796015464.085223,
+      "expires_at": 1796097600.0,
+      "status": "NO_SCENARIO_ACTIVATED",
+      "forecast": {
+        "4H": {
+          "bullish": {
+            "target_zone_low": 61000.0,
+            "target_zone_high": 62234.3,
+            "invalidation_price": 59642.5,
+            "horizon_candles": 6,
+            "confidence": 40,
+            "trigger": "بسته شدن 4H بالای EMA50 و تثبیت بالای 60624.",
+            "breakout_level": 62234.3
+          },
+          "bearish": {
+            "target_zone_low": 58240.2,
+            "target_zone_high": 59000.0,
+            "invalidation_price": 60652.9,
+            "horizon_candles": 6,
+            "confidence": 55,
+            "trigger": "رد شدن از 60600-60650 و بسته شدن زیر 60000.",
+            "breakout_level": 58240.2
+          }
+        },
+        "15M": {
+          "bullish": {
+            "target_zone_low": 60652.9,
+            "target_zone_high": 61266.3,
+            "invalidation_price": 60053.4,
+            "horizon_candles": 8,
+            "confidence": 50,
+            "trigger": "بسته شدن 15M بالای 60652.9 با حجم."
+          },
+          "bearish": {
+            "target_zone_low": 59642.5,
+            "target_zone_high": 60000.0,
+            "invalidation_price": 60652.9,
+            "horizon_candles": 8,
+            "confidence": 50,
+            "trigger": "رد شدن از 60652 و بسته شدن زیر 60200/VWAP."
+          }
+        },
+        "5M": {
+          "bullish": {
+            "target_zone_low": 60652.9,
+            "target_zone_high": 61000.0,
+            "invalidation_price": 60325.5,
+            "horizon_candles": 12,
+            "confidence": 55,
+            "trigger": "بسته شدن 5M بالای 60652.9 با حجم و ادامه بالای EMA20."
+          },
+          "bearish": {
+            "target_zone_low": 60006.9,
+            "target_zone_high": 60211.7,
+            "invalidation_price": 60652.9,
+            "horizon_candles": 12,
+            "confidence": 50,
+            "trigger": "شکست 60344 FVG و بسته شدن زیر 60211.7."
+          }
+        }
+      },
+      "scenarios": {
+        "LONG": {
+          "status": "WAITING",
+          "activation": null,
+          "notification_sent": false
+        },
+        "SHORT": {
+          "status": "WAITING",
+          "activation": null,
+          "notification_sent": false
+        }
+      },
+      "last_checked_at": "2026-12-01T02:53:53.383942+00:00",
+      "breakout_levels": {
+        "LONG": 62234.3,
+        "SHORT": 58240.2
+      },
+      "latest_checks": {
+        "LONG": {
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 59616.0,
+              "level": 62234.3,
+              "candle_close_timestamp": 1796083200
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 60290.4,
+              "ema_trend": "NEUTRAL",
+              "rsi": 68.60796194714223,
+              "macd_histogram": 74.41806451432478,
+              "candle_close_timestamp": 1796093100
+            },
+            "5M_MOMENTUM": {
+              "met": true,
+              "known": true,
+              "close": 60334.4,
+              "ema_trend": "BULLISH",
+              "rsi": 69.48039391904346,
+              "macd_histogram": 76.47290401836293,
+              "candle_close_timestamp": 1796093400
+            }
+          },
+          "ready": false,
+          "observed_price": 60334.4,
+          "observed_timestamp": 1796093400
+        },
+        "SHORT": {
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 59616.0,
+              "level": 58240.2,
+              "candle_close_timestamp": 1796083200
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 60290.4,
+              "ema_trend": "NEUTRAL",
+              "rsi": 68.60796194714223,
+              "macd_histogram": 74.41806451432478,
+              "candle_close_timestamp": 1796093100
+            },
+            "5M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 60334.4,
+              "ema_trend": "BULLISH",
+              "rsi": 69.48039391904346,
+              "macd_histogram": 76.47290401836293,
+              "candle_close_timestamp": 1796093400
+            }
+          },
+          "ready": false,
+          "observed_price": 60334.4,
+          "observed_timestamp": 1796093400
+        }
+      },
+      "finalized_at": "2026-12-01T04:00:00+00:00",
+      "finalization_reason": "DAILY_WINDOW_ENDED",
+      "no_scenario_notification_sent": true
     }
   ],
   "notification_ids": [
@@ -870,7 +1024,8 @@
     "e8a3929c76eaae3b8aee8e6f6ff6507058b079342822f7c9ca14085d169cda75",
     "85b9c478619ed445abf6426682d8a5ab581d033fe392a4846262e259200d5ae7",
     "c16227a0cc094c9f4acd2b24a6731c1137bcfd44e7e4b33edbc5691917a1669d",
-    "479a7096db84fb05139a61973f885431c122a86a7aa1712488281a5c2d417b0e"
+    "479a7096db84fb05139a61973f885431c122a86a7aa1712488281a5c2d417b0e",
+    "07999011a07e0ea66d72aeb824a7dc924b0b925d0a23f1053b969f67b5a9937c"
   ],
   "telegram_update_offset": 952764981,
   "status_updates_enabled": true,
