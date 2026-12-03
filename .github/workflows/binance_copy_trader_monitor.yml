@@ -1,4 +1,5 @@
 name: Binance Futures Top 10 Trader Monitor
+# Feature-branch pushes run tests and the live monitor; pull requests run tests only.
 
 on:
   pull_request:
