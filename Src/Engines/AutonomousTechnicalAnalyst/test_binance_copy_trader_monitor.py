@@ -7,6 +7,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     compare_positions,
     run_monitor,
     select_top_traders,
+    summarize_positions,
 )
 
 
@@ -83,6 +84,37 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             ],
         )
         self.assertEqual([item["trader_id"] for item in selected], ["A"])
+
+    def test_selection_diagnostics_explain_rejections(self):
+        selected, diagnostics = select_top_traders(
+            [
+                {"traderId": "A", "sharpeRatio": 2.0, "maxDrawdown": 0.10, "copierPnl": 10},
+                {"traderId": "B", "sharpeRatio": 0.0, "maxDrawdown": 0.10, "copierPnl": 10},
+                {"traderId": "C", "sharpeRatio": 1.0, "maxDrawdown": 0.70, "copierPnl": 10},
+                {"traderId": "D", "sharpeRatio": 1.0, "maxDrawdown": 0.10, "copierPnl": -1},
+                {"name": "Missing ID", "sharpeRatio": 1.0},
+            ],
+            [],
+            return_diagnostics=True,
+        )
+        self.assertEqual([item["trader_id"] for item in selected], ["A"])
+        self.assertEqual(diagnostics["ranking_rows_30d"], 5)
+        self.assertEqual(diagnostics["missing_trader_id_rows"], 1)
+        self.assertEqual(diagnostics["unique_candidates"], 4)
+        self.assertEqual(diagnostics["rejected_nonpositive_sharpe"], 1)
+        self.assertEqual(diagnostics["rejected_drawdown_over_50pct"], 1)
+        self.assertEqual(diagnostics["rejected_nonpositive_copier_pnl"], 1)
+        self.assertEqual(diagnostics["eligible_candidates"], 1)
+
+    def test_position_summary_reports_unrealized_pnl_by_currency(self):
+        report = summarize_positions([
+            {"symbol": "BTCUSDT", "side": "LONG", "unrealizedPnl": 12.5, "pnlCurrency": "USDT"},
+            {"symbol": "ETHUSDT", "side": "SHORT", "unrealizedPnl": -2.0, "pnlCurrency": "USDT"},
+            {"symbol": "BNBUSDT", "side": "LONG", "unrealizedPnl": 1.0, "pnlCurrency": "BNB"},
+        ])
+        self.assertEqual(report["open_position_count"], 3)
+        self.assertEqual(report["unrealized_pnl_by_currency"]["USDT"], 10.5)
+        self.assertEqual(report["unrealized_pnl_by_currency"]["BNB"], 1.0)
 
     def test_hidden_snapshot_does_not_generate_false_closures(self):
         old = {"BTCUSDT:LONG": {"symbol": "BTCUSDT", "side": "LONG", "size": 1}}
