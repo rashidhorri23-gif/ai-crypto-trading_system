@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 from datetime import datetime, timezone
+import time
 
 import requests
 
@@ -25,17 +26,51 @@ class KopyonClient:
         self.session = session or requests.Session()
 
     def get(self, endpoint, params=None):
-        response = self.session.get(
-            f"{API_BASE}/{endpoint}",
-            headers={"X-API-KEY": self.api_key},
-            params=params or {},
-            timeout=REQUEST_TIMEOUT,
-        )
-        response.raise_for_status()
-        payload = response.json()
-        if payload.get("error"):
-            raise RuntimeError(f"Kopyon API error: {payload['error']}")
-        return payload.get("data") or {}
+        url = f"{API_BASE}/{endpoint}"
+        request_params = params or {}
+        retryable_statuses = {429, 500, 502, 503, 504}
+        max_attempts = 3
+
+        for attempt in range(max_attempts):
+            try:
+                response = self.session.get(
+                    url,
+                    headers={"X-API-KEY": self.api_key},
+                    params=request_params,
+                    timeout=REQUEST_TIMEOUT,
+                )
+                status_code = getattr(response, "status_code", None)
+                if status_code in retryable_statuses and attempt < max_attempts - 1:
+                    retry_after = getattr(response, "headers", {}).get("Retry-After")
+                    try:
+                        delay = min(max(float(retry_after), 1.0), 15.0)
+                    except (TypeError, ValueError):
+                        delay = 2 ** (attempt + 1)
+                    print(
+                        f"WARNING: Kopyon returned HTTP {status_code} for {endpoint}; "
+                        f"retrying in {delay:g}s ({attempt + 1}/{max_attempts - 1})."
+                    )
+                    time.sleep(delay)
+                    continue
+
+                response.raise_for_status()
+                payload = response.json()
+                if payload.get("error"):
+                    raise RuntimeError(f"Kopyon API error: {payload['error']}")
+                return payload.get("data") or {}
+
+            except requests.exceptions.RequestException as error:
+                if attempt >= max_attempts - 1:
+                    raise
+                delay = 2 ** (attempt + 1)
+                print(
+                    f"WARNING: Kopyon request failed for {endpoint} "
+                    f"({type(error).__name__}); retrying in {delay}s "
+                    f"({attempt + 1}/{max_attempts - 1})."
+                )
+                time.sleep(delay)
+
+        raise RuntimeError(f"Kopyon request failed after {max_attempts} attempts: {endpoint}")
 
     def get_ranked_traders(self, period):
         data = self.get(
