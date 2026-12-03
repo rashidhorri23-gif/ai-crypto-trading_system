@@ -83,6 +83,15 @@ class KopyonClient:
     def get_open_positions(self, trader_id):
         return self.get("openPositions", {"traderId": trader_id})
 
+    def get_trader_profile(self, trader_id):
+        return self.get("traderProfile", {"traderId": trader_id})
+
+    def get_position_history(self, trader_id, rows=20, sort_by="closed"):
+        return self.get(
+            "positionHistory",
+            {"traderId": trader_id, "rows": rows, "sortBy": sort_by},
+        )
+
 
 def _number(value, default=0.0):
     try:
@@ -186,6 +195,64 @@ def summarize_positions(positions):
         "open_position_count": len(positions or []),
         "unrealized_pnl_by_currency": pnl_by_currency,
         "positions": position_rows,
+    }
+
+
+def summarize_history(history):
+    """Summarize one Kopyon position-history page without assuming full history."""
+    positions = history.get("positions") or []
+    counts_by_status = {}
+    pnl_by_currency = {}
+    pnl_fields = ("grossPnl", "netPnl", "fundingPnl", "tradingFee", "liquidationFee")
+
+    for position in positions:
+        status = str(position.get("status") or "UNKNOWN").upper()
+        counts_by_status[status] = counts_by_status.get(status, 0) + 1
+        currency = position.get("pnlCurrency") or "UNKNOWN"
+        for field in pnl_fields:
+            value = position.get(field)
+            if value is not None:
+                currency_summary = pnl_by_currency.setdefault(currency, {})
+                currency_summary[field] = currency_summary.get(field, 0.0) + _number(value)
+
+    return {
+        "history_hidden": bool(history.get("hidden", False)),
+        "history_rows_fetched": len(positions),
+        "history_total": history.get("total"),
+        "history_has_more": bool(history.get("nextCursor")),
+        "history_counts_by_status": counts_by_status,
+        "history_pnl_by_currency": pnl_by_currency,
+        "history_position_ids": [
+            str(position.get("positionId"))
+            for position in positions
+            if position.get("positionId") is not None
+        ],
+    }
+
+
+def _profile_summary(profile):
+    source_details = profile.get("sourceDetails") or {}
+    return {
+        "profile_status": "ok",
+        "profile_name": profile.get("name"),
+        "portfolio_status": source_details.get("status"),
+        "market_type": source_details.get("marketType"),
+        "portfolio_type": source_details.get("type"),
+        "positions_shared": source_details.get("positionsShared"),
+        "last_trade_at": source_details.get("lastTradeAt"),
+        "profile_copiers": profile.get("copiers"),
+        "profile_aum": profile.get("aum"),
+        "profile_currency": source_details.get("currency"),
+    }
+
+
+def _safe_api_error(error):
+    response = getattr(error, "response", None)
+    status_code = getattr(response, "status_code", None)
+    return {
+        "status": "error",
+        "error_type": type(error).__name__,
+        "http_status": status_code,
     }
 
 
