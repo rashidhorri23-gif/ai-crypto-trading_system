@@ -236,6 +236,17 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         events = compare_positions(increased, {})
         self.assertEqual([event[0] for event in events], ["CLOSED"])
 
+    def test_profile_and_history_are_not_polled_again_same_utc_day(self):
+        client = FakeClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            run_monitor(client=client, state_path=state_path, notify=False)
+            run_monitor(client=client, state_path=state_path, notify=False)
+
+        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
+        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
+        self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 4)
+
     def test_first_run_baselines_without_false_open_alerts(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
