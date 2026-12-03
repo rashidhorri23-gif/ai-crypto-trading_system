@@ -51,38 +51,49 @@
       "windows": {
         "1H": {
           "target_timestamp": 1796295300,
-          "max_favorable_price": 52759.1,
-          "max_adverse_price": 52759.1,
-          "last_candle_timestamp": null,
-          "resolved": false
+          "max_favorable_price": 52309.1,
+          "max_adverse_price": 54037.9,
+          "last_candle_timestamp": 1796295000,
+          "resolved": true,
+          "max_favorable_excursion_pct": 0.8529334275982723,
+          "max_adverse_excursion_pct": 2.4238472604726065,
+          "forward_close": 52948.6,
+          "forward_return_pct": -0.3591797433997168,
+          "resolved_at": "2026-12-03T10:55:00+00:00"
         },
         "4H": {
           "target_timestamp": 1796306100,
-          "max_favorable_price": 52759.1,
-          "max_adverse_price": 52759.1,
-          "last_candle_timestamp": null,
-          "resolved": false
+          "max_favorable_price": 51667.0,
+          "max_adverse_price": 54037.9,
+          "last_candle_timestamp": 1796299500,
+          "resolved": false,
+          "max_favorable_excursion_pct": 2.0699746584001595,
+          "max_adverse_excursion_pct": 2.4238472604726065
         },
         "12H": {
           "target_timestamp": 1796334900,
-          "max_favorable_price": 52759.1,
-          "max_adverse_price": 52759.1,
-          "last_candle_timestamp": null,
-          "resolved": false
+          "max_favorable_price": 51667.0,
+          "max_adverse_price": 54037.9,
+          "last_candle_timestamp": 1796299500,
+          "resolved": false,
+          "max_favorable_excursion_pct": 2.0699746584001595,
+          "max_adverse_excursion_pct": 2.4238472604726065
         },
         "24H": {
           "target_timestamp": 1796378100,
-          "max_favorable_price": 52759.1,
-          "max_adverse_price": 52759.1,
-          "last_candle_timestamp": null,
-          "resolved": false
+          "max_favorable_price": 51667.0,
+          "max_adverse_price": 54037.9,
+          "last_candle_timestamp": 1796299500,
+          "resolved": false,
+          "max_favorable_excursion_pct": 2.0699746584001595,
+          "max_adverse_excursion_pct": 2.4238472604726065
         }
       },
       "breakout_assessment": {
         "status": "PENDING",
-        "checked_through": null
+        "checked_through": 1796299200
       }
     }
   ],
-  "updated_at": "2026-12-03T09:57:47.254480+00:00"
+  "updated_at": "2026-12-03T12:14:46.383935+00:00"
 }
