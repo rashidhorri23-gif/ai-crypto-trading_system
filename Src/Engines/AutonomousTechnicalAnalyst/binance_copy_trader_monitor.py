@@ -371,9 +371,14 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
 
     state = load_state(state_path)
     previous_traders = state.get("traders") or {}
-    next_traders = {}
     messages = []
     trader_reports = []
+    now = datetime.now(timezone.utc)
+    today = now.date().isoformat()
+    force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
+    run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
+    diagnostics_succeeded = True
+    next_traders = {}
 
     for trader in selected:
         trader_id = trader["trader_id"]
@@ -381,6 +386,47 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
         positions = snapshot.get("positions") or []
         hidden = bool(snapshot.get("hidden", False))
         current_index = _index_positions(positions)
+        previous_entry = previous_traders.get(trader_id) or {}
+        previous_index = previous_entry.get("positions") or {}
+        diagnostics = previous_entry.get("diagnostics") or {}
+
+        if run_diagnostics:
+            try:
+                profile = client.get_trader_profile(trader_id)
+                diagnostics["profile"] = _profile_summary(profile)
+            except (requests.exceptions.RequestException, RuntimeError, ValueError) as error:
+                diagnostics["profile"] = _safe_api_error(error)
+                diagnostics_succeeded = False
+
+            try:
+                history = client.get_position_history(trader_id, rows=20, sort_by="closed")
+                history_summary = summarize_history(history)
+                old_ids = set(diagnostics.get("history", {}).get("history_position_ids") or [])
+                new_ids = set(history_summary["history_position_ids"])
+                if state.get("initialized") and not history_summary["history_hidden"]:
+                    position_by_id = {
+                        str(item.get("positionId")): item
+                        for item in (history.get("positions") or [])
+                        if item.get("positionId") is not None
+                    }
+                    for position_id in sorted(new_ids - old_ids):
+                        position = position_by_id[position_id]
+                        messages.append("\n".join([
+                            "Binance Futures | NEW HISTORICAL POSITION",
+                            f"Trader: {trader.get('name')} (Top #{trader.get('rank')})",
+                            f"Market: {position.get('symbol', 'UNKNOWN')} | Side: {position.get('side', 'UNKNOWN')}",
+                            f"Status: {position.get('status', 'UNKNOWN')}",
+                            f"ROI: {position.get('roi', 'N/A')}",
+                            f"Gross PnL: {position.get('grossPnl', 'N/A')} {position.get('pnlCurrency', '')}",
+                            "Source: Kopyon position history; this is not a real-time execution alert.",
+                        ]))
+                diagnostics["history"] = history_summary
+            except (requests.exceptions.RequestException, RuntimeError, ValueError) as error:
+                diagnostics["history"] = _safe_api_error(error)
+                diagnostics_succeeded = False
+
+        profile_report = diagnostics.get("profile") or {"status": "not_checked"}
+        history_report = diagnostics.get("history") or {"status": "not_checked"}
         trader_reports.append({
             "trader": trader.get("name"),
             "trader_id": trader_id,
@@ -395,9 +441,12 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
             },
             "portfolio_hidden": hidden,
             **summarize_positions(positions),
+            "profile_diagnostics": profile_report,
+            "history_diagnostics": {
+                key: value for key, value in history_report.items()
+                if key != "history_position_ids"
+            },
         })
-        previous_entry = previous_traders.get(trader_id) or {}
-        previous_index = previous_entry.get("positions") or {}
 
         can_compare = (
             state.get("initialized")
@@ -415,13 +464,20 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
             "trader": trader,
             "positions": previous_index if hidden else current_index,
             "hidden": hidden,
+            "diagnostics": diagnostics,
         }
 
-    now = datetime.now(timezone.utc).isoformat()
+    if run_diagnostics and diagnostics_succeeded:
+        diagnostics_date = today
+    else:
+        diagnostics_date = state.get("diagnostics_date")
+
+    timestamp = now.isoformat()
     next_state = {
-        "version": 1,
+        "version": 2,
         "initialized": True,
-        "updated_at": now,
+        "updated_at": timestamp,
+        "diagnostics_date": diagnostics_date,
         "selection": selected,
         "traders": next_traders,
     }
@@ -435,10 +491,13 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
         "status": "ok",
         "selected_traders": len(selected),
         "selection_diagnostics": selection_diagnostics,
+        "diagnostics_ran": run_diagnostics,
+        "diagnostics_date": diagnostics_date,
+        "diagnostics_success": diagnostics_succeeded if run_diagnostics else None,
         "trader_reports": trader_reports,
         "position_alerts": len(messages),
         "hidden_portfolios": sum(1 for item in next_traders.values() if item["hidden"]),
-        "updated_at": now,
+        "updated_at": timestamp,
     }, ensure_ascii=False, indent=2))
     return next_state, messages
 
