@@ -56,14 +56,16 @@ def _number(value, default=0.0):
         return default
 
 
-def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N):
+def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False):
     """Blend 30D and 90D leaderboard ranks, then apply risk sanity checks."""
     candidates = {}
+    missing_trader_id = 0
 
     for period_weight, traders in ((0.60, rankings_30d), (0.40, rankings_90d)):
         for rank, trader in enumerate(traders, start=1):
             trader_id = str(trader.get("traderId") or "").strip()
             if not trader_id:
+                missing_trader_id += 1
                 continue
             item = candidates.setdefault(
                 trader_id,
@@ -76,19 +78,34 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N):
             ):
                 item["trader"] = trader
 
+    diagnostics = {
+        "ranking_rows_30d": len(rankings_30d),
+        "ranking_rows_90d": len(rankings_90d),
+        "missing_trader_id_rows": missing_trader_id,
+        "unique_candidates": len(candidates),
+        "rejected_nonpositive_sharpe": 0,
+        "rejected_drawdown_over_50pct": 0,
+        "rejected_nonpositive_copier_pnl": 0,
+    }
     eligible = []
     for trader_id, item in candidates.items():
         trader = item["trader"]
         sharpe = _number(trader.get("sharpeRatio"), 0.0)
         drawdown = _number(trader.get("maxDrawdown"), 0.0)
         copier_pnl = trader.get("copierPnl")
-        if sharpe <= 0 or drawdown > 0.50:
+        if sharpe <= 0:
+            diagnostics["rejected_nonpositive_sharpe"] += 1
+            continue
+        if drawdown > 0.50:
+            diagnostics["rejected_drawdown_over_50pct"] += 1
             continue
         if copier_pnl is not None and _number(copier_pnl) <= 0:
+            diagnostics["rejected_nonpositive_copier_pnl"] += 1
             continue
         average_rank = item["weighted_rank"] / max(item["weight_seen"], 0.01)
         eligible.append((average_rank, trader_id, trader))
 
+    diagnostics["eligible_candidates"] = len(eligible)
     eligible.sort(key=lambda row: (row[0], -_number(row[2].get("sharpeRatio"))))
     selected = []
     for rank, (_, trader_id, trader) in enumerate(eligible[:limit], start=1):
@@ -101,8 +118,40 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N):
             "win_rate": trader.get("winRate"),
             "copier_pnl": trader.get("copierPnl"),
             "roi": trader.get("roi"),
+            "pnl": trader.get("pnl"),
         })
+    if return_diagnostics:
+        return selected, diagnostics
     return selected
+
+
+def summarize_positions(positions):
+    """Build a safe, compact PnL report from an already-fetched position snapshot."""
+    pnl_by_currency = {}
+    position_rows = []
+    for position in positions or []:
+        currency = position.get("pnlCurrency") or "UNKNOWN"
+        unrealized_pnl = position.get("unrealizedPnl")
+        if unrealized_pnl is not None:
+            pnl_by_currency[currency] = pnl_by_currency.get(currency, 0.0) + _number(unrealized_pnl)
+        source_details = position.get("sourceDetails") or {}
+        position_rows.append({
+            "symbol": position.get("symbol"),
+            "side": position.get("side"),
+            "size": position.get("size"),
+            "entry_price": position.get("entryPrice"),
+            "mark_price": position.get("markPrice"),
+            "unrealized_pnl": unrealized_pnl,
+            "pnl_currency": currency,
+            "roi": position.get("roi"),
+            "leverage": position.get("leverage"),
+            "realized_pnl": source_details.get("realizedPnl"),
+        })
+    return {
+        "open_position_count": len(positions or []),
+        "unrealized_pnl_by_currency": pnl_by_currency,
+        "positions": position_rows,
+    }
 
 
 def _position_key(position):
@@ -212,7 +261,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
 
     ranking_30d = client.get_ranked_traders("30D")
     ranking_90d = client.get_ranked_traders("90D")
-    selected = select_top_traders(ranking_30d, ranking_90d)
+    selected, selection_diagnostics = select_top_traders(
+        ranking_30d, ranking_90d, return_diagnostics=True
+    )
     if len(selected) < TOP_N:
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
@@ -220,6 +271,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
     previous_traders = state.get("traders") or {}
     next_traders = {}
     messages = []
+    trader_reports = []
 
     for trader in selected:
         trader_id = trader["trader_id"]
@@ -227,6 +279,21 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
         positions = snapshot.get("positions") or []
         hidden = bool(snapshot.get("hidden", False))
         current_index = _index_positions(positions)
+        trader_reports.append({
+            "trader": trader.get("name"),
+            "trader_id": trader_id,
+            "rank": trader.get("rank"),
+            "ranking_metrics": {
+                "roi": trader.get("roi"),
+                "pnl": trader.get("pnl"),
+                "copier_pnl": trader.get("copier_pnl"),
+                "sharpe_ratio": trader.get("sharpe_ratio"),
+                "max_drawdown": trader.get("max_drawdown"),
+                "win_rate": trader.get("win_rate"),
+            },
+            "portfolio_hidden": hidden,
+            **summarize_positions(positions),
+        })
         previous_entry = previous_traders.get(trader_id) or {}
         previous_index = previous_entry.get("positions") or {}
 
@@ -265,6 +332,8 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
     print(json.dumps({
         "status": "ok",
         "selected_traders": len(selected),
+        "selection_diagnostics": selection_diagnostics,
+        "trader_reports": trader_reports,
         "position_alerts": len(messages),
         "hidden_portfolios": sum(1 for item in next_traders.values() if item["hidden"]),
         "updated_at": now,
