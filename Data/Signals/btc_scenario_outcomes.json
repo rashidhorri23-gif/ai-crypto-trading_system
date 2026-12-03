@@ -38,7 +38,51 @@
         }
       },
       "breakout_assessment": null
+    },
+    {
+      "outcome_id": "81245318-72c9-47ec-a4cc-ea3df8b52689:SHORT:ACTIVATED:1796291700",
+      "analysis_id": "81245318-72c9-47ec-a4cc-ea3df8b52689",
+      "direction": "SHORT",
+      "kind": "ACTIVATED",
+      "entry_timestamp": 1796291700,
+      "entry_at": "2026-12-03T09:55:00+00:00",
+      "entry_price": 52759.1,
+      "breakout_level": 57873.0,
+      "windows": {
+        "1H": {
+          "target_timestamp": 1796295300,
+          "max_favorable_price": 52759.1,
+          "max_adverse_price": 52759.1,
+          "last_candle_timestamp": null,
+          "resolved": false
+        },
+        "4H": {
+          "target_timestamp": 1796306100,
+          "max_favorable_price": 52759.1,
+          "max_adverse_price": 52759.1,
+          "last_candle_timestamp": null,
+          "resolved": false
+        },
+        "12H": {
+          "target_timestamp": 1796334900,
+          "max_favorable_price": 52759.1,
+          "max_adverse_price": 52759.1,
+          "last_candle_timestamp": null,
+          "resolved": false
+        },
+        "24H": {
+          "target_timestamp": 1796378100,
+          "max_favorable_price": 52759.1,
+          "max_adverse_price": 52759.1,
+          "last_candle_timestamp": null,
+          "resolved": false
+        }
+      },
+      "breakout_assessment": {
+        "status": "PENDING",
+        "checked_through": null
+      }
     }
   ],
-  "updated_at": "2026-12-03T07:08:37.043951+00:00"
+  "updated_at": "2026-12-03T09:57:47.254480+00:00"
 }
