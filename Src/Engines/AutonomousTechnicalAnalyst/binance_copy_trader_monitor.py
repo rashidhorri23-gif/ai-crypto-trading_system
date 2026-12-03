@@ -283,7 +283,47 @@ def performance_refresh_due(database, today):
     return elapsed >= PERFORMANCE_REFRESH_DAYS
 
 
-def update_analytics_database(database, selected, performance_results, observed_at):
+def _trade_window_stats(trades, cutoff_ms):
+    grouped = {}
+    for trade in trades:
+        closed_at = trade.get("closedAt")
+        if closed_at is None or _number(closed_at, 0) < cutoff_ms:
+            continue
+        if str(trade.get("status") or "").upper() != "CLOSED":
+            continue
+        currency = trade.get("pnlCurrency") or "UNKNOWN"
+        pnl = trade.get("grossPnl")
+        if pnl is None:
+            continue
+        bucket = grouped.setdefault(currency, {"pnls": [], "wins": [], "losses": []})
+        value = _number(pnl)
+        bucket["pnls"].append(value)
+        if value > 0:
+            bucket["wins"].append(value)
+        elif value < 0:
+            bucket["losses"].append(value)
+
+    result = {}
+    for currency, bucket in grouped.items():
+        pnls = bucket["pnls"]
+        wins = bucket["wins"]
+        losses = bucket["losses"]
+        gross_profit = sum(wins)
+        gross_loss = abs(sum(losses))
+        result[currency] = {
+            "closed_trades": len(pnls),
+            "wins": len(wins),
+            "losses": len(losses),
+            "win_rate": len(wins) / len(pnls) if pnls else None,
+            "gross_pnl": sum(pnls),
+            "average_win_gross": gross_profit / len(wins) if wins else None,
+            "average_loss_gross": sum(losses) / len(losses) if losses else None,
+            "profit_factor_gross": gross_profit / gross_loss if gross_loss > 0 else None,
+        }
+    return result
+
+
+def update_analytics_database(database, selected, performance_results, observed_at, history_results=None):
     """Persist period metrics and build a compact, auditable trader scorecard."""
     database = database or {"version": 1, "traders": {}}
     traders = database.setdefault("traders", {})
@@ -315,6 +355,41 @@ def update_analytics_database(database, selected, performance_results, observed_
                 snapshots[-1] = metrics
             entry["snapshots"][period] = snapshots[-120:]
             latest_metrics[period] = metrics
+
+        if history_results and trader_id in history_results:
+            history = history_results[trader_id] or {}
+            positions = history.get("positions") or []
+            stored_trades = entry.setdefault("history_trades", {})
+            for trade in positions:
+                position_id = trade.get("positionId")
+                if position_id is not None:
+                    stored_trades[str(position_id)] = trade
+            entry["history_trades"] = stored_trades
+            entry["history_provider_total"] = history.get("total")
+            entry["history_has_more"] = bool(history.get("nextCursor"))
+            entry["history_last_fetched_at"] = observed_at
+            entry["history_latest_page_rows"] = len(positions)
+
+        for period in PERFORMANCE_PERIODS:
+            snapshots = entry["snapshots"].get(period) or []
+            if snapshots:
+                latest_metrics[period] = snapshots[-1]
+
+        now_ms = int(datetime.fromisoformat(observed_at).timestamp() * 1000)
+        stored_trades = list(entry.get("history_trades", {}).values())
+        trade_windows = {}
+        for days in (7, 30, 90):
+            trade_windows[f"{days}D"] = _trade_window_stats(
+                stored_trades, now_ms - days * 86400000
+            )
+        entry["trade_history_sample"] = {
+            "unique_positions_stored": len(stored_trades),
+            "provider_total_latest": entry.get("history_provider_total"),
+            "latest_page_rows": entry.get("history_latest_page_rows", 0),
+            "has_more_pages": entry.get("history_has_more", False),
+            "coverage": "PARTIAL_INCREMENTAL_SAMPLE",
+            "windows": trade_windows,
+        }
 
         period_scores = [
             1 if _number(latest_metrics[p].get("pnl")) > 0 else 0
@@ -487,6 +562,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
     run_performance = force_diagnostics or performance_refresh_due(analytics_database, today)
     performance_results = {}
+    history_results = {}
     performance_succeeded = True
     diagnostics_succeeded = True
     next_traders = {}
@@ -522,6 +598,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
 
             try:
                 history = client.get_position_history(trader_id, rows=20, sort_by="closed")
+                history_results[trader_id] = history
                 history_summary = summarize_history(history)
                 old_history = diagnostics.get("history") or {}
                 old_ids = set(old_history.get("history_position_ids") or [])
@@ -597,11 +674,13 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             "diagnostics": diagnostics,
         }
 
-    if run_performance:
+    if run_performance or run_diagnostics:
         analytics_database = update_analytics_database(
-            analytics_database, selected, performance_results, now.isoformat()
+            analytics_database, selected, performance_results, now.isoformat(),
+            history_results=history_results,
         )
-        analytics_database["performance_date"] = today
+        if run_performance:
+            analytics_database["performance_date"] = today
         save_analytics_database(analytics_database, analytics_path)
 
     if run_diagnostics:
@@ -635,6 +714,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "analytics_database_path": str(analytics_path),
         "analytics_scorecards": {
             item.get("trader_id"): (analytics_database.get("traders", {}).get(item.get("trader_id"), {}).get("scorecard"))
+            for item in selected
+        },
+        "trade_history_samples": {
+            item.get("trader_id"): (analytics_database.get("traders", {}).get(item.get("trader_id"), {}).get("trade_history_sample"))
             for item in selected
         },
         "diagnostics_date": diagnostics_date,
