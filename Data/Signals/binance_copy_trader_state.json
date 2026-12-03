@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "initialized": true,
+  "updated_at": "2026-12-03T10:27:50.424132+00:00",
+  "selection": [
+    {
+      "rank": 1,
+      "trader_id": "5241753281755337728",
+      "name": "短线的king",
+      "sharpe_ratio": 28.26252457,
+      "max_drawdown": 0.0065462992,
+      "win_rate": 0.947761,
+      "copier_pnl": 33828.38368117,
+      "roi": 0.2410069886,
+      "pnl": 2527.85226062
+    },
+    {
+      "rank": 2,
+      "trader_id": "5277243204565124353",
+      "name": "华美世界的trytogo",
+      "sharpe_ratio": 14.38212125,
+      "max_drawdown": 0.010380409,
+      "win_rate": 0.938776,
+      "copier_pnl": 48.60620828,
+      "roi": 0.1057595705,
+      "pnl": 52.88073059
+    },
+    {
+      "rank": 3,
+      "trader_id": "5292753071441970944",
+      "name": "algo kaptan",
+      "sharpe_ratio": 11.40504513,
+      "max_drawdown": 0.022492333,
+      "win_rate": 0.969231,
+      "copier_pnl": 131.53716514,
+      "roi": 0.3376670758,
+      "pnl": 172.17761883
+    },
+    {
+      "rank": 4,
+      "trader_id": "5235865619880386816",
+      "name": "创造奇迹666",
+      "sharpe_ratio": 11.38915877,
+      "max_drawdown": 0.033140235,
+      "win_rate": 0.910112,
+      "copier_pnl": 658.64539186,
+      "roi": 0.5838667105,
+      "pnl": 583.86671054
+    },
+    {
+      "rank": 5,
+      "trader_id": "5235866035567427328",
+      "name": "包稳包赢",
+      "sharpe_ratio": 11.26635389,
+      "max_drawdown": 0.038159126,
+      "win_rate": 0.892045,
+      "copier_pnl": 665.06945184,
+      "roi": 0.6310339121,
+      "pnl": 631.03391216
+    },
+    {
+      "rank": 6,
+      "trader_id": "5270022210365042432",
+      "name": "按圖炒幣",
+      "sharpe_ratio": 11.23484087,
+      "max_drawdown": 0.12767532,
+      "win_rate": 0.980263,
+      "copier_pnl": 99.37358903,
+      "roi": 1.2994259219,
+      "pnl": 789.47921312
+    },
+    {
+      "rank": 7,
+      "trader_id": "5279472349303626752",
+      "name": "先及格",
+      "sharpe_ratio": 9.34378479,
+      "max_drawdown": 0.16758478,
+      "win_rate": 0.79375,
+      "copier_pnl": 31907.46372009,
+      "roi": 4.6472779328,
+      "pnl": 124444.58385024
+    },
+    {
+      "rank": 8,
+      "trader_id": "5230099962881911809",
+      "name": "IMPERIAL TRADE ",
+      "sharpe_ratio": 9.20468887,
+      "max_drawdown": 0.13953067,
+      "win_rate": 0.988506,
+      "copier_pnl": 28953.86981285,
+      "roi": 6.3388039518,
+      "pnl": 11336.30527912
+    },
+    {
+      "rank": 9,
+      "trader_id": "5245177485371724800",
+      "name": "Felix Asher",
+      "sharpe_ratio": 8.34355223,
+      "max_drawdown": 0.045526462,
+      "win_rate": 0.998135,
+      "copier_pnl": 253.83091592,
+      "roi": 0.7533107062,
+      "pnl": 753.31070625
+    }
+  ],
+  "traders": {
+    "5241753281755337728": {
+      "trader": {
+        "rank": 1,
+        "trader_id": "5241753281755337728",
+        "name": "短线的king",
+        "sharpe_ratio": 28.26252457,
+        "max_drawdown": 0.0065462992,
+        "win_rate": 0.947761,
+        "copier_pnl": 33828.38368117,
+        "roi": 0.2410069886,
+        "pnl": 2527.85226062
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5277243204565124353": {
+      "trader": {
+        "rank": 2,
+        "trader_id": "5277243204565124353",
+        "name": "华美世界的trytogo",
+        "sharpe_ratio": 14.38212125,
+        "max_drawdown": 0.010380409,
+        "win_rate": 0.938776,
+        "copier_pnl": 48.60620828,
+        "roi": 0.1057595705,
+        "pnl": 52.88073059
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5292753071441970944": {
+      "trader": {
+        "rank": 3,
+        "trader_id": "5292753071441970944",
+        "name": "algo kaptan",
+        "sharpe_ratio": 11.40504513,
+        "max_drawdown": 0.022492333,
+        "win_rate": 0.969231,
+        "copier_pnl": 131.53716514,
+        "roi": 0.3376670758,
+        "pnl": 172.17761883
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5235865619880386816": {
+      "trader": {
+        "rank": 4,
+        "trader_id": "5235865619880386816",
+        "name": "创造奇迹666",
+        "sharpe_ratio": 11.38915877,
+        "max_drawdown": 0.033140235,
+        "win_rate": 0.910112,
+        "copier_pnl": 658.64539186,
+        "roi": 0.5838667105,
+        "pnl": 583.86671054
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5235866035567427328": {
+      "trader": {
+        "rank": 5,
+        "trader_id": "5235866035567427328",
+        "name": "包稳包赢",
+        "sharpe_ratio": 11.26635389,
+        "max_drawdown": 0.038159126,
+        "win_rate": 0.892045,
+        "copier_pnl": 665.06945184,
+        "roi": 0.6310339121,
+        "pnl": 631.03391216
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5270022210365042432": {
+      "trader": {
+        "rank": 6,
+        "trader_id": "5270022210365042432",
+        "name": "按圖炒幣",
+        "sharpe_ratio": 11.23484087,
+        "max_drawdown": 0.12767532,
+        "win_rate": 0.980263,
+        "copier_pnl": 99.37358903,
+        "roi": 1.2994259219,
+        "pnl": 789.47921312
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5279472349303626752": {
+      "trader": {
+        "rank": 7,
+        "trader_id": "5279472349303626752",
+        "name": "先及格",
+        "sharpe_ratio": 9.34378479,
+        "max_drawdown": 0.16758478,
+        "win_rate": 0.79375,
+        "copier_pnl": 31907.46372009,
+        "roi": 4.6472779328,
+        "pnl": 124444.58385024
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5230099962881911809": {
+      "trader": {
+        "rank": 8,
+        "trader_id": "5230099962881911809",
+        "name": "IMPERIAL TRADE ",
+        "sharpe_ratio": 9.20468887,
+        "max_drawdown": 0.13953067,
+        "win_rate": 0.988506,
+        "copier_pnl": 28953.86981285,
+        "roi": 6.3388039518,
+        "pnl": 11336.30527912
+      },
+      "positions": {},
+      "hidden": true
+    },
+    "5245177485371724800": {
+      "trader": {
+        "rank": 9,
+        "trader_id": "5245177485371724800",
+        "name": "Felix Asher",
+        "sharpe_ratio": 8.34355223,
+        "max_drawdown": 0.045526462,
+        "win_rate": 0.998135,
+        "copier_pnl": 253.83091592,
+        "roi": 0.7533107062,
+        "pnl": 753.31070625
+      },
+      "positions": {},
+      "hidden": true
+    }
+  }
+}
