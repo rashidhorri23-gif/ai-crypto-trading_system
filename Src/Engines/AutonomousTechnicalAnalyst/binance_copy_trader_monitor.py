@@ -467,7 +467,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
             "diagnostics": diagnostics,
         }
 
-    if run_diagnostics and diagnostics_succeeded:
+    if run_diagnostics:
         diagnostics_date = today
     else:
         diagnostics_date = state.get("diagnostics_date")
