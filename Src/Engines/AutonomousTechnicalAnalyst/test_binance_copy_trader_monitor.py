@@ -283,9 +283,17 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "30D": {"period": "30D", "pnl": 20, "wins": 15, "trades": 20},
             "90D": {"period": "90D", "pnl": -5, "wins": 30, "trades": 50},
         }}
+        history = {"A": {"total": 3, "positions": [
+            {"positionId": "W1", "status": "CLOSED", "closedAt": 1796200000000,
+             "grossPnl": 100, "pnlCurrency": "USDT"},
+            {"positionId": "L1", "status": "CLOSED", "closedAt": 1796200000000,
+             "grossPnl": -50, "pnlCurrency": "USDT"},
+            {"positionId": "W2", "status": "CLOSED", "closedAt": 1796200000000,
+             "grossPnl": 50, "pnlCurrency": "USDT"},
+        ]}}
         database = update_analytics_database(
             {"version": 1, "traders": {}}, selected, results,
-            "2026-12-03T10:00:00+00:00",
+            "2026-12-03T10:00:00+00:00", history_results=history,
         )
         scorecard = database["traders"]["A"]["scorecard"]
         self.assertEqual(scorecard["positive_periods"], 2)
@@ -293,6 +301,13 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertAlmostEqual(scorecard["consistency_ratio"], 2 / 3)
         self.assertTrue(scorecard["data_complete"])
         self.assertEqual(len(database["traders"]["A"]["snapshots"]["30D"]), 1)
+        trade_stats = database["traders"]["A"]["trade_history_sample"]["windows"]["7D"]["USDT"]
+        self.assertEqual(trade_stats["closed_trades"], 3)
+        self.assertEqual(trade_stats["wins"], 2)
+        self.assertEqual(trade_stats["losses"], 1)
+        self.assertEqual(trade_stats["average_win_gross"], 75)
+        self.assertEqual(trade_stats["average_loss_gross"], -50)
+        self.assertEqual(trade_stats["profit_factor_gross"], 3)
 
     def test_performance_refresh_is_due_every_three_days(self):
         self.assertTrue(performance_refresh_due({}, "2026-12-03"))
