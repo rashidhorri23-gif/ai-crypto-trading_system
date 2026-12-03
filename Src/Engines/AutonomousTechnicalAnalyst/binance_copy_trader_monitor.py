@@ -267,7 +267,7 @@ def save_analytics_database(database, path=ANALYTICS_PATH):
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8") as handle:
         json.dump(database, handle, ensure_ascii=False, indent=2)
-        handle.write("\\n")
+        handle.write("\n")
     temporary.replace(path)
 
 
@@ -459,7 +459,7 @@ def send_telegram_message(text):
     return payload
 
 
-def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=ANALYTICS_PATH):
+def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=None):
     api_key = os.getenv("KOPYON_API_KEY", "").strip()
     if client is None:
         if not api_key:
@@ -475,6 +475,8 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
     state = load_state(state_path)
+    if analytics_path is None:
+        analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
     analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
     messages = []
@@ -599,8 +601,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         analytics_database = update_analytics_database(
             analytics_database, selected, performance_results, now.isoformat()
         )
-        if performance_succeeded:
-            analytics_database["performance_date"] = today
+        analytics_database["performance_date"] = today
         save_analytics_database(analytics_database, analytics_path)
 
     if run_diagnostics:
