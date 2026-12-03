@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: binance-copy-trader-monitor
+  group: binance-copy-trader-monitor-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
