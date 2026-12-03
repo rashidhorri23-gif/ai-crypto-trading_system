@@ -198,6 +198,18 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             {"traderId": "TRADER-1", "rows": 20, "sortBy": "closed"},
         )
 
+    def test_kopyon_performance_endpoint_uses_period_and_trader(self):
+        session = FakeSession()
+        client = KopyonClient("test-key", session=session)
+
+        client.get_performance("TRADER-1", "90D")
+
+        self.assertTrue(session.request["url"].endswith("/performance"))
+        self.assertEqual(
+            session.request["params"],
+            {"traderId": "TRADER-1", "period": "90D"},
+        )
+
     def test_history_summary_reports_visibility_status_and_pnl(self):
         report = summarize_history({
             "positions": [
