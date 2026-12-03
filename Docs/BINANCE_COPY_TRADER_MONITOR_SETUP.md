@@ -14,7 +14,7 @@ Never commit API keys or paste them into source files.
 
 ## Free-plan polling budget
 
-The workflow runs hourly. Each run makes two leaderboard requests (30D and 90D), each requesting the maximum supported 20 rows per page, and up to ten open-position requests. The top-ten screen is therefore drawn from the first 20 Sharpe-ranked portfolios in each period. In addition, the monitor checks each selected trader's profile and the first page (up to 20 rows) of closed/partially closed position history once per UTC day. At the full ten-trader limit, the base estimate is 8,640 hourly requests plus 600 daily diagnostic requests = 9,240 requests per 30-day month, excluding retries and manual forced diagnostic runs. This remains below the published 10,000-request free allowance but leaves only 760 requests of headroom. Avoid repeated manual runs.
+The workflow runs hourly. Each run makes two leaderboard requests (30D and 90D), each requesting the maximum supported 20 rows per page, and up to ten open-position requests. The top-ten screen is therefore drawn from the first 20 Sharpe-ranked portfolios in each period. In addition, the monitor checks each selected trader's profile and the first page (up to 20 rows) of closed/partially closed position history once per UTC day. At the full ten-trader limit, the estimate is 8,640 hourly requests plus 600 daily profile/history diagnostics plus 300 performance requests (7D, 30D and 90D for ten traders every three days) = 9,540 requests per 30-day month, excluding retries and manual forced diagnostic runs. This is below the published 10,000-request free allowance, with approximately 460 requests of headroom. Avoid repeated manual runs; retries or provider-side changes can consume the remaining headroom.
 
 The workflow intentionally does not use the paid WebSocket stream. Position changes are detected by comparing hourly public snapshots, so alerts are delayed and are not execution-time notifications.
 
@@ -28,8 +28,10 @@ The monitor blends 30D leaderboard rank (60%) and 90D leaderboard rank (40%), bo
 - Later runs report newly observed positions, size increases, size reductions, and positions absent from a visible snapshot.
 - If a portfolio reports `hidden: true`, the monitor does not interpret an empty position list as closures.
 - Once per UTC day, the monitor requests `traderProfile` and the newest page of `positionHistory` for each selected trader. It reports `sourceDetails.positionsShared`, portfolio status/market type, history visibility, fetched-row count, total rows, pagination availability, status counts, and available PnL fields by currency.
-- Position history is limited to the newest 20 rows per trader per daily check. If `nextCursor` is present, older history exists and is not included in that run's PnL summary.
-- A history/profile failure is recorded in diagnostics and retried on the next UTC day; a manual `workflow_dispatch` run forces a fresh diagnostic check.
+- Position history is limited to the newest 20 rows per trader per daily check. If `nextCursor` is present, older history exists and is not included in that day's sample. Unique observed positions are accumulated in `Data/Signals/binance_copy_trader_analytics.json`; the 7D/30D/90D trade-level statistics are explicitly marked `PARTIAL_INCREMENTAL_SAMPLE` and must not be interpreted as a complete history.
+- The analytics database stores Kopyon `performance` endpoint snapshots for 7D, 30D and 90D, refreshed every three days. It records ROI, PnL, copier PnL, max drawdown, win rate, wins, trades and Sharpe ratio, plus cross-horizon profitability consistency.
+- Trade-level sample statistics are grouped by PnL currency and include closed-trade count, win rate, gross PnL, average winning gross PnL, average losing gross PnL and gross profit factor. Binance's position-history data does not provide complete fee/funding data, so these trade-level figures are gross, not net.
+- A history/profile failure is recorded in diagnostics and retried on the next UTC day; a performance failure is recorded and retried at the next scheduled three-day refresh or on a manual `workflow_dispatch` run.
 - If a provider read fails, the workflow fails rather than treating missing open-position data as a flat portfolio.
 
 ## Enablement
