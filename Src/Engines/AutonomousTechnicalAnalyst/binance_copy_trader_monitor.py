@@ -401,9 +401,15 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
             try:
                 history = client.get_position_history(trader_id, rows=20, sort_by="closed")
                 history_summary = summarize_history(history)
-                old_ids = set(diagnostics.get("history", {}).get("history_position_ids") or [])
+                old_history = diagnostics.get("history") or {}
+                old_ids = set(old_history.get("history_position_ids") or [])
                 new_ids = set(history_summary["history_position_ids"])
-                if state.get("initialized") and not history_summary["history_hidden"]:
+                had_visible_history_baseline = (
+                    "history_position_ids" in old_history
+                    and not bool(old_history.get("history_hidden", False))
+                    and old_history.get("status") != "error"
+                )
+                if had_visible_history_baseline and not history_summary["history_hidden"]:
                     position_by_id = {
                         str(item.get("positionId")): item
                         for item in (history.get("positions") or [])
@@ -420,6 +426,8 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
                             f"Gross PnL: {position.get('grossPnl', 'N/A')} {position.get('pnlCurrency', '')}",
                             "Source: Kopyon position history; this is not a real-time execution alert.",
                         ]))
+                if history_summary["history_hidden"]:
+                    history_summary["history_position_ids"] = sorted(old_ids)
                 diagnostics["history"] = history_summary
             except (requests.exceptions.RequestException, RuntimeError, ValueError) as error:
                 diagnostics["history"] = _safe_api_error(error)
