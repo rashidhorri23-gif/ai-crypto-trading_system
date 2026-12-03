@@ -15,6 +15,9 @@ import requests
 
 API_BASE = "https://api.kopyon.com/v5/binance-copy-trading"
 STATE_PATH = Path("Data/Signals/binance_copy_trader_state.json")
+ANALYTICS_PATH = Path("Data/Signals/binance_copy_trader_analytics.json")
+PERFORMANCE_PERIODS = ("7D", "30D", "90D")
+PERFORMANCE_REFRESH_DAYS = 3
 TOP_N = 10
 RANKING_ROWS = 20
 REQUEST_TIMEOUT = 30
@@ -86,11 +89,14 @@ class KopyonClient:
     def get_trader_profile(self, trader_id):
         return self.get("traderProfile", {"traderId": trader_id})
 
-    def get_position_history(self, trader_id, rows=20, sort_by="closed"):
-        return self.get(
-            "positionHistory",
-            {"traderId": trader_id, "rows": rows, "sortBy": sort_by},
-        )
+    def get_position_history(self, trader_id, rows=20, sort_by="closed", cursor=None):
+        params = {"traderId": trader_id, "rows": rows, "sortBy": sort_by}
+        if cursor:
+            params["cursor"] = cursor
+        return self.get("positionHistory", params)
+
+    def get_performance(self, trader_id, period):
+        return self.get("performance", {"traderId": trader_id, "period": period})
 
 
 def _number(value, default=0.0):
@@ -230,6 +236,105 @@ def summarize_history(history):
     }
 
 
+def summarize_performance(performance):
+    """Normalize Kopyon's period-level performance metrics."""
+    trades = performance.get("trades")
+    wins = performance.get("wins")
+    return {
+        "period": performance.get("period"),
+        "roi": performance.get("roi"),
+        "pnl": performance.get("pnl"),
+        "copier_pnl": performance.get("copierPnl"),
+        "max_drawdown": performance.get("maxDrawdown"),
+        "win_rate": performance.get("winRate"),
+        "wins": wins,
+        "trades": trades,
+        "losses": max(int(trades) - int(wins), 0)
+        if trades is not None and wins is not None else None,
+        "sharpe_ratio": performance.get("sharpeRatio"),
+    }
+
+
+def load_analytics_database(path=ANALYTICS_PATH):
+    if not path.exists():
+        return {"version": 1, "updated_at": None, "performance_date": None, "traders": {}}
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def save_analytics_database(database, path=ANALYTICS_PATH):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(database, handle, ensure_ascii=False, indent=2)
+        handle.write("\\n")
+    temporary.replace(path)
+
+
+def performance_refresh_due(database, today):
+    previous = database.get("performance_date")
+    if not previous:
+        return True
+    try:
+        elapsed = (datetime.fromisoformat(today).date() -
+                   datetime.fromisoformat(previous).date()).days
+    except ValueError:
+        return True
+    return elapsed >= PERFORMANCE_REFRESH_DAYS
+
+
+def update_analytics_database(database, selected, performance_results, observed_at):
+    """Persist period metrics and build a compact, auditable trader scorecard."""
+    database = database or {"version": 1, "traders": {}}
+    traders = database.setdefault("traders", {})
+    observed_date = observed_at[:10]
+
+    for trader in selected:
+        trader_id = trader["trader_id"]
+        entry = traders.setdefault(trader_id, {
+            "trader_id": trader_id,
+            "name": trader.get("name"),
+            "snapshots": {period: [] for period in PERFORMANCE_PERIODS},
+        })
+        entry["name"] = trader.get("name")
+        entry.setdefault("snapshots", {})
+        latest_metrics = {}
+        for period in PERFORMANCE_PERIODS:
+            entry["snapshots"].setdefault(period, [])
+            raw = (performance_results.get(trader_id) or {}).get(period)
+            if raw is None:
+                continue
+            metrics = summarize_performance(raw)
+            metrics["observed_at"] = observed_at
+            snapshots = entry["snapshots"][period]
+            if not snapshots or snapshots[-1].get("observed_date") != observed_date:
+                metrics["observed_date"] = observed_date
+                snapshots.append(metrics)
+            else:
+                metrics["observed_date"] = observed_date
+                snapshots[-1] = metrics
+            entry["snapshots"][period] = snapshots[-120:]
+            latest_metrics[period] = metrics
+
+        period_scores = [
+            1 if _number(latest_metrics[p].get("pnl")) > 0 else 0
+            for p in PERFORMANCE_PERIODS if p in latest_metrics
+        ]
+        entry["scorecard"] = {
+            "latest_by_period": latest_metrics,
+            "positive_periods": sum(period_scores),
+            "periods_available": len(period_scores),
+            "consistency_ratio": (
+                sum(period_scores) / len(period_scores) if period_scores else None
+            ),
+            "data_complete": len(latest_metrics) == len(PERFORMANCE_PERIODS),
+        }
+
+    database["updated_at"] = observed_at
+    database["selected_trader_count"] = len(selected)
+    return database
+
+
 def _profile_summary(profile):
     source_details = profile.get("sourceDetails") or {}
     return {
@@ -354,7 +459,7 @@ def send_telegram_message(text):
     return payload
 
 
-def run_monitor(client=None, state_path=STATE_PATH, notify=True):
+def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=ANALYTICS_PATH):
     api_key = os.getenv("KOPYON_API_KEY", "").strip()
     if client is None:
         if not api_key:
@@ -370,6 +475,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
     state = load_state(state_path)
+    analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
     messages = []
     trader_reports = []
@@ -377,6 +483,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
     today = now.date().isoformat()
     force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
     run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
+    run_performance = force_diagnostics or performance_refresh_due(analytics_database, today)
+    performance_results = {}
+    performance_succeeded = True
     diagnostics_succeeded = True
     next_traders = {}
 
@@ -389,6 +498,17 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
         previous_entry = previous_traders.get(trader_id) or {}
         previous_index = previous_entry.get("positions") or {}
         diagnostics = previous_entry.get("diagnostics") or {}
+
+        if run_performance:
+            performance_results[trader_id] = {}
+            for period in PERFORMANCE_PERIODS:
+                try:
+                    raw_performance = client.get_performance(trader_id, period)
+                    performance_results[trader_id][period] = raw_performance
+                except (requests.exceptions.RequestException, RuntimeError, ValueError, AttributeError) as error:
+                    performance_results[trader_id][period] = None
+                    performance_succeeded = False
+                    print(json.dumps({"performance_error": _safe_api_error(error), "trader_id": trader_id, "period": period}))
 
         if run_diagnostics:
             try:
@@ -475,6 +595,14 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
             "diagnostics": diagnostics,
         }
 
+    if run_performance:
+        analytics_database = update_analytics_database(
+            analytics_database, selected, performance_results, now.isoformat()
+        )
+        if performance_succeeded:
+            analytics_database["performance_date"] = today
+        save_analytics_database(analytics_database, analytics_path)
+
     if run_diagnostics:
         diagnostics_date = today
     else:
@@ -500,6 +628,14 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True):
         "selected_traders": len(selected),
         "selection_diagnostics": selection_diagnostics,
         "diagnostics_ran": run_diagnostics,
+        "performance_ran": run_performance,
+        "performance_refresh_date": analytics_database.get("performance_date"),
+        "performance_success": performance_succeeded if run_performance else None,
+        "analytics_database_path": str(analytics_path),
+        "analytics_scorecards": {
+            item.get("trader_id"): (analytics_database.get("traders", {}).get(item.get("trader_id"), {}).get("scorecard"))
+            for item in selected
+        },
         "diagnostics_date": diagnostics_date,
         "diagnostics_success": diagnostics_succeeded if run_diagnostics else None,
         "trader_reports": trader_reports,
