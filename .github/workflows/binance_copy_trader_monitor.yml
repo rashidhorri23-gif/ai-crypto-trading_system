@@ -6,6 +6,13 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/binance_copy_trader_monitor.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_binance_copy_trader_monitor.py"
       - ".github/workflows/binance_copy_trader_monitor.yml"
+  push:
+    branches:
+      - "feature/binance-top10-monitor"
+    paths:
+      - "Src/Engines/AutonomousTechnicalAnalyst/binance_copy_trader_monitor.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_binance_copy_trader_monitor.py"
+      - ".github/workflows/binance_copy_trader_monitor.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
