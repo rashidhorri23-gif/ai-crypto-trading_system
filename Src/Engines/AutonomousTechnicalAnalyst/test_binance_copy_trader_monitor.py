@@ -12,6 +12,9 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     select_top_traders,
     summarize_positions,
     summarize_history,
+    summarize_performance,
+    update_analytics_database,
+    performance_refresh_due,
 )
 
 
@@ -97,6 +100,12 @@ class FakeClient:
                 "currency": "USDT",
             },
         }
+
+    def get_performance(self, trader_id, period):
+        self.calls.append(("performance", trader_id, period))
+        return {"period": period, "roi": 0.12, "pnl": 120.0, "copierPnl": 80.0,
+                "maxDrawdown": 0.08, "winRate": 0.65, "wins": 13, "trades": 20,
+                "sharpeRatio": 2.1}
 
     def get_position_history(self, trader_id, rows=20, sort_by="closed"):
         self.calls.append(("history", trader_id, rows, sort_by))
@@ -247,6 +256,41 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
         self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 4)
 
+    def test_performance_summary_and_analytics_database(self):
+        summary = summarize_performance({
+            "period": "30D", "roi": 0.12, "pnl": 120, "copierPnl": 80,
+            "maxDrawdown": 0.08, "winRate": 0.65, "wins": 13,
+            "trades": 20, "sharpeRatio": 2.1,
+        })
+        self.assertEqual(summary["losses"], 7)
+        self.assertEqual(summary["copier_pnl"], 80)
+
+        selected = [{"trader_id": "A", "name": "Alpha"}]
+        results = {"A": {
+            "7D": {"period": "7D", "pnl": 10, "wins": 7, "trades": 10},
+            "30D": {"period": "30D", "pnl": 20, "wins": 15, "trades": 20},
+            "90D": {"period": "90D", "pnl": -5, "wins": 30, "trades": 50},
+        }}
+        database = update_analytics_database(
+            {"version": 1, "traders": {}}, selected, results,
+            "2026-12-03T10:00:00+00:00",
+        )
+        scorecard = database["traders"]["A"]["scorecard"]
+        self.assertEqual(scorecard["positive_periods"], 2)
+        self.assertEqual(scorecard["periods_available"], 3)
+        self.assertAlmostEqual(scorecard["consistency_ratio"], 2 / 3)
+        self.assertTrue(scorecard["data_complete"])
+        self.assertEqual(len(database["traders"]["A"]["snapshots"]["30D"]), 1)
+
+    def test_performance_refresh_is_due_every_three_days(self):
+        self.assertTrue(performance_refresh_due({}, "2026-12-03"))
+        self.assertFalse(
+            performance_refresh_due({"performance_date": "2026-12-02"}, "2026-12-03")
+        )
+        self.assertTrue(
+            performance_refresh_due({"performance_date": "2026-11-30"}, "2026-12-03")
+        )
+
     def test_first_run_baselines_without_false_open_alerts(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
@@ -257,6 +301,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
             self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
             self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
+            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 3)
             self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
             self.assertEqual(
                 state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],
