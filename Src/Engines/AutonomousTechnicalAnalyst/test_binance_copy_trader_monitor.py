@@ -1,6 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import requests
 
 from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     KopyonClient,
@@ -31,6 +34,29 @@ class FakeSession:
             "timeout": timeout,
         }
         return FakeResponse()
+
+
+class RetryResponse:
+    def __init__(self, status_code):
+        self.status_code = status_code
+        self.headers = {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.exceptions.HTTPError(f"HTTP {self.status_code}")
+
+    def json(self):
+        return {"data": {"traders": [{"traderId": "A"}]}}
+
+
+class RetrySession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = 0
+
+    def get(self, url, headers, params, timeout):
+        self.calls += 1
+        return self.responses.pop(0)
 
 
 class FakeClient:
@@ -71,6 +97,19 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(session.request["params"]["period"], "30D")
         self.assertEqual(session.request["headers"]["X-API-KEY"], "test-key")
         self.assertTrue(session.request["url"].endswith("/traders"))
+
+    def test_kopyon_retries_transient_service_unavailable(self):
+        session = RetrySession([RetryResponse(503), RetryResponse(200)])
+        client = KopyonClient("test-key", session=session)
+
+        with patch(
+            "Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor.time.sleep"
+        ) as sleep:
+            traders = client.get_ranked_traders("30D")
+
+        self.assertEqual(traders, [{"traderId": "A"}])
+        self.assertEqual(session.calls, 2)
+        sleep.assert_called_once_with(2)
 
     def test_selection_blends_periods_and_filters_risk(self):
         selected = select_top_traders(
