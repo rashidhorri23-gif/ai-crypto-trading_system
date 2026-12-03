@@ -11,6 +11,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     run_monitor,
     select_top_traders,
     summarize_positions,
+    summarize_history,
 )
 
 
@@ -81,7 +82,35 @@ class FakeClient:
 
     def get_open_positions(self, trader_id):
         self.calls.append(("positions", trader_id))
-        return {"positions": [], "hidden": False}
+        return {"positions": [], "hidden": True}
+
+    def get_trader_profile(self, trader_id):
+        self.calls.append(("profile", trader_id))
+        return {
+            "traderId": trader_id,
+            "name": "Alpha",
+            "sourceDetails": {
+                "status": "ACTIVE",
+                "marketType": "UM",
+                "type": "PRIVATE",
+                "positionsShared": False,
+                "currency": "USDT",
+            },
+        }
+
+    def get_position_history(self, trader_id, rows=20, sort_by="closed"):
+        self.calls.append(("history", trader_id, rows, sort_by))
+        return {
+            "positions": [{
+                "positionId": f"{trader_id}-P1",
+                "symbol": "BTCUSDT",
+                "side": "LONG",
+                "status": "CLOSED",
+                "grossPnl": 12.5,
+                "pnlCurrency": "USDT",
+            }],
+            "total": 1,
+        }
 
 
 class BinanceCopyTraderMonitorTests(unittest.TestCase):
@@ -145,6 +174,46 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(diagnostics["rejected_nonpositive_copier_pnl"], 1)
         self.assertEqual(diagnostics["eligible_candidates"], 1)
 
+    def test_kopyon_profile_and_history_endpoints_use_documented_parameters(self):
+        session = FakeSession()
+        client = KopyonClient("test-key", session=session)
+
+        client.get_trader_profile("TRADER-1")
+        self.assertTrue(session.request["url"].endswith("/traderProfile"))
+        self.assertEqual(session.request["params"], {"traderId": "TRADER-1"})
+
+        client.get_position_history("TRADER-1", rows=20, sort_by="closed")
+        self.assertTrue(session.request["url"].endswith("/positionHistory"))
+        self.assertEqual(
+            session.request["params"],
+            {"traderId": "TRADER-1", "rows": 20, "sortBy": "closed"},
+        )
+
+    def test_history_summary_reports_visibility_status_and_pnl(self):
+        report = summarize_history({
+            "positions": [
+                {"positionId": "1", "status": "CLOSED", "grossPnl": 12.5,
+                 "netPnl": 10.0, "pnlCurrency": "USDT"},
+                {"positionId": "2", "status": "PARTIALLY_CLOSED", "grossPnl": -2.0,
+                 "pnlCurrency": "USDT"},
+            ],
+            "total": 25,
+            "nextCursor": "next-page",
+        })
+        self.assertFalse(report["history_hidden"])
+        self.assertEqual(report["history_rows_fetched"], 2)
+        self.assertEqual(report["history_total"], 25)
+        self.assertTrue(report["history_has_more"])
+        self.assertEqual(report["history_counts_by_status"]["CLOSED"], 1)
+        self.assertEqual(report["history_pnl_by_currency"]["USDT"]["grossPnl"], 10.5)
+        self.assertEqual(report["history_pnl_by_currency"]["USDT"]["netPnl"], 10.0)
+        self.assertEqual(report["history_position_ids"], ["1", "2"])
+
+    def test_history_summary_preserves_hidden_flag(self):
+        report = summarize_history({"positions": [], "hidden": True})
+        self.assertTrue(report["history_hidden"])
+        self.assertEqual(report["history_rows_fetched"], 0)
+
     def test_position_summary_reports_unrealized_pnl_by_currency(self):
         report = summarize_positions([
             {"symbol": "BTCUSDT", "side": "LONG", "unrealizedPnl": 12.5, "pnlCurrency": "USDT"},
@@ -175,6 +244,13 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertTrue(state["initialized"])
             self.assertEqual(messages, [])
             self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
+            self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
+            self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
+            self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
+            self.assertEqual(
+                state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],
+                12.5,
+            )
 
 
 if __name__ == "__main__":
