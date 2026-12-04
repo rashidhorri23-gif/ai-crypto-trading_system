@@ -1,6 +1,6 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-04T00:17:20.324675+00:00",
+  "updated_at": "2026-12-04T02:39:24.088401+00:00",
   "current_session": {
     "analysis_id": "81245318-72c9-47ec-a4cc-ea3df8b52689",
     "generated_at": "2026-12-03T06:13:24.049045+00:00",
@@ -108,7 +108,7 @@
         "notification_sent": true
       }
     },
-    "last_checked_at": "2026-12-04T00:17:20.324675+00:00",
+    "last_checked_at": "2026-12-04T02:39:24.088401+00:00",
     "breakout_levels": {
       "LONG": 61500.0,
       "SHORT": 57873.0
@@ -126,25 +126,25 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 52618.3,
+            "close": 52247.8,
             "ema_trend": "BEARISH",
-            "rsi": 45.44407439998418,
-            "macd_histogram": -50.74365315196417,
-            "candle_close_timestamp": 1796343300
+            "rsi": 42.19671769799806,
+            "macd_histogram": -109.60368709643389,
+            "candle_close_timestamp": 1796351400
           },
           "5M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 52618.3,
+            "close": 52084.1,
             "ema_trend": "BEARISH",
-            "rsi": 37.30041452843673,
-            "macd_histogram": -87.06256465485109,
-            "candle_close_timestamp": 1796343300
+            "rsi": 37.666416320189946,
+            "macd_histogram": -57.639729870032596,
+            "candle_close_timestamp": 1796351700
           }
         },
         "ready": false,
-        "observed_price": 52618.3,
-        "observed_timestamp": 1796343300
+        "observed_price": 52084.1,
+        "observed_timestamp": 1796351700
       },
       "SHORT": {
         "checks": {
@@ -158,25 +158,25 @@
           "15M_MOMENTUM": {
             "met": true,
             "known": true,
-            "close": 52618.3,
+            "close": 52247.8,
             "ema_trend": "BEARISH",
-            "rsi": 45.44407439998418,
-            "macd_histogram": -50.74365315196417,
-            "candle_close_timestamp": 1796343300
+            "rsi": 42.19671769799806,
+            "macd_histogram": -109.60368709643389,
+            "candle_close_timestamp": 1796351400
           },
           "5M_MOMENTUM": {
             "met": true,
             "known": true,
-            "close": 52618.3,
+            "close": 52084.1,
             "ema_trend": "BEARISH",
-            "rsi": 37.30041452843673,
-            "macd_histogram": -87.06256465485109,
-            "candle_close_timestamp": 1796343300
+            "rsi": 37.666416320189946,
+            "macd_histogram": -57.639729870032596,
+            "candle_close_timestamp": 1796351700
           }
         },
         "ready": true,
-        "observed_price": 52618.3,
-        "observed_timestamp": 1796343300
+        "observed_price": 52084.1,
+        "observed_timestamp": 1796351700
       }
     }
   },
