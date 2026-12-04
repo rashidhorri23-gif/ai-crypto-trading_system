@@ -1,12 +1,12 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-04T02:39:24.088401+00:00",
+  "updated_at": "2026-12-04T04:00:33.528800+00:00",
   "current_session": {
     "analysis_id": "81245318-72c9-47ec-a4cc-ea3df8b52689",
     "generated_at": "2026-12-03T06:13:24.049045+00:00",
     "generated_at_timestamp": 1796278404.049045,
     "expires_at": 1796356800.0,
-    "status": "ACTIVE",
+    "status": "COMPLETED_WITH_ACTIVATION",
     "forecast": {
       "4H": {
         "bullish": {
@@ -178,7 +178,12 @@
         "observed_price": 52084.1,
         "observed_timestamp": 1796351700
       }
-    }
+    },
+    "finalized_at": "2026-12-04T04:00:00+00:00",
+    "finalization_reason": "DAILY_WINDOW_ENDED",
+    "activated_directions": [
+      "SHORT"
+    ]
   },
   "history": [
     {
@@ -935,6 +940,190 @@
       "finalized_at": "2026-12-01T04:00:00+00:00",
       "finalization_reason": "DAILY_WINDOW_ENDED",
       "no_scenario_notification_sent": true
+    },
+    {
+      "analysis_id": "81245318-72c9-47ec-a4cc-ea3df8b52689",
+      "generated_at": "2026-12-03T06:13:24.049045+00:00",
+      "generated_at_timestamp": 1796278404.049045,
+      "expires_at": 1796356800.0,
+      "status": "COMPLETED_WITH_ACTIVATION",
+      "forecast": {
+        "4H": {
+          "bullish": {
+            "target_zone_low": 60746.7,
+            "target_zone_high": 61500.0,
+            "invalidation_price": 57873.0,
+            "horizon_candles": 6,
+            "confidence": 35,
+            "trigger": "بسته شدن 4H بالای 60746 و تثبیت بالای EMA50.",
+            "breakout_level": 61500.0
+          },
+          "bearish": {
+            "target_zone_low": 55000.0,
+            "target_zone_high": 56000.0,
+            "invalidation_price": 60746.7,
+            "horizon_candles": 6,
+            "confidence": 60,
+            "trigger": "تثبیت زیر 57873 و عدم بازگشت به بالای آن.",
+            "breakout_level": 57873.0
+          }
+        },
+        "15M": {
+          "bullish": {
+            "target_zone_low": 57500.0,
+            "target_zone_high": 58000.0,
+            "invalidation_price": 56300.0,
+            "horizon_candles": 8,
+            "confidence": 35,
+            "trigger": "بازگشت بالای 57515 و تثبیت بالای EMA20."
+          },
+          "bearish": {
+            "target_zone_low": 55500.0,
+            "target_zone_high": 56000.0,
+            "invalidation_price": 57515.4,
+            "horizon_candles": 8,
+            "confidence": 65,
+            "trigger": "شکست 56333 و ادامه زیر VWAP."
+          }
+        },
+        "5M": {
+          "bullish": {
+            "target_zone_low": 57000.0,
+            "target_zone_high": 57500.0,
+            "invalidation_price": 56000.0,
+            "horizon_candles": 12,
+            "confidence": 35,
+            "trigger": "بسته شدن 5M بالای 56961 با حجم."
+          },
+          "bearish": {
+            "target_zone_low": 55500.0,
+            "target_zone_high": 56000.0,
+            "invalidation_price": 56961.0,
+            "horizon_candles": 12,
+            "confidence": 65,
+            "trigger": "شکست 56333 و تثبیت زیر آن."
+          }
+        }
+      },
+      "scenarios": {
+        "LONG": {
+          "status": "WAITING",
+          "activation": null,
+          "notification_sent": false
+        },
+        "SHORT": {
+          "status": "ACTIVATED",
+          "activation": {
+            "timestamp": "2026-12-03T09:55:00+00:00",
+            "timestamp_unix": 1796291700,
+            "price": 52759.1,
+            "checks": {
+              "4H_BREAKOUT": {
+                "met": true,
+                "known": true,
+                "close": 56171.9,
+                "level": 57873.0,
+                "candle_close_timestamp": 1796284800
+              },
+              "15M_MOMENTUM": {
+                "met": true,
+                "known": true,
+                "close": 53903.8,
+                "ema_trend": "BEARISH",
+                "rsi": 13.129710453723476,
+                "macd_histogram": -156.53131439692004,
+                "candle_close_timestamp": 1796291100
+              },
+              "5M_MOMENTUM": {
+                "met": true,
+                "known": true,
+                "close": 52759.1,
+                "ema_trend": "BEARISH",
+                "rsi": 10.862187417593177,
+                "macd_histogram": -267.20788982402837,
+                "candle_close_timestamp": 1796291700
+              }
+            }
+          },
+          "notification_sent": true
+        }
+      },
+      "last_checked_at": "2026-12-04T02:39:24.088401+00:00",
+      "breakout_levels": {
+        "LONG": 61500.0,
+        "SHORT": 57873.0
+      },
+      "latest_checks": {
+        "LONG": {
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 52847.0,
+              "level": 61500.0,
+              "candle_close_timestamp": 1796342400
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 52247.8,
+              "ema_trend": "BEARISH",
+              "rsi": 42.19671769799806,
+              "macd_histogram": -109.60368709643389,
+              "candle_close_timestamp": 1796351400
+            },
+            "5M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 52084.1,
+              "ema_trend": "BEARISH",
+              "rsi": 37.666416320189946,
+              "macd_histogram": -57.639729870032596,
+              "candle_close_timestamp": 1796351700
+            }
+          },
+          "ready": false,
+          "observed_price": 52084.1,
+          "observed_timestamp": 1796351700
+        },
+        "SHORT": {
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": true,
+              "known": true,
+              "close": 52847.0,
+              "level": 57873.0,
+              "candle_close_timestamp": 1796342400
+            },
+            "15M_MOMENTUM": {
+              "met": true,
+              "known": true,
+              "close": 52247.8,
+              "ema_trend": "BEARISH",
+              "rsi": 42.19671769799806,
+              "macd_histogram": -109.60368709643389,
+              "candle_close_timestamp": 1796351400
+            },
+            "5M_MOMENTUM": {
+              "met": true,
+              "known": true,
+              "close": 52084.1,
+              "ema_trend": "BEARISH",
+              "rsi": 37.666416320189946,
+              "macd_histogram": -57.639729870032596,
+              "candle_close_timestamp": 1796351700
+            }
+          },
+          "ready": true,
+          "observed_price": 52084.1,
+          "observed_timestamp": 1796351700
+        }
+      },
+      "finalized_at": "2026-12-04T04:00:00+00:00",
+      "finalization_reason": "DAILY_WINDOW_ENDED",
+      "activated_directions": [
+        "SHORT"
+      ]
     }
   ]
 }
