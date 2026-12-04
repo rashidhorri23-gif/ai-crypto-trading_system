@@ -89,7 +89,7 @@
           "target_timestamp": 1796378100,
           "max_favorable_price": 50847.0,
           "max_adverse_price": 55063.2,
-          "last_candle_timestamp": 1796336100,
+          "last_candle_timestamp": 1796343000,
           "resolved": false,
           "max_favorable_excursion_pct": 3.6242089042459,
           "max_adverse_excursion_pct": 4.36720869006484
@@ -101,5 +101,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T22:24:51.853347+00:00"
+  "updated_at": "2026-12-04T00:17:20.324675+00:00"
 }
