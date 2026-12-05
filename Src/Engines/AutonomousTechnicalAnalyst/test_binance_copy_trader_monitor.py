@@ -355,9 +355,9 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 database = json.load(handle)
 
         history_calls = [call for call in client.calls if call[0] == "history"]
-        self.assertEqual(len(history_calls), 4)
-        self.assertEqual(sum(call[4] is not None for call in history_calls), 2)
-        for trader_id in ("A", "B"):
+        self.assertEqual(len(history_calls), 2)
+        self.assertEqual(sum(call[4] is not None for call in history_calls), 1)
+        for trader_id in ("A",):
             entry = database["traders"][trader_id]
             self.assertEqual(len(entry["history_trades"]), 2)
             self.assertEqual(entry["history_backfill_cursor"], "cursor-page-3")
@@ -483,9 +483,9 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             run_monitor(client=client, state_path=state_path, notify=False)
             run_monitor(client=client, state_path=state_path, notify=False)
 
-        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
-        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
-        self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 4)
+        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
+        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
+        self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
 
     def test_performance_summary_and_analytics_database(self):
         summary = summarize_performance({
@@ -570,14 +570,11 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             with analytics_path.open("r", encoding="utf-8") as handle:
                 database = json.load(handle)
 
-        today = datetime.now(timezone.utc).date()
-        self.assertEqual(database["performance_attempt_date"], today.isoformat())
-        self.assertIsNone(database.get("performance_date"))
-        self.assertEqual(database["performance_status"], "partial_or_no_data")
-        self.assertFalse(performance_refresh_due(database, today.isoformat()))
-        self.assertTrue(
-            performance_refresh_due(database, (today + timedelta(days=3)).isoformat())
+        self.assertEqual(
+            len([call for call in client.calls if call[0] == "performance"]), 0
         )
+        self.assertNotIn("performance_attempt_date", database)
+        self.assertNotIn("performance_date", database)
 
     def test_first_run_baselines_without_false_open_alerts(self):
         client = FakeClient()
@@ -586,10 +583,10 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             state, messages = run_monitor(client=client, state_path=state_path, notify=False)
             self.assertTrue(state["initialized"])
             self.assertEqual(messages, [])
-            self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 6)
+            self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 1)
+            self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
+            self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
+            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 0)
             self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
             self.assertEqual(
                 state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],

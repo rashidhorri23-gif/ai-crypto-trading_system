@@ -1,8 +1,9 @@
 """Monitor public Binance Futures Copy Trading portfolios through Kopyon.
 
 This module observes public position snapshots only. It never places orders.
-The free-plan mode polls once per hour to keep estimated usage below 10,000
-requests per 30-day month (2 leaderboard calls + up to 10 position calls/hour).
+The free-plan mode polls one selected trader every 10 minutes in rotation.
+Leaderboard selection is refreshed hourly to keep estimated usage below
+10,000 requests per 30-day month.
 """
 
 import hashlib
@@ -19,6 +20,7 @@ STATE_PATH = Path("Data/Signals/binance_copy_trader_state.json")
 ANALYTICS_PATH = Path("Data/Signals/binance_copy_trader_analytics.json")
 PERFORMANCE_PERIODS = ("7D", "30D", "90D")
 PERFORMANCE_REFRESH_DAYS = 3
+RANKING_REFRESH_SECONDS = 3600
 TOP_N = 10
 RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
@@ -641,26 +643,46 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             raise RuntimeError("Missing KOPYON_API_KEY GitHub Actions secret.")
         client = KopyonClient(api_key)
 
-    ranking_30d = client.get_ranked_traders("30D")
-    ranking_90d = client.get_ranked_traders("90D")
-    selected, selection_diagnostics = select_top_traders(
-        ranking_30d, ranking_90d, return_diagnostics=True
-    )
+    state = load_state(state_path)
+    now = datetime.now(timezone.utc)
+    cached_selection = state.get("selection") or []
+    selection_updated_at = state.get("selection_updated_at")
+    refresh_selection = not cached_selection or not selection_updated_at
+    if not refresh_selection:
+        try:
+            age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
+            refresh_selection = age_seconds >= RANKING_REFRESH_SECONDS
+        except (TypeError, ValueError):
+            refresh_selection = True
+
+    if refresh_selection:
+        ranking_30d = client.get_ranked_traders("30D")
+        ranking_90d = client.get_ranked_traders("90D")
+        selected, selection_diagnostics = select_top_traders(
+            ranking_30d, ranking_90d, return_diagnostics=True
+        )
+        selection_updated_at = now.isoformat()
+    else:
+        selected = cached_selection
+        selection_diagnostics = state.get("selection_diagnostics") or {
+            "source": "hourly_cached_selection"
+        }
+
     if len(selected) < TOP_N:
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
-    state = load_state(state_path)
     if analytics_path is None:
         analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
     analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
     messages = []
     trader_reports = []
-    now = datetime.now(timezone.utc)
     today = now.date().isoformat()
     force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
     run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
-    run_performance = force_diagnostics or performance_refresh_due(analytics_database, today)
+    # Historical performance refresh is paused during the prospective forward test.
+    # This preserves the free API quota for frequent open-position monitoring.
+    run_performance = False
     history_backfill_ids = (
         select_history_backfill_traders(selected, today)
         if run_diagnostics else set()
@@ -669,9 +691,11 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     history_results = {}
     performance_succeeded = True
     diagnostics_succeeded = True
-    next_traders = {}
+    next_traders = dict(previous_traders)
+    poll_index = int(state.get("poll_index", 0)) % len(selected) if selected else 0
+    traders_to_poll = [selected[poll_index]] if selected else []
 
-    for trader in selected:
+    for trader in traders_to_poll:
         trader_id = trader["trader_id"]
         snapshot = client.get_open_positions(trader_id)
         positions = snapshot.get("positions") or []
@@ -833,6 +857,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "updated_at": timestamp,
         "diagnostics_date": diagnostics_date,
         "selection": selected,
+        "selection_updated_at": selection_updated_at,
+        "selection_diagnostics": selection_diagnostics,
+        "poll_index": (poll_index + 1) % len(selected) if selected else 0,
+        "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
         "traders": next_traders,
         "telegram_outbox": state.get("telegram_outbox") or [],
     }
