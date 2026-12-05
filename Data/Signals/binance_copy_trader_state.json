@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-05T15:00:01.614612+00:00",
+  "updated_at": "2026-12-05T16:01:57.321020+00:00",
   "diagnostics_date": "2026-12-05",
   "selection": [
     {
@@ -21,46 +21,35 @@
       "name": "华美世界的trytogo",
       "sharpe_ratio": 14.80722843,
       "max_drawdown": 0.01046335,
-      "win_rate": 0.957447,
-      "copier_pnl": 64.83795356,
+      "win_rate": 0.958333,
+      "copier_pnl": 78.54411023,
       "roi": 0.1051882493,
       "pnl": 52.59457441
     },
     {
       "rank": 3,
-      "trader_id": "5292753071441970944",
-      "name": "algo kaptan",
-      "sharpe_ratio": 11.99450654,
-      "max_drawdown": 0.070844872,
-      "win_rate": 0.991803,
-      "copier_pnl": 64.37807934,
-      "roi": 0.2272510202,
-      "pnl": 120.60547935
-    },
-    {
-      "rank": 4,
       "trader_id": "5235865619880386816",
       "name": "创造奇迹666",
       "sharpe_ratio": 10.98688566,
       "max_drawdown": 0.033140235,
-      "win_rate": 0.923077,
-      "copier_pnl": 1057.0335247,
-      "roi": 0.6308136775,
-      "pnl": 630.81367755
+      "win_rate": 0.918033,
+      "copier_pnl": 1075.49616627,
+      "roi": 0.6371777749,
+      "pnl": 637.1777749
     },
     {
-      "rank": 5,
+      "rank": 4,
       "trader_id": "5235866035567427328",
       "name": "包稳包赢",
       "sharpe_ratio": 10.88067592,
       "max_drawdown": 0.038159126,
-      "win_rate": 0.905556,
-      "copier_pnl": 1172.68193163,
-      "roi": 0.6868842935,
-      "pnl": 686.88429355
+      "win_rate": 0.900552,
+      "copier_pnl": 1184.94648699,
+      "roi": 0.6944300468,
+      "pnl": 694.43004683
     },
     {
-      "rank": 6,
+      "rank": 5,
       "trader_id": "5296787312748711425",
       "name": "CUN BNB",
       "sharpe_ratio": 9.98912566,
@@ -71,7 +60,7 @@
       "pnl": 499.35786779
     },
     {
-      "rank": 7,
+      "rank": 6,
       "trader_id": "5298756035999092224",
       "name": "Tony梭哈小号",
       "sharpe_ratio": 9.3002907,
@@ -82,37 +71,48 @@
       "pnl": 3753.36149869
     },
     {
-      "rank": 8,
+      "rank": 7,
       "trader_id": "5230099962881911809",
       "name": "IMPERIAL TRADE ",
       "sharpe_ratio": 8.90805056,
       "max_drawdown": 0.13953067,
       "win_rate": 0.98893,
-      "copier_pnl": 34285.96111814,
-      "roi": 6.5239300519,
-      "pnl": 11667.38445447
+      "copier_pnl": 29776.31385385,
+      "roi": 6.4937981696,
+      "pnl": 11613.49665199
     },
     {
-      "rank": 9,
+      "rank": 8,
       "trader_id": "5279472349303626752",
       "name": "先及格",
       "sharpe_ratio": 8.48319323,
       "max_drawdown": 0.16758478,
       "win_rate": 0.803571,
-      "copier_pnl": 78458.96531376,
-      "roi": 5.3894475141,
-      "pnl": 144318.36502399
+      "copier_pnl": 76670.01235977,
+      "roi": 5.4149874651,
+      "pnl": 145002.27259795
     },
     {
-      "rank": 10,
+      "rank": 9,
       "trader_id": "5297246275239450625",
       "name": "斐波那蟹",
       "sharpe_ratio": 7.87781492,
       "max_drawdown": 0.28920911,
       "win_rate": 0.387755,
-      "copier_pnl": 277.96908069,
-      "roi": 1.8051361862,
-      "pnl": 2461.4918102
+      "copier_pnl": 282.14083843,
+      "roi": 1.755311914,
+      "pnl": 2393.55120897
+    },
+    {
+      "rank": 10,
+      "trader_id": "5292643512784756737",
+      "name": "FaresKM",
+      "sharpe_ratio": 7.59260406,
+      "max_drawdown": 0.048415503,
+      "win_rate": 0.534884,
+      "copier_pnl": 2077.72984697,
+      "roi": 0.2628489462,
+      "pnl": 3837.93364912
     }
   ],
   "traders": {
@@ -189,8 +189,8 @@
         "name": "华美世界的trytogo",
         "sharpe_ratio": 14.80722843,
         "max_drawdown": 0.01046335,
-        "win_rate": 0.957447,
-        "copier_pnl": 64.83795356,
+        "win_rate": 0.958333,
+        "copier_pnl": 78.54411023,
         "roi": 0.1051882493,
         "pnl": 52.59457441
       },
@@ -248,33 +248,17 @@
         }
       }
     },
-    "5292753071441970944": {
-      "trader": {
-        "rank": 3,
-        "trader_id": "5292753071441970944",
-        "name": "algo kaptan",
-        "sharpe_ratio": 11.99450654,
-        "max_drawdown": 0.070844872,
-        "win_rate": 0.991803,
-        "copier_pnl": 64.37807934,
-        "roi": 0.2272510202,
-        "pnl": 120.60547935
-      },
-      "positions": {},
-      "hidden": true,
-      "diagnostics": {}
-    },
     "5235865619880386816": {
       "trader": {
-        "rank": 4,
+        "rank": 3,
         "trader_id": "5235865619880386816",
         "name": "创造奇迹666",
         "sharpe_ratio": 10.98688566,
         "max_drawdown": 0.033140235,
-        "win_rate": 0.923077,
-        "copier_pnl": 1057.0335247,
-        "roi": 0.6308136775,
-        "pnl": 630.81367755
+        "win_rate": 0.918033,
+        "copier_pnl": 1075.49616627,
+        "roi": 0.6371777749,
+        "pnl": 637.1777749
       },
       "positions": {},
       "hidden": true,
@@ -332,15 +316,15 @@
     },
     "5235866035567427328": {
       "trader": {
-        "rank": 5,
+        "rank": 4,
         "trader_id": "5235866035567427328",
         "name": "包稳包赢",
         "sharpe_ratio": 10.88067592,
         "max_drawdown": 0.038159126,
-        "win_rate": 0.905556,
-        "copier_pnl": 1172.68193163,
-        "roi": 0.6868842935,
-        "pnl": 686.88429355
+        "win_rate": 0.900552,
+        "copier_pnl": 1184.94648699,
+        "roi": 0.6944300468,
+        "pnl": 694.43004683
       },
       "positions": {},
       "hidden": true,
@@ -419,7 +403,7 @@
     },
     "5296787312748711425": {
       "trader": {
-        "rank": 6,
+        "rank": 5,
         "trader_id": "5296787312748711425",
         "name": "CUN BNB",
         "sharpe_ratio": 9.98912566,
@@ -485,7 +469,7 @@
     },
     "5298756035999092224": {
       "trader": {
-        "rank": 7,
+        "rank": 6,
         "trader_id": "5298756035999092224",
         "name": "Tony梭哈小号",
         "sharpe_ratio": 9.3002907,
@@ -501,15 +485,15 @@
     },
     "5230099962881911809": {
       "trader": {
-        "rank": 8,
+        "rank": 7,
         "trader_id": "5230099962881911809",
         "name": "IMPERIAL TRADE ",
         "sharpe_ratio": 8.90805056,
         "max_drawdown": 0.13953067,
         "win_rate": 0.98893,
-        "copier_pnl": 34285.96111814,
-        "roi": 6.5239300519,
-        "pnl": 11667.38445447
+        "copier_pnl": 29776.31385385,
+        "roi": 6.4937981696,
+        "pnl": 11613.49665199
       },
       "positions": {},
       "hidden": true,
@@ -588,15 +572,15 @@
     },
     "5279472349303626752": {
       "trader": {
-        "rank": 9,
+        "rank": 8,
         "trader_id": "5279472349303626752",
         "name": "先及格",
         "sharpe_ratio": 8.48319323,
         "max_drawdown": 0.16758478,
         "win_rate": 0.803571,
-        "copier_pnl": 78458.96531376,
-        "roi": 5.3894475141,
-        "pnl": 144318.36502399
+        "copier_pnl": 76670.01235977,
+        "roi": 5.4149874651,
+        "pnl": 145002.27259795
       },
       "positions": {},
       "hidden": true,
@@ -604,15 +588,15 @@
     },
     "5297246275239450625": {
       "trader": {
-        "rank": 10,
+        "rank": 9,
         "trader_id": "5297246275239450625",
         "name": "斐波那蟹",
         "sharpe_ratio": 7.87781492,
         "max_drawdown": 0.28920911,
         "win_rate": 0.387755,
-        "copier_pnl": 277.96908069,
-        "roi": 1.8051361862,
-        "pnl": 2461.4918102
+        "copier_pnl": 282.14083843,
+        "roi": 1.755311914,
+        "pnl": 2393.55120897
       },
       "positions": {
         "SKHYNIXUSDT:SHORT": {
@@ -620,16 +604,16 @@
           "side": "SHORT",
           "size": 0.48,
           "entryPrice": 1020.75,
-          "markPrice": 961.4,
+          "markPrice": 950.51,
           "leverage": 50,
           "marginMode": "CROSS",
-          "unrealizedPnl": 28.488,
+          "unrealizedPnl": 33.7152,
           "pnlCurrency": "USDT",
-          "margin": 9.22944,
-          "roi": 3.0866444768,
+          "margin": 9.124896,
+          "roi": 3.6948585496,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -461.472,
+            "notional": -456.2448,
             "realizedPnl": -29.3768,
             "breakEvenPrice": 1020.3417000000001
           }
@@ -639,16 +623,16 @@
           "side": "SHORT",
           "size": 6.34,
           "entryPrice": 346.7618296531,
-          "markPrice": 346.97,
+          "markPrice": 346.93,
           "leverage": 20,
           "marginMode": "CROSS",
-          "unrealizedPnl": -1.31980001,
+          "unrealizedPnl": -1.06620001,
           "pnlCurrency": "USDT",
-          "margin": 109.98949,
-          "roi": -0.0119993284,
+          "margin": 109.97681,
+          "roi": -0.0096947712,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2199.7898,
+            "notional": -2199.5362,
             "realizedPnl": 25.37139997,
             "breakEvenPrice": 346.6231249211356
           }
@@ -658,16 +642,16 @@
           "side": "SHORT",
           "size": 3.13,
           "entryPrice": 665.3673801917,
-          "markPrice": 650.61,
+          "markPrice": 648.94,
           "leverage": 25,
           "marginMode": "CROSS",
-          "unrealizedPnl": 46.19059999,
+          "unrealizedPnl": 51.41769999,
           "pnlCurrency": "USDT",
-          "margin": 81.456372,
-          "roi": 0.5670593823,
+          "margin": 81.247288,
+          "roi": 0.6328543544,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2036.4093,
+            "notional": -2031.1822,
             "realizedPnl": 159.11099987,
             "breakEvenPrice": 665.1012332396166
           }
@@ -747,6 +731,42 @@
           "history_backfill_pages_fetched": 2
         }
       }
+    },
+    "5292643512784756737": {
+      "trader": {
+        "rank": 10,
+        "trader_id": "5292643512784756737",
+        "name": "FaresKM",
+        "sharpe_ratio": 7.59260406,
+        "max_drawdown": 0.048415503,
+        "win_rate": 0.534884,
+        "copier_pnl": 2077.72984697,
+        "roi": 0.2628489462,
+        "pnl": 3837.93364912
+      },
+      "positions": {
+        "PUMPUSDT:SHORT": {
+          "symbol": "PUMPUSDT",
+          "side": "SHORT",
+          "size": 845710,
+          "entryPrice": 0.002523,
+          "markPrice": 0.002093,
+          "leverage": 4,
+          "marginMode": "ISOLATED",
+          "unrealizedPnl": 363.6553,
+          "pnlCurrency": "USDT",
+          "margin": 442.5177575,
+          "roi": 0.8217869087,
+          "sourceDetails": {
+            "marketType": "UM",
+            "notional": -1770.07103,
+            "realizedPnl": 46.089719,
+            "breakEvenPrice": 0.0025224954
+          }
+        }
+      },
+      "hidden": false,
+      "diagnostics": {}
     }
   },
   "telegram_outbox": []
