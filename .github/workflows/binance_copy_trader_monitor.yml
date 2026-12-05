@@ -10,7 +10,7 @@ on:
       - ".github/workflows/binance_copy_trader_monitor.yml"
   push:
     branches:
-      - "feature/binance-top10-monitor"
+      - "feature/binance-copy-trader-clean"
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/binance_copy_trader_monitor.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_binance_copy_trader_monitor.py"
