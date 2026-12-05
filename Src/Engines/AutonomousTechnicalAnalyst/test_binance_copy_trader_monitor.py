@@ -335,13 +335,15 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "30D": {"period": "30D", "pnl": 20, "wins": 15, "trades": 20},
             "90D": {"period": "90D", "pnl": -5, "wins": 30, "trades": 50},
         }}
-        history = {"A": {"total": 3, "positions": [
+        history = {"A": {"total": 4, "positions": [
             {"positionId": "W1", "status": "CLOSED", "closedAt": 1796200000000,
              "grossPnl": 100, "pnlCurrency": "USDT"},
             {"positionId": "L1", "status": "CLOSED", "closedAt": 1796200000000,
              "grossPnl": -50, "pnlCurrency": "USDT"},
             {"positionId": "W2", "status": "CLOSED", "closedAt": 1796200000000,
              "grossPnl": 50, "pnlCurrency": "USDT"},
+            {"positionId": "OLD", "status": "CLOSED", "closedAt": 1780000000000,
+             "grossPnl": 999, "pnlCurrency": "USDT"},
         ]}}
         database = update_analytics_database(
             {"version": 1, "traders": {}}, selected, results,
@@ -360,6 +362,10 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(trade_stats["average_win_gross"], 75)
         self.assertEqual(trade_stats["average_loss_gross"], -50)
         self.assertEqual(trade_stats["profit_factor_gross"], 3)
+        self.assertEqual(
+            database["traders"]["A"]["trade_history_sample"]["unique_positions_stored"], 3
+        )
+        self.assertNotIn("OLD", database["traders"]["A"]["history_trades"])
 
     def test_performance_refresh_is_due_every_three_days(self):
         self.assertTrue(performance_refresh_due({}, "2026-12-03"))
