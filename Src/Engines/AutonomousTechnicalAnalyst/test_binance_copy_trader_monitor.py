@@ -18,6 +18,9 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     update_analytics_database,
     performance_refresh_due,
     select_history_backfill_traders,
+    save_state,
+    _queue_telegram_alerts,
+    _deliver_telegram_outbox,
 )
 
 
@@ -393,6 +396,40 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         entry = updated["traders"]["A"]
         self.assertEqual(entry["history_backfill_cursor"], "cursor-page-4")
         self.assertEqual(entry["history_backfill_pages_total"], 8)
+
+    def test_telegram_outbox_retries_failed_alert_and_persists_acknowledgement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state = {"version": 2, "telegram_outbox": []}
+            message = "Binance Futures | NEW POSITION\\nTrader: Alpha"
+
+            _queue_telegram_alerts(state, [message], "2026-12-05T10:00:00+00:00")
+            _queue_telegram_alerts(state, [message], "2026-12-05T10:01:00+00:00")
+            self.assertEqual(len(state["telegram_outbox"]), 1)
+            save_state(state, state_path)
+
+            def failing_sender(_message):
+                raise requests.exceptions.Timeout("telegram timeout")
+
+            success, delivered = _deliver_telegram_outbox(
+                state, state_path, send_func=failing_sender
+            )
+            self.assertFalse(success)
+            self.assertEqual(delivered, 0)
+            self.assertEqual(len(state["telegram_outbox"]), 1)
+            self.assertEqual(state["telegram_outbox"][0]["attempts"], 1)
+
+            sent = []
+            success, delivered = _deliver_telegram_outbox(
+                state, state_path, send_func=sent.append
+            )
+            self.assertTrue(success)
+            self.assertEqual(delivered, 1)
+            self.assertEqual(sent, [message])
+            self.assertEqual(state["telegram_outbox"], [])
+
+            persisted = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted["telegram_outbox"], [])
 
     def test_profile_and_history_are_not_polled_again_same_utc_day(self):
         client = FakeClient()
