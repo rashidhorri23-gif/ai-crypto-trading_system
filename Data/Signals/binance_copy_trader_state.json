@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-05T10:13:29.597283+00:00",
+  "updated_at": "2026-12-05T11:13:29.846886+00:00",
   "diagnostics_date": "2026-12-05",
   "selection": [
     {
@@ -33,9 +33,9 @@
       "sharpe_ratio": 12.30713567,
       "max_drawdown": 0.022492333,
       "win_rate": 0.960265,
-      "copier_pnl": 161.80984119,
-      "roi": 0.3792669101,
-      "pnl": 193.38951936
+      "copier_pnl": 158.52950719,
+      "roi": 0.3733162312,
+      "pnl": 190.35524742
     },
     {
       "rank": 4,
@@ -43,10 +43,10 @@
       "name": "CUN BNB",
       "sharpe_ratio": 11.45403685,
       "max_drawdown": 0.043423141,
-      "win_rate": 0.653747,
-      "copier_pnl": 216.96072607,
-      "roi": 0.7796125761,
-      "pnl": 424.61314321
+      "win_rate": 0.655527,
+      "copier_pnl": 277.10652091,
+      "roi": 0.8406706661,
+      "pnl": 457.86820901
     },
     {
       "rank": 5,
@@ -55,9 +55,9 @@
       "sharpe_ratio": 11.10937135,
       "max_drawdown": 0.033140235,
       "win_rate": 0.917582,
-      "copier_pnl": 999.01028827,
-      "roi": 0.6316662637,
-      "pnl": 631.66626372
+      "copier_pnl": 997.16214206,
+      "roi": 0.6273729715,
+      "pnl": 627.37297157
     },
     {
       "rank": 6,
@@ -66,9 +66,9 @@
       "sharpe_ratio": 11.00763863,
       "max_drawdown": 0.038159126,
       "win_rate": 0.9,
-      "copier_pnl": 1046.10539059,
-      "roi": 0.6878475219,
-      "pnl": 687.84752192
+      "copier_pnl": 1042.54449762,
+      "roi": 0.6832048926,
+      "pnl": 683.20489261
     },
     {
       "rank": 7,
@@ -76,43 +76,43 @@
       "name": "IMPERIAL TRADE ",
       "sharpe_ratio": 9.31125204,
       "max_drawdown": 0.13953067,
-      "win_rate": 0.987061,
-      "copier_pnl": 42589.66205792,
-      "roi": 6.5631857474,
-      "pnl": 11737.58926789
+      "win_rate": 0.988909,
+      "copier_pnl": 37778.92771687,
+      "roi": 6.5248576911,
+      "pnl": 11669.04344284
     },
     {
       "rank": 8,
-      "trader_id": "5294259184223543552",
-      "name": "Jesse Livermore successor",
-      "sharpe_ratio": 8.70053081,
-      "max_drawdown": 0.42359716,
-      "win_rate": 0.666667,
-      "copier_pnl": 0.0432699,
-      "roi": 4.8762217084,
-      "pnl": 2438.11085424
-    },
-    {
-      "rank": 9,
       "trader_id": "5279472349303626752",
       "name": "先及格",
       "sharpe_ratio": 8.6449676,
       "max_drawdown": 0.16758478,
       "win_rate": 0.808383,
-      "copier_pnl": 71485.06315639,
-      "roi": 5.2876545036,
-      "pnl": 141592.55670841
+      "copier_pnl": 71730.60577807,
+      "roi": 5.2993888463,
+      "pnl": 141906.77837159
     },
     {
-      "rank": 10,
+      "rank": 9,
       "trader_id": "5297246275239450625",
       "name": "斐波那蟹",
       "sharpe_ratio": 7.73999092,
       "max_drawdown": 0.28920911,
       "win_rate": 0.353741,
-      "copier_pnl": 232.09842354,
-      "roi": 1.6555105654,
-      "pnl": 2257.46164173
+      "copier_pnl": 235.86113783,
+      "roi": 1.6923819272,
+      "pnl": 2307.73959627
+    },
+    {
+      "rank": 10,
+      "trader_id": "5292643512784756737",
+      "name": "FaresKM",
+      "sharpe_ratio": 7.7092019,
+      "max_drawdown": 0.048415503,
+      "win_rate": 0.534884,
+      "copier_pnl": 1997.67081861,
+      "roi": 0.2584257891,
+      "pnl": 3773.34984965
     }
   ],
   "traders": {
@@ -256,9 +256,9 @@
         "sharpe_ratio": 12.30713567,
         "max_drawdown": 0.022492333,
         "win_rate": 0.960265,
-        "copier_pnl": 161.80984119,
-        "roi": 0.3792669101,
-        "pnl": 193.38951936
+        "copier_pnl": 158.52950719,
+        "roi": 0.3733162312,
+        "pnl": 190.35524742
       },
       "positions": {},
       "hidden": true,
@@ -321,10 +321,10 @@
         "name": "CUN BNB",
         "sharpe_ratio": 11.45403685,
         "max_drawdown": 0.043423141,
-        "win_rate": 0.653747,
-        "copier_pnl": 216.96072607,
-        "roi": 0.7796125761,
-        "pnl": 424.61314321
+        "win_rate": 0.655527,
+        "copier_pnl": 277.10652091,
+        "roi": 0.8406706661,
+        "pnl": 457.86820901
       },
       "positions": {},
       "hidden": false,
@@ -388,9 +388,9 @@
         "sharpe_ratio": 11.10937135,
         "max_drawdown": 0.033140235,
         "win_rate": 0.917582,
-        "copier_pnl": 999.01028827,
-        "roi": 0.6316662637,
-        "pnl": 631.66626372
+        "copier_pnl": 997.16214206,
+        "roi": 0.6273729715,
+        "pnl": 627.37297157
       },
       "positions": {},
       "hidden": true,
@@ -454,9 +454,9 @@
         "sharpe_ratio": 11.00763863,
         "max_drawdown": 0.038159126,
         "win_rate": 0.9,
-        "copier_pnl": 1046.10539059,
-        "roi": 0.6878475219,
-        "pnl": 687.84752192
+        "copier_pnl": 1042.54449762,
+        "roi": 0.6832048926,
+        "pnl": 683.20489261
       },
       "positions": {},
       "hidden": true,
@@ -540,10 +540,10 @@
         "name": "IMPERIAL TRADE ",
         "sharpe_ratio": 9.31125204,
         "max_drawdown": 0.13953067,
-        "win_rate": 0.987061,
-        "copier_pnl": 42589.66205792,
-        "roi": 6.5631857474,
-        "pnl": 11737.58926789
+        "win_rate": 0.988909,
+        "copier_pnl": 37778.92771687,
+        "roi": 6.5248576911,
+        "pnl": 11669.04344284
       },
       "positions": {},
       "hidden": true,
@@ -620,86 +620,17 @@
         }
       }
     },
-    "5294259184223543552": {
-      "trader": {
-        "rank": 8,
-        "trader_id": "5294259184223543552",
-        "name": "Jesse Livermore successor",
-        "sharpe_ratio": 8.70053081,
-        "max_drawdown": 0.42359716,
-        "win_rate": 0.666667,
-        "copier_pnl": 0.0432699,
-        "roi": 4.8762217084,
-        "pnl": 2438.11085424
-      },
-      "positions": {
-        "BTCUSDT:LONG": {
-          "symbol": "BTCUSDT",
-          "side": "LONG",
-          "size": 0.326,
-          "entryPrice": 44571.20981594,
-          "markPrice": 44813.41825793,
-          "leverage": 20,
-          "marginMode": "CROSS",
-          "unrealizedPnl": 78.95995208,
-          "pnlCurrency": "USDT",
-          "margin": 730.458717604,
-          "roi": 0.1080963923,
-          "sourceDetails": {
-            "marketType": "UM",
-            "notional": 14609.17435208,
-            "realizedPnl": 15.93369994,
-            "breakEvenPrice": 44593.49542085889
-          }
-        }
-      },
-      "hidden": false,
-      "diagnostics": {
-        "profile": {
-          "profile_status": "ok",
-          "profile_name": "Jesse Livermore successor",
-          "portfolio_status": "ACTIVE",
-          "market_type": "UM",
-          "portfolio_type": "PUBLIC",
-          "positions_shared": true,
-          "last_trade_at": 1796443910419,
-          "profile_copiers": 2,
-          "profile_aum": 3151.0094113,
-          "profile_currency": "USDT"
-        },
-        "history": {
-          "history_hidden": false,
-          "history_rows_fetched": 2,
-          "history_total": 2,
-          "history_has_more": false,
-          "history_counts_by_status": {
-            "CLOSED": 2
-          },
-          "history_pnl_by_currency": {
-            "USDT": {
-              "grossPnl": 2477.34618656
-            }
-          },
-          "history_position_ids": [
-            "1175609425328189440",
-            "1169522686650068992"
-          ],
-          "history_backfill_status": "complete",
-          "history_backfill_pages_fetched": 1
-        }
-      }
-    },
     "5279472349303626752": {
       "trader": {
-        "rank": 9,
+        "rank": 8,
         "trader_id": "5279472349303626752",
         "name": "先及格",
         "sharpe_ratio": 8.6449676,
         "max_drawdown": 0.16758478,
         "win_rate": 0.808383,
-        "copier_pnl": 71485.06315639,
-        "roi": 5.2876545036,
-        "pnl": 141592.55670841
+        "copier_pnl": 71730.60577807,
+        "roi": 5.2993888463,
+        "pnl": 141906.77837159
       },
       "positions": {},
       "hidden": true,
@@ -782,15 +713,15 @@
     },
     "5297246275239450625": {
       "trader": {
-        "rank": 10,
+        "rank": 9,
         "trader_id": "5297246275239450625",
         "name": "斐波那蟹",
         "sharpe_ratio": 7.73999092,
         "max_drawdown": 0.28920911,
         "win_rate": 0.353741,
-        "copier_pnl": 232.09842354,
-        "roi": 1.6555105654,
-        "pnl": 2257.46164173
+        "copier_pnl": 235.86113783,
+        "roi": 1.6923819272,
+        "pnl": 2307.73959627
       },
       "positions": {
         "ETHUSDT:SHORT": {
@@ -798,16 +729,16 @@
           "side": "SHORT",
           "size": 0.651,
           "entryPrice": 1605.758561968,
-          "markPrice": 1406.25576744,
+          "markPrice": 1401.03544186,
           "leverage": 150,
           "marginMode": "CROSS",
-          "unrealizedPnl": 129.87631923,
+          "unrealizedPnl": 133.27475118,
           "pnlCurrency": "USDT",
-          "margin": 6.1031500307,
-          "roi": 21.2802108054,
+          "margin": 6.0804938177,
+          "roi": 21.9184091253,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -915.4725046,
+            "notional": -912.07407265,
             "realizedPnl": 594.93724601,
             "breakEvenPrice": 1651.9651418586789
           }
@@ -817,16 +748,16 @@
           "side": "SHORT",
           "size": 0.48,
           "entryPrice": 1020.75,
-          "markPrice": 956.92,
+          "markPrice": 952.69319748,
           "leverage": 50,
           "marginMode": "CROSS",
-          "unrealizedPnl": 30.6384,
+          "unrealizedPnl": 32.6672652,
           "pnlCurrency": "USDT",
-          "margin": 9.186432,
-          "roi": 3.3351795343,
+          "margin": 9.1458546958,
+          "roi": 3.5718110867,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -459.3216,
+            "notional": -457.29273479,
             "realizedPnl": -29.3768,
             "breakEvenPrice": 1020.3417000000001
           }
@@ -836,16 +767,16 @@
           "side": "SHORT",
           "size": 490.5,
           "entryPrice": 0.8562,
-          "markPrice": 0.76021828,
+          "markPrice": 0.7422,
           "leverage": 100,
           "marginMode": "CROSS",
-          "unrealizedPnl": 47.07903366,
+          "unrealizedPnl": 55.917,
           "pnlCurrency": "USDT",
-          "margin": 3.7288706634,
-          "roi": 12.6255474941,
+          "margin": 3.640491,
+          "roi": 15.3597413096,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -372.88706634,
+            "notional": -364.0491,
             "realizedPnl": 52.63111006,
             "breakEvenPrice": 0.8716119687461776
           }
@@ -855,16 +786,16 @@
           "side": "SHORT",
           "size": 0.023,
           "entryPrice": 52571.48214286,
-          "markPrice": 44759.95731884,
+          "markPrice": 44006.12444263,
           "leverage": 150,
           "marginMode": "CROSS",
-          "unrealizedPnl": 179.66507095,
+          "unrealizedPnl": 197.0032271,
           "pnlCurrency": "USDT",
-          "margin": 6.8631934555,
-          "roi": 26.1780572142,
+          "margin": 6.7476057479,
+          "roi": 29.1960192193,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -1029.47901833,
+            "notional": -1012.14086218,
             "realizedPnl": 5.83541076,
             "breakEvenPrice": 53493.80893478262
           }
@@ -874,16 +805,16 @@
           "side": "SHORT",
           "size": 6.34,
           "entryPrice": 346.7618296531,
-          "markPrice": 346.84,
+          "markPrice": 347.90312581,
           "leverage": 20,
           "marginMode": "CROSS",
-          "unrealizedPnl": -0.49560001,
+          "unrealizedPnl": -7.23581765,
           "pnlCurrency": "USDT",
-          "margin": 109.94828,
-          "roi": -0.004507574,
+          "margin": 110.2852908815,
+          "roi": -0.0656099974,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2198.9656,
+            "notional": -2205.70581763,
             "realizedPnl": 25.37139997,
             "breakEvenPrice": 346.6231249211356
           }
@@ -893,16 +824,16 @@
           "side": "SHORT",
           "size": 11.62,
           "entryPrice": 68.84,
-          "markPrice": 57.24431966,
+          "markPrice": 56.7474118,
           "leverage": 100,
           "marginMode": "CROSS",
-          "unrealizedPnl": 134.74180555,
+          "unrealizedPnl": 140.51587488,
           "pnlCurrency": "USDT",
-          "margin": 6.6517899444,
-          "roi": 20.2564733217,
+          "margin": 6.5940492511,
+          "roi": 21.3094973254,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -665.17899444,
+            "notional": -659.40492511,
             "realizedPnl": 173.96439987,
             "breakEvenPrice": 70.64862358864026
           }
@@ -912,16 +843,16 @@
           "side": "SHORT",
           "size": 2.81,
           "entryPrice": 71,
-          "markPrice": 61.09,
+          "markPrice": 59.59,
           "leverage": 50,
           "marginMode": "CROSS",
-          "unrealizedPnl": 27.8471,
+          "unrealizedPnl": 32.0621,
           "pnlCurrency": "USDT",
-          "margin": 3.433258,
-          "roi": 8.1109837944,
+          "margin": 3.348958,
+          "roi": 9.5737539856,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -171.6629,
+            "notional": -167.4479,
             "realizedPnl": 0,
             "breakEvenPrice": 70.9716
           }
@@ -931,16 +862,16 @@
           "side": "SHORT",
           "size": 3.13,
           "entryPrice": 665.3673801917,
-          "markPrice": 652.23,
+          "markPrice": 651.11689149,
           "leverage": 25,
           "marginMode": "CROSS",
-          "unrealizedPnl": 41.11999999,
+          "unrealizedPnl": 44.60402963,
           "pnlCurrency": "USDT",
-          "margin": 81.659196,
-          "roi": 0.5035562681,
+          "margin": 81.5198348144,
+          "roi": 0.5471555448,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2041.4799,
+            "notional": -2037.99587036,
             "realizedPnl": 159.11099987,
             "breakEvenPrice": 665.1012332396166
           }
@@ -1020,6 +951,22 @@
           "history_backfill_pages_fetched": 2
         }
       }
+    },
+    "5292643512784756737": {
+      "trader": {
+        "rank": 10,
+        "trader_id": "5292643512784756737",
+        "name": "FaresKM",
+        "sharpe_ratio": 7.7092019,
+        "max_drawdown": 0.048415503,
+        "win_rate": 0.534884,
+        "copier_pnl": 1997.67081861,
+        "roi": 0.2584257891,
+        "pnl": 3773.34984965
+      },
+      "positions": {},
+      "hidden": true,
+      "diagnostics": {}
     }
   },
   "telegram_outbox": []
