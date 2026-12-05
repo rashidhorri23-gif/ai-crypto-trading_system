@@ -1,5 +1,6 @@
 name: Binance Futures Top 10 Trader Monitor
 # Feature-branch pushes run tests and the live monitor; pull requests run tests only.
+# Keep this workflow path in the push filter so workflow changes can be validated on the feature branch.
 
 on:
   pull_request:
