@@ -1,0 +1,434 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+import requests
+
+from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
+    KopyonClient,
+    compare_positions,
+    run_monitor,
+    select_top_traders,
+    summarize_positions,
+    summarize_history,
+    summarize_performance,
+    update_analytics_database,
+    performance_refresh_due,
+)
+
+
+class FakeResponse:
+    def __init__(self, payload=None):
+        self.payload = payload or {"data": {"traders": [{"traderId": "A"}]}}
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self.payload
+
+
+class FakeSession:
+    def __init__(self, payload=None):
+        self.request = None
+        self.payload = payload
+
+    def get(self, url, headers, params, timeout):
+        self.request = {
+            "url": url,
+            "headers": headers,
+            "params": params,
+            "timeout": timeout,
+        }
+        return FakeResponse(self.payload)
+
+
+class RetryResponse:
+    def __init__(self, status_code):
+        self.status_code = status_code
+        self.headers = {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.exceptions.HTTPError(f"HTTP {self.status_code}")
+
+    def json(self):
+        return {"data": {"traders": [{"traderId": "A"}]}}
+
+
+class RetrySession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = 0
+
+    def get(self, url, headers, params, timeout):
+        self.calls += 1
+        return self.responses.pop(0)
+
+
+class FakeClient:
+    def __init__(self):
+        self.calls = []
+
+    def get_ranked_traders(self, period):
+        self.calls.append(("ranking", period))
+        if period == "30D":
+            return [
+                {"traderId": "A", "name": "Alpha", "sharpeRatio": 2.5,
+                 "maxDrawdown": 0.10, "copierPnl": 100, "winRate": 0.7},
+                {"traderId": "B", "name": "Beta", "sharpeRatio": 1.8,
+                 "maxDrawdown": 0.20, "copierPnl": 50, "winRate": 0.6},
+            ]
+        return [
+            {"traderId": "B", "name": "Beta", "sharpeRatio": 2.0,
+             "maxDrawdown": 0.20, "copierPnl": 50, "winRate": 0.6},
+            {"traderId": "A", "name": "Alpha", "sharpeRatio": 2.2,
+             "maxDrawdown": 0.10, "copierPnl": 100, "winRate": 0.7},
+        ]
+
+    def get_open_positions(self, trader_id):
+        self.calls.append(("positions", trader_id))
+        return {"positions": [], "hidden": True}
+
+    def get_trader_profile(self, trader_id):
+        self.calls.append(("profile", trader_id))
+        return {
+            "traderId": trader_id,
+            "name": "Alpha",
+            "sourceDetails": {
+                "status": "ACTIVE",
+                "marketType": "UM",
+                "type": "PRIVATE",
+                "positionsShared": False,
+                "currency": "USDT",
+            },
+        }
+
+    def get_performance(self, trader_id, period):
+        self.calls.append(("performance", trader_id, period))
+        return {"period": period, "roi": 0.12, "pnl": 120.0, "copierPnl": 80.0,
+                "maxDrawdown": 0.08, "winRate": 0.65, "wins": 13, "trades": 20,
+                "sharpeRatio": 2.1}
+
+    def get_position_history(self, trader_id, rows=20, sort_by="closed"):
+        self.calls.append(("history", trader_id, rows, sort_by))
+        return {
+            "positions": [{
+                "positionId": f"{trader_id}-P1",
+                "symbol": "BTCUSDT",
+                "side": "LONG",
+                "status": "CLOSED",
+                "grossPnl": 12.5,
+                "pnlCurrency": "USDT",
+            }],
+            "total": 1,
+        }
+
+
+class BinanceCopyTraderMonitorTests(unittest.TestCase):
+    def test_kopyon_ranking_uses_supported_page_size_and_auth_header(self):
+        session = FakeSession()
+        client = KopyonClient("test-key", session=session)
+
+        traders = client.get_ranked_traders("30D")
+
+        self.assertEqual(traders, [{"traderId": "A"}])
+        self.assertEqual(session.request["params"]["rows"], 20)
+        self.assertEqual(session.request["params"]["page"], 1)
+        self.assertEqual(session.request["params"]["period"], "30D")
+        self.assertEqual(session.request["headers"]["X-API-KEY"], "test-key")
+        self.assertTrue(session.request["url"].endswith("/traders"))
+
+    def test_kopyon_retries_transient_service_unavailable(self):
+        session = RetrySession([RetryResponse(503), RetryResponse(200)])
+        client = KopyonClient("test-key", session=session)
+
+        with patch(
+            "Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor.time.sleep"
+        ) as sleep:
+            traders = client.get_ranked_traders("30D")
+
+        self.assertEqual(traders, [{"traderId": "A"}])
+        self.assertEqual(session.calls, 2)
+        sleep.assert_called_once_with(2)
+
+    def test_selection_blends_periods_and_filters_risk(self):
+        selected = select_top_traders(
+            [
+                {"traderId": "A", "sharpeRatio": 2, "maxDrawdown": 0.1, "copierPnl": 10},
+                {"traderId": "B", "sharpeRatio": 1, "maxDrawdown": 0.7, "copierPnl": 10},
+            ],
+            [
+                {"traderId": "A", "sharpeRatio": 2, "maxDrawdown": 0.1, "copierPnl": 10},
+                {"traderId": "B", "sharpeRatio": 1, "maxDrawdown": 0.7, "copierPnl": 10},
+            ],
+        )
+        self.assertEqual([item["trader_id"] for item in selected], ["A"])
+
+    def test_selection_diagnostics_explain_rejections(self):
+        selected, diagnostics = select_top_traders(
+            [
+                {"traderId": "A", "sharpeRatio": 2.0, "maxDrawdown": 0.10, "copierPnl": 10},
+                {"traderId": "B", "sharpeRatio": 0.0, "maxDrawdown": 0.10, "copierPnl": 10},
+                {"traderId": "C", "sharpeRatio": 1.0, "maxDrawdown": 0.70, "copierPnl": 10},
+                {"traderId": "D", "sharpeRatio": 1.0, "maxDrawdown": 0.10, "copierPnl": -1},
+                {"name": "Missing ID", "sharpeRatio": 1.0},
+            ],
+            [],
+            return_diagnostics=True,
+        )
+        self.assertEqual([item["trader_id"] for item in selected], ["A"])
+        self.assertEqual(diagnostics["ranking_rows_30d"], 5)
+        self.assertEqual(diagnostics["missing_trader_id_rows"], 1)
+        self.assertEqual(diagnostics["unique_candidates"], 4)
+        self.assertEqual(diagnostics["rejected_nonpositive_sharpe"], 1)
+        self.assertEqual(diagnostics["rejected_drawdown_over_50pct"], 1)
+        self.assertEqual(diagnostics["rejected_nonpositive_copier_pnl"], 1)
+        self.assertEqual(diagnostics["eligible_candidates"], 1)
+
+    def test_kopyon_profile_and_history_endpoints_use_documented_parameters(self):
+        session = FakeSession()
+        client = KopyonClient("test-key", session=session)
+
+        client.get_trader_profile("TRADER-1")
+        self.assertTrue(session.request["url"].endswith("/traderProfile"))
+        self.assertEqual(session.request["params"], {"traderId": "TRADER-1"})
+
+        client.get_position_history("TRADER-1", rows=20, sort_by="closed")
+        self.assertTrue(session.request["url"].endswith("/positionHistory"))
+        self.assertEqual(
+            session.request["params"],
+            {"traderId": "TRADER-1", "rows": 20, "sortBy": "closed"},
+        )
+
+    def test_kopyon_performance_endpoint_uses_period_and_trader(self):
+        session = FakeSession({"data": {"period": "90D", "pnl": 12.5}})
+        client = KopyonClient("test-key", session=session)
+
+        result = client.get_performance("TRADER-1", "90D")
+
+        self.assertEqual(result["period"], "90D")
+        self.assertTrue(session.request["url"].endswith("/performance"))
+        self.assertEqual(
+            session.request["params"],
+            {"traderId": "TRADER-1", "period": "90D"},
+        )
+
+    def test_kopyon_performance_rejects_mismatched_period(self):
+        client = KopyonClient(
+            "test-key",
+            session=FakeSession({"data": {"period": "30D", "pnl": 12.5}}),
+        )
+        with self.assertRaisesRegex(ValueError, "period mismatch"):
+            client.get_performance("TRADER-1", "90D")
+
+    def test_history_summary_reports_visibility_status_and_pnl(self):
+        report = summarize_history({
+            "positions": [
+                {"positionId": "1", "status": "CLOSED", "grossPnl": 12.5,
+                 "netPnl": 10.0, "pnlCurrency": "USDT"},
+                {"positionId": "2", "status": "PARTIALLY_CLOSED", "grossPnl": -2.0,
+                 "pnlCurrency": "USDT"},
+            ],
+            "total": 25,
+            "nextCursor": "next-page",
+        })
+        self.assertFalse(report["history_hidden"])
+        self.assertEqual(report["history_rows_fetched"], 2)
+        self.assertEqual(report["history_total"], 25)
+        self.assertTrue(report["history_has_more"])
+        self.assertEqual(report["history_counts_by_status"]["CLOSED"], 1)
+        self.assertEqual(report["history_pnl_by_currency"]["USDT"]["grossPnl"], 10.5)
+        self.assertEqual(report["history_pnl_by_currency"]["USDT"]["netPnl"], 10.0)
+        self.assertEqual(report["history_position_ids"], ["1", "2"])
+
+    def test_history_summary_preserves_hidden_flag(self):
+        report = summarize_history({"positions": [], "hidden": True})
+        self.assertTrue(report["history_hidden"])
+        self.assertEqual(report["history_rows_fetched"], 0)
+
+    def test_position_summary_reports_unrealized_pnl_by_currency(self):
+        report = summarize_positions([
+            {"symbol": "BTCUSDT", "side": "LONG", "unrealizedPnl": 12.5, "pnlCurrency": "USDT"},
+            {"symbol": "ETHUSDT", "side": "SHORT", "unrealizedPnl": -2.0, "pnlCurrency": "USDT"},
+            {"symbol": "BNBUSDT", "side": "LONG", "unrealizedPnl": 1.0, "pnlCurrency": "BNB"},
+        ])
+        self.assertEqual(report["open_position_count"], 3)
+        self.assertEqual(report["unrealized_pnl_by_currency"]["USDT"], 10.5)
+        self.assertEqual(report["unrealized_pnl_by_currency"]["BNB"], 1.0)
+
+    def test_hidden_snapshot_does_not_generate_false_closures(self):
+        old = {"BTCUSDT:LONG": {"symbol": "BTCUSDT", "side": "LONG", "size": 1}}
+        self.assertEqual(compare_positions(old, {}, hidden=True), [])
+
+    def test_position_changes_are_detected(self):
+        old = {"BTCUSDT:LONG": {"symbol": "BTCUSDT", "side": "LONG", "size": 1}}
+        increased = {"BTCUSDT:LONG": {"symbol": "BTCUSDT", "side": "LONG", "size": 2}}
+        events = compare_positions(old, increased)
+        self.assertEqual([event[0] for event in events], ["INCREASED"])
+        events = compare_positions(increased, {})
+        self.assertEqual([event[0] for event in events], ["CLOSED"])
+
+    def test_history_refresh_does_not_send_per_trade_telegram_alerts(self):
+        client = FakeClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state_path.write_text(json.dumps({
+                "version": 1,
+                "initialized": True,
+                "diagnostics_date": None,
+                "traders": {
+                    "A": {
+                        "positions": {},
+                        "hidden": True,
+                        "diagnostics": {
+                            "history": {
+                                "history_hidden": False,
+                                "history_position_ids": ["older-position"],
+                            }
+                        },
+                    },
+                    "B": {
+                        "positions": {},
+                        "hidden": True,
+                        "diagnostics": {
+                            "history": {
+                                "history_hidden": False,
+                                "history_position_ids": ["older-position"],
+                            }
+                        },
+                    },
+                },
+            }), encoding="utf-8")
+            _, messages = run_monitor(
+                client=client, state_path=state_path, notify=False
+            )
+
+        self.assertEqual(messages, [])
+
+    def test_profile_and_history_are_not_polled_again_same_utc_day(self):
+        client = FakeClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            run_monitor(client=client, state_path=state_path, notify=False)
+            run_monitor(client=client, state_path=state_path, notify=False)
+
+        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
+        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
+        self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 4)
+
+    def test_performance_summary_and_analytics_database(self):
+        summary = summarize_performance({
+            "period": "30D", "roi": 0.12, "pnl": 120, "copierPnl": 80,
+            "maxDrawdown": 0.08, "winRate": 0.65, "wins": 13,
+            "trades": 20, "sharpeRatio": 2.1,
+        })
+        self.assertEqual(summary["losses"], 7)
+        self.assertEqual(summary["copier_pnl"], 80)
+
+        selected = [{"trader_id": "A", "name": "Alpha"}]
+        results = {"A": {
+            "7D": {"period": "7D", "pnl": 10, "wins": 7, "trades": 10},
+            "30D": {"period": "30D", "pnl": 20, "wins": 15, "trades": 20},
+            "90D": {"period": "90D", "pnl": -5, "wins": 30, "trades": 50},
+        }}
+        history = {"A": {"total": 4, "positions": [
+            {"positionId": "W1", "status": "CLOSED", "closedAt": 1796200000000,
+             "grossPnl": 100, "pnlCurrency": "USDT"},
+            {"positionId": "L1", "status": "CLOSED", "closedAt": 1796200000000,
+             "grossPnl": -50, "pnlCurrency": "USDT"},
+            {"positionId": "W2", "status": "CLOSED", "closedAt": 1796200000000,
+             "grossPnl": 50, "pnlCurrency": "USDT"},
+            {"positionId": "OLD", "status": "CLOSED", "closedAt": 1780000000000,
+             "grossPnl": 999, "pnlCurrency": "USDT"},
+        ]}}
+        database = update_analytics_database(
+            {"version": 1, "traders": {}}, selected, results,
+            "2026-12-03T10:00:00+00:00", history_results=history,
+        )
+        scorecard = database["traders"]["A"]["scorecard"]
+        self.assertEqual(scorecard["positive_periods"], 2)
+        self.assertEqual(scorecard["periods_available"], 3)
+        self.assertAlmostEqual(scorecard["consistency_ratio"], 2 / 3)
+        self.assertTrue(scorecard["data_complete"])
+        self.assertEqual(len(database["traders"]["A"]["snapshots"]["30D"]), 1)
+        trade_stats = database["traders"]["A"]["trade_history_sample"]["windows"]["7D"]["USDT"]
+        self.assertEqual(trade_stats["closed_trades"], 3)
+        self.assertEqual(trade_stats["wins"], 2)
+        self.assertEqual(trade_stats["losses"], 1)
+        self.assertEqual(trade_stats["average_win_gross"], 75)
+        self.assertEqual(trade_stats["average_loss_gross"], -50)
+        self.assertEqual(trade_stats["profit_factor_gross"], 3)
+        self.assertEqual(
+            database["traders"]["A"]["trade_history_sample"]["unique_positions_stored"], 3
+        )
+        self.assertNotIn("OLD", database["traders"]["A"]["history_trades"])
+
+    def test_performance_refresh_is_due_every_three_days(self):
+        self.assertTrue(performance_refresh_due({}, "2026-12-03"))
+        self.assertFalse(
+            performance_refresh_due({"performance_date": "2026-12-02"}, "2026-12-03")
+        )
+        self.assertFalse(
+            performance_refresh_due({"performance_attempt_date": "2026-12-02"}, "2026-12-03")
+        )
+        self.assertTrue(
+            performance_refresh_due({"performance_attempt_date": "2026-11-30"}, "2026-12-03")
+        )
+        self.assertTrue(
+            performance_refresh_due({"performance_date": "2026-11-30"}, "2026-12-03")
+        )
+
+    def test_failed_performance_refresh_is_recorded_without_marking_success(self):
+        class PartiallyFailingClient(FakeClient):
+            def get_performance(self, trader_id, period):
+                self.calls.append(("performance", trader_id, period))
+                if trader_id == "A" and period == "30D":
+                    raise RuntimeError("temporary provider failure")
+                return super().get_performance(trader_id, period)
+
+        client = PartiallyFailingClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            analytics_path = Path(directory) / "analytics.json"
+            run_monitor(
+                client=client,
+                state_path=state_path,
+                analytics_path=analytics_path,
+                notify=False,
+            )
+            with analytics_path.open("r", encoding="utf-8") as handle:
+                database = json.load(handle)
+
+        today = datetime.now(timezone.utc).date()
+        self.assertEqual(database["performance_attempt_date"], today.isoformat())
+        self.assertIsNone(database.get("performance_date"))
+        self.assertEqual(database["performance_status"], "partial_or_no_data")
+        self.assertFalse(performance_refresh_due(database, today.isoformat()))
+        self.assertTrue(
+            performance_refresh_due(database, (today + timedelta(days=3)).isoformat())
+        )
+
+    def test_first_run_baselines_without_false_open_alerts(self):
+        client = FakeClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state, messages = run_monitor(client=client, state_path=state_path, notify=False)
+            self.assertTrue(state["initialized"])
+            self.assertEqual(messages, [])
+            self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
+            self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
+            self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
+            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 6)
+            self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
+            self.assertEqual(
+                state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],
+                12.5,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
