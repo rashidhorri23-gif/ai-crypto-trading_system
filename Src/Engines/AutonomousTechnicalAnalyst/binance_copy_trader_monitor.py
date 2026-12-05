@@ -5,6 +5,7 @@ The free-plan mode polls once per hour to keep estimated usage below 10,000
 requests per 30-day month (2 leaderboard calls + up to 10 position calls/hour).
 """
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -578,6 +579,61 @@ def send_telegram_message(text):
     return payload
 
 
+def _queue_telegram_alerts(state, messages, created_at):
+    """Add new alerts to a durable outbox without duplicating pending messages."""
+    outbox = state.setdefault("telegram_outbox", [])
+    pending_ids = {
+        item.get("alert_id")
+        for item in outbox
+        if isinstance(item, dict) and item.get("alert_id")
+    }
+    for message in messages:
+        alert_id = hashlib.sha256(message.encode("utf-8")).hexdigest()
+        if alert_id in pending_ids:
+            continue
+        outbox.append({
+            "alert_id": alert_id,
+            "message": message,
+            "created_at": created_at,
+            "attempts": 0,
+        })
+        pending_ids.add(alert_id)
+    return outbox
+
+
+def _deliver_telegram_outbox(state, state_path, send_func=None):
+    """Deliver queued alerts and persist each acknowledgement independently."""
+    sender = send_func or send_telegram_message
+    outbox = state.setdefault("telegram_outbox", [])
+    delivered = 0
+
+    for item in list(outbox):
+        try:
+            sender(item["message"])
+        except Exception as error:
+            item["attempts"] = int(item.get("attempts", 0)) + 1
+            item["last_attempt_at"] = datetime.now(timezone.utc).isoformat()
+            item["last_error"] = type(error).__name__
+            save_state(state, state_path)
+            print(json.dumps({
+                "telegram_delivery": "failed",
+                "alert_id": item.get("alert_id"),
+                "error_type": type(error).__name__,
+                "pending_alerts": len(outbox),
+            }))
+            return False, delivered
+
+        alert_id = item.get("alert_id")
+        outbox[:] = [
+            queued for queued in outbox
+            if queued.get("alert_id") != alert_id
+        ]
+        delivered += 1
+        save_state(state, state_path)
+
+    return True, delivered
+
+
 def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=None):
     api_key = os.getenv("KOPYON_API_KEY", "").strip()
     if client is None:
@@ -778,18 +834,25 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_date": diagnostics_date,
         "selection": selected,
         "traders": next_traders,
+        "telegram_outbox": state.get("telegram_outbox") or [],
     }
+    _queue_telegram_alerts(next_state, messages, timestamp)
     save_state(next_state, state_path)
 
+    telegram_delivery_success = None
+    telegram_delivered = 0
     if notify:
-        for message in messages:
-            send_telegram_message(message)
+        telegram_delivery_success, telegram_delivered = _deliver_telegram_outbox(
+            next_state, state_path
+        )
 
     run_status = "ok"
     if not selected:
         run_status = "no_eligible_traders"
-    elif (run_performance and not performance_succeeded) or (
-        run_diagnostics and not diagnostics_succeeded
+    elif (
+        (run_performance and not performance_succeeded)
+        or (run_diagnostics and not diagnostics_succeeded)
+        or (notify and not telegram_delivery_success)
     ):
         run_status = "partial"
 
@@ -814,6 +877,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_success": diagnostics_succeeded if run_diagnostics else None,
         "trader_reports": trader_reports,
         "position_alerts": len(messages),
+        "telegram_delivered": telegram_delivered,
+        "telegram_delivery_success": telegram_delivery_success,
+        "telegram_pending_alerts": len(next_state.get("telegram_outbox") or []),
         "hidden_portfolios": sum(1 for item in next_traders.values() if item["hidden"]),
         "updated_at": timestamp,
     }, ensure_ascii=False, indent=2))
