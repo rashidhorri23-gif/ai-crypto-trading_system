@@ -96,7 +96,15 @@ class KopyonClient:
         return self.get("positionHistory", params)
 
     def get_performance(self, trader_id, period):
-        return self.get("performance", {"traderId": trader_id, "period": period})
+        if period not in PERFORMANCE_PERIODS:
+            raise ValueError(f"Unsupported performance period: {period}")
+        data = self.get("performance", {"traderId": trader_id, "period": period})
+        if not isinstance(data, dict) or data.get("period") != period:
+            raise ValueError(
+                f"Kopyon performance response period mismatch for {trader_id}: "
+                f"expected {period}, received {data.get('period') if isinstance(data, dict) else 'invalid response'}"
+            )
+        return data
 
 
 def _number(value, default=0.0):
@@ -272,7 +280,9 @@ def save_analytics_database(database, path=ANALYTICS_PATH):
 
 
 def performance_refresh_due(database, today):
-    previous = database.get("performance_date")
+    # Use the last attempt to avoid exhausting the free API quota after failures.
+    # Keep performance_date as the last fully successful refresh for reporting.
+    previous = database.get("performance_attempt_date") or database.get("performance_date")
     if not previous:
         return True
     try:
@@ -680,7 +690,12 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             history_results=history_results,
         )
         if run_performance:
-            analytics_database["performance_date"] = today
+            analytics_database["performance_attempt_date"] = today
+            if performance_succeeded and selected:
+                analytics_database["performance_date"] = today
+                analytics_database["performance_status"] = "complete"
+            else:
+                analytics_database["performance_status"] = "partial_or_no_data"
         save_analytics_database(analytics_database, analytics_path)
 
     if run_diagnostics:
