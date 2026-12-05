@@ -1,5 +1,7 @@
+import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,16 +21,20 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
 
 
 class FakeResponse:
+    def __init__(self, payload=None):
+        self.payload = payload or {"data": {"traders": [{"traderId": "A"}]}}
+
     def raise_for_status(self):
         return None
 
     def json(self):
-        return {"data": {"traders": [{"traderId": "A"}]}}
+        return self.payload
 
 
 class FakeSession:
-    def __init__(self):
+    def __init__(self, payload=None):
         self.request = None
+        self.payload = payload
 
     def get(self, url, headers, params, timeout):
         self.request = {
@@ -37,7 +43,7 @@ class FakeSession:
             "params": params,
             "timeout": timeout,
         }
-        return FakeResponse()
+        return FakeResponse(self.payload)
 
 
 class RetryResponse:
@@ -199,16 +205,25 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         )
 
     def test_kopyon_performance_endpoint_uses_period_and_trader(self):
-        session = FakeSession()
+        session = FakeSession({"data": {"period": "90D", "pnl": 12.5}})
         client = KopyonClient("test-key", session=session)
 
-        client.get_performance("TRADER-1", "90D")
+        result = client.get_performance("TRADER-1", "90D")
 
+        self.assertEqual(result["period"], "90D")
         self.assertTrue(session.request["url"].endswith("/performance"))
         self.assertEqual(
             session.request["params"],
             {"traderId": "TRADER-1", "period": "90D"},
         )
+
+    def test_kopyon_performance_rejects_mismatched_period(self):
+        client = KopyonClient(
+            "test-key",
+            session=FakeSession({"data": {"period": "30D", "pnl": 12.5}}),
+        )
+        with self.assertRaisesRegex(ValueError, "period mismatch"):
+            client.get_performance("TRADER-1", "90D")
 
     def test_history_summary_reports_visibility_status_and_pnl(self):
         report = summarize_history({
@@ -314,8 +329,44 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertFalse(
             performance_refresh_due({"performance_date": "2026-12-02"}, "2026-12-03")
         )
+        self.assertFalse(
+            performance_refresh_due({"performance_attempt_date": "2026-12-02"}, "2026-12-03")
+        )
+        self.assertTrue(
+            performance_refresh_due({"performance_attempt_date": "2026-11-30"}, "2026-12-03")
+        )
         self.assertTrue(
             performance_refresh_due({"performance_date": "2026-11-30"}, "2026-12-03")
+        )
+
+    def test_failed_performance_refresh_is_recorded_without_marking_success(self):
+        class PartiallyFailingClient(FakeClient):
+            def get_performance(self, trader_id, period):
+                self.calls.append(("performance", trader_id, period))
+                if trader_id == "A" and period == "30D":
+                    raise RuntimeError("temporary provider failure")
+                return super().get_performance(trader_id, period)
+
+        client = PartiallyFailingClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            analytics_path = Path(directory) / "analytics.json"
+            run_monitor(
+                client=client,
+                state_path=state_path,
+                analytics_path=analytics_path,
+                notify=False,
+            )
+            with analytics_path.open("r", encoding="utf-8") as handle:
+                database = json.load(handle)
+
+        today = datetime.now(timezone.utc).date()
+        self.assertEqual(database["performance_attempt_date"], today.isoformat())
+        self.assertNotIn("performance_date", database)
+        self.assertEqual(database["performance_status"], "partial_or_no_data")
+        self.assertFalse(performance_refresh_due(database, today.isoformat()))
+        self.assertTrue(
+            performance_refresh_due(database, (today + timedelta(days=3)).isoformat())
         )
 
     def test_first_run_baselines_without_false_open_alerts(self):
