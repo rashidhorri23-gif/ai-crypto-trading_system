@@ -643,7 +643,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
 
             try:
                 history = client.get_position_history(trader_id, rows=20, sort_by="closed")
-                history["backfill_attempted"] = trader_id in history_backfill_ids
+                history["backfill_attempted"] = trader_id in history_backfill_ids and not history.get("hidden")
                 history["backfill_pages_fetched"] = 1 if history.get("positions") else 0
                 history["backfill_next_cursor"] = None
                 if history["backfill_attempted"] and not history.get("hidden"):
