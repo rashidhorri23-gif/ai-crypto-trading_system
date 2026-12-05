@@ -431,6 +431,51 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             persisted = json.loads(state_path.read_text(encoding="utf-8"))
             self.assertEqual(persisted["telegram_outbox"], [])
 
+    def test_telegram_outbox_keeps_only_unsent_messages_after_partial_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            first = "Trader Alpha opened BTCUSDT LONG"
+            second = "Trader Beta opened ETHUSDT SHORT"
+            state = {"version": 2, "telegram_outbox": []}
+            _queue_telegram_alerts(
+                state, [first, second], "2026-12-05T10:00:00+00:00"
+            )
+            save_state(state, state_path)
+
+            sent = []
+
+            def fail_on_second(message):
+                if message == second:
+                    raise requests.exceptions.Timeout("telegram timeout")
+                sent.append(message)
+
+            success, delivered = _deliver_telegram_outbox(
+                state, state_path, send_func=fail_on_second
+            )
+
+            self.assertFalse(success)
+            self.assertEqual(delivered, 1)
+            self.assertEqual(sent, [first])
+            self.assertEqual(
+                [item["message"] for item in state["telegram_outbox"]],
+                [second],
+            )
+
+            persisted = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                [item["message"] for item in persisted["telegram_outbox"]],
+                [second],
+            )
+
+            retry_sent = []
+            success, delivered = _deliver_telegram_outbox(
+                state, state_path, send_func=retry_sent.append
+            )
+            self.assertTrue(success)
+            self.assertEqual(delivered, 1)
+            self.assertEqual(retry_sent, [second])
+            self.assertEqual(state["telegram_outbox"], [])
+
     def test_profile_and_history_are_not_polled_again_same_utc_day(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
