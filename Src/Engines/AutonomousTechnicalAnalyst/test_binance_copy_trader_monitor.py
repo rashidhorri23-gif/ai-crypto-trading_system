@@ -272,6 +272,43 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         events = compare_positions(increased, {})
         self.assertEqual([event[0] for event in events], ["CLOSED"])
 
+    def test_history_refresh_does_not_send_per_trade_telegram_alerts(self):
+        client = FakeClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state_path.write_text(json.dumps({
+                "version": 1,
+                "initialized": True,
+                "diagnostics_date": None,
+                "traders": {
+                    "A": {
+                        "positions": {},
+                        "hidden": True,
+                        "diagnostics": {
+                            "history": {
+                                "history_hidden": False,
+                                "history_position_ids": ["older-position"],
+                            }
+                        },
+                    },
+                    "B": {
+                        "positions": {},
+                        "hidden": True,
+                        "diagnostics": {
+                            "history": {
+                                "history_hidden": False,
+                                "history_position_ids": ["older-position"],
+                            }
+                        },
+                    },
+                },
+            }), encoding="utf-8")
+            _, messages = run_monitor(
+                client=client, state_path=state_path, notify=False
+            )
+
+        self.assertEqual(messages, [])
+
     def test_profile_and_history_are_not_polled_again_same_utc_day(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
