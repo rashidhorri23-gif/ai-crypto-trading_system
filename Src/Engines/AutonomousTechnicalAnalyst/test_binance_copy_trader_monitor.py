@@ -360,6 +360,40 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertEqual(entry["history_backfill_cursor"], "cursor-page-3")
             self.assertEqual(entry["history_backfill_pages_total"], 2)
 
+    def test_failed_history_backfill_preserves_existing_cursor(self):
+        database = {
+            "version": 1,
+            "traders": {
+                "A": {
+                    "trader_id": "A",
+                    "name": "Alpha",
+                    "history_backfill_cursor": "cursor-page-4",
+                    "history_backfill_pages_total": 7,
+                    "snapshots": {},
+                }
+            },
+        }
+        selected = [{"trader_id": "A", "name": "Alpha"}]
+        history_results = {
+            "A": {
+                "positions": [],
+                "total": 100,
+                "nextCursor": "cursor-page-2",
+                "backfill_attempted": True,
+                "backfill_error": {"status": "error"},
+                "backfill_pages_fetched": 1,
+            }
+        }
+
+        updated = update_analytics_database(
+            database, selected, {}, "2026-12-05T10:00:00+00:00",
+            history_results=history_results,
+        )
+
+        entry = updated["traders"]["A"]
+        self.assertEqual(entry["history_backfill_cursor"], "cursor-page-4")
+        self.assertEqual(entry["history_backfill_pages_total"], 8)
+
     def test_profile_and_history_are_not_polled_again_same_utc_day(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
