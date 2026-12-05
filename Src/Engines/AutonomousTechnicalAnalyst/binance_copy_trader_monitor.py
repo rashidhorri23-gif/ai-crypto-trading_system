@@ -395,7 +395,10 @@ def update_analytics_database(database, selected, performance_results, observed_
             entry["history_last_fetched_at"] = observed_at
             entry["history_latest_page_rows"] = len(positions)
             if history.get("backfill_attempted"):
-                entry["history_backfill_cursor"] = history.get("backfill_next_cursor")
+                # Keep the last known cursor when the additional page request fails.
+                # A failed request must not advance or erase the pagination position.
+                if not history.get("backfill_error"):
+                    entry["history_backfill_cursor"] = history.get("backfill_next_cursor")
                 entry["history_backfill_pages_total"] = (
                     int(entry.get("history_backfill_pages_total", 0))
                     + int(history.get("backfill_pages_fetched", 0))
