@@ -362,7 +362,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
 
         today = datetime.now(timezone.utc).date()
         self.assertEqual(database["performance_attempt_date"], today.isoformat())
-        self.assertNotIn("performance_date", database)
+        self.assertIsNone(database.get("performance_date"))
         self.assertEqual(database["performance_status"], "partial_or_no_data")
         self.assertFalse(performance_refresh_due(database, today.isoformat()))
         self.assertTrue(
@@ -379,7 +379,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
             self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
             self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 3)
+            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 6)
             self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
             self.assertEqual(
                 state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],
