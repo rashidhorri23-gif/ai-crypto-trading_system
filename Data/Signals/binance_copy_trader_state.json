@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-05T11:13:29.846886+00:00",
+  "updated_at": "2026-12-05T12:10:08.930147+00:00",
   "diagnostics_date": "2026-12-05",
   "selection": [
     {
@@ -33,9 +33,9 @@
       "sharpe_ratio": 12.30713567,
       "max_drawdown": 0.022492333,
       "win_rate": 0.960265,
-      "copier_pnl": 158.52950719,
-      "roi": 0.3733162312,
-      "pnl": 190.35524742
+      "copier_pnl": 131.31504232,
+      "roi": 0.3733243265,
+      "pnl": 190.35937525
     },
     {
       "rank": 4,
@@ -43,10 +43,10 @@
       "name": "CUN BNB",
       "sharpe_ratio": 11.45403685,
       "max_drawdown": 0.043423141,
-      "win_rate": 0.655527,
-      "copier_pnl": 277.10652091,
-      "roi": 0.8406706661,
-      "pnl": 457.86820901
+      "win_rate": 0.655612,
+      "copier_pnl": 311.39582409,
+      "roi": 0.8915347592,
+      "pnl": 485.57115164
     },
     {
       "rank": 5,
@@ -55,9 +55,9 @@
       "sharpe_ratio": 11.10937135,
       "max_drawdown": 0.033140235,
       "win_rate": 0.917582,
-      "copier_pnl": 997.16214206,
-      "roi": 0.6273729715,
-      "pnl": 627.37297157
+      "copier_pnl": 1012.08361964,
+      "roi": 0.6328599029,
+      "pnl": 632.8599029
     },
     {
       "rank": 6,
@@ -66,9 +66,9 @@
       "sharpe_ratio": 11.00763863,
       "max_drawdown": 0.038159126,
       "win_rate": 0.9,
-      "copier_pnl": 1042.54449762,
-      "roi": 0.6832048926,
-      "pnl": 683.20489261
+      "copier_pnl": 1063.21641124,
+      "roi": 0.6893397639,
+      "pnl": 689.33976397
     },
     {
       "rank": 7,
@@ -77,9 +77,9 @@
       "sharpe_ratio": 9.31125204,
       "max_drawdown": 0.13953067,
       "win_rate": 0.988909,
-      "copier_pnl": 37778.92771687,
-      "roi": 6.5248576911,
-      "pnl": 11669.04344284
+      "copier_pnl": 32204.17710737,
+      "roi": 6.4722158272,
+      "pnl": 11574.89883057
     },
     {
       "rank": 8,
@@ -88,9 +88,9 @@
       "sharpe_ratio": 8.6449676,
       "max_drawdown": 0.16758478,
       "win_rate": 0.808383,
-      "copier_pnl": 71730.60577807,
-      "roi": 5.2993888463,
-      "pnl": 141906.77837159
+      "copier_pnl": 71745.2205135,
+      "roi": 5.2951327939,
+      "pnl": 141792.81000564
     },
     {
       "rank": 9,
@@ -99,9 +99,9 @@
       "sharpe_ratio": 7.73999092,
       "max_drawdown": 0.28920911,
       "win_rate": 0.353741,
-      "copier_pnl": 235.86113783,
-      "roi": 1.6923819272,
-      "pnl": 2307.73959627
+      "copier_pnl": 254.73806765,
+      "roi": 1.6970268965,
+      "pnl": 2314.07349732
     },
     {
       "rank": 10,
@@ -110,9 +110,9 @@
       "sharpe_ratio": 7.7092019,
       "max_drawdown": 0.048415503,
       "win_rate": 0.534884,
-      "copier_pnl": 1997.67081861,
-      "roi": 0.2584257891,
-      "pnl": 3773.34984965
+      "copier_pnl": 2009.51625255,
+      "roi": 0.2592297218,
+      "pnl": 3785.08830445
     }
   ],
   "traders": {
@@ -256,9 +256,9 @@
         "sharpe_ratio": 12.30713567,
         "max_drawdown": 0.022492333,
         "win_rate": 0.960265,
-        "copier_pnl": 158.52950719,
-        "roi": 0.3733162312,
-        "pnl": 190.35524742
+        "copier_pnl": 131.31504232,
+        "roi": 0.3733243265,
+        "pnl": 190.35937525
       },
       "positions": {},
       "hidden": true,
@@ -321,12 +321,32 @@
         "name": "CUN BNB",
         "sharpe_ratio": 11.45403685,
         "max_drawdown": 0.043423141,
-        "win_rate": 0.655527,
-        "copier_pnl": 277.10652091,
-        "roi": 0.8406706661,
-        "pnl": 457.86820901
+        "win_rate": 0.655612,
+        "copier_pnl": 311.39582409,
+        "roi": 0.8915347592,
+        "pnl": 485.57115164
       },
-      "positions": {},
+      "positions": {
+        "BTCUSDT:SHORT": {
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "size": 0.046,
+          "entryPrice": 43335.5,
+          "markPrice": 43092.3,
+          "leverage": 100,
+          "marginMode": "CROSS",
+          "unrealizedPnl": 11.1872,
+          "pnlCurrency": "USDT",
+          "margin": 19.822458,
+          "roi": 0.5643699686,
+          "sourceDetails": {
+            "marketType": "UM",
+            "notional": -1982.2458,
+            "realizedPnl": 665.61499984,
+            "breakEvenPrice": 43313.83225
+          }
+        }
+      },
       "hidden": false,
       "diagnostics": {
         "profile": {
@@ -388,9 +408,9 @@
         "sharpe_ratio": 11.10937135,
         "max_drawdown": 0.033140235,
         "win_rate": 0.917582,
-        "copier_pnl": 997.16214206,
-        "roi": 0.6273729715,
-        "pnl": 627.37297157
+        "copier_pnl": 1012.08361964,
+        "roi": 0.6328599029,
+        "pnl": 632.8599029
       },
       "positions": {},
       "hidden": true,
@@ -454,9 +474,9 @@
         "sharpe_ratio": 11.00763863,
         "max_drawdown": 0.038159126,
         "win_rate": 0.9,
-        "copier_pnl": 1042.54449762,
-        "roi": 0.6832048926,
-        "pnl": 683.20489261
+        "copier_pnl": 1063.21641124,
+        "roi": 0.6893397639,
+        "pnl": 689.33976397
       },
       "positions": {},
       "hidden": true,
@@ -541,9 +561,9 @@
         "sharpe_ratio": 9.31125204,
         "max_drawdown": 0.13953067,
         "win_rate": 0.988909,
-        "copier_pnl": 37778.92771687,
-        "roi": 6.5248576911,
-        "pnl": 11669.04344284
+        "copier_pnl": 32204.17710737,
+        "roi": 6.4722158272,
+        "pnl": 11574.89883057
       },
       "positions": {},
       "hidden": true,
@@ -628,9 +648,9 @@
         "sharpe_ratio": 8.6449676,
         "max_drawdown": 0.16758478,
         "win_rate": 0.808383,
-        "copier_pnl": 71730.60577807,
-        "roi": 5.2993888463,
-        "pnl": 141906.77837159
+        "copier_pnl": 71745.2205135,
+        "roi": 5.2951327939,
+        "pnl": 141792.81000564
       },
       "positions": {},
       "hidden": true,
@@ -719,9 +739,9 @@
         "sharpe_ratio": 7.73999092,
         "max_drawdown": 0.28920911,
         "win_rate": 0.353741,
-        "copier_pnl": 235.86113783,
-        "roi": 1.6923819272,
-        "pnl": 2307.73959627
+        "copier_pnl": 254.73806765,
+        "roi": 1.6970268965,
+        "pnl": 2314.07349732
       },
       "positions": {
         "ETHUSDT:SHORT": {
@@ -729,16 +749,16 @@
           "side": "SHORT",
           "size": 0.651,
           "entryPrice": 1605.758561968,
-          "markPrice": 1401.03544186,
+          "markPrice": 1368.97,
           "leverage": 150,
           "marginMode": "CROSS",
-          "unrealizedPnl": 133.27475118,
+          "unrealizedPnl": 154.14935383,
           "pnlCurrency": "USDT",
-          "margin": 6.0804938177,
-          "roi": 21.9184091253,
+          "margin": 5.9413298,
+          "roi": 25.9452612494,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -912.07407265,
+            "notional": -891.19947,
             "realizedPnl": 594.93724601,
             "breakEvenPrice": 1651.9651418586789
           }
@@ -748,16 +768,16 @@
           "side": "SHORT",
           "size": 0.48,
           "entryPrice": 1020.75,
-          "markPrice": 952.69319748,
+          "markPrice": 952.92368425,
           "leverage": 50,
           "marginMode": "CROSS",
-          "unrealizedPnl": 32.6672652,
+          "unrealizedPnl": 32.55663156,
           "pnlCurrency": "USDT",
-          "margin": 9.1458546958,
-          "roi": 3.5718110867,
+          "margin": 9.1480673688,
+          "roi": 3.5588534985,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -457.29273479,
+            "notional": -457.40336844,
             "realizedPnl": -29.3768,
             "breakEvenPrice": 1020.3417000000001
           }
@@ -767,16 +787,16 @@
           "side": "SHORT",
           "size": 490.5,
           "entryPrice": 0.8562,
-          "markPrice": 0.7422,
+          "markPrice": 0.73068555,
           "leverage": 100,
           "marginMode": "CROSS",
-          "unrealizedPnl": 55.917,
+          "unrealizedPnl": 61.56483772,
           "pnlCurrency": "USDT",
-          "margin": 3.640491,
-          "roi": 15.3597413096,
+          "margin": 3.5840126227,
+          "roi": 17.1776285971,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -364.0491,
+            "notional": -358.40126227,
             "realizedPnl": 52.63111006,
             "breakEvenPrice": 0.8716119687461776
           }
@@ -786,16 +806,16 @@
           "side": "SHORT",
           "size": 0.023,
           "entryPrice": 52571.48214286,
-          "markPrice": 44006.12444263,
+          "markPrice": 42985.6,
           "leverage": 150,
           "marginMode": "CROSS",
-          "unrealizedPnl": 197.0032271,
+          "unrealizedPnl": 220.47528928,
           "pnlCurrency": "USDT",
-          "margin": 6.7476057479,
-          "roi": 29.1960192193,
+          "margin": 6.5911253333,
+          "roi": 33.450325723,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -1012.14086218,
+            "notional": -988.6688,
             "realizedPnl": 5.83541076,
             "breakEvenPrice": 53493.80893478262
           }
@@ -805,16 +825,16 @@
           "side": "SHORT",
           "size": 6.34,
           "entryPrice": 346.7618296531,
-          "markPrice": 347.90312581,
+          "markPrice": 347.2064612,
           "leverage": 20,
           "marginMode": "CROSS",
-          "unrealizedPnl": -7.23581765,
+          "unrealizedPnl": -2.81896402,
           "pnlCurrency": "USDT",
-          "margin": 110.2852908815,
-          "roi": -0.0656099974,
+          "margin": 110.0644482,
+          "roi": -0.0256119398,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2205.70581763,
+            "notional": -2201.288964,
             "realizedPnl": 25.37139997,
             "breakEvenPrice": 346.6231249211356
           }
@@ -824,16 +844,16 @@
           "side": "SHORT",
           "size": 11.62,
           "entryPrice": 68.84,
-          "markPrice": 56.7474118,
+          "markPrice": 56.05754171,
           "leverage": 100,
           "marginMode": "CROSS",
-          "unrealizedPnl": 140.51587488,
+          "unrealizedPnl": 148.53216532,
           "pnlCurrency": "USDT",
-          "margin": 6.5940492511,
-          "roi": 21.3094973254,
+          "margin": 6.5138863467,
+          "roi": 22.8023882233,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -659.40492511,
+            "notional": -651.38863467,
             "realizedPnl": 173.96439987,
             "breakEvenPrice": 70.64862358864026
           }
@@ -843,16 +863,16 @@
           "side": "SHORT",
           "size": 2.81,
           "entryPrice": 71,
-          "markPrice": 59.59,
+          "markPrice": 58.24,
           "leverage": 50,
           "marginMode": "CROSS",
-          "unrealizedPnl": 32.0621,
+          "unrealizedPnl": 35.8556,
           "pnlCurrency": "USDT",
-          "margin": 3.348958,
-          "roi": 9.5737539856,
+          "margin": 3.273088,
+          "roi": 10.9546703297,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -167.4479,
+            "notional": -163.6544,
             "realizedPnl": 0,
             "breakEvenPrice": 70.9716
           }
@@ -862,16 +882,16 @@
           "side": "SHORT",
           "size": 3.13,
           "entryPrice": 665.3673801917,
-          "markPrice": 651.11689149,
+          "markPrice": 651.8827633,
           "leverage": 25,
           "marginMode": "CROSS",
-          "unrealizedPnl": 44.60402963,
+          "unrealizedPnl": 42.20685086,
           "pnlCurrency": "USDT",
-          "margin": 81.5198348144,
-          "roi": 0.5471555448,
+          "margin": 81.6157219648,
+          "roi": 0.5171411812,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2037.99587036,
+            "notional": -2040.39304912,
             "realizedPnl": 159.11099987,
             "breakEvenPrice": 665.1012332396166
           }
@@ -960,9 +980,9 @@
         "sharpe_ratio": 7.7092019,
         "max_drawdown": 0.048415503,
         "win_rate": 0.534884,
-        "copier_pnl": 1997.67081861,
-        "roi": 0.2584257891,
-        "pnl": 3773.34984965
+        "copier_pnl": 2009.51625255,
+        "roi": 0.2592297218,
+        "pnl": 3785.08830445
       },
       "positions": {},
       "hidden": true,
