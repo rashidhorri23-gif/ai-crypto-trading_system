@@ -40,7 +40,7 @@ The monitor blends 30D leaderboard rank (60%) and 90D leaderboard rank (40%), bo
 1. Create a free API key in the [Kopyon console](https://console.kopyon.com/).
 2. Add the three GitHub Actions secrets listed above.
 3. Keep the pull request open until the API test succeeds on the feature branch.
-4. Run the GitHub Actions workflow manually with the `feature/binance-top10-monitor` branch selected. The first successful run establishes a baseline and sends no position alerts.
+4. Run the GitHub Actions workflow manually with the `feature/binance-copy-trader-clean` branch selected. The first successful run establishes a baseline and sends no position alerts.
 5. Inspect the workflow log and verify the selected traders and position snapshots. Only then merge the pull request to `main` to enable the hourly schedule.
 
 The workflow is scheduled hourly to stay within the free API request budget. For faster alerts, a paid Stream/Webhook plan and a persistent runtime would be required.
