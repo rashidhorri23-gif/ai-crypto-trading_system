@@ -386,11 +386,20 @@ def update_analytics_database(database, selected, performance_results, observed_
                 latest_metrics[period] = snapshots[-1]
 
         now_ms = int(datetime.fromisoformat(observed_at).timestamp() * 1000)
-        stored_trades = list(entry.get("history_trades", {}).values())
+        stored_trades = entry.get("history_trades", {})
+        cutoff_90d = now_ms - 90 * 86400000
+        stored_trades = {
+            position_id: trade
+            for position_id, trade in stored_trades.items()
+            if trade.get("closedAt") is not None
+            and _number(trade.get("closedAt"), 0) >= cutoff_90d
+        }
+        entry["history_trades"] = stored_trades
+        stored_trade_rows = list(stored_trades.values())
         trade_windows = {}
         for days in (7, 30, 90):
             trade_windows[f"{days}D"] = _trade_window_stats(
-                stored_trades, now_ms - days * 86400000
+                stored_trade_rows, now_ms - days * 86400000
             )
         entry["trade_history_sample"] = {
             "unique_positions_stored": len(stored_trades),
