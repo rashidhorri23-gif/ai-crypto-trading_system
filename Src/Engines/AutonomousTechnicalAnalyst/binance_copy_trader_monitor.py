@@ -612,29 +612,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                 history_summary = summarize_history(history)
                 old_history = diagnostics.get("history") or {}
                 old_ids = set(old_history.get("history_position_ids") or [])
-                new_ids = set(history_summary["history_position_ids"])
-                had_visible_history_baseline = (
-                    "history_position_ids" in old_history
-                    and not bool(old_history.get("history_hidden", False))
-                    and old_history.get("status") != "error"
-                )
-                if had_visible_history_baseline and not history_summary["history_hidden"]:
-                    position_by_id = {
-                        str(item.get("positionId")): item
-                        for item in (history.get("positions") or [])
-                        if item.get("positionId") is not None
-                    }
-                    for position_id in sorted(new_ids - old_ids):
-                        position = position_by_id[position_id]
-                        messages.append("\n".join([
-                            "Binance Futures | NEW HISTORICAL POSITION",
-                            f"Trader: {trader.get('name')} (Top #{trader.get('rank')})",
-                            f"Market: {position.get('symbol', 'UNKNOWN')} | Side: {position.get('side', 'UNKNOWN')}",
-                            f"Status: {position.get('status', 'UNKNOWN')}",
-                            f"ROI: {position.get('roi', 'N/A')}",
-                            f"Gross PnL: {position.get('grossPnl', 'N/A')} {position.get('pnlCurrency', '')}",
-                            "Source: Kopyon position history; this is not a real-time execution alert.",
-                        ]))
+                # Position history is retained for analytics. Telegram alerts are
+                # reserved for observed open-position snapshot changes to avoid
+                # sending dozens of delayed historical messages in one daily run.
                 if history_summary["history_hidden"]:
                     history_summary["history_position_ids"] = sorted(old_ids)
                 diagnostics["history"] = history_summary
@@ -718,8 +698,16 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         for message in messages:
             send_telegram_message(message)
 
+    run_status = "ok"
+    if not selected:
+        run_status = "no_eligible_traders"
+    elif (run_performance and not performance_succeeded) or (
+        run_diagnostics and not diagnostics_succeeded
+    ):
+        run_status = "partial"
+
     print(json.dumps({
-        "status": "ok",
+        "status": run_status,
         "selected_traders": len(selected),
         "selection_diagnostics": selection_diagnostics,
         "diagnostics_ran": run_diagnostics,
