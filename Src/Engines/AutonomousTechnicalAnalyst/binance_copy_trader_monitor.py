@@ -20,6 +20,7 @@ PERFORMANCE_PERIODS = ("7D", "30D", "90D")
 PERFORMANCE_REFRESH_DAYS = 3
 TOP_N = 10
 RANKING_ROWS = 20
+HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
 
 
@@ -293,6 +294,20 @@ def performance_refresh_due(database, today):
     return elapsed >= PERFORMANCE_REFRESH_DAYS
 
 
+def select_history_backfill_traders(selected, observed_date, max_traders=HISTORY_BACKFILL_TRADERS_PER_DAY):
+    """Rotate a bounded number of selected traders through one extra history page per day."""
+    trader_ids = [item["trader_id"] for item in selected]
+    if not trader_ids or max_traders <= 0:
+        return set()
+    count = min(max_traders, len(trader_ids))
+    day_index = datetime.fromisoformat(observed_date).date().toordinal()
+    start = (day_index * count) % len(trader_ids)
+    return {
+        trader_ids[(start + offset) % len(trader_ids)]
+        for offset in range(count)
+    }
+
+
 def _trade_window_stats(trades, cutoff_ms):
     grouped = {}
     for trade in trades:
@@ -379,6 +394,13 @@ def update_analytics_database(database, selected, performance_results, observed_
             entry["history_has_more"] = bool(history.get("nextCursor"))
             entry["history_last_fetched_at"] = observed_at
             entry["history_latest_page_rows"] = len(positions)
+            if history.get("backfill_attempted"):
+                entry["history_backfill_cursor"] = history.get("backfill_next_cursor")
+                entry["history_backfill_pages_total"] = (
+                    int(entry.get("history_backfill_pages_total", 0))
+                    + int(history.get("backfill_pages_fetched", 0))
+                )
+                entry["history_backfill_last_fetched_at"] = observed_at
 
         for period in PERFORMANCE_PERIODS:
             snapshots = entry["snapshots"].get(period) or []
@@ -580,6 +602,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
     run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
     run_performance = force_diagnostics or performance_refresh_due(analytics_database, today)
+    history_backfill_ids = (
+        select_history_backfill_traders(selected, today)
+        if run_diagnostics else set()
+    )
     performance_results = {}
     history_results = {}
     performance_succeeded = True
@@ -617,8 +643,57 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
 
             try:
                 history = client.get_position_history(trader_id, rows=20, sort_by="closed")
+                history["backfill_attempted"] = trader_id in history_backfill_ids
+                history["backfill_pages_fetched"] = 1 if history.get("positions") else 0
+                history["backfill_next_cursor"] = None
+                if history["backfill_attempted"] and not history.get("hidden"):
+                    previous_cursor = (
+                        (analytics_database.get("traders") or {})
+                        .get(trader_id, {})
+                        .get("history_backfill_cursor")
+                    )
+                    page_cursor = previous_cursor or history.get("nextCursor")
+                    if page_cursor:
+                        try:
+                            older_page = client.get_position_history(
+                                trader_id, rows=20, sort_by="closed", cursor=page_cursor
+                            )
+                            merged_positions = list(history.get("positions") or [])
+                            seen_ids = {
+                                str(item.get("positionId"))
+                                for item in merged_positions
+                                if item.get("positionId") is not None
+                            }
+                            for item in older_page.get("positions") or []:
+                                position_id = item.get("positionId")
+                                if position_id is None or str(position_id) not in seen_ids:
+                                    merged_positions.append(item)
+                                    if position_id is not None:
+                                        seen_ids.add(str(position_id))
+                            history["positions"] = merged_positions
+                            history["nextCursor"] = older_page.get("nextCursor")
+                            history["backfill_next_cursor"] = older_page.get("nextCursor")
+                            history["backfill_pages_fetched"] = 2
+                        except (requests.exceptions.RequestException, RuntimeError, ValueError) as error:
+                            history["backfill_error"] = _safe_api_error(error)
+                            diagnostics_succeeded = False
+                            print(json.dumps({
+                                "history_backfill_error": _safe_api_error(error),
+                                "trader_id": trader_id,
+                            }))
+                    else:
+                        history["backfill_next_cursor"] = None
                 history_results[trader_id] = history
                 history_summary = summarize_history(history)
+                if history.get("backfill_error"):
+                    history_summary["history_backfill_status"] = "error"
+                elif history["backfill_attempted"]:
+                    history_summary["history_backfill_status"] = (
+                        "more_pages" if history.get("backfill_next_cursor") else "complete"
+                    )
+                    history_summary["history_backfill_pages_fetched"] = history["backfill_pages_fetched"]
+                else:
+                    history_summary["history_backfill_status"] = "not_scheduled"
                 old_history = diagnostics.get("history") or {}
                 old_ids = set(old_history.get("history_position_ids") or [])
                 # Position history is retained for analytics. Telegram alerts are
