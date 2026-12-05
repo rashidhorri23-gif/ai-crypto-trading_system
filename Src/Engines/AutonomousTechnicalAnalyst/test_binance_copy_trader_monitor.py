@@ -17,6 +17,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     summarize_performance,
     update_analytics_database,
     performance_refresh_due,
+    select_history_backfill_traders,
 )
 
 
@@ -113,8 +114,8 @@ class FakeClient:
                 "maxDrawdown": 0.08, "winRate": 0.65, "wins": 13, "trades": 20,
                 "sharpeRatio": 2.1}
 
-    def get_position_history(self, trader_id, rows=20, sort_by="closed"):
-        self.calls.append(("history", trader_id, rows, sort_by))
+    def get_position_history(self, trader_id, rows=20, sort_by="closed", cursor=None):
+        self.calls.append(("history", trader_id, rows, sort_by, cursor))
         return {
             "positions": [{
                 "positionId": f"{trader_id}-P1",
@@ -197,11 +198,11 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertTrue(session.request["url"].endswith("/traderProfile"))
         self.assertEqual(session.request["params"], {"traderId": "TRADER-1"})
 
-        client.get_position_history("TRADER-1", rows=20, sort_by="closed")
+        client.get_position_history("TRADER-1", rows=20, sort_by="closed", cursor="next-token")
         self.assertTrue(session.request["url"].endswith("/positionHistory"))
         self.assertEqual(
             session.request["params"],
-            {"traderId": "TRADER-1", "rows": 20, "sortBy": "closed"},
+            {"traderId": "TRADER-1", "rows": 20, "sortBy": "closed", "cursor": "next-token"},
         )
 
     def test_kopyon_performance_endpoint_uses_period_and_trader(self):
@@ -244,6 +245,15 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(report["history_pnl_by_currency"]["USDT"]["grossPnl"], 10.5)
         self.assertEqual(report["history_pnl_by_currency"]["USDT"]["netPnl"], 10.0)
         self.assertEqual(report["history_position_ids"], ["1", "2"])
+
+    def test_history_backfill_rotation_is_bounded_and_fair(self):
+        selected = [{"trader_id": f"T{i}"} for i in range(10)]
+        day_one = select_history_backfill_traders(selected, "2026-12-05", max_traders=5)
+        day_two = select_history_backfill_traders(selected, "2026-12-06", max_traders=5)
+        self.assertEqual(len(day_one), 5)
+        self.assertEqual(len(day_two), 5)
+        self.assertTrue(day_one.isdisjoint(day_two))
+        self.assertEqual(day_one | day_two, {f"T{i}" for i in range(10)})
 
     def test_history_summary_preserves_hidden_flag(self):
         report = summarize_history({"positions": [], "hidden": True})
@@ -308,6 +318,47 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             )
 
         self.assertEqual(messages, [])
+
+    def test_history_backfill_fetches_one_cursor_page_and_persists_next_cursor(self):
+        class PagedClient(FakeClient):
+            def get_position_history(self, trader_id, rows=20, sort_by="closed", cursor=None):
+                self.calls.append(("history", trader_id, rows, sort_by, cursor))
+                if cursor is None:
+                    return {
+                        "positions": [{"positionId": f"{trader_id}-P1", "status": "CLOSED",
+                                       "closedAt": 1796200000000, "grossPnl": 5,
+                                       "pnlCurrency": "USDT"}],
+                        "total": 40,
+                        "nextCursor": "cursor-page-2",
+                    }
+                self.assert_cursor = cursor
+                return {
+                    "positions": [{"positionId": f"{trader_id}-P2", "status": "CLOSED",
+                                   "closedAt": 1796200000000, "grossPnl": 3,
+                                   "pnlCurrency": "USDT"}],
+                    "total": 40,
+                    "nextCursor": "cursor-page-3",
+                }
+
+        client = PagedClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            analytics_path = Path(directory) / "analytics.json"
+            run_monitor(
+                client=client, state_path=state_path,
+                analytics_path=analytics_path, notify=False,
+            )
+            with analytics_path.open("r", encoding="utf-8") as handle:
+                database = json.load(handle)
+
+        history_calls = [call for call in client.calls if call[0] == "history"]
+        self.assertEqual(len(history_calls), 4)
+        self.assertEqual(sum(call[4] is not None for call in history_calls), 2)
+        for trader_id in ("A", "B"):
+            entry = database["traders"][trader_id]
+            self.assertEqual(len(entry["history_trades"]), 2)
+            self.assertEqual(entry["history_backfill_cursor"], "cursor-page-3")
+            self.assertEqual(entry["history_backfill_pages_total"], 2)
 
     def test_profile_and_history_are_not_polled_again_same_utc_day(self):
         client = FakeClient()
