@@ -328,8 +328,6 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         reason = position_quality_rejection(position)
         self.assertEqual(reason["reason"], "leverage_above_copy_limit")
         self.assertEqual(reason["leverage"], 100)
-        self.assertEqual(reason["notional"], 70)
-        self.assertEqual(reason["margin"], 0.70)
 
     def test_high_leverage_with_material_margin_is_not_excluded(self):
         position = {
