@@ -14,6 +14,11 @@ from .vision_prompt import build_btc_analysis_prompt
 from .paper_trading import load_ledger
 from .telegram_report import send_telegram_chart_report
 from .tradingview_chart import render_tradingview_chart
+from .btc_scenario_monitor import (
+    build_conditional_trade_plans,
+    okx_candles,
+    report_breakout_levels,
+)
 
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
@@ -1268,6 +1273,29 @@ def run_daily_btc_analysis():
     )
     # Freeze the same 20-candle 4H breakout levels in the report, chart, and monitor.
     analysis = attach_4h_breakout_levels(analysis, results)
+
+    # Publish both directional retest plans only when 1H volatility and
+    # forecast geometry support defensible entry, stop and target levels.
+    try:
+        hourly_candles = okx_candles("1H")
+        latest_hourly_close = (
+            hourly_candles[-1]["timestamp"] + 3600 if hourly_candles else 0
+        )
+        hourly_age = now.timestamp() - latest_hourly_close
+        if not hourly_candles or not 0 <= hourly_age <= 90 * 60:
+            raise ValueError("Confirmed 1H market data is missing or stale.")
+        analysis["conditional_trade_plans"] = build_conditional_trade_plans(
+            analysis.get("forecast", {}).get("timeframes", {}),
+            report_breakout_levels(analysis),
+            hourly_candles,
+        )
+    except Exception as error:
+        reason = f"1H conditional plan unavailable: {type(error).__name__}: {error}"
+        analysis["conditional_trade_plans"] = {
+            "LONG": {"status": "UNAVAILABLE", "reason": reason},
+            "SHORT": {"status": "UNAVAILABLE", "reason": reason},
+        }
+        print(reason)
 
     # Render either validated AI scenarios or explicitly labeled technical fallback scenarios.
     render_tradingview_chart(results, CHART_FILE, analysis=analysis)
