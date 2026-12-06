@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T07:47:22.215256+00:00",
+  "updated_at": "2026-12-06T08:38:42.725222+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -126,8 +126,8 @@
     "rejected_nonpositive_copier_pnl": 7,
     "eligible_candidates": 12
   },
-  "poll_index": 3,
-  "last_polled_trader_id": "5292753071441970944",
+  "poll_index": 4,
+  "last_polled_trader_id": "5235866035567427328",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -400,12 +400,13 @@
         "name": "包稳包赢",
         "sharpe_ratio": 10.68756422,
         "max_drawdown": 0.038159126,
-        "win_rate": 0.901639,
-        "copier_pnl": 1084.20278711,
-        "roi": 0.7187769972,
-        "pnl": 718.77699728
+        "win_rate": 0.896739,
+        "copier_pnl": 1175.29883227,
+        "roi": 0.7214425645,
+        "pnl": 721.44256456
       },
       "positions": {},
+      "excluded_positions": [],
       "hidden": true,
       "diagnostics": {
         "profile": {
@@ -1010,9 +1011,14 @@
         "observed_at": "2026-12-06T07:47:22.215256+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T08:38:42.725222+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T07:47:22.215256+00:00"
+    "updated_at": "2026-12-06T08:38:42.725222+00:00"
   },
   "telegram_outbox": []
 }
