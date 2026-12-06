@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T14:42:25.061265+00:00",
+  "updated_at": "2026-12-06T15:30:40.481715+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -21,10 +21,10 @@
       "name": "华美世界的trytogo",
       "sharpe_ratio": 14.5143275,
       "max_drawdown": 0.01068845,
-      "win_rate": 0.918367,
-      "copier_pnl": 18.84745322,
-      "roi": 0.0850301188,
-      "pnl": 42.51538356
+      "win_rate": 0.938776,
+      "copier_pnl": 97.16242144,
+      "roi": 0.0976588683,
+      "pnl": 48.82980647
     },
     {
       "rank": 3,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.29333165,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 1946.97619218,
-      "roi": 0.2639112501,
-      "pnl": 3810.64507274
+      "copier_pnl": 1949.41472429,
+      "roi": 0.2656098021,
+      "pnl": 3835.17066274
     }
   ],
-  "selection_updated_at": "2026-12-06T13:52:18.340320+00:00",
+  "selection_updated_at": "2026-12-06T15:30:40.481715+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -80,13 +80,13 @@
     "unique_candidates": 20,
     "rejected_nonpositive_sharpe": 0,
     "rejected_drawdown_over_50pct": 0,
-    "rejected_nonpositive_copier_pnl": 8,
-    "rejected_insufficient_leverage_history": 3,
+    "rejected_nonpositive_copier_pnl": 9,
+    "rejected_insufficient_leverage_history": 2,
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 5,
-  "last_polled_trader_id": "5298756035999092224",
+  "poll_index": 0,
+  "last_polled_trader_id": "5292643512784756737",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -877,15 +877,15 @@
     },
     "5292643512784756737": {
       "trader": {
-        "rank": 10,
+        "rank": 6,
         "trader_id": "5292643512784756737",
         "name": "FaresKM",
-        "sharpe_ratio": 7.59931021,
+        "sharpe_ratio": 7.29333165,
         "max_drawdown": 0.048415503,
         "win_rate": 0.52381,
-        "copier_pnl": 2014.03258877,
-        "roi": 0.2589040811,
-        "pnl": 3780.3335295
+        "copier_pnl": 1949.41472429,
+        "roi": 0.2656098021,
+        "pnl": 3835.17066274
       },
       "positions": {
         "PUMPUSDT:SHORT": {
@@ -893,21 +893,22 @@
           "side": "SHORT",
           "size": 845710,
           "entryPrice": 0.002523,
-          "markPrice": 0.002202,
+          "markPrice": 0.00234332,
           "leverage": 4,
           "marginMode": "ISOLATED",
-          "unrealizedPnl": 271.47291,
+          "unrealizedPnl": 151.9571728,
           "pnlCurrency": "USDT",
-          "margin": 465.563355,
-          "roi": 0.583106267,
+          "margin": 495.4422893,
+          "roi": 0.3067101378,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -1862.25342,
+            "notional": -1981.7691572,
             "realizedPnl": 46.089719,
             "breakEvenPrice": 0.0025224954
           }
         }
       },
+      "excluded_positions": [],
       "hidden": false,
       "diagnostics": {
         "profile": {
@@ -1003,9 +1004,14 @@
         "observed_at": "2026-12-06T14:42:25.061265+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T15:30:40.481715+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T14:42:25.061265+00:00"
+    "updated_at": "2026-12-06T15:30:40.481715+00:00"
   },
   "telegram_outbox": []
 }
