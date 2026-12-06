@@ -132,8 +132,35 @@ def _number(value, default=0.0):
         return default
 
 
-def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False):
-    """Blend 30D and 90D leaderboard ranks, then apply risk sanity checks."""
+def trader_leverage_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_SIZE):
+    """Assess the most recent 20 closed positions against the 10x copy limit."""
+    closed = [
+        trade for trade in (history_trades or [])
+        if str(trade.get("status") or "").upper() == "CLOSED"
+        and _number(trade.get("leverage"), None) is not None
+        and _number(trade.get("leverage"), 0) > 0
+    ]
+    closed.sort(key=lambda trade: _number(trade.get("closedAt"), 0), reverse=True)
+    sample = closed[:sample_size]
+    high_count = sum(1 for trade in sample if _number(trade.get("leverage"), 0) > MAX_COPY_LEVERAGE)
+    ratio = high_count / len(sample) if sample else None
+    return {
+        "sample_size": len(sample),
+        "required_sample_size": sample_size,
+        "high_leverage_count": high_count,
+        "high_leverage_ratio": ratio,
+        "max_copy_leverage": MAX_COPY_LEVERAGE,
+        "qualified": len(sample) >= sample_size and ratio <= TRADER_HIGH_LEVERAGE_MAX_RATIO,
+        "reason": (
+            "insufficient_leverage_history" if len(sample) < sample_size
+            else "majority_of_trades_above_10x" if ratio > TRADER_HIGH_LEVERAGE_MAX_RATIO
+            else None
+        ),
+    }
+
+
+def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None):
+    """Blend leaderboard ranks and optionally require qualified leverage history."""
     candidates = {}
     missing_trader_id = 0
 
@@ -162,6 +189,8 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         "rejected_nonpositive_sharpe": 0,
         "rejected_drawdown_over_50pct": 0,
         "rejected_nonpositive_copier_pnl": 0,
+        "rejected_insufficient_leverage_history": 0,
+        "rejected_majority_high_leverage": 0,
     }
     eligible = []
     for trader_id, item in candidates.items():
@@ -178,6 +207,15 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         if copier_pnl is not None and _number(copier_pnl) <= 0:
             diagnostics["rejected_nonpositive_copier_pnl"] += 1
             continue
+        if history_trades_by_trader is not None:
+            history = history_trades_by_trader.get(trader_id, {})
+            profile = trader_leverage_profile(history.values() if isinstance(history, dict) else history)
+            if not profile["qualified"]:
+                if profile["reason"] == "insufficient_leverage_history":
+                    diagnostics["rejected_insufficient_leverage_history"] += 1
+                else:
+                    diagnostics["rejected_majority_high_leverage"] += 1
+                continue
         average_rank = item["weighted_rank"] / max(item["weight_seen"], 0.01)
         eligible.append((average_rank, trader_id, trader))
 
@@ -359,6 +397,8 @@ def create_paper_trade(trader, position, detected_at, paper_state):
     mark_price = _number(position.get("markPrice"), None)
     if leverage is None or leverage <= 0:
         return None, "missing_or_invalid_leverage"
+    if leverage > MAX_COPY_LEVERAGE:
+        return None, "leverage_above_copy_limit"
     if mark_price is None or mark_price <= 0:
         return None, "missing_detection_mark_price"
 
