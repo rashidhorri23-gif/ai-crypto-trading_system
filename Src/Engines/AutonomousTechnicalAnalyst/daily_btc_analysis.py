@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .market_features import prepare_market_features
+from .market_features import build_market_features, prepare_market_features
 from .pattern_recognition import detect_chart_patterns
 from .vision_provider import ask_openrouter_vision
 from .vision_prompt import build_btc_analysis_prompt
@@ -44,12 +44,14 @@ VISION_RAW_FILE = OUTPUT_DIR / "BTC_4H_Vision_Raw.txt"
 
 TIMEFRAME_INTERVALS_MS = {
     "4H": 4 * 60 * 60 * 1000,
+    "1H": 60 * 60 * 1000,
     "15M": 15 * 60 * 1000,
     "5M": 5 * 60 * 1000,
 }
 
 MAX_DATA_AGE_MINUTES = {
     "4H": 8 * 60,
+    "1H": 90,
     "15M": 30,
     "5M": 10,
 }
@@ -58,6 +60,7 @@ MAX_CHART_CANDLES = 120
 
 MAX_CONTEXT_CANDLES = {
     "4H": 32,
+    "1H": 32,
     "15M": 20,
     "5M": 20,
 }
@@ -340,6 +343,33 @@ def load_timeframe_data(timeframe, now):
     }
 
 
+def load_live_timeframe_data(timeframe, candles, now):
+    """Build the same validated feature context from live confirmed OKX candles."""
+    if not candles:
+        raise ValueError(f"{timeframe}: no confirmed live candles received.")
+
+    raw = pd.DataFrame(candles)
+    raw["timestamp"] = pd.to_numeric(raw["timestamp"], errors="raise") * 1000
+    features = build_market_features(raw)
+    features = normalize_market_data(features, timeframe)
+    closed = filter_closed_candles(features, timeframe, now)
+
+    if len(closed) < 205:
+        raise ValueError(
+            f"{timeframe}: at least 205 confirmed candles are required for EMA200 context."
+        )
+
+    freshness = get_data_freshness(closed, timeframe, now)
+    gaps = get_interval_gaps(closed, timeframe)
+    return {
+        "data": closed,
+        "freshness": freshness,
+        "gaps": gaps,
+        "raw_candle_count": len(raw),
+        "closed_candle_count": len(closed),
+    }
+
+
 def build_timeframe_context(timeframe, result):
     df = result["data"]
     recent = []
@@ -473,26 +503,27 @@ def load_open_trades():
 
 
 def build_multi_timeframe_context(results, now):
+    timeframes = ("4H", "1H", "15M", "5M")
     contexts = {
         timeframe: build_timeframe_context(
             timeframe, results[timeframe]
         )
-        for timeframe in ("4H", "15M", "5M")
+        for timeframe in timeframes
     }
 
     return {
         "symbol": "BTC-USDT",
         "source": "OKX",
-        "analysis_trigger": "DAILY_0800_ASIA_BAKU",
+        "analysis_trigger": "CONTINUOUS_15M_CLOSED_CANDLE",
         "analysis_time_utc": now.isoformat(),
         "timeframes": contexts,
         "data_status": {
             timeframe: results[timeframe]["freshness"]
-            for timeframe in ("4H", "15M", "5M")
+            for timeframe in timeframes
         },
         "data_quality": {
             timeframe: results[timeframe]["gaps"]
-            for timeframe in ("4H", "15M", "5M")
+            for timeframe in timeframes
         },
     }
 
@@ -944,7 +975,7 @@ def compact_vision_context(market_context, previous_signal, open_trade):
     """Keep decision-relevant evidence while avoiding oversized prompts."""
     compact_timeframes = {}
 
-    for timeframe in ("4H", "15M", "5M"):
+    for timeframe in ("4H", "1H", "15M", "5M"):
         source = market_context["timeframes"][timeframe]
         candles = source.get("recent_confirmed_candles", [])
         compact_candles = [
@@ -1200,8 +1231,15 @@ def run_daily_btc_analysis():
             f"closed candles | age={freshness['age_minutes']}m"
         )
 
+    print("Loading live 1H market data...")
+    results["1H"] = load_live_timeframe_data("1H", okx_candles("1H"), now)
+    print(
+        f"1H: {results['1H']['closed_candle_count']} "
+        f"closed candles | age={results['1H']['freshness']['age_minutes']}m"
+    )
+
     stale = [
-        timeframe for timeframe in ("4H", "15M", "5M")
+        timeframe for timeframe in ("4H", "1H", "15M", "5M")
         if not results[timeframe]["freshness"]["is_fresh"]
     ]
 
@@ -1278,13 +1316,18 @@ def run_daily_btc_analysis():
     # Publish both directional retest plans only when 1H volatility and
     # forecast geometry support defensible entry, stop and target levels.
     try:
-        hourly_candles = okx_candles("1H")
-        latest_hourly_close = (
-            hourly_candles[-1]["timestamp"] + 3600 if hourly_candles else 0
-        )
-        hourly_age = now.timestamp() - latest_hourly_close
-        if not hourly_candles or not 0 <= hourly_age <= 90 * 60:
-            raise ValueError("Confirmed 1H market data is missing or stale.")
+        hourly_frame = results["1H"]["data"]
+        hourly_candles = [
+            {
+                "timestamp": int(row["timestamp"]) // 1000,
+                "open": float(row["open"]),
+                "high": float(row["high"]),
+                "low": float(row["low"]),
+                "close": float(row["close"]),
+                "volume": float(row["volume"]),
+            }
+            for _, row in hourly_frame.iterrows()
+        ]
         analysis["conditional_trade_plans"] = build_conditional_trade_plans(
             analysis.get("forecast", {}).get("timeframes", {}),
             report_breakout_levels(analysis),
