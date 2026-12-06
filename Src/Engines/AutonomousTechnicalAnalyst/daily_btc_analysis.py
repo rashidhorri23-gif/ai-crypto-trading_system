@@ -573,6 +573,7 @@ def append_analysis_history(analysis):
         "take_profit_2": analysis.get("take_profit_2"),
         "take_profit_3": analysis.get("take_profit_3"),
         "forecast": analysis.get("forecast"),
+        "conditional_trade_plans": analysis.get("conditional_trade_plans"),
         "reasoning": analysis.get("reasoning"),
         "previous_signal_action": analysis.get("previous_signal_action"),
     })
