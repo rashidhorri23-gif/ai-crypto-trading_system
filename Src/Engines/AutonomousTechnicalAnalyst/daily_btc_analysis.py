@@ -813,11 +813,15 @@ def validate_vision_analysis(
     if previous_action not in ("NONE", "KEEP", "REPLACE", "CANCEL"):
         raise ValueError("Invalid previous signal action.")
 
-    if previous_signal is None and previous_action != "NONE":
-        raise ValueError("No previous signal exists; action must be NONE.")
+    previous_has_active_trade_signal = (
+        isinstance(previous_signal, dict)
+        and previous_signal.get("decision") in ("LONG", "SHORT")
+    )
+    if not previous_has_active_trade_signal and previous_action != "NONE":
+        raise ValueError("No active previous trade signal exists; action must be NONE.")
 
-    if previous_signal is not None and previous_action == "NONE":
-        raise ValueError("Previous signal exists; AI must evaluate it.")
+    if previous_has_active_trade_signal and previous_action == "NONE":
+        raise ValueError("An active previous trade signal exists; AI must evaluate it.")
 
     open_action = analysis["open_trade_action"]
     if open_action not in ("NONE", "HOLD", "CLOSE", "UPDATE_LEVELS"):
