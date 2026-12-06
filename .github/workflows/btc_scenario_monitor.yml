@@ -39,6 +39,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Run BTC Analysis Compile and Import Checks
+        run: |
+          python -m compileall -q Src/Engines/AutonomousTechnicalAnalyst
+          python -c "from Src.Engines.AutonomousTechnicalAnalyst.daily_btc_analysis import run_daily_btc_analysis; print('BTC continuous analysis import successful.')"
+
       - name: Run Scenario Monitor Tests
         run: |
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_btc_scenario_monitor -v
