@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "7f58f139-a1fc-4193-beac-3c0b73d9007c",
-  "generated_at": "2026-12-06T22:31:35.339371+00:00",
+  "analysis_id": "fec4195d-ba31-4ccb-868d-cb5b75c76c66",
+  "generated_at": "2026-12-06T23:20:46.170769+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -10,7 +10,7 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 45,
+  "confidence": 55,
   "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
@@ -23,13 +23,13 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "ساختار 4H نزولی و 5M با دابل تاپ تایید شده نزولی است در حالی که 15M ساختار صعودی محلی دارد اما مومنتوم ضعیف است. قیمت در سطح حمایت 5M قرار دارد و ورود با استاپ لاس دفاع‌پذیر و R/R مناسب در دسترس نیست. به دلیل تضاد تایم‌فریم‌ها و عدم وجود سیگنال واضح، WAIT انتخاب می‌شود.",
+  "reasoning": "ساختار 4H و 15M نزولی است در حالی که 1H نوسان‌دار است. دابل تاپ تایید شده 5M به هدف خود نزدیک شده و ورود جدید با استاپ دفاع‌پذیر در دسترس نیست. به دلیل تضاد تایم‌فریم‌ها و عدم وجود سیگنال واضح، WAIT انتخاب می‌شود.",
   "forecast": {
     "timeframes": {
       "4H": {
         "bullish": {
-          "target_zone_low": 47500.0,
-          "target_zone_high": 49500.0,
+          "target_zone_low": 48500.0,
+          "target_zone_high": 51000.0,
           "invalidation_price": 45000.0,
           "horizon_candles": 6,
           "confidence": 40,
@@ -37,11 +37,11 @@
           "breakout_level": 56474.3
         },
         "bearish": {
-          "target_zone_low": 39000.0,
-          "target_zone_high": 42000.0,
+          "target_zone_low": 42000.0,
+          "target_zone_high": 44000.0,
           "invalidation_price": 48000.0,
           "horizon_candles": 6,
-          "confidence": 50,
+          "confidence": 45,
           "trigger": "شکست 40787.1 و تثبیت زیر آن",
           "breakout_level": 40787.1
         }
@@ -50,7 +50,7 @@
         "bullish": {
           "target_zone_low": 46500.0,
           "target_zone_high": 47200.0,
-          "invalidation_price": 45800.0,
+          "invalidation_price": 45900.0,
           "horizon_candles": 8,
           "confidence": 45,
           "trigger": "بسته شدن 15M بالای 46988.8"
@@ -85,14 +85,14 @@
     }
   },
   "main_risks": [
-    "تضاد ساختاری بین 4H نزولی و 15M صعودی",
-    "هدف دابل تاپ 5M به دست رسیده و قیمت در نقطه تصمیم‌گیری است",
-    "عدم وجود منطقه ورود با استاپ لاس دفاع‌پذیر"
+    "تضاد ساختاری بین 4H/15M نزولی و 1H نوسان‌دار",
+    "هدف دابل تاپ 5M به دست رسیده، محدودیت R/R برای ورود جدید",
+    "فاصله قیمت از سطوح شکست 4H مبدل ورود را نامساعد می‌کند"
   ],
   "data_limitations": [
     "عدم دسترسی به عمق بازار و سفارشات لحظه‌ای",
-    "الگوهای 15M در حال تشکیل و تایید نشده‌اند",
-    "حجم معاملات نسبی پایین در تایم‌فریم 15M"
+    "الگوی 5M تایید شده اما هدف به دست رسیده است",
+    "حجم معاملات نسبی پایین در تایم‌فریم‌های کوتاه"
   ],
   "previous_signal_action": "NONE",
   "open_trade_action": "NONE",
@@ -103,7 +103,7 @@
     "take_profit_3": null
   },
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "analysis_parent_id": "36005097-7236-46f1-91f0-dd083b943378",
+  "analysis_parent_id": "7f58f139-a1fc-4193-beac-3c0b73d9007c",
   "conditional_trade_plans": {
     "LONG": {
       "status": "UNAVAILABLE",
