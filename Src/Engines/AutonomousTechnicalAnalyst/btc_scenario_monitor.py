@@ -262,6 +262,91 @@ def average_true_range(candles, period=14):
     return value if math.isfinite(value) and value > 0 else None
 
 
+def build_conditional_trade_plans(forecast, breakout_levels, hourly_candles):
+    """Build transparent retest plans only when report geometry is coherent."""
+    atr = average_true_range(hourly_candles)
+    plans = {}
+    four_hour = (forecast or {}).get("4H", {})
+
+    for direction, key in (("LONG", "bullish"), ("SHORT", "bearish")):
+        level = float(breakout_levels[direction])
+        scenario = four_hour.get(key, {})
+        try:
+            target_low = float(scenario["target_zone_low"])
+            target_high = float(scenario["target_zone_high"])
+            invalidation = float(scenario["invalidation_price"])
+        except (KeyError, TypeError, ValueError):
+            plans[direction] = {
+                "status": "UNAVAILABLE",
+                "reason": "The 4H forecast is missing valid target or invalidation levels.",
+            }
+            continue
+
+        if atr is None:
+            plans[direction] = {
+                "status": "UNAVAILABLE",
+                "reason": "Insufficient confirmed 1H candles to calculate ATR.",
+            }
+            continue
+
+        tolerance = max(atr * 0.25, level * 0.0005)
+        entry_low = level - tolerance
+        entry_high = level + tolerance
+        stop_buffer = max(atr * 0.75, tolerance * 3.0)
+
+        if direction == "LONG":
+            stop = max(invalidation, level - stop_buffer)
+            targets = [target_low, (target_low + target_high) / 2.0, target_high]
+            geometry_valid = (
+                target_low > entry_high
+                and invalidation < entry_low
+                and stop < entry_low
+            )
+        else:
+            stop = min(invalidation, level + stop_buffer)
+            targets = [target_high, (target_low + target_high) / 2.0, target_low]
+            geometry_valid = (
+                target_high < entry_low
+                and invalidation > entry_high
+                and stop > entry_high
+            )
+
+        if not geometry_valid or not all(
+            math.isfinite(value) and value > 0
+            for value in (level, entry_low, entry_high, stop, *targets)
+        ):
+            plans[direction] = {
+                "status": "UNAVAILABLE",
+                "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+                "breakout_level": level,
+            }
+            continue
+
+        risk = abs(level - stop)
+        rewards = [abs(target - level) for target in targets]
+        ratios = [round(reward / risk, 2) for reward in rewards]
+        plans[direction] = {
+            "status": "CONDITIONAL" if ratios[0] >= 1.0 else "LOW_RR",
+            "entry_type": "LIMIT",
+            "entry_price": round(level, 8),
+            "entry_zone_low": round(entry_low, 8),
+            "entry_zone_high": round(entry_high, 8),
+            "stop_loss": round(stop, 8),
+            "take_profit_1": round(targets[0], 8),
+            "take_profit_2": round(targets[1], 8),
+            "take_profit_3": round(targets[2], 8),
+            "risk_reward": {
+                "tp1": ratios[0],
+                "tp2": ratios[1],
+                "tp3": ratios[2],
+            },
+            "atr_1h": round(atr, 8),
+            "breakout_level": level,
+            "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum.",
+        }
+    return plans
+
+
 def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None, observed_at=None):
     four_hour = candles_by_tf.get("4H", [])
     hourly = candles_by_tf.get("1H", [])
@@ -829,14 +914,30 @@ def start_session(report, generated_at):
 
 def notify_activation(session, direction, scenario, state):
     activation = scenario["activation"]
-    message = (
-        f"BTC {direction} SCENARIO ACTIVATED\n"
-        f"Price: {activation['price']:.2f} USDT\n"
-        f"Confirmed at: {activation['timestamp']}\n"
-        f"4H breakout level: {activation['checks']['4H_BREAKOUT']['level']:.2f}\n"
-        f"Analysis ID: {session['analysis_id']}\n"
-        "Scenario alert only. No trade was opened and no order was submitted."
-    )
+    plan = session.get("conditional_trade_plans", {}).get(direction, {})
+    plan_lines = []
+    if plan.get("status") in ("CONDITIONAL", "LOW_RR"):
+        plan_lines = [
+            f"Entry zone: {plan['entry_zone_low']:.2f} - {plan['entry_zone_high']:.2f} USDT",
+            f"Stop loss: {plan['stop_loss']:.2f} USDT",
+            f"TP1: {plan['take_profit_1']:.2f} | TP2: {plan['take_profit_2']:.2f} | TP3: {plan['take_profit_3']:.2f} USDT",
+            f"R:R: {plan['risk_reward']['tp1']:.2f} / {plan['risk_reward']['tp2']:.2f} / {plan['risk_reward']['tp3']:.2f}",
+            f"Plan status: {plan['status']}",
+        ]
+    else:
+        plan_lines = [
+            f"Trade plan unavailable: {plan.get('reason', 'validated levels are not available.')}"
+        ]
+
+    message = "\n".join([
+        f"BTC {direction} SCENARIO ACTIVATED",
+        f"Price: {activation['price']:.2f} USDT",
+        f"Confirmed at: {activation['timestamp']}",
+        f"4H breakout level: {activation['checks']['4H_BREAKOUT']['level']:.2f}",
+        *plan_lines,
+        f"Analysis ID: {session['analysis_id']}",
+        "Scenario alert only. No trade was opened and no order was submitted.",
+    ])
     event_id = notification_id("scenario_activated", session["analysis_id"], direction)
     if send_telegram(message, event_id, state):
         scenario["notification_sent"] = True
@@ -907,6 +1008,12 @@ def process_session(report, generated_at, state, now_timestamp=None, candles_by_
                 raise ValueError(
                     f"{direction} breakout level mismatch between active session and daily report."
                 )
+    current["conditional_trade_plans"] = build_conditional_trade_plans(
+        current.get("forecast", {}),
+        current["breakout_levels"],
+        candles_by_tf.get("1H", []),
+    )
+
     evaluations = evaluate_scenarios(
         candles_by_tf,
         float(current["generated_at_timestamp"]),
