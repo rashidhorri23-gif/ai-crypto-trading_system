@@ -199,9 +199,31 @@ RISK MANAGEMENT:
 
 PREVIOUS SIGNAL:
 
-The supplied context may contain a previous AI signal.
+The supplied context may contain the immediately preceding AI analysis.
 
-You must explicitly evaluate it.
+This system runs after every newly closed 15-minute candle. Treat each run as
+an update in one continuous BTC analysis, not as an independent fresh report.
+The previous analysis is the baseline. Compare its market structure, swing
+levels, BOS/CHOCH state, liquidity, FVG/Order Block zones, scenario triggers,
+invalidation levels, and conditional trade plans against the newest confirmed
+market evidence.
+
+CONTINUITY RULES:
+
+- Preserve a prior bullish or bearish scenario while its structural premise
+  remains valid. Do not redraw levels or change direction merely because a
+  new candle or indicator value appeared.
+- Change a scenario only when new confirmed evidence materially changes its
+  structure, invalidates a key level, or creates a clearly superior setup.
+- For every KEEP, REPLACE, or CANCEL decision, explain the material reason
+  briefly in Persian reasoning or main_risks.
+- When the prior decision was WAIT, still compare the prior conditional
+  scenarios with current evidence. WAIT is not an absence of analysis.
+- Distinguish newly confirmed structural events from conditions that were
+  already present in the previous report.
+- Never treat an earlier forecast as a confirmed market fact.
+
+You must explicitly evaluate the previous signal.
 
 Allowed previous_signal_action values:
 
