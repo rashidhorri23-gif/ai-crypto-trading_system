@@ -30,6 +30,7 @@ DATA_FILES = {
 
 CURRENT_SIGNAL_FILE = SIGNAL_DIR / "current_btc_signal.json"
 STATE_FILE = SIGNAL_DIR / "daily_btc_analysis_state.json"
+ANALYSIS_HISTORY_FILE = SIGNAL_DIR / "btc_analysis_history.json"
 
 CHART_FILE = OUTPUT_DIR / "BTC_4H_Vision_Chart.png"
 CONTEXT_FILE = OUTPUT_DIR / "BTC_MultiTF_Market_Context.json"
@@ -535,6 +536,44 @@ def save_successful_analysis(candle_id, analysis_id):
     state["last_successful_analysis_date_baku"] = baku_analysis_date()
 
     atomic_write_json(STATE_FILE, state)
+
+
+def append_analysis_history(analysis):
+    """Persist a compact, append-only lineage of successive BTC analyses."""
+    if ANALYSIS_HISTORY_FILE.is_file():
+        try:
+            history = json.loads(ANALYSIS_HISTORY_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise RuntimeError(f"Cannot read BTC analysis history: {error}") from error
+    else:
+        history = {"schema_version": "1.0", "symbol": "BTC-USDT", "analyses": []}
+
+    if not isinstance(history, dict) or not isinstance(history.get("analyses"), list):
+        raise ValueError("BTC analysis history has an invalid structure.")
+
+    analysis_id = analysis.get("analysis_id")
+    if any(item.get("analysis_id") == analysis_id for item in history["analyses"] if isinstance(item, dict)):
+        return
+
+    history["analyses"].append({
+        "analysis_id": analysis_id,
+        "analysis_parent_id": analysis.get("analysis_parent_id"),
+        "generated_at": analysis.get("generated_at"),
+        "decision": analysis.get("decision"),
+        "market_bias": analysis.get("market_bias"),
+        "confidence": analysis.get("confidence"),
+        "entry": analysis.get("entry"),
+        "stop_loss": analysis.get("stop_loss"),
+        "take_profit_1": analysis.get("take_profit_1"),
+        "take_profit_2": analysis.get("take_profit_2"),
+        "take_profit_3": analysis.get("take_profit_3"),
+        "forecast": analysis.get("forecast"),
+        "reasoning": analysis.get("reasoning"),
+        "previous_signal_action": analysis.get("previous_signal_action"),
+    })
+    history["analyses"] = history["analyses"][-500:]
+    history["updated_at"] = utc_now().isoformat()
+    atomic_write_json(ANALYSIS_HISTORY_FILE, history)
 
 
 def validate_timestamp(value, field_name, required=False):
@@ -1234,6 +1273,7 @@ def run_daily_btc_analysis():
     print(f"Telegram report sent: {telegram_result}")
 
     if ai_analysis_succeeded:
+        append_analysis_history(analysis)
         atomic_write_json(VISION_REPORT_FILE, analysis)
         save_successful_analysis(candle_id, analysis["analysis_id"])
     else:
