@@ -79,6 +79,24 @@ class TestContinuousAnalysis(unittest.TestCase):
         self.assertIn("ema_200", result["data"].columns)
         self.assertIn("market_structure", result["data"].columns)
 
+    def test_frozen_4h_breakout_levels_use_previous_20_confirmed_candles(self):
+        import pandas as pd
+
+        rows = []
+        for index in range(21):
+            rows.append({
+                "timestamp": 1_700_000_000 + index * 14400,
+                "high": 100.0 + index,
+                "low": 80.0 - index,
+                "open": 90.0,
+                "close": 91.0,
+                "volume": 10.0,
+            })
+        result = {"4H": {"data": pd.DataFrame(rows)}}
+        levels = daily_analysis.calculate_4h_breakout_levels(result)
+        self.assertEqual(levels["LONG"], 119.0)
+        self.assertEqual(levels["SHORT"], 61.0)
+
 
     def test_wait_telegram_report_shows_conditional_entry_and_exit_levels(self):
         plan = {

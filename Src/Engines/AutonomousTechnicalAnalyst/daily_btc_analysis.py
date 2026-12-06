@@ -502,6 +502,18 @@ def load_open_trades():
     return opened or None
 
 
+def calculate_4h_breakout_levels(results):
+    """Calculate frozen breakout levels from the 20 prior confirmed 4H candles."""
+    frame = results["4H"]["data"]
+    previous = frame.iloc[:-1].tail(20)
+    if len(previous) < 20:
+        raise ValueError("At least 20 prior confirmed 4H candles are required for breakout levels.")
+    return {
+        "LONG": round(float(previous["high"].max()), 8),
+        "SHORT": round(float(previous["low"].min()), 8),
+    }
+
+
 def build_multi_timeframe_context(results, now):
     timeframes = ("4H", "1H", "15M", "5M")
     contexts = {
@@ -516,6 +528,11 @@ def build_multi_timeframe_context(results, now):
         "source": "OKX",
         "analysis_trigger": "CONTINUOUS_15M_CLOSED_CANDLE",
         "analysis_time_utc": now.isoformat(),
+        "scenario_activation": {
+            "sequence": ["4H_BREAKOUT", "1H_RETEST", "15M_MOMENTUM"],
+            "frozen_4h_breakout_levels": calculate_4h_breakout_levels(results),
+            "note": "The breakout levels are fixed from the 20 completed 4H candles preceding the latest confirmed 4H candle.",
+        },
         "timeframes": contexts,
         "data_status": {
             timeframe: results[timeframe]["freshness"]
@@ -1198,17 +1215,14 @@ def build_rule_based_chart_analysis(results):
 
 def attach_4h_breakout_levels(analysis, results):
     """Attach fixed 20-candle 4H breakout levels to both forecast directions."""
-    frame = results["4H"]["data"]
-    previous = frame.iloc[:-1].tail(20)
-    if len(previous) < 20:
-        raise ValueError("At least 20 prior confirmed 4H candles are required for breakout levels.")
+    levels = calculate_4h_breakout_levels(results)
     forecast = analysis.setdefault("forecast", {})
     timeframes = forecast.setdefault("timeframes", {})
     four_hour = timeframes.setdefault("4H", {})
     bullish = four_hour.setdefault("bullish", {})
     bearish = four_hour.setdefault("bearish", {})
-    bullish["breakout_level"] = round(float(previous["high"].max()), 8)
-    bearish["breakout_level"] = round(float(previous["low"].min()), 8)
+    bullish["breakout_level"] = levels["LONG"]
+    bearish["breakout_level"] = levels["SHORT"]
     return analysis
 
 

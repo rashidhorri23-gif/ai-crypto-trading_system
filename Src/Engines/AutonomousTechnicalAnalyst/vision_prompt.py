@@ -159,6 +159,31 @@ For WAIT:
 - entry_type must be NONE.
 - All entry and trade-level price fields must be null.
 
+FROZEN 4H BREAKOUT LEVELS (AUTHORITATIVE):
+
+The supplied market_data.scenario_activation.frozen_4h_breakout_levels contains
+the exact 4H breakout levels that the monitor will use. LONG is the highest
+high and SHORT is the lowest low of the 20 completed 4H candles preceding the
+latest confirmed 4H candle. These values are frozen for this analysis.
+
+For the 4H bullish scenario:
+- target_zone_low and target_zone_high must both be above BOTH the latest
+  confirmed 4H close and the frozen LONG breakout level.
+- invalidation_price must be below BOTH the latest confirmed 4H close and
+  the frozen LONG breakout level.
+
+For the 4H bearish scenario:
+- target_zone_low and target_zone_high must both be below BOTH the latest
+  confirmed 4H close and the frozen SHORT breakout level.
+- invalidation_price must be above BOTH the latest confirmed 4H close and
+  the frozen SHORT breakout level.
+
+Never place a 4H target zone on the wrong side of its frozen breakout level.
+If a coherent target and invalidation cannot be supported by the supplied
+structure and volatility, use a wider defensible zone, lower confidence, and
+explain the uncertainty. Do not invent a trade entry. A breakout level alone
+does not activate a scenario.
+
 WAIT-MODE FORECAST (REQUIRED FOR ALL DECISIONS):
 
 Even when the trading decision is WAIT, provide two independent conditional
