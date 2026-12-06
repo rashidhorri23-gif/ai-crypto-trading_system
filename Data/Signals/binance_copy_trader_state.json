@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T15:30:40.481715+00:00",
+  "updated_at": "2026-12-06T16:27:23.484422+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -85,15 +85,15 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 0,
-  "last_polled_trader_id": "5292643512784756737",
+  "poll_index": 1,
+  "last_polled_trader_id": "5292846940217951489",
   "traders": {
     "5292846940217951489": {
       "trader": {
         "rank": 1,
         "trader_id": "5292846940217951489",
         "name": "Foc极光",
-        "sharpe_ratio": 15.11968336,
+        "sharpe_ratio": 14.78251259,
         "max_drawdown": 0.0001189206,
         "win_rate": 0.836283,
         "copier_pnl": 0.06130112,
@@ -1009,9 +1009,14 @@
         "observed_at": "2026-12-06T15:30:40.481715+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T16:27:23.484422+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T15:30:40.481715+00:00"
+    "updated_at": "2026-12-06T16:27:23.484422+00:00"
   },
   "telegram_outbox": []
 }
