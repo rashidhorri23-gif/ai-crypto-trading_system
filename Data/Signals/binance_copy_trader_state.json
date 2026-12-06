@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T09:34:15.863909+00:00",
+  "updated_at": "2026-12-06T10:32:39.480533+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -126,8 +126,8 @@
     "rejected_nonpositive_copier_pnl": 7,
     "eligible_candidates": 12
   },
-  "poll_index": 5,
-  "last_polled_trader_id": "5235865619880386816",
+  "poll_index": 6,
+  "last_polled_trader_id": "5296787312748711425",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -575,12 +575,33 @@
         "name": "CUN BNB",
         "sharpe_ratio": 9.64695074,
         "max_drawdown": 0.043423141,
-        "win_rate": 0.661538,
-        "copier_pnl": 336.15795082,
-        "roi": 0.9182468387,
-        "pnl": 500.11978819
+        "win_rate": 0.659847,
+        "copier_pnl": 268.43047665,
+        "roi": 0.8819816616,
+        "pnl": 480.22436014
       },
-      "positions": {},
+      "positions": {
+        "BTCUSDT:SHORT": {
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "size": 0.269,
+          "entryPrice": 44358.88773234,
+          "markPrice": 44795.21647826,
+          "leverage": 100,
+          "marginMode": "CROSS",
+          "unrealizedPnl": -117.37243265,
+          "pnlCurrency": "USDT",
+          "margin": 120.4991323265,
+          "roi": -0.974052098,
+          "sourceDetails": {
+            "marketType": "UM",
+            "notional": -12049.91323265,
+            "realizedPnl": 691.44199984,
+            "breakEvenPrice": 44340.018437174724
+          }
+        }
+      },
+      "excluded_positions": [],
       "hidden": false,
       "diagnostics": {
         "profile": {
@@ -991,7 +1012,17 @@
     "fee_rate_per_side": 0.0005,
     "slippage_rate_per_side": 0.0002,
     "trades": {},
-    "rejected_entries": [],
+    "rejected_entries": [
+      {
+        "trader_id": "5296787312748711425",
+        "trader_name": "CUN BNB",
+        "position_id": null,
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "detected_at": "2026-12-06T10:32:39.480533+00:00",
+        "reason": "source_open_time_missing"
+      }
+    ],
     "close_history_calls_date": "2026-12-06",
     "close_history_calls": 0,
     "equity_peak_usdt": 10000.0,
@@ -1022,9 +1053,14 @@
         "observed_at": "2026-12-06T09:34:15.863909+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T10:32:39.480533+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T09:34:15.863909+00:00"
+    "updated_at": "2026-12-06T10:32:39.480533+00:00"
   },
   "telegram_outbox": []
 }
