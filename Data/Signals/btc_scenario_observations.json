@@ -11341,7 +11341,95 @@
           "near_miss": false
         }
       }
+    },
+    {
+      "record_id": "7f58f139-a1fc-4193-beac-3c0b73d9007c:1796598900",
+      "analysis_id": "7f58f139-a1fc-4193-beac-3c0b73d9007c",
+      "observed_at": "2026-12-06T23:15:00+00:00",
+      "observed_timestamp": 1796598900,
+      "recorded_at": "2026-12-06T23:15:46.936601+00:00",
+      "price": 46244.4,
+      "scenarios": {
+        "LONG": {
+          "status": "WAITING",
+          "classification": "WAITING",
+          "confirmations": 0,
+          "known_conditions": 3,
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 46692.9,
+              "level": 56474.3,
+              "candle_close_timestamp": 1796587200
+            },
+            "1H_RETEST": {
+              "known": true,
+              "met": false,
+              "level": 56474.3,
+              "tolerance": 218.1732142857145,
+              "distance": null,
+              "candle_low": null,
+              "candle_high": null,
+              "close": null,
+              "candle_close_timestamp": null,
+              "latest_1h_close_timestamp": 1796598000,
+              "after_4h_breakout": false
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 46244.4,
+              "ema_trend": "BULLISH",
+              "rsi": 48.74132441700902,
+              "macd_histogram": -92.49500748061487,
+              "candle_close_timestamp": 1796598900,
+              "after_1h_retest": false
+            }
+          },
+          "near_miss": false
+        },
+        "SHORT": {
+          "status": "WAITING",
+          "classification": "WAITING",
+          "confirmations": 0,
+          "known_conditions": 3,
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 46692.9,
+              "level": 40787.1,
+              "candle_close_timestamp": 1796587200
+            },
+            "1H_RETEST": {
+              "known": true,
+              "met": false,
+              "level": 40787.1,
+              "tolerance": 218.1732142857145,
+              "distance": null,
+              "candle_low": null,
+              "candle_high": null,
+              "close": null,
+              "candle_close_timestamp": null,
+              "latest_1h_close_timestamp": 1796598000,
+              "after_4h_breakout": false
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 46244.4,
+              "ema_trend": "BULLISH",
+              "rsi": 48.74132441700902,
+              "macd_histogram": -92.49500748061487,
+              "candle_close_timestamp": 1796598900,
+              "after_1h_retest": false
+            }
+          },
+          "near_miss": false
+        }
+      }
     }
   ],
-  "updated_at": "2026-12-06T22:33:51.690434+00:00"
+  "updated_at": "2026-12-06T23:15:46.936601+00:00"
 }
