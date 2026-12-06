@@ -262,7 +262,7 @@ def average_true_range(candles, period=14):
     return value if math.isfinite(value) and value > 0 else None
 
 
-def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
+def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None, observed_at=None):
     four_hour = candles_by_tf.get("4H", [])
     hourly = candles_by_tf.get("1H", [])
     fifteen = candles_by_tf.get("15M", [])
@@ -273,7 +273,8 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
     latest_4h = four_hour[-1]
     close_4h_timestamp = latest_4h["timestamp"] + TIMEFRAMES["4H"][1]
     levels = breakout_levels or derive_breakout_levels(four_hour, generated_at)
-    four_hour_age = generated_at - close_4h_timestamp
+    freshness_reference = float(observed_at if observed_at is not None else generated_at)
+    four_hour_age = freshness_reference - close_4h_timestamp
     four_hour_fresh = 0 <= four_hour_age <= 4 * 3600 + 60
 
     hourly_close_timestamp = (
@@ -282,8 +283,8 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
     hourly_atr = average_true_range(hourly)
     hourly_fresh = bool(
         hourly
-        and hourly_close_timestamp <= generated_at
-        and 0 <= generated_at - hourly_close_timestamp <= 90 * 60
+        and hourly_close_timestamp <= freshness_reference
+        and 0 <= freshness_reference - hourly_close_timestamp <= 90 * 60
         and hourly_atr is not None
     )
 
@@ -292,7 +293,7 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
         fifteen_close_timestamp = fifteen[-1]["timestamp"] + TIMEFRAMES["15M"][1]
         snapshot = momentum_snapshot(fifteen)
         snapshot["candle_close_timestamp"] = fifteen_close_timestamp
-        fifteen_age = generated_at - fifteen_close_timestamp
+        fifteen_age = freshness_reference - fifteen_close_timestamp
         snapshot["fresh_after_report"] = 0 <= fifteen_age <= 20 * 60
         momentum["15M"] = snapshot
     else:
@@ -331,8 +332,8 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
             for candle in hourly:
                 candle_close_time = candle["timestamp"] + TIMEFRAMES["1H"][1]
                 if not (
-                    close_4h_timestamp < candle_close_time <= generated_at
-                    and generated_at - candle_close_time <= 4 * 3600
+                    close_4h_timestamp < candle_close_time <= freshness_reference
+                    and freshness_reference - candle_close_time <= 4 * 3600
                 ):
                     continue
                 if bullish:
@@ -351,7 +352,7 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
                 later_candles = [
                     candle for candle in hourly
                     if candle["timestamp"] + TIMEFRAMES["1H"][1] > retest_close_timestamp
-                    and candle["timestamp"] + TIMEFRAMES["1H"][1] <= generated_at
+                    and candle["timestamp"] + TIMEFRAMES["1H"][1] <= freshness_reference
                 ]
                 no_invalidation = all(
                     candle["close"] > breakout_level if bullish
@@ -793,6 +794,10 @@ def finalize_session(session, state, finalized_at, reason):
         session["activated_directions"] = activated
         append_history(state, session)
         return
+    if reason == "SUPERSEDED_BY_NEW_ANALYSIS":
+        session["status"] = "SUPERSEDED_BY_NEW_ANALYSIS"
+        append_history(state, session)
+        return
     session["status"] = "NO_SCENARIO_ACTIVATED"
     append_history(state, session)
     event_id = notification_id("no_scenario", session["analysis_id"])
@@ -808,6 +813,7 @@ def finalize_session(session, state, finalized_at, reason):
 def start_session(report, generated_at):
     return {
         "analysis_id": report["analysis_id"],
+        "analysis_ids": [report["analysis_id"]],
         "generated_at": utc_iso(generated_at),
         "generated_at_timestamp": generated_at,
         "expires_at": next_baku_0800_timestamp(generated_at),
@@ -842,9 +848,30 @@ def process_session(report, generated_at, state, now_timestamp=None, candles_by_
     analysis_id = report["analysis_id"]
 
     if current and current.get("analysis_id") != analysis_id:
-        if current.get("status") == "ACTIVE":
-            finalize_session(current, state, now, "REPLACED_BY_NEW_DAILY_REPORT")
-        current = None
+        preserve_session = False
+        if current.get("status") == "ACTIVE" and isinstance(current.get("breakout_levels"), dict):
+            new_levels = report_breakout_levels(report)
+            old_levels = current["breakout_levels"]
+            preserve_session = all(
+                math.isclose(
+                    float(old_levels.get(direction, float("nan"))),
+                    new_levels[direction],
+                    rel_tol=0.0,
+                    abs_tol=1e-8,
+                )
+                for direction in ("LONG", "SHORT")
+            )
+        if preserve_session:
+            current.setdefault("analysis_ids", []).append(analysis_id)
+            current["analysis_ids"] = current["analysis_ids"][-100:]
+            current["analysis_id"] = analysis_id
+            current["generated_at"] = utc_iso(generated_at)
+            current["generated_at_timestamp"] = generated_at
+            current["forecast"] = report.get("forecast", {}).get("timeframes", {})
+        else:
+            if current.get("status") == "ACTIVE":
+                finalize_session(current, state, now, "SUPERSEDED_BY_NEW_ANALYSIS")
+            current = None
 
     if current is None:
         current = start_session(report, generated_at)
@@ -884,6 +911,7 @@ def process_session(report, generated_at, state, now_timestamp=None, candles_by_
         candles_by_tf,
         float(current["generated_at_timestamp"]),
         current["breakout_levels"],
+        observed_at=now,
     )
     current["last_checked_at"] = utc_iso(now)
     current["latest_checks"] = evaluations
