@@ -116,7 +116,8 @@ jobs:
           git add \
             Reports/BTC_4H_Vision_Report.json \
             Data/Signals/current_btc_signal.json \
-            Data/Signals/btc_analysis_history.json
+            Data/Signals/btc_analysis_history.json \
+            Data/Signals/daily_btc_analysis_state.json
 
           if git diff --cached --quiet; then
             echo "No report changes."
