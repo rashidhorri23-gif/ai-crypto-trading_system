@@ -31,6 +31,8 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     save_state,
     _queue_telegram_alerts,
     _deliver_telegram_outbox,
+    heartbeat_is_due,
+    format_monitor_heartbeat,
 )
 
 
@@ -143,6 +145,38 @@ class FakeClient:
 
 
 class BinanceCopyTraderMonitorTests(unittest.TestCase):
+    def test_monitor_heartbeat_is_due_once_per_hour(self):
+        now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        self.assertTrue(heartbeat_is_due(None, now))
+        self.assertFalse(heartbeat_is_due("2026-12-07T11:30:00+00:00", now))
+        self.assertTrue(heartbeat_is_due("2026-12-07T11:00:00+00:00", now))
+        self.assertTrue(heartbeat_is_due("invalid-timestamp", now))
+
+    def test_monitor_heartbeat_reports_visibility_and_paper_status(self):
+        now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        message = format_monitor_heartbeat(
+            [{"trader_id": "A"}, {"trader_id": "B"}],
+            {
+                "A": {"hidden": False, "positions": {"p1": {}, "p2": {}}},
+                "B": {"hidden": True, "positions": {}},
+            },
+            {
+                "status": "RUNNING",
+                "closed_trades": 1,
+                "open_trades": 2,
+                "total_net_pnl_usdt": 3.25,
+                "equity_usdt": 10003.25,
+            },
+            now,
+            last_polled_trader="Alpha",
+        )
+        self.assertIn("Eligible traders: 2/10", message)
+        self.assertIn("Visible open positions in stored snapshots: 2", message)
+        self.assertIn("Hidden portfolios: 1", message)
+        self.assertIn("Last trader checked: Alpha", message)
+        self.assertIn("Paper net PnL: 3.2500 USDT", message)
+        self.assertIn("No real orders are placed.", message)
+
     def test_kopyon_ranking_uses_supported_page_size_and_auth_header(self):
         session = FakeSession()
         client = KopyonClient("test-key", session=session)

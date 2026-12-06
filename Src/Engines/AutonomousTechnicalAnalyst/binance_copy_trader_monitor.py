@@ -26,6 +26,7 @@ TOP_N = 10
 RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
+HEARTBEAT_INTERVAL_SECONDS = 3600
 MAX_COPY_LEVERAGE = 10.0
 TRADER_LEVERAGE_SAMPLE_SIZE = 20
 TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.50
@@ -1023,6 +1024,45 @@ def _format_position_event(event_type, trader, position):
     return "\n".join(lines)
 
 
+def heartbeat_is_due(last_heartbeat_at, now):
+    if not last_heartbeat_at:
+        return True
+    try:
+        previous = datetime.fromisoformat(last_heartbeat_at)
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=timezone.utc)
+        return (now - previous).total_seconds() >= HEARTBEAT_INTERVAL_SECONDS
+    except (TypeError, ValueError):
+        return True
+
+
+def format_monitor_heartbeat(selected, traders_state, paper_summary, now, last_polled_trader=None):
+    visible_positions = sum(
+        len((entry.get("positions") or {}))
+        for entry in traders_state.values()
+        if not entry.get("hidden", False)
+    )
+    hidden_portfolios = sum(
+        1 for entry in traders_state.values() if entry.get("hidden", False)
+    )
+    lines = [
+        "Binance Futures | MONITOR HEARTBEAT",
+        f"Time: {now.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        "Status: monitor cycle completed",
+        f"Eligible traders: {len(selected)}/{TOP_N}",
+        f"Last trader checked: {last_polled_trader or 'none'}",
+        f"Visible open positions in stored snapshots: {visible_positions}",
+        f"Hidden portfolios: {hidden_portfolios}",
+        f"Paper test: {paper_summary.get('status', 'UNKNOWN')}",
+        f"Paper trades: {paper_summary.get('closed_trades', 0)} closed, "
+        f"{paper_summary.get('open_trades', 0)} open",
+        f"Paper net PnL: {_number(paper_summary.get('total_net_pnl_usdt')):.4f} USDT",
+        f"Paper equity: {_number(paper_summary.get('equity_usdt')):.2f} USDT",
+        "No real orders are placed.",
+    ]
+    return "\n".join(lines)
+
+
 def send_telegram_message(text):
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
@@ -1483,6 +1523,17 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "paper_trading": paper_state,
         "telegram_outbox": state.get("telegram_outbox") or [],
     }
+    heartbeat_sent_at = state.get("last_heartbeat_at")
+    if notify and heartbeat_is_due(heartbeat_sent_at, now):
+        last_polled_name = (
+            traders_to_poll[0].get("name") if traders_to_poll else None
+        )
+        messages.append(format_monitor_heartbeat(
+            selected, next_traders, paper_summary, now,
+            last_polled_trader=last_polled_name,
+        ))
+        next_state["last_heartbeat_at"] = timestamp
+
     _queue_telegram_alerts(next_state, messages, timestamp)
     save_state(next_state, state_path)
 
