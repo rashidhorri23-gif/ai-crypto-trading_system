@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T06:26:56.992056+00:00",
+  "updated_at": "2026-12-06T07:47:22.215256+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -9,22 +9,22 @@
       "trader_id": "5292846940217951489",
       "name": "Foc极光",
       "sharpe_ratio": 15.11968336,
-      "max_drawdown": 0.0001189207,
+      "max_drawdown": 0.0001189206,
       "win_rate": 0.836283,
       "copier_pnl": 0.06130112,
-      "roi": 0.0975965602,
-      "pnl": 113.45303855
+      "roi": 0.0870457301,
+      "pnl": 102.17014645
     },
     {
       "rank": 2,
       "trader_id": "5277243204565124353",
       "name": "华美世界的trytogo",
       "sharpe_ratio": 15.07926987,
-      "max_drawdown": 0.01046335,
+      "max_drawdown": 0.01068845,
       "win_rate": 0.9375,
-      "copier_pnl": 77.00160481,
-      "roi": 0.1103225074,
-      "pnl": 55.16172542
+      "copier_pnl": 72.05867688,
+      "roi": 0.0850301188,
+      "pnl": 42.51538356
     },
     {
       "rank": 3,
@@ -34,8 +34,8 @@
       "max_drawdown": 0.022492333,
       "win_rate": 0.97351,
       "copier_pnl": 165.74990119,
-      "roi": 0.4414737436,
-      "pnl": 225.10900058
+      "roi": 0.4414737445,
+      "pnl": 225.109001
     },
     {
       "rank": 4,
@@ -44,9 +44,9 @@
       "sharpe_ratio": 10.68756422,
       "max_drawdown": 0.038159126,
       "win_rate": 0.896739,
-      "copier_pnl": 1049.72250965,
-      "roi": 0.7187769972,
-      "pnl": 718.77699728
+      "copier_pnl": 1175.29883227,
+      "roi": 0.7214425645,
+      "pnl": 721.44256456
     },
     {
       "rank": 5,
@@ -55,9 +55,9 @@
       "sharpe_ratio": 10.66968491,
       "max_drawdown": 0.033140235,
       "win_rate": 0.913978,
-      "copier_pnl": 1160.72784047,
-      "roi": 0.6564105369,
-      "pnl": 656.41053692
+      "copier_pnl": 1271.32582277,
+      "roi": 0.6586274148,
+      "pnl": 658.62741487
     },
     {
       "rank": 6,
@@ -65,10 +65,10 @@
       "name": "CUN BNB",
       "sharpe_ratio": 9.64695074,
       "max_drawdown": 0.043423141,
-      "win_rate": 0.661538,
-      "copier_pnl": 336.15795082,
-      "roi": 0.9182468387,
-      "pnl": 500.11978819
+      "win_rate": 0.659847,
+      "copier_pnl": 294.99456456,
+      "roi": 0.9188209725,
+      "pnl": 500.28275279
     },
     {
       "rank": 7,
@@ -88,9 +88,9 @@
       "sharpe_ratio": 8.80115044,
       "max_drawdown": 0.16758478,
       "win_rate": 0.803571,
-      "copier_pnl": 85793.91989642,
-      "roi": 5.6455676123,
-      "pnl": 151176.73663264
+      "copier_pnl": 86491.20261091,
+      "roi": 5.629240063,
+      "pnl": 150739.51830829
     },
     {
       "rank": 9,
@@ -98,10 +98,10 @@
       "name": "斐波那蟹",
       "sharpe_ratio": 8.04957706,
       "max_drawdown": 0.28920911,
-      "win_rate": 0.385135,
-      "copier_pnl": 271.6232933,
-      "roi": 1.742264123,
-      "pnl": 2375.75918254
+      "win_rate": 0.377483,
+      "copier_pnl": 245.94968085,
+      "roi": 1.7430494997,
+      "pnl": 2376.83012567
     },
     {
       "rank": 10,
@@ -110,12 +110,12 @@
       "sharpe_ratio": 7.59931021,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 2028.62585911,
-      "roi": 0.2593137088,
-      "pnl": 3786.31462284
+      "copier_pnl": 2008.31203833,
+      "roi": 0.2729880597,
+      "pnl": 3941.70617764
     }
   ],
-  "selection_updated_at": "2026-12-06T05:29:37.936644+00:00",
+  "selection_updated_at": "2026-12-06T07:47:22.215256+00:00",
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
     "ranking_rows_90d": 20,
@@ -126,8 +126,8 @@
     "rejected_nonpositive_copier_pnl": 7,
     "eligible_candidates": 12
   },
-  "poll_index": 2,
-  "last_polled_trader_id": "5277243204565124353",
+  "poll_index": 3,
+  "last_polled_trader_id": "5292753071441970944",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -314,10 +314,11 @@
         "max_drawdown": 0.022492333,
         "win_rate": 0.97351,
         "copier_pnl": 165.74990119,
-        "roi": 0.4414737436,
-        "pnl": 225.10900058
+        "roi": 0.4414737445,
+        "pnl": 225.109001
       },
       "positions": {},
+      "excluded_positions": [],
       "hidden": true,
       "diagnostics": {
         "profile": {
@@ -1004,9 +1005,14 @@
         "observed_at": "2026-12-06T06:26:56.992056+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T07:47:22.215256+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T06:26:56.992056+00:00"
+    "updated_at": "2026-12-06T07:47:22.215256+00:00"
   },
   "telegram_outbox": []
 }
