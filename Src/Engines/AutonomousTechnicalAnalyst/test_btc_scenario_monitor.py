@@ -1,11 +1,13 @@
 import unittest
 import tempfile
+import json
 from pathlib import Path
 from datetime import datetime, timezone
 from unittest.mock import patch
 
 from Src.Engines.AutonomousTechnicalAnalyst import btc_scenario_monitor as monitor
 from Src.Engines.AutonomousTechnicalAnalyst import btc_scenario_performance as performance
+from Src.Engines.AutonomousTechnicalAnalyst import daily_btc_analysis as daily_analysis
 
 
 def candles(interval, count, start=1_700_000_000, mode="up"):
@@ -26,6 +28,55 @@ def candles(interval, count, start=1_700_000_000, mode="up"):
             "volume": 10.0,
         })
     return rows
+
+
+class TestContinuousAnalysis(unittest.TestCase):
+    def test_analysis_checkpoint_uses_confirmed_15m_candle_id(self):
+        with patch.object(
+            daily_analysis,
+            "load_state",
+            return_value={"last_successful_15m_candle_id": "1700000000"},
+        ):
+            self.assertTrue(daily_analysis.already_analyzed(candle_id="1700000000"))
+            self.assertFalse(daily_analysis.already_analyzed(candle_id="1700000900"))
+
+    def test_analysis_history_is_append_only_and_links_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            history_path = Path(directory) / "btc_analysis_history.json"
+            analysis = {
+                "analysis_id": "analysis-two",
+                "analysis_parent_id": "analysis-one",
+                "generated_at": "2026-12-06T12:00:00+00:00",
+                "decision": "WAIT",
+                "market_bias": "NEUTRAL",
+                "confidence": 55,
+                "entry": {"entry_type": "NONE", "entry_price": None},
+                "stop_loss": None,
+                "take_profit_1": None,
+                "take_profit_2": None,
+                "take_profit_3": None,
+                "forecast": {"timeframes": {}},
+                "conditional_trade_plans": {"LONG": {"status": "UNAVAILABLE"}},
+                "reasoning": "Prior scenarios remain under review.",
+                "previous_signal_action": "NONE",
+            }
+            with patch.object(daily_analysis, "ANALYSIS_HISTORY_FILE", history_path):
+                daily_analysis.append_analysis_history(analysis)
+                daily_analysis.append_analysis_history(analysis)
+            saved = json.loads(history_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved["analyses"]), 1)
+            self.assertEqual(saved["analyses"][0]["analysis_parent_id"], "analysis-one")
+            self.assertIn("conditional_trade_plans", saved["analyses"][0])
+
+    def test_live_1h_context_builds_confirmed_features(self):
+        start = 1_700_000_000
+        hourly = candles(3600, 240, start=start, mode="up")
+        now = datetime.fromtimestamp(start + 240 * 3600 + 30, timezone.utc)
+        result = daily_analysis.load_live_timeframe_data("1H", hourly, now)
+        self.assertGreaterEqual(result["closed_candle_count"], 205)
+        self.assertTrue(result["freshness"]["is_fresh"])
+        self.assertIn("ema_200", result["data"].columns)
+        self.assertIn("market_structure", result["data"].columns)
 
 
 class TestIndicators(unittest.TestCase):
