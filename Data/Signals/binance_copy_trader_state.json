@@ -1,16 +1,16 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-05T23:58:12.807147+00:00",
-  "diagnostics_date": "2026-12-05",
+  "updated_at": "2026-12-06T01:33:01.734381+00:00",
+  "diagnostics_date": "2026-12-06",
   "selection": [
     {
       "rank": 1,
       "trader_id": "5292846940217951489",
       "name": "Foc极光",
-      "sharpe_ratio": 15.11790877,
+      "sharpe_ratio": 15.11968336,
       "max_drawdown": 0.0001189207,
-      "win_rate": 0.822222,
+      "win_rate": 0.836283,
       "copier_pnl": 0.06130112,
       "roi": 0.0975965602,
       "pnl": 113.45303855
@@ -19,9 +19,9 @@
       "rank": 2,
       "trader_id": "5277243204565124353",
       "name": "华美世界的trytogo",
-      "sharpe_ratio": 14.80722843,
+      "sharpe_ratio": 15.07926987,
       "max_drawdown": 0.01046335,
-      "win_rate": 0.958333,
+      "win_rate": 0.957447,
       "copier_pnl": 78.54411023,
       "roi": 0.1103225074,
       "pnl": 55.16172542
@@ -30,7 +30,7 @@
       "rank": 3,
       "trader_id": "5292753071441970944",
       "name": "algo kaptan",
-      "sharpe_ratio": 11.99450654,
+      "sharpe_ratio": 12.42047023,
       "max_drawdown": 0.022492333,
       "win_rate": 0.97351,
       "copier_pnl": 165.74990119,
@@ -39,28 +39,39 @@
     },
     {
       "rank": 4,
-      "trader_id": "5235865619880386816",
-      "name": "创造奇迹666",
-      "sharpe_ratio": 10.98688566,
-      "max_drawdown": 0.033140235,
-      "win_rate": 0.913514,
-      "copier_pnl": 95.56535125,
-      "roi": 0.6331930754,
-      "pnl": 633.19307546
+      "trader_id": "5235866035567427328",
+      "name": "包稳包赢",
+      "sharpe_ratio": 10.68756422,
+      "max_drawdown": 0.038159126,
+      "win_rate": 0.896175,
+      "copier_pnl": 1183.22123714,
+      "roi": 0.6902336527,
+      "pnl": 690.23365276
     },
     {
       "rank": 5,
+      "trader_id": "5235865619880386816",
+      "name": "创造奇迹666",
+      "sharpe_ratio": 10.66968491,
+      "max_drawdown": 0.033140235,
+      "win_rate": 0.913514,
+      "copier_pnl": 1167.98236581,
+      "roi": 0.6292840959,
+      "pnl": 629.28409592
+    },
+    {
+      "rank": 6,
       "trader_id": "5296787312748711425",
       "name": "CUN BNB",
-      "sharpe_ratio": 9.98912566,
+      "sharpe_ratio": 9.64695074,
       "max_drawdown": 0.043423141,
-      "win_rate": 0.659091,
-      "copier_pnl": 333.55607169,
+      "win_rate": 0.661538,
+      "copier_pnl": 336.15795082,
       "roi": 0.9182468387,
       "pnl": 500.11978819
     },
     {
-      "rank": 6,
+      "rank": 7,
       "trader_id": "5298756035999092224",
       "name": "Tony梭哈小号",
       "sharpe_ratio": 9.3002907,
@@ -71,48 +82,37 @@
       "pnl": 3753.36149869
     },
     {
-      "rank": 7,
+      "rank": 8,
       "trader_id": "5279472349303626752",
       "name": "先及格",
-      "sharpe_ratio": 8.48319323,
+      "sharpe_ratio": 8.80115044,
       "max_drawdown": 0.16758478,
       "win_rate": 0.803571,
-      "copier_pnl": 80144.57207717,
-      "roi": 5.4647156077,
-      "pnl": 146333.89039679
-    },
-    {
-      "rank": 8,
-      "trader_id": "5297246275239450625",
-      "name": "斐波那蟹",
-      "sharpe_ratio": 7.87781492,
-      "max_drawdown": 0.28920911,
-      "win_rate": 0.385135,
-      "copier_pnl": 268.89023812,
-      "roi": 1.7348144606,
-      "pnl": 2365.60078945
+      "copier_pnl": 81704.70580142,
+      "roi": 5.4837180038,
+      "pnl": 146842.73563981
     },
     {
       "rank": 9,
-      "trader_id": "5292643512784756737",
-      "name": "FaresKM",
-      "sharpe_ratio": 7.59260406,
-      "max_drawdown": 0.048415503,
-      "win_rate": 0.534884,
-      "copier_pnl": 2020.39819978,
-      "roi": 0.2603457129,
-      "pnl": 3801.38321377
+      "trader_id": "5297246275239450625",
+      "name": "斐波那蟹",
+      "sharpe_ratio": 8.04957706,
+      "max_drawdown": 0.28920911,
+      "win_rate": 0.385135,
+      "copier_pnl": 264.74542673,
+      "roi": 1.7365491606,
+      "pnl": 2367.96623419
     },
     {
       "rank": 10,
-      "trader_id": "5121809002771580416",
-      "name": "海上方舟",
-      "sharpe_ratio": 7.55973701,
-      "max_drawdown": 0.036938056,
-      "win_rate": 0.986348,
-      "copier_pnl": 81897.27643037,
-      "roi": 2.1116958467,
-      "pnl": 2322.07224114
+      "trader_id": "5292643512784756737",
+      "name": "FaresKM",
+      "sharpe_ratio": 7.59931021,
+      "max_drawdown": 0.048415503,
+      "win_rate": 0.52381,
+      "copier_pnl": 2011.84862339,
+      "roi": 0.2593147355,
+      "pnl": 3786.3296134
     }
   ],
   "traders": {
@@ -121,9 +121,9 @@
         "rank": 1,
         "trader_id": "5292846940217951489",
         "name": "Foc极光",
-        "sharpe_ratio": 15.11790877,
+        "sharpe_ratio": 15.11968336,
         "max_drawdown": 0.0001189207,
-        "win_rate": 0.822222,
+        "win_rate": 0.836283,
         "copier_pnl": 0.06130112,
         "roi": 0.0975965602,
         "pnl": 113.45303855
@@ -138,25 +138,26 @@
           "market_type": "UM",
           "portfolio_type": "PUBLIC",
           "positions_shared": false,
-          "last_trade_at": 1796401778720,
-          "profile_copiers": 1,
-          "profile_aum": 815.24611709,
+          "last_trade_at": 1796478701689,
+          "profile_copiers": 2,
+          "profile_aum": 1015.26641853,
           "profile_currency": "USDT"
         },
         "history": {
           "history_hidden": false,
-          "history_rows_fetched": 20,
-          "history_total": 637,
+          "history_rows_fetched": 40,
+          "history_total": 638,
           "history_has_more": true,
           "history_counts_by_status": {
-            "CLOSED": 20
+            "CLOSED": 40
           },
           "history_pnl_by_currency": {
             "USDT": {
-              "grossPnl": -0.3375027400000002
+              "grossPnl": 3.4075931500000003
             }
           },
           "history_position_ids": [
+            "1181590544933351424",
             "1181109425481871360",
             "1181052948247375872",
             "1180465432247037952",
@@ -176,9 +177,29 @@
             "1180093624788348928",
             "1180079478780882944",
             "1180077407478378496",
-            "1180075764565307392"
+            "1180075764565307392",
+            "1180076259866472448",
+            "1180070337681190912",
+            "1180062026894307328",
+            "1180053337261109248",
+            "1180036497596116992",
+            "1179990967981600768",
+            "1179989899080003584",
+            "1179984276967813120",
+            "1179984541146050560",
+            "1179970277702266880",
+            "1179960937029201920",
+            "1179820242704429056",
+            "1179815164866097152",
+            "1179808254108528640",
+            "1179796047433986048",
+            "1179784623651450880",
+            "1179779142958608384",
+            "1179767730492305408",
+            "1179762740671442944"
           ],
-          "history_backfill_status": "not_scheduled"
+          "history_backfill_status": "more_pages",
+          "history_backfill_pages_fetched": 2
         }
       }
     },
@@ -187,9 +208,9 @@
         "rank": 2,
         "trader_id": "5277243204565124353",
         "name": "华美世界的trytogo",
-        "sharpe_ratio": 14.80722843,
+        "sharpe_ratio": 15.07926987,
         "max_drawdown": 0.01046335,
-        "win_rate": 0.958333,
+        "win_rate": 0.957447,
         "copier_pnl": 78.54411023,
         "roi": 0.1103225074,
         "pnl": 55.16172542
@@ -204,25 +225,26 @@
           "market_type": "UM",
           "portfolio_type": "PUBLIC",
           "positions_shared": false,
-          "last_trade_at": 1796448190996,
-          "profile_copiers": 11,
-          "profile_aum": 2809.6317678,
+          "last_trade_at": 1796483167868,
+          "profile_copiers": 12,
+          "profile_aum": 2837.58057519,
           "profile_currency": "USDT"
         },
         "history": {
           "history_hidden": false,
-          "history_rows_fetched": 20,
-          "history_total": 73,
+          "history_rows_fetched": 40,
+          "history_total": 74,
           "history_has_more": true,
           "history_counts_by_status": {
-            "CLOSED": 20
+            "CLOSED": 40
           },
           "history_pnl_by_currency": {
             "USDT": {
-              "grossPnl": 18.19046963
+              "grossPnl": 32.32134742999999
             }
           },
           "history_position_ids": [
+            "1181610347352137728",
             "1181464817774993408",
             "1181205270007226368",
             "1181096981848236032",
@@ -242,9 +264,29 @@
             "1178660063344697344",
             "1178281653573361664",
             "1177624235243839488",
-            "1177255443435200512"
+            "1177255443435200512",
+            "1177253518140612608",
+            "1177252283106828288",
+            "1177250105092841472",
+            "1176173451398455296",
+            "1176171557942829056",
+            "1176172658792439808",
+            "1175431677910556672",
+            "1175436209495318528",
+            "1175054878953283584",
+            "1174813752153448448",
+            "1174663730464137216",
+            "1174662735222906880",
+            "1174135627925004288",
+            "1173475830993100800",
+            "1173467833415868416",
+            "1173156530323300352",
+            "1173150659904118784",
+            "1173148997504311296",
+            "1172809369383444480"
           ],
-          "history_backfill_status": "not_scheduled"
+          "history_backfill_status": "more_pages",
+          "history_backfill_pages_fetched": 2
         }
       }
     },
@@ -253,7 +295,7 @@
         "rank": 3,
         "trader_id": "5292753071441970944",
         "name": "algo kaptan",
-        "sharpe_ratio": 11.99450654,
+        "sharpe_ratio": 12.42047023,
         "max_drawdown": 0.022492333,
         "win_rate": 0.97351,
         "copier_pnl": 165.74990119,
@@ -262,19 +304,176 @@
       },
       "positions": {},
       "hidden": true,
-      "diagnostics": {}
+      "diagnostics": {
+        "profile": {
+          "profile_status": "ok",
+          "profile_name": "algo kaptan",
+          "portfolio_status": "ACTIVE",
+          "market_type": "UM",
+          "portfolio_type": "PUBLIC",
+          "positions_shared": false,
+          "last_trade_at": 1796491367139,
+          "profile_copiers": 7,
+          "profile_aum": 2349.43058984,
+          "profile_currency": "USDT"
+        },
+        "history": {
+          "history_hidden": false,
+          "history_rows_fetched": 40,
+          "history_total": 151,
+          "history_has_more": true,
+          "history_counts_by_status": {
+            "CLOSED": 40
+          },
+          "history_pnl_by_currency": {
+            "USDT": {
+              "grossPnl": 79.82981102
+            }
+          },
+          "history_position_ids": [
+            "1181496975795712000",
+            "1181497491648966656",
+            "1181521173343662080",
+            "1181508721092620288",
+            "1181503499502907392",
+            "1181489739925057536",
+            "1181485784927072256",
+            "1181350281745559552",
+            "1181347512838025216",
+            "1181345440986066944",
+            "1181288812895039488",
+            "1181274413719384064",
+            "1181269822911049728",
+            "1181195607352569856",
+            "1181189127362605056",
+            "1181157882217918464",
+            "1181157016542932992",
+            "1181153699590860800",
+            "1181152687605968896",
+            "1181146858060279808",
+            "1180982161428213760",
+            "1180811110912126976",
+            "1180809424172773376",
+            "1180765498330083328",
+            "1180753138034962432",
+            "1180611247867981824",
+            "1180606180905480192",
+            "1180505262977478656",
+            "1180373419296845824",
+            "1180061854941081600",
+            "1179792062753566720",
+            "1179789166058172416",
+            "1179775445135028224",
+            "1179767459859689472",
+            "1179737012291268608",
+            "1179730127186063360",
+            "1179728900264062976",
+            "1179703708053696512",
+            "1179552413766414336",
+            "1179549462154997760"
+          ],
+          "history_backfill_status": "more_pages",
+          "history_backfill_pages_fetched": 2
+        }
+      }
+    },
+    "5235866035567427328": {
+      "trader": {
+        "rank": 4,
+        "trader_id": "5235866035567427328",
+        "name": "包稳包赢",
+        "sharpe_ratio": 10.68756422,
+        "max_drawdown": 0.038159126,
+        "win_rate": 0.896175,
+        "copier_pnl": 1183.22123714,
+        "roi": 0.6902336527,
+        "pnl": 690.23365276
+      },
+      "positions": {},
+      "hidden": true,
+      "diagnostics": {
+        "profile": {
+          "profile_status": "ok",
+          "profile_name": "包稳包赢",
+          "portfolio_status": "ACTIVE",
+          "market_type": "UM",
+          "portfolio_type": "PUBLIC",
+          "positions_shared": false,
+          "last_trade_at": 1796496202624,
+          "profile_copiers": 156,
+          "profile_aum": 36035.19829291,
+          "profile_currency": "USDT"
+        },
+        "history": {
+          "history_hidden": false,
+          "history_rows_fetched": 39,
+          "history_total": 182,
+          "history_has_more": true,
+          "history_counts_by_status": {
+            "CLOSED": 39
+          },
+          "history_pnl_by_currency": {
+            "USDT": {
+              "grossPnl": 209.47579158999997
+            }
+          },
+          "history_position_ids": [
+            "1181620366947344384",
+            "1181494627690307584",
+            "1181305293632659456",
+            "1181305839299026944",
+            "1181245801347899392",
+            "1180762082254217216",
+            "1180772246403375104",
+            "1180739267811565568",
+            "1180694365572653056",
+            "1180673513510625280",
+            "1180521297013334016",
+            "1180525324304343040",
+            "1180517881579003904",
+            "1180457878117638144",
+            "1180401130455392256",
+            "1180302636621193216",
+            "1180002930959540224",
+            "1180002930959540224",
+            "1180002930959540224",
+            "1179949703501144064",
+            "1177439714765135872",
+            "1177272583436066816",
+            "1177252832953458688",
+            "1177142841676357632",
+            "1177056779255898112",
+            "1176523795285106688",
+            "1176524491262746624",
+            "1176416936968544256",
+            "1176413561417850880",
+            "1175822376710135808",
+            "1175679210245808128",
+            "1175460009371459584",
+            "1175307452183437312",
+            "1175355035287248896",
+            "1175254601813942272",
+            "1175254342593372160",
+            "1175093284427751424",
+            "1174727485938688000",
+            "1174700795166416896"
+          ],
+          "history_backfill_status": "more_pages",
+          "history_backfill_pages_fetched": 2
+        }
+      }
     },
     "5235865619880386816": {
       "trader": {
-        "rank": 4,
+        "rank": 5,
         "trader_id": "5235865619880386816",
         "name": "创造奇迹666",
-        "sharpe_ratio": 10.98688566,
+        "sharpe_ratio": 10.66968491,
         "max_drawdown": 0.033140235,
         "win_rate": 0.913514,
-        "copier_pnl": 95.56535125,
-        "roi": 0.6331930754,
-        "pnl": 633.19307546
+        "copier_pnl": 1167.98236581,
+        "roi": 0.6292840959,
+        "pnl": 629.28409592
       },
       "positions": {},
       "hidden": true,
@@ -286,25 +485,27 @@
           "market_type": "UM",
           "portfolio_type": "PUBLIC",
           "positions_shared": false,
-          "last_trade_at": 1796411204232,
-          "profile_copiers": 119,
-          "profile_aum": 23563.69538648,
+          "last_trade_at": 1796495816324,
+          "profile_copiers": 136,
+          "profile_aum": 33889.43432941,
           "profile_currency": "USDT"
         },
         "history": {
           "history_hidden": false,
-          "history_rows_fetched": 20,
-          "history_total": 181,
+          "history_rows_fetched": 40,
+          "history_total": 183,
           "history_has_more": true,
           "history_counts_by_status": {
-            "CLOSED": 20
+            "CLOSED": 40
           },
           "history_pnl_by_currency": {
             "USDT": {
-              "grossPnl": 147.6557538
+              "grossPnl": 219.2538902300001
             }
           },
           "history_position_ids": [
+            "1181620275691024384",
+            "1181494592536997888",
             "1181305257925701632",
             "1181308974280372224",
             "1181245723504963584",
@@ -324,21 +525,40 @@
             "1179949667844517888",
             "1179887721938055168",
             "1179887667479212032",
-            "1179797536223162368"
+            "1179797536223162368",
+            "1179748260503777280",
+            "1179627511633833984",
+            "1179338963470938112",
+            "1179338893249900544",
+            "1179023828730671104",
+            "1178709497568718848",
+            "1178689458157285376",
+            "1178579203347869696",
+            "1178336249832173568",
+            "1178336203661275136",
+            "1177911069561483264",
+            "1177636396026195968",
+            "1177650418557546496",
+            "1177452043727958016",
+            "1177439676814225408",
+            "1177272544365277184",
+            "1177252753130811392",
+            "1177142806451744768"
           ],
-          "history_backfill_status": "not_scheduled"
+          "history_backfill_status": "more_pages",
+          "history_backfill_pages_fetched": 2
         }
       }
     },
     "5296787312748711425": {
       "trader": {
-        "rank": 5,
+        "rank": 6,
         "trader_id": "5296787312748711425",
         "name": "CUN BNB",
-        "sharpe_ratio": 9.98912566,
+        "sharpe_ratio": 9.64695074,
         "max_drawdown": 0.043423141,
-        "win_rate": 0.659091,
-        "copier_pnl": 333.55607169,
+        "win_rate": 0.661538,
+        "copier_pnl": 336.15795082,
         "roi": 0.9182468387,
         "pnl": 500.11978819
       },
@@ -352,25 +572,35 @@
           "market_type": "UM",
           "portfolio_type": "PUBLIC",
           "positions_shared": true,
-          "last_trade_at": 1796451830603,
-          "profile_copiers": 4,
-          "profile_aum": 1628.44863964,
+          "last_trade_at": 1796508060569,
+          "profile_copiers": 10,
+          "profile_aum": 3043.20918133,
           "profile_currency": "USDT"
         },
         "history": {
           "history_hidden": false,
           "history_rows_fetched": 20,
-          "history_total": 407,
+          "history_total": 417,
           "history_has_more": true,
           "history_counts_by_status": {
             "CLOSED": 20
           },
           "history_pnl_by_currency": {
             "USDT": {
-              "grossPnl": 69.30751205000001
+              "grossPnl": 159.59779164000003
             }
           },
           "history_position_ids": [
+            "1181714181902249984",
+            "1181713822374899712",
+            "1181633500429889536",
+            "1181631448161136640",
+            "1181565342562070528",
+            "1181563845191348224",
+            "1181554682952364032",
+            "1181550875698737152",
+            "1181539321464958976",
+            "1181481036560936960",
             "1181472150932107264",
             "1181467581590220800",
             "1181390726052917248",
@@ -380,17 +610,7 @@
             "1181278909205000192",
             "1181242830401777664",
             "1181222265309835264",
-            "1181224817044697088",
-            "1181118336332935168",
-            "1181060585309286400",
-            "1181029553356877824",
-            "1180971716219973632",
-            "1180971130128904192",
-            "1180966154581258240",
-            "1180873619942879232",
-            "1180850431921958912",
-            "1180810361307344896",
-            "1180805907145240576"
+            "1181224817044697088"
           ],
           "history_backfill_status": "not_scheduled"
         }
@@ -398,7 +618,7 @@
     },
     "5298756035999092224": {
       "trader": {
-        "rank": 6,
+        "rank": 7,
         "trader_id": "5298756035999092224",
         "name": "Tony梭哈小号",
         "sharpe_ratio": 9.3002907,
@@ -410,35 +630,139 @@
       },
       "positions": {},
       "hidden": true,
-      "diagnostics": {}
+      "diagnostics": {
+        "profile": {
+          "profile_status": "ok",
+          "profile_name": "Tony梭哈小号",
+          "portfolio_status": "ACTIVE",
+          "market_type": "UM",
+          "portfolio_type": "PUBLIC",
+          "positions_shared": false,
+          "last_trade_at": 1796466961502,
+          "profile_copiers": 800,
+          "profile_aum": 327645.6014196,
+          "profile_currency": "USDT"
+        },
+        "history": {
+          "history_hidden": false,
+          "history_rows_fetched": 20,
+          "history_total": 25,
+          "history_has_more": true,
+          "history_counts_by_status": {
+            "CLOSED": 20
+          },
+          "history_pnl_by_currency": {
+            "USDT": {
+              "grossPnl": 3595.3695316099997
+            }
+          },
+          "history_position_ids": [
+            "1181543990675099648",
+            "1181330132362579968",
+            "1180927765838286848",
+            "1180542454218084352",
+            "1180346233788551168",
+            "1178033084016087040",
+            "1177979106314145792",
+            "1177891613090762752",
+            "1177624407438249984",
+            "1177270661696966656",
+            "1177055279442808832",
+            "1176823451213615104",
+            "1176517418540847104",
+            "1176167433907458048",
+            "1175931232722079744",
+            "1175444902015651840",
+            "1175395196447215616",
+            "1172976250699894784",
+            "1174953942055899136",
+            "1172567091953258496"
+          ],
+          "history_backfill_status": "not_scheduled"
+        }
+      }
     },
     "5279472349303626752": {
       "trader": {
-        "rank": 7,
+        "rank": 8,
         "trader_id": "5279472349303626752",
         "name": "先及格",
-        "sharpe_ratio": 8.48319323,
+        "sharpe_ratio": 8.80115044,
         "max_drawdown": 0.16758478,
         "win_rate": 0.803571,
-        "copier_pnl": 80144.57207717,
-        "roi": 5.4647156077,
-        "pnl": 146333.89039679
+        "copier_pnl": 81704.70580142,
+        "roi": 5.4837180038,
+        "pnl": 146842.73563981
       },
       "positions": {},
       "hidden": true,
-      "diagnostics": {}
+      "diagnostics": {
+        "profile": {
+          "profile_status": "ok",
+          "profile_name": "先及格",
+          "portfolio_status": "ACTIVE",
+          "market_type": "UM",
+          "portfolio_type": "SIGNAL",
+          "positions_shared": false,
+          "last_trade_at": 1796476111357,
+          "profile_copiers": 300,
+          "profile_aum": 479874.55105749,
+          "profile_currency": "USDT"
+        },
+        "history": {
+          "history_hidden": false,
+          "history_rows_fetched": 20,
+          "history_total": 167,
+          "history_has_more": true,
+          "history_counts_by_status": {
+            "PARTIALLY_CLOSED": 2,
+            "CLOSED": 18
+          },
+          "history_pnl_by_currency": {
+            "USDT": {
+              "grossPnl": 20535.105872369997
+            },
+            "USDC": {
+              "grossPnl": 2261.48629353
+            }
+          },
+          "history_position_ids": [
+            "1180520652907900928",
+            "1180685993902501888",
+            "1181338484801433600",
+            "1180976128875458560",
+            "1181301537349464064",
+            "1181289501307596800",
+            "1181262714913583104",
+            "1181241967868538880",
+            "1181230030417981440",
+            "1180757020430987264",
+            "1180527329593946112",
+            "1179803308539670528",
+            "1179670675730100224",
+            "1179355571146878976",
+            "1179336553841192960",
+            "1178934916265963520",
+            "1177263522096508928",
+            "1177247897907261440",
+            "1177246293397237760",
+            "1177251584901804032"
+          ],
+          "history_backfill_status": "not_scheduled"
+        }
+      }
     },
     "5297246275239450625": {
       "trader": {
-        "rank": 8,
+        "rank": 9,
         "trader_id": "5297246275239450625",
         "name": "斐波那蟹",
-        "sharpe_ratio": 7.87781492,
+        "sharpe_ratio": 8.04957706,
         "max_drawdown": 0.28920911,
         "win_rate": 0.385135,
-        "copier_pnl": 268.89023812,
-        "roi": 1.7348144606,
-        "pnl": 2365.60078945
+        "copier_pnl": 264.74542673,
+        "roi": 1.7365491606,
+        "pnl": 2367.96623419
       },
       "positions": {
         "SKHYNIXUSDT:SHORT": {
@@ -446,16 +770,16 @@
           "side": "SHORT",
           "size": 0.48,
           "entryPrice": 1020.75,
-          "markPrice": 953.43,
+          "markPrice": 962.08070929,
           "leverage": 50,
           "marginMode": "CROSS",
-          "unrealizedPnl": 32.3136,
+          "unrealizedPnl": 28.16125954,
           "pnlCurrency": "USDT",
-          "margin": 9.152928,
-          "roi": 3.530411252,
+          "margin": 9.235974809,
+          "roi": 3.0490836238,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -457.6464,
+            "notional": -461.79874045,
             "realizedPnl": -29.3768,
             "breakEvenPrice": 1020.3417000000001
           }
@@ -465,16 +789,16 @@
           "side": "SHORT",
           "size": 6.34,
           "entryPrice": 346.7618296531,
-          "markPrice": 346.86544361,
+          "markPrice": 346.92509574,
           "leverage": 20,
           "marginMode": "CROSS",
-          "unrealizedPnl": -0.6569125,
+          "unrealizedPnl": -1.03510701,
           "pnlCurrency": "USDT",
-          "margin": 109.956345624,
-          "roi": -0.0059743028,
+          "margin": 109.9752553495,
+          "roi": -0.009412181,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2199.12691248,
+            "notional": -2199.50510699,
             "realizedPnl": 25.37139997,
             "breakEvenPrice": 346.6231249211356
           }
@@ -484,16 +808,16 @@
           "side": "SHORT",
           "size": 3.13,
           "entryPrice": 665.3673801917,
-          "markPrice": 651.95043164,
+          "markPrice": 653.65193023,
           "leverage": 25,
           "marginMode": "CROSS",
-          "unrealizedPnl": 41.99504896,
+          "unrealizedPnl": 36.66935837,
           "pnlCurrency": "USDT",
-          "margin": 81.6241940412,
-          "roi": 0.514492663,
+          "margin": 81.8372216644,
+          "roi": 0.4480767751,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2040.60485103,
+            "notional": -2045.93054161,
             "realizedPnl": 159.11099987,
             "breakEvenPrice": 665.1012332396166
           }
@@ -508,30 +832,31 @@
           "market_type": "UM",
           "portfolio_type": "PUBLIC",
           "positions_shared": true,
-          "last_trade_at": 1796420317775,
+          "last_trade_at": 1796491378132,
           "profile_copiers": 6,
-          "profile_aum": 6673.70115066,
+          "profile_aum": 6864.63915037,
           "profile_currency": "USDT"
         },
         "history": {
           "history_hidden": false,
-          "history_rows_fetched": 40,
-          "history_total": 143,
+          "history_rows_fetched": 20,
+          "history_total": 145,
           "history_has_more": true,
           "history_counts_by_status": {
-            "PARTIALLY_CLOSED": 4,
-            "CLOSED": 36
+            "CLOSED": 20
           },
           "history_pnl_by_currency": {
             "USDT": {
-              "grossPnl": 216.84922260999988
+              "grossPnl": 940.31052328
             }
           },
           "history_position_ids": [
-            "1181026992755675136",
-            "1181027139619229696",
+            "1181630029543084032",
+            "1181071431335251968",
             "1181049605397778432",
             "1181078674520772608",
+            "1181026992755675136",
+            "1181027139619229696",
             "1181245166625329152",
             "1180355892753305600",
             "1180545579786801152",
@@ -545,46 +870,23 @@
             "1180530981658529792",
             "1180315244595613696",
             "1180375939643183104",
-            "1180155495736512512",
-            "1180145577218379776",
-            "1179986225165602816",
-            "1179800872626524160",
-            "1179797095643189248",
-            "1179770244325543936",
-            "1179842815926571008",
-            "1179796871528943616",
-            "1179807646200991744",
-            "1179797054014722048",
-            "1179695785191247872",
-            "1179696069124657152",
-            "1179696352105959424",
-            "1179649598878748672",
-            "1179613936104345600",
-            "1179599956770131968",
-            "1179561727996039168",
-            "1179061412456665088",
-            "1179559666369794048",
-            "1179418901169672192",
-            "1179390979037827072",
-            "1179351481688100864",
-            "1178978083577368576"
+            "1180155495736512512"
           ],
-          "history_backfill_status": "more_pages",
-          "history_backfill_pages_fetched": 2
+          "history_backfill_status": "not_scheduled"
         }
       }
     },
     "5292643512784756737": {
       "trader": {
-        "rank": 9,
+        "rank": 10,
         "trader_id": "5292643512784756737",
         "name": "FaresKM",
-        "sharpe_ratio": 7.59260406,
+        "sharpe_ratio": 7.59931021,
         "max_drawdown": 0.048415503,
-        "win_rate": 0.534884,
-        "copier_pnl": 2020.39819978,
-        "roi": 0.2603457129,
-        "pnl": 3801.38321377
+        "win_rate": 0.52381,
+        "copier_pnl": 2011.84862339,
+        "roi": 0.2593147355,
+        "pnl": 3786.3296134
       },
       "positions": {
         "PUMPUSDT:SHORT": {
@@ -592,39 +894,73 @@
           "side": "SHORT",
           "size": 845710,
           "entryPrice": 0.002523,
-          "markPrice": 0.00219897,
+          "markPrice": 0.00222146,
           "leverage": 4,
           "marginMode": "ISOLATED",
-          "unrealizedPnl": 274.0354113,
+          "unrealizedPnl": 255.0153934,
           "pnlCurrency": "USDT",
-          "margin": 464.922729675,
-          "roi": 0.5894214109,
+          "margin": 469.67773415,
+          "roi": 0.5429582347,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -1859.6909187,
+            "notional": -1878.7109366,
             "realizedPnl": 46.089719,
             "breakEvenPrice": 0.0025224954
           }
         }
       },
       "hidden": false,
-      "diagnostics": {}
-    },
-    "5121809002771580416": {
-      "trader": {
-        "rank": 10,
-        "trader_id": "5121809002771580416",
-        "name": "海上方舟",
-        "sharpe_ratio": 7.55973701,
-        "max_drawdown": 0.036938056,
-        "win_rate": 0.986348,
-        "copier_pnl": 81897.27643037,
-        "roi": 2.1116958467,
-        "pnl": 2322.07224114
-      },
-      "positions": {},
-      "hidden": true,
-      "diagnostics": {}
+      "diagnostics": {
+        "profile": {
+          "profile_status": "ok",
+          "profile_name": "FaresKM",
+          "portfolio_status": "ACTIVE",
+          "market_type": "UM",
+          "portfolio_type": "PUBLIC",
+          "positions_shared": true,
+          "last_trade_at": 1796425776022,
+          "profile_copiers": 13,
+          "profile_aum": 35259.53381493,
+          "profile_currency": "USDT"
+        },
+        "history": {
+          "history_hidden": false,
+          "history_rows_fetched": 20,
+          "history_total": 49,
+          "history_has_more": true,
+          "history_counts_by_status": {
+            "CLOSED": 20
+          },
+          "history_pnl_by_currency": {
+            "USDT": {
+              "grossPnl": 1180.5487441
+            }
+          },
+          "history_position_ids": [
+            "1180388660756049920",
+            "1180328088047939584",
+            "1180811255410290688",
+            "1179983728190124032",
+            "1179935487096483840",
+            "1179997460370780160",
+            "1179691925155049472",
+            "1179467424312029184",
+            "1178714495644823552",
+            "1178714446995091456",
+            "1179573105019023360",
+            "1178712510564626432",
+            "1179303079015837696",
+            "1178682216037969920",
+            "1178578059444580352",
+            "1177761179381231616",
+            "1178365134696050688",
+            "1178365164047790080",
+            "1178365130648547328",
+            "1177232654358245376"
+          ],
+          "history_backfill_status": "not_scheduled"
+        }
+      }
     }
   },
   "telegram_outbox": []
