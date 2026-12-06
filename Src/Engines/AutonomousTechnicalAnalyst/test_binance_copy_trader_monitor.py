@@ -20,6 +20,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     select_history_backfill_traders,
     position_quality_rejection,
     filter_position_quality,
+    historical_median_margin,
     save_state,
     _queue_telegram_alerts,
     _deliver_telegram_outbox,
@@ -303,6 +304,32 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "sourceDetails": {"notional": 20},
         }
         self.assertIsNone(position_quality_rejection(position))
+
+    def test_historical_median_margin_requires_five_valid_samples(self):
+        trades = [
+            {
+                "leverage": 10, "pnlCurrency": "USDT",
+                "maxOpenInterest": 0.01 * (index + 1),
+                "entryPrice": 1000,
+            }
+            for index in range(4)
+        ]
+        self.assertIsNone(historical_median_margin(trades))
+        trades.append({
+            "leverage": 10, "pnlCurrency": "USDT",
+            "maxOpenInterest": 0.05, "entryPrice": 1000,
+        })
+        self.assertEqual(historical_median_margin(trades), 3.0)
+
+    def test_high_leverage_position_below_trader_median_is_excluded(self):
+        position = {
+            "symbol": "BTCUSDT", "side": "LONG", "leverage": 100,
+            "margin": 20, "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 2000},
+        }
+        reason = position_quality_rejection(position, reference_median_margin=300)
+        self.assertEqual(reason["reason"], "high_leverage_below_trader_baseline")
+        self.assertEqual(reason["relative_margin_ratio"], 20 / 300)
 
     def test_quality_filter_keeps_rejected_positions_in_audit_list(self):
         rejected = {
