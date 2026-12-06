@@ -262,7 +262,7 @@ def historical_median_margin(history_trades):
 
 
 def position_quality_rejection(position, reference_median_margin=None):
-    """Reject positions above the copy leverage cap; retain legacy margin audit."""
+    """Reject missing leverage and any position above the 10x copy limit."""
     leverage = _number(position.get("leverage"), None)
     if leverage is None or leverage <= 0:
         return {"reason": "missing_or_invalid_leverage", "leverage": leverage,
@@ -270,41 +270,7 @@ def position_quality_rejection(position, reference_median_margin=None):
     if leverage > MAX_COPY_LEVERAGE:
         return {"reason": "leverage_above_copy_limit", "leverage": leverage,
                 "max_copy_leverage": MAX_COPY_LEVERAGE}
-
-    currency = str(position.get("pnlCurrency") or "").upper()
-    if currency not in {"USD", "USDT", "USDC", "BUSD"}:
-        return None
-    source_details = position.get("sourceDetails") or {}
-    notional = _number(source_details.get("notional"), None)
-    if notional is None or notional <= 0:
-        market_type = str(source_details.get("marketType") or "").upper()
-        size = _number(position.get("size"), None)
-        entry_price = _number(position.get("entryPrice"), None)
-        if market_type == "CM" or size is None or entry_price is None:
-            notional = None
-        else:
-            notional = abs(size * entry_price)
-    margin = _number(position.get("margin"), None)
-    if margin is None and notional is not None and leverage > 0:
-        margin = notional / leverage
-    if margin is None:
-        return None
-    absolute_low_margin = margin <= MAX_HIGH_LEVERAGE_MARGIN_USDT
-    relative_low_margin = (
-        reference_median_margin is not None and reference_median_margin > 0
-        and margin <= reference_median_margin * 0.10
-    )
-    if not absolute_low_margin and not relative_low_margin:
-        return None
-    return {
-        "reason": "high_leverage_low_margin" if absolute_low_margin else "high_leverage_below_trader_baseline",
-        "leverage": leverage, "notional": notional, "margin": margin,
-        "currency": currency, "reference_median_margin": reference_median_margin,
-        "relative_margin_ratio": margin / reference_median_margin if reference_median_margin else None,
-        "max_copy_leverage": MAX_COPY_LEVERAGE,
-        "max_margin_threshold": MAX_HIGH_LEVERAGE_MARGIN_USDT,
-        "relative_margin_threshold": 0.10,
-    }
+    return None
 
 
 def filter_position_quality(positions, reference_median_margin=None):
@@ -1509,6 +1475,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_date": diagnostics_date,
         "selection": selected,
         "selection_updated_at": selection_updated_at,
+        "selection_policy_version": 2,
         "selection_diagnostics": selection_diagnostics,
         "poll_index": (poll_index + 1) % len(selected) if selected else 0,
         "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
