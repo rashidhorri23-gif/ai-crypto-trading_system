@@ -842,6 +842,16 @@ def send_periodic_status(session, state, candles_by_tf=None, chart_candles=None)
         checks_map = evaluation.get("checks", {})
         confirmations = sum(1 for item in checks_map.values() if item.get("known") and item.get("met"))
         lines.append(f"{direction}: {status} ({confirmations}/3 conditions confirmed)")
+        plan = (session.get("conditional_trade_plans") or {}).get(direction, {})
+        if plan.get("status") in ("CONDITIONAL", "LOW_RR"):
+            ratios = plan.get("risk_reward") or {}
+            lines.append(
+                f"{direction} plan: Entry {plan['entry_zone_low']:.2f}-{plan['entry_zone_high']:.2f} | "
+                f"SL {plan['stop_loss']:.2f} | TP {plan['take_profit_1']:.2f}/{plan['take_profit_2']:.2f}/{plan['take_profit_3']:.2f} | "
+                f"R:R {ratios.get('tp1', '—')}/{ratios.get('tp2', '—')}/{ratios.get('tp3', '—')} ({plan['status']})"
+            )
+        else:
+            lines.append(f"{direction} plan: unavailable - {plan.get('reason', 'validated levels unavailable')}")
     lines.append("Monitoring only. No trade was opened.")
     message = "\n".join(lines)
     event_id = notification_id("periodic_status", session["analysis_id"], str(observed))
