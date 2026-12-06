@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T16:27:23.484422+00:00",
+  "updated_at": "2026-12-06T17:19:46.913143+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -10,10 +10,10 @@
       "name": "Foc极光",
       "sharpe_ratio": 14.78251259,
       "max_drawdown": 0.0001189206,
-      "win_rate": 0.836283,
-      "copier_pnl": 0.06130112,
-      "roi": 0.0870457301,
-      "pnl": 102.17014645
+      "win_rate": 0.836645,
+      "copier_pnl": 0.182581,
+      "roi": 0.0870585581,
+      "pnl": 102.18520334
     },
     {
       "rank": 2,
@@ -32,10 +32,10 @@
       "name": "algo kaptan",
       "sharpe_ratio": 12.21593748,
       "max_drawdown": 0.022492333,
-      "win_rate": 0.973684,
-      "copier_pnl": 167.18699548,
-      "roi": 0.442416009,
-      "pnl": 225.58946495
+      "win_rate": 0.974359,
+      "copier_pnl": 176.40450199,
+      "roi": 0.4484471562,
+      "pnl": 228.66476792
     },
     {
       "rank": 4,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.29333165,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 1949.41472429,
-      "roi": 0.2656098021,
-      "pnl": 3835.17066274
+      "copier_pnl": 1944.77927691,
+      "roi": 0.2648019736,
+      "pnl": 3823.50633358
     }
   ],
-  "selection_updated_at": "2026-12-06T15:30:40.481715+00:00",
+  "selection_updated_at": "2026-12-06T17:19:46.913143+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 1,
-  "last_polled_trader_id": "5292846940217951489",
+  "poll_index": 2,
+  "last_polled_trader_id": "5277243204565124353",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -181,12 +181,12 @@
         "rank": 2,
         "trader_id": "5277243204565124353",
         "name": "华美世界的trytogo",
-        "sharpe_ratio": 15.07926987,
+        "sharpe_ratio": 14.5143275,
         "max_drawdown": 0.01068845,
-        "win_rate": 0.9375,
-        "copier_pnl": 72.05867688,
-        "roi": 0.0850301188,
-        "pnl": 42.51538356
+        "win_rate": 0.938776,
+        "copier_pnl": 97.16242144,
+        "roi": 0.0976588683,
+        "pnl": 48.82980647
       },
       "positions": {},
       "excluded_positions": [],
@@ -1014,9 +1014,14 @@
         "observed_at": "2026-12-06T16:27:23.484422+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T17:19:46.913143+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T16:27:23.484422+00:00"
+    "updated_at": "2026-12-06T17:19:46.913143+00:00"
   },
   "telegram_outbox": []
 }
