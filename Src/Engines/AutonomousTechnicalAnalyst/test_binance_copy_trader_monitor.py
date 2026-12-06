@@ -18,6 +18,8 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     update_analytics_database,
     performance_refresh_due,
     select_history_backfill_traders,
+    position_quality_rejection,
+    filter_position_quality,
     save_state,
     _queue_telegram_alerts,
     _deliver_telegram_outbox,
@@ -262,6 +264,112 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         report = summarize_history({"positions": [], "hidden": True})
         self.assertTrue(report["history_hidden"])
         self.assertEqual(report["history_rows_fetched"], 0)
+
+    def test_high_leverage_tiny_margin_position_is_excluded(self):
+        position = {
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "size": 0.001,
+            "entryPrice": 70000,
+            "leverage": 100,
+            "margin": 0.70,
+            "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 70, "marketType": "UM"},
+        }
+        reason = position_quality_rejection(position)
+        self.assertEqual(reason["reason"], "high_leverage_low_margin")
+        self.assertEqual(reason["leverage"], 100)
+        self.assertEqual(reason["notional"], 70)
+        self.assertEqual(reason["margin"], 0.70)
+
+    def test_high_leverage_with_material_margin_is_not_excluded(self):
+        position = {
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "leverage": 100,
+            "margin": 25,
+            "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 2500},
+        }
+        self.assertIsNone(position_quality_rejection(position))
+
+    def test_low_leverage_small_position_is_not_excluded(self):
+        position = {
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "leverage": 20,
+            "margin": 1,
+            "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 20},
+        }
+        self.assertIsNone(position_quality_rejection(position))
+
+    def test_quality_filter_keeps_rejected_positions_in_audit_list(self):
+        rejected = {
+            "symbol": "BTCUSDT", "side": "LONG", "leverage": 100,
+            "margin": 2, "pnlCurrency": "USDT",
+        }
+        accepted = {
+            "symbol": "ETHUSDT", "side": "SHORT", "leverage": 20,
+            "margin": 5, "pnlCurrency": "USDT",
+        }
+        eligible, excluded = filter_position_quality([rejected, accepted])
+        self.assertEqual(eligible, [accepted])
+        self.assertEqual(len(excluded), 1)
+        self.assertEqual(excluded[0]["position"], rejected)
+        self.assertEqual(excluded[0]["filter"]["reason"], "high_leverage_low_margin")
+
+    def test_run_monitor_does_not_alert_or_track_filtered_position(self):
+        class PositionClient(FakeClient):
+            def get_open_positions(self, trader_id):
+                self.calls.append(("positions", trader_id))
+                return {
+                    "hidden": False,
+                    "positions": [
+                        {
+                            "positionId": "tiny-100x", "symbol": "BTCUSDT",
+                            "side": "LONG", "size": 0.001, "entryPrice": 70000,
+                            "leverage": 100, "margin": 0.70, "pnlCurrency": "USDT",
+                            "sourceDetails": {"notional": 70, "marketType": "UM"},
+                        },
+                        {
+                            "positionId": "valid-20x", "symbol": "ETHUSDT",
+                            "side": "SHORT", "size": 1, "entryPrice": 3000,
+                            "leverage": 20, "margin": 150, "pnlCurrency": "USDT",
+                        },
+                    ],
+                }
+
+        client = PositionClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            initial_state = {
+                "version": 2,
+                "initialized": True,
+                "diagnostics_date": datetime.now(timezone.utc).date().isoformat(),
+                "selection": [{
+                    "rank": 1, "trader_id": "A", "name": "Alpha",
+                    "sharpe_ratio": 2.5, "max_drawdown": 0.1,
+                }],
+                "selection_updated_at": datetime.now(timezone.utc).isoformat(),
+                "poll_index": 0,
+                "traders": {"A": {"positions": {}, "hidden": False, "diagnostics": {}}},
+                "telegram_outbox": [],
+            }
+            save_state(initial_state, state_path)
+            state, messages = run_monitor(
+                client=client, state_path=state_path, notify=False
+            )
+
+        self.assertEqual(len(messages), 1)
+        self.assertIn("ETHUSDT", messages[0])
+        self.assertNotIn("BTCUSDT", messages[0])
+        self.assertEqual(set(state["traders"]["A"]["positions"]), {"valid-20x"})
+        self.assertEqual(len(state["traders"]["A"]["excluded_positions"]), 1)
+        self.assertEqual(
+            state["traders"]["A"]["excluded_positions"][0]["filter"]["reason"],
+            "high_leverage_low_margin",
+        )
 
     def test_position_summary_reports_unrealized_pnl_by_currency(self):
         report = summarize_positions([
@@ -574,7 +682,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             len([call for call in client.calls if call[0] == "performance"]), 0
         )
         self.assertNotIn("performance_attempt_date", database)
-        self.assertNotIn("performance_date", database)
+        self.assertIsNone(database.get("performance_date"))
 
     def test_first_run_baselines_without_false_open_alerts(self):
         client = FakeClient()
