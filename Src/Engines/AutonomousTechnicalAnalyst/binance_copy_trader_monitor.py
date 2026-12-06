@@ -1060,7 +1060,7 @@ def format_monitor_heartbeat(selected, traders_state, paper_summary, now, last_p
         f"Paper equity: {_number(paper_summary.get('equity_usdt')):.2f} USDT",
         "No real orders are placed.",
     ]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def send_telegram_message(text):
