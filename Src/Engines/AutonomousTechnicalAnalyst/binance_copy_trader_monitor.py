@@ -9,6 +9,7 @@ Leaderboard selection is refreshed hourly to keep estimated usage below
 import hashlib
 import json
 import os
+import statistics
 from pathlib import Path
 from datetime import datetime, timezone
 import time
@@ -191,7 +192,29 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
     return selected
 
 
-def position_quality_rejection(position):
+def historical_median_margin(history_trades):
+    """Return a trader's median historical margin when at least five samples exist."""
+    margins = []
+    for trade in history_trades or []:
+        leverage = _number(trade.get("leverage"), None)
+        currency = str(trade.get("pnlCurrency") or "").upper()
+        if leverage is None or leverage <= 0 or currency not in {"USD", "USDT", "USDC", "BUSD"}:
+            continue
+        volume = _number(trade.get("maxOpenInterest"), None)
+        if volume is None or volume <= 0:
+            volume = _number(trade.get("openedVolume"), None)
+        entry_price = _number(trade.get("entryPrice"), None)
+        if volume is None or volume <= 0 or entry_price is None or entry_price <= 0:
+            continue
+        margin = abs(volume * entry_price) / leverage
+        if margin > 0:
+            margins.append(margin)
+    if len(margins) < 5:
+        return None
+    return statistics.median(margins)
+
+
+def position_quality_rejection(position, reference_median_margin=None):
     """Return an audit reason for a high-leverage position with negligible margin."""
     leverage = _number(position.get("leverage"), None)
     if leverage is None or leverage < HIGH_LEVERAGE_FILTER_THRESHOLD:
@@ -216,26 +239,46 @@ def position_quality_rejection(position):
     if margin is None and notional is not None and leverage > 0:
         margin = notional / leverage
 
-    if margin is None or margin > MAX_HIGH_LEVERAGE_MARGIN_USDT:
+    if margin is None:
+        return None
+
+    absolute_low_margin = margin <= MAX_HIGH_LEVERAGE_MARGIN_USDT
+    relative_low_margin = (
+        reference_median_margin is not None
+        and reference_median_margin > 0
+        and margin <= reference_median_margin * 0.10
+    )
+    if not absolute_low_margin and not relative_low_margin:
         return None
 
     return {
-        "reason": "high_leverage_low_margin",
+        "reason": (
+            "high_leverage_low_margin"
+            if absolute_low_margin else "high_leverage_below_trader_baseline"
+        ),
         "leverage": leverage,
         "notional": notional,
         "margin": margin,
         "currency": currency,
+        "reference_median_margin": reference_median_margin,
+        "relative_margin_ratio": (
+            margin / reference_median_margin
+            if reference_median_margin else None
+        ),
         "leverage_threshold": HIGH_LEVERAGE_FILTER_THRESHOLD,
         "max_margin_threshold": MAX_HIGH_LEVERAGE_MARGIN_USDT,
+        "relative_margin_threshold": 0.10,
     }
 
 
-def filter_position_quality(positions):
+def filter_position_quality(positions, reference_median_margin=None):
     """Separate eligible positions from suspicious positions kept for audit."""
     eligible = []
     excluded = []
     for position in positions or []:
-        rejection = position_quality_rejection(position)
+        rejection = position_quality_rejection(
+            position, reference_median_margin=reference_median_margin
+        )
         if rejection is None:
             eligible.append(position)
         else:
@@ -759,7 +802,12 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         snapshot = client.get_open_positions(trader_id)
         raw_positions = snapshot.get("positions") or []
         hidden = bool(snapshot.get("hidden", False))
-        eligible_positions, excluded_positions = filter_position_quality(raw_positions)
+        analytics_trader = (analytics_database.get("traders") or {}).get(trader_id) or {}
+        historical_trades = analytics_trader.get("history_trades") or {}
+        reference_median_margin = historical_median_margin(historical_trades.values())
+        eligible_positions, excluded_positions = filter_position_quality(
+            raw_positions, reference_median_margin=reference_median_margin
+        )
         raw_current_index = _index_positions(raw_positions)
         current_index = _index_positions(eligible_positions)
         previous_entry = previous_traders.get(trader_id) or {}
@@ -868,6 +916,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             **summarize_positions(eligible_positions),
             "excluded_position_count": len(excluded_positions),
             "excluded_positions": excluded_positions,
+            "historical_median_margin_usdt": reference_median_margin,
             "profile_diagnostics": profile_report,
             "history_diagnostics": {
                 key: value for key, value in history_report.items()
