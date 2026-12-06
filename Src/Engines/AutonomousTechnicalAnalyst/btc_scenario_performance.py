@@ -48,19 +48,19 @@ def _scenario_snapshot(session, direction):
     known_checks = [item for item in checks.values() if item.get("known")]
     confirmations = sum(1 for item in known_checks if item.get("met"))
     breakout = checks.get("4H_BREAKOUT", {})
-    momentum_checks = [
+    required_checks = [
+        checks.get("1H_RETEST", {}),
         checks.get("15M_MOMENTUM", {}),
-        checks.get("5M_MOMENTUM", {}),
     ]
-    momentum_ready = all(
-        item.get("known") and item.get("met") for item in momentum_checks
+    confirmations_ready = all(
+        item.get("known") and item.get("met") for item in required_checks
     )
     if scenario.get("status") == "ACTIVATED":
         classification = "ACTIVATED"
     elif breakout.get("known") and breakout.get("met") and confirmations < 3:
         classification = "UNCONFIRMED_BREAKOUT_NEAR_MISS"
-    elif breakout.get("known") and not breakout.get("met") and momentum_ready:
-        classification = "MOMENTUM_READY_BREAKOUT_PENDING"
+    elif breakout.get("known") and not breakout.get("met") and confirmations_ready:
+        classification = "CONFIRMATIONS_READY_BREAKOUT_PENDING"
     elif confirmations == 3:
         classification = "ALL_CHECKS_MET"
     else:
@@ -75,13 +75,13 @@ def _scenario_snapshot(session, direction):
             scenario.get("status") != "ACTIVATED"
             and breakout.get("known")
             and breakout.get("met")
-            and not all(item.get("known") and item.get("met") for item in momentum_checks)
+            and not all(item.get("known") and item.get("met") for item in required_checks)
         ),
     }
 
 
 def record_observation(session, observations_path=OBSERVATIONS_FILE, now_timestamp=None):
-    """Append one deduplicated observation for each new confirmed 5M candle."""
+    """Append one deduplicated observation for each new confirmed 15M candle."""
     if session.get("status") != "ACTIVE":
         return False
     checks = session.get("latest_checks")
@@ -201,14 +201,14 @@ def update_outcomes(session, candles_by_tf, outcomes_path=OUTCOMES_FILE, now_tim
         evaluation = session.get("latest_checks", {}).get(direction, {})
         checks = evaluation.get("checks", {})
         breakout = checks.get("4H_BREAKOUT", {})
-        momentum = [checks.get("15M_MOMENTUM", {}), checks.get("5M_MOMENTUM", {})]
+        required_checks = [checks.get("1H_RETEST", {}), checks.get("15M_MOMENTUM", {})]
         observed_time = int(evaluation.get("observed_timestamp") or 0)
         observed_price = evaluation.get("observed_price")
         if (
             session.get("status") == "ACTIVE"
             and scenario.get("status") != "ACTIVATED"
             and breakout.get("known") and breakout.get("met")
-            and not all(item.get("known") and item.get("met") for item in momentum)
+            and not all(item.get("known") and item.get("met") for item in required_checks)
             and observed_time > 0 and observed_price is not None
         ):
             candidate = _new_outcome(
@@ -337,8 +337,8 @@ def build_performance_report(observations, outcomes, generated_at=None):
             "excursions": "MFE and MAE use confirmed 5-minute candle highs/lows after the observation or activation price.",
             "forward_return": "Direction-adjusted return at the first confirmed 5-minute close at or after each horizon.",
             "failed_breakout": "A failed 4H breakout is recorded only if a confirmed 4H candle closes back through the frozen breakout level within 4 hours.",
-            "near_miss": "A frozen 4H breakout is met but one or both 15M/5M momentum confirmations are missing; this is a candidate, not an activated signal.",
-            "momentum_ready_breakout_pending": "Both 15M and 5M momentum checks pass while the frozen 4H breakout check does not; this is a pending setup candidate, not a confirmed missed trade.",
+            "near_miss": "A frozen 4H breakout is met but the 1H retest or subsequent 15M momentum confirmation is missing; this is a candidate, not an activated signal.",
+            "confirmations_ready_breakout_pending": "The 1H retest and subsequent 15M momentum checks pass while the frozen 4H breakout check does not; this is a pending setup candidate, not a confirmed missed trade.",
             "condition_rates": "Pass rates use only observations where that condition was known; unknown/stale conditions are excluded from the denominator.",
             "activation_rate": "Activations per 100 monitoring observations is descriptive only and is not a probability of trade success.",
             "not_a_trading_backtest": True,
@@ -369,9 +369,9 @@ def build_performance_report(observations, outcomes, generated_at=None):
             item for item in direction_records
             if item.get("kind") == "UNCONFIRMED_NEAR_MISS"
         ]
-        momentum_ready = sum(
+        confirmations_ready = sum(
             1 for item in snapshots
-            if item.get("classification") == "MOMENTUM_READY_BREAKOUT_PENDING"
+            if item.get("classification") == "CONFIRMATIONS_READY_BREAKOUT_PENDING"
         )
         near_miss_observations = sum(
             1 for item in snapshots
@@ -389,8 +389,8 @@ def build_performance_report(observations, outcomes, generated_at=None):
             "15M_MOMENTUM": _condition_statistics(
                 observation_records, direction, "15M_MOMENTUM"
             ),
-            "5M_MOMENTUM": _condition_statistics(
-                observation_records, direction, "5M_MOMENTUM"
+            "1H_RETEST": _condition_statistics(
+                observation_records, direction, "1H_RETEST"
             ),
         }
         scenario_summary = {
@@ -403,7 +403,7 @@ def build_performance_report(observations, outcomes, generated_at=None):
             ),
             "near_miss_candidate_count": len(near_misses),
             "near_miss_observation_count": near_miss_observations,
-            "momentum_ready_breakout_pending_observation_count": momentum_ready,
+            "confirmations_ready_breakout_pending_observation_count": confirmations_ready,
             "potential_missed_opportunity_observation_count": near_miss_observations + momentum_ready,
             "failed_breakout_count": sum(
                 1 for item in activated
