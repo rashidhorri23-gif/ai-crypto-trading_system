@@ -311,6 +311,60 @@ class TestSession(unittest.TestCase):
         self.assertEqual(state["history"][-1]["status"], "NO_SCENARIO_ACTIVATED")
 
 
+    def test_session_is_preserved_across_new_reports_when_breakout_levels_match(self):
+        generated = 1_700_000_000
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "breakout_level": 110.0,
+                    "target_zone_low": 115.0,
+                    "target_zone_high": 120.0,
+                    "invalidation_price": 100.0,
+                },
+                "bearish": {
+                    "breakout_level": 90.0,
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 85.0,
+                    "invalidation_price": 100.0,
+                },
+            }
+        }
+        report_one = {
+            "analysis_id": "analysis-one",
+            "forecast": {"timeframes": forecast},
+        }
+        report_two = {
+            "analysis_id": "analysis-two",
+            "forecast": {"timeframes": forecast},
+        }
+        four_hour = candles(
+            14400, 21,
+            start=generated - 21 * 14400,
+            mode="flat",
+        )
+        state = {"current_session": None, "history": [], "notification_ids": []}
+        frames = {"4H": four_hour, "1H": [], "15M": [], "5M": []}
+
+        first = monitor.process_session(
+            report_one, generated, state,
+            now_timestamp=generated + 120,
+            candles_by_tf=frames,
+        )
+        second = monitor.process_session(
+            report_two, generated + 900, state,
+            now_timestamp=generated + 1020,
+            candles_by_tf=frames,
+        )
+
+        self.assertIs(first, second)
+        self.assertEqual(second["analysis_id"], "analysis-two")
+        self.assertEqual(
+            second["analysis_ids"],
+            ["analysis-one", "analysis-two"],
+        )
+        self.assertEqual(second["status"], "ACTIVE")
+
+
 class TestTelegramStatusControls(unittest.TestCase):
     def test_periodic_status_is_disabled_by_default(self):
         state = {}
