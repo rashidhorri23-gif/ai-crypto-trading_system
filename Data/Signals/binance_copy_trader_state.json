@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T18:57:08.430341+00:00",
+  "updated_at": "2026-12-06T19:49:51.993081+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 4,
-  "last_polled_trader_id": "5235865619880386816",
+  "poll_index": 5,
+  "last_polled_trader_id": "5298756035999092224",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -1029,9 +1029,14 @@
         "observed_at": "2026-12-06T18:57:08.430341+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T19:49:51.993081+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T18:57:08.430341+00:00"
+    "updated_at": "2026-12-06T19:49:51.993081+00:00"
   },
   "telegram_outbox": []
 }
