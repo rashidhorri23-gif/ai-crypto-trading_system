@@ -1004,11 +1004,11 @@
   },
   "paper_trading": {
     "version": 1,
-    "status": "RUNNING",
+    "status": "PAUSED",
     "started_at": "2026-12-06T05:29:37.936644+00:00",
     "ends_at": "2026-12-13T05:29:37.936644+00:00",
-    "starting_balance_usdt": 10000.0,
-    "margin_per_trade_usdt": 100.0,
+    "starting_balance_usdt": 10000,
+    "margin_per_trade_usdt": 100,
     "fee_rate_per_side": 0.0005,
     "slippage_rate_per_side": 0.0002,
     "trades": {},
@@ -1025,42 +1025,44 @@
     ],
     "close_history_calls_date": "2026-12-06",
     "close_history_calls": 0,
-    "equity_peak_usdt": 10000.0,
-    "max_drawdown_usdt": 0.0,
-    "max_drawdown_pct": 0.0,
+    "equity_peak_usdt": 10000,
+    "max_drawdown_usdt": 0,
+    "max_drawdown_pct": 0,
     "equity_snapshots": [
       {
         "observed_at": "2026-12-06T05:29:37.936644+00:00",
-        "equity_usdt": 10000.0,
+        "equity_usdt": 10000,
         "total_net_pnl_usdt": 0
       },
       {
         "observed_at": "2026-12-06T06:26:56.992056+00:00",
-        "equity_usdt": 10000.0,
+        "equity_usdt": 10000,
         "total_net_pnl_usdt": 0
       },
       {
         "observed_at": "2026-12-06T07:47:22.215256+00:00",
-        "equity_usdt": 10000.0,
+        "equity_usdt": 10000,
         "total_net_pnl_usdt": 0
       },
       {
         "observed_at": "2026-12-06T08:38:42.725222+00:00",
-        "equity_usdt": 10000.0,
+        "equity_usdt": 10000,
         "total_net_pnl_usdt": 0
       },
       {
         "observed_at": "2026-12-06T09:34:15.863909+00:00",
-        "equity_usdt": 10000.0,
+        "equity_usdt": 10000,
         "total_net_pnl_usdt": 0
       },
       {
         "observed_at": "2026-12-06T10:32:39.480533+00:00",
-        "equity_usdt": 10000.0,
+        "equity_usdt": 10000,
         "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T10:32:39.480533+00:00"
+    "updated_at": "2026-12-06T10:32:39.480533+00:00",
+    "paused_at": "2026-12-06T10:52:44.030Z",
+    "pause_reason": "Paused for trader-quality and leverage-filter redesign."
   },
   "telegram_outbox": []
 }
