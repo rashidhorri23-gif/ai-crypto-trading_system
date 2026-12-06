@@ -29,6 +29,7 @@ TIMEFRAMES = {"4H": ("4H", 14400), "15M": ("15m", 900), "5M": ("5m", 300)}
 REQUEST_TIMEOUT = 20
 MAX_CANDLES = 300
 MAX_SESSION_HISTORY = 90
+STATUS_CHART_BAR = "1H"
 
 
 def utc_now():
@@ -356,9 +357,9 @@ def send_telegram(message, event_id, state):
 
 
 def build_status_chart(candles, session):
-    """Render a spacious candlestick chart from confirmed OKX 5-minute candles."""
+    """Render a spacious candlestick chart from confirmed OKX 1-hour candles."""
     if not isinstance(candles, list) or len(candles) < 2:
-        raise ValueError("At least two confirmed 5-minute candles are required for the status chart.")
+        raise ValueError("At least two confirmed 1-hour candles are required for the status chart.")
 
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
@@ -507,12 +508,12 @@ def build_status_chart(candles, session):
                                  (3 * len(selected)) // 4, len(selected) - 1]))
     axis.set_xticks(tick_positions)
     axis.set_xticklabels(
-        [datetime.fromtimestamp(selected[index]["timestamp"], timezone.utc).strftime("%H:%M")
+        [datetime.fromtimestamp(selected[index]["timestamp"], timezone.utc).strftime("%m-%d %H:%M")
          for index in tick_positions],
         fontsize=12,
     )
     axis.tick_params(axis="y", labelsize=12)
-    axis.set_title("BTC-USDT | 5M Price + Conditional 4H Scenarios", fontsize=17, pad=16)
+    axis.set_title("BTC-USDT | 1H Price + Conditional 4H Scenarios", fontsize=17, pad=16)
     axis.set_ylabel("Price (USDT)", fontsize=14, labelpad=10)
     axis.set_xlabel("Time (UTC)", fontsize=14, labelpad=10)
     axis.grid(True, alpha=0.22, linewidth=0.8)
@@ -625,7 +626,7 @@ def poll_telegram_commands(state):
         send_telegram(reply, event_id, state)
 
 
-def send_periodic_status(session, state, candles_by_tf=None):
+def send_periodic_status(session, state, candles_by_tf=None, chart_candles=None):
     if session.get("status") != "ACTIVE":
         return
     if not state.get("status_updates_enabled", False):
@@ -661,11 +662,11 @@ def send_periodic_status(session, state, candles_by_tf=None):
     message = "\n".join(lines)
     event_id = notification_id("periodic_status", session["analysis_id"], str(observed))
 
-    five_minute = (candles_by_tf or {}).get("5M", [])
+    hourly_candles = chart_candles or (candles_by_tf or {}).get("1H", [])
     sent = False
-    if len(five_minute) >= 2:
+    if len(hourly_candles) >= 2:
         try:
-            chart = build_status_chart(five_minute, session)
+            chart = build_status_chart(hourly_candles, session)
             sent = send_telegram_photo(chart, message, event_id, state)
         except Exception as error:
             print(f"Unable to build BTC monitor chart: {error}")
@@ -818,7 +819,13 @@ def main():
     session = process_session(
         report, generated_at, state, now_timestamp=now, candles_by_tf=candles_by_tf
     )
-    send_periodic_status(session, state, candles_by_tf)
+    chart_candles = []
+    if session.get("status") == "ACTIVE" and state.get("status_updates_enabled", False):
+        try:
+            chart_candles = okx_candles(STATUS_CHART_BAR)
+        except Exception as error:
+            print(f"Unable to fetch BTC 1-hour chart candles: {error}")
+    send_periodic_status(session, state, chart_candles=chart_candles)
     performance.record_observation(session, now_timestamp=now)
     performance.update_outcomes(session, candles_by_tf, now_timestamp=now)
     performance.refresh_performance_report(generated_at=now)
