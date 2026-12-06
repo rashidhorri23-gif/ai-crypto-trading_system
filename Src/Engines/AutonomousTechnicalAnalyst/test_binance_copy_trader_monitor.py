@@ -490,7 +490,8 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(summary["closed_trades"], 1)
         self.assertEqual(summary["open_trades"], 1)
         self.assertEqual(summary["total_net_pnl_usdt"], -5)
-        self.assertAlmostEqual(summary["max_drawdown_pct"], 0.0005)
+        self.assertAlmostEqual(summary["max_drawdown_pct"], 0.05)
+        self.assertAlmostEqual(summary["total_roi_pct"], -0.05)
 
     def test_closed_history_matching_uses_position_id_and_requires_closed_status(self):
         trade = {
