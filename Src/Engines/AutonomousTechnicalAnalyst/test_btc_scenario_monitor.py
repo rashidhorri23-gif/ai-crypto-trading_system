@@ -80,7 +80,7 @@ class TestScenarioEvaluation(unittest.TestCase):
         mode = "up" if bullish else "down"
         four_hour = candles(
             14400, 80,
-            start=self.generated_at - 80 * 14400 + 60,
+            start=self.generated_at - 80 * 14400 - 60,
             mode=mode,
         )
         level = (
@@ -96,7 +96,7 @@ class TestScenarioEvaluation(unittest.TestCase):
 
         hourly = candles(
             3600, 240,
-            start=self.generated_at - 240 * 3600 + 3660,
+            start=self.generated_at - 240 * 3600 - 30,
             mode=mode,
         )
         if bullish:
@@ -116,7 +116,7 @@ class TestScenarioEvaluation(unittest.TestCase):
 
         fifteen = candles(
             900, 240,
-            start=self.generated_at - 240 * 900 + 4500,
+            start=self.generated_at - 240 * 900 - 10,
             mode=mode,
         )
         return {
@@ -171,7 +171,7 @@ class TestScenarioEvaluation(unittest.TestCase):
         frames = self.build_frames("LONG")
         frames["15M"] = candles(
             900, 240,
-            start=self.generated_at - 240 * 900 + 3000,
+            start=self.generated_at - 240 * 900 - 1800,
             mode="up",
         )
         result = monitor.evaluate_scenarios(frames, self.generated_at)
@@ -182,7 +182,7 @@ class TestScenarioEvaluation(unittest.TestCase):
         frames = self.build_frames("LONG")
         frames["4H"] = candles(
             14400, 80,
-            start=self.generated_at - 80 * 14400 - 60,
+            start=self.generated_at - 80 * 14400 - 14400 - 120,
             mode="up",
         )
         level = max(c["high"] for c in frames["4H"][-21:-1])
