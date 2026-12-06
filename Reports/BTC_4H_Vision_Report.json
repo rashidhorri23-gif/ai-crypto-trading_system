@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "81245318-72c9-47ec-a4cc-ea3df8b52689",
-  "generated_at": "2026-12-03T06:13:24.049045+00:00",
+  "analysis_id": "36005097-7236-46f1-91f0-dd083b943378",
+  "generated_at": "2026-12-06T04:58:28.803320+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -9,8 +9,8 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 68,
-  "market_bias": "BEARISH",
+  "confidence": 65,
+  "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
     "entry_price": null,
@@ -22,76 +22,76 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "ساختار 15M و 5M نزولی و زیر EMA/VWAP است، اما RSI بسیار اشباع فروش و قیمت به‌شدت از میانگین‌ها دور شده است. کندل 4H با ریزش اخیر هم‌خوان نیست و ورود فروش در این سطح R/R دفاع‌پذیر ندارد. بنابراین WAIT تا اصلاح یا شکست تأییدشده بعدی ترجیح دارد.",
+  "reasoning": "ساختار 4H به شدت نزولی است در حالی که 15M و 5M ساختار محلی صعودی دارند اما الگوهای نزولی تایید شده در 5M وجود دارد. اختلاف بین تایم‌فریم‌ها و عدم وجود ورود با R/R دفاع‌پذیر باعث می‌شود معامله کنونی مناسب نباشد. تا شکست یا بازگشت تأییدشده به سطوح کلیدی، WAIT ترجیح داده می‌شود.",
   "forecast": {
     "timeframes": {
       "4H": {
         "bullish": {
-          "target_zone_low": 60746.7,
-          "target_zone_high": 61500.0,
-          "invalidation_price": 57873.0,
+          "target_zone_low": 45000.0,
+          "target_zone_high": 47500.0,
+          "invalidation_price": 40787.1,
           "horizon_candles": 6,
           "confidence": 35,
-          "trigger": "بسته شدن 4H بالای 60746 و تثبیت بالای EMA50.",
-          "breakout_level": 61500.0
+          "trigger": "بسته شدن 4H بالای 44584.6",
+          "breakout_level": 60203.1
         },
         "bearish": {
-          "target_zone_low": 55000.0,
-          "target_zone_high": 56000.0,
-          "invalidation_price": 60746.7,
+          "target_zone_low": 38000.0,
+          "target_zone_high": 40500.0,
+          "invalidation_price": 44584.6,
           "horizon_candles": 6,
-          "confidence": 60,
-          "trigger": "تثبیت زیر 57873 و عدم بازگشت به بالای آن.",
-          "breakout_level": 57873.0
+          "confidence": 55,
+          "trigger": "شکست 40787.1 و تثبیت زیر آن",
+          "breakout_level": 40787.1
         }
       },
       "15M": {
         "bullish": {
-          "target_zone_low": 57500.0,
-          "target_zone_high": 58000.0,
-          "invalidation_price": 56300.0,
+          "target_zone_low": 44500.0,
+          "target_zone_high": 45200.0,
+          "invalidation_price": 42938.7,
           "horizon_candles": 8,
-          "confidence": 35,
-          "trigger": "بازگشت بالای 57515 و تثبیت بالای EMA20."
+          "confidence": 45,
+          "trigger": "بسته شدن 15M بالای 44584.6"
         },
         "bearish": {
-          "target_zone_low": 55500.0,
-          "target_zone_high": 56000.0,
-          "invalidation_price": 57515.4,
+          "target_zone_low": 42000.0,
+          "target_zone_high": 43000.0,
+          "invalidation_price": 44584.6,
           "horizon_candles": 8,
-          "confidence": 65,
-          "trigger": "شکست 56333 و ادامه زیر VWAP."
+          "confidence": 50,
+          "trigger": "شکست 42938.7 و تایید نزول"
         }
       },
       "5M": {
         "bullish": {
-          "target_zone_low": 57000.0,
-          "target_zone_high": 57500.0,
-          "invalidation_price": 56000.0,
+          "target_zone_low": 44400.0,
+          "target_zone_high": 44900.0,
+          "invalidation_price": 44080.0,
           "horizon_candles": 12,
-          "confidence": 35,
-          "trigger": "بسته شدن 5M بالای 56961 با حجم."
+          "confidence": 40,
+          "trigger": "بسته شدن 5M بالای 44499"
         },
         "bearish": {
-          "target_zone_low": 55500.0,
-          "target_zone_high": 56000.0,
-          "invalidation_price": 56961.0,
+          "target_zone_low": 43500.0,
+          "target_zone_high": 44000.0,
+          "invalidation_price": 44499.0,
           "horizon_candles": 12,
-          "confidence": 65,
-          "trigger": "شکست 56333 و تثبیت زیر آن."
+          "confidence": 55,
+          "trigger": "شکست 44080 و تایید کانال نزولی"
         }
       }
     }
   },
   "main_risks": [
-    "اشباع فروش شدید در 15M/5M و احتمال بازگشت اصلاحی کوتاه‌مدت.",
-    "ناسازگاری کندل 4H با ریزش اخیر و ریسک داده ناقص.",
-    "نبود ورود با R/R دفاع‌پذیر در قیمت فعلی."
+    "مخالفت ساختاری بین تایم‌فریم 4H و تایم‌فریم‌های پایین‌تر",
+    "خطر بازگشت نزولی از سطوح مقاومت نزدیک در 5M و 15M",
+    "عدم وجود استاپ لاس دفاع‌پذیر با R/R مناسب در قیمت فعلی"
   ],
   "data_limitations": [
-    "کندل 4H هنوز ریزش دو ساعت اخیر را منعکس نکرده است.",
-    "عمق بازار و سفارشات لحظه‌ای موجود نیست.",
-    "اهداف الگوهای نزولی بالاتر از قیمت فعلی‌اند و اعتبار محدود دارند."
+    "عدم دسترسی به عمق بازار و سفارشات لحظه‌ای",
+    "الگوهای تایید شده 5M هدف‌های زیر قیمت فعلی دارند و اعتبار محدود است",
+    "حجم معاملات نسبی پایین در تایم‌فریم 15M"
   ],
   "previous_signal_action": "REPLACE",
   "open_trade_action": "NONE",
@@ -101,5 +101,5 @@
     "take_profit_2": null,
     "take_profit_3": null
   },
-  "model": "particle-ai/particle-1:free"
+  "model": "nvidia/nemotron-3.5-super-vl:free"
 }
