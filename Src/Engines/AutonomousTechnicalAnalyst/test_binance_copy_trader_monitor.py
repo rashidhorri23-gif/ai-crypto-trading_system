@@ -18,6 +18,9 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     update_analytics_database,
     performance_refresh_due,
     select_history_backfill_traders,
+    position_quality_rejection,
+    filter_position_quality,
+    historical_median_margin,
     save_state,
     _queue_telegram_alerts,
     _deliver_telegram_outbox,
@@ -263,6 +266,138 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertTrue(report["history_hidden"])
         self.assertEqual(report["history_rows_fetched"], 0)
 
+    def test_high_leverage_tiny_margin_position_is_excluded(self):
+        position = {
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "size": 0.001,
+            "entryPrice": 70000,
+            "leverage": 100,
+            "margin": 0.70,
+            "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 70, "marketType": "UM"},
+        }
+        reason = position_quality_rejection(position)
+        self.assertEqual(reason["reason"], "high_leverage_low_margin")
+        self.assertEqual(reason["leverage"], 100)
+        self.assertEqual(reason["notional"], 70)
+        self.assertEqual(reason["margin"], 0.70)
+
+    def test_high_leverage_with_material_margin_is_not_excluded(self):
+        position = {
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "leverage": 100,
+            "margin": 25,
+            "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 2500},
+        }
+        self.assertIsNone(position_quality_rejection(position))
+
+    def test_low_leverage_small_position_is_not_excluded(self):
+        position = {
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "leverage": 20,
+            "margin": 1,
+            "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 20},
+        }
+        self.assertIsNone(position_quality_rejection(position))
+
+    def test_historical_median_margin_requires_five_valid_samples(self):
+        trades = [
+            {
+                "leverage": 10, "pnlCurrency": "USDT",
+                "maxOpenInterest": 0.01 * (index + 1),
+                "entryPrice": 1000,
+            }
+            for index in range(4)
+        ]
+        self.assertIsNone(historical_median_margin(trades))
+        trades.append({
+            "leverage": 10, "pnlCurrency": "USDT",
+            "maxOpenInterest": 0.05, "entryPrice": 1000,
+        })
+        self.assertEqual(historical_median_margin(trades), 3.0)
+
+    def test_high_leverage_position_below_trader_median_is_excluded(self):
+        position = {
+            "symbol": "BTCUSDT", "side": "LONG", "leverage": 100,
+            "margin": 20, "pnlCurrency": "USDT",
+            "sourceDetails": {"notional": 2000},
+        }
+        reason = position_quality_rejection(position, reference_median_margin=300)
+        self.assertEqual(reason["reason"], "high_leverage_below_trader_baseline")
+        self.assertEqual(reason["relative_margin_ratio"], 20 / 300)
+
+    def test_quality_filter_keeps_rejected_positions_in_audit_list(self):
+        rejected = {
+            "symbol": "BTCUSDT", "side": "LONG", "leverage": 100,
+            "margin": 2, "pnlCurrency": "USDT",
+        }
+        accepted = {
+            "symbol": "ETHUSDT", "side": "SHORT", "leverage": 20,
+            "margin": 5, "pnlCurrency": "USDT",
+        }
+        eligible, excluded = filter_position_quality([rejected, accepted])
+        self.assertEqual(eligible, [accepted])
+        self.assertEqual(len(excluded), 1)
+        self.assertEqual(excluded[0]["position"], rejected)
+        self.assertEqual(excluded[0]["filter"]["reason"], "high_leverage_low_margin")
+
+    def test_run_monitor_does_not_alert_or_track_filtered_position(self):
+        class PositionClient(FakeClient):
+            def get_open_positions(self, trader_id):
+                self.calls.append(("positions", trader_id))
+                return {
+                    "hidden": False,
+                    "positions": [
+                        {
+                            "positionId": "tiny-100x", "symbol": "BTCUSDT",
+                            "side": "LONG", "size": 0.001, "entryPrice": 70000,
+                            "leverage": 100, "margin": 0.70, "pnlCurrency": "USDT",
+                            "sourceDetails": {"notional": 70, "marketType": "UM"},
+                        },
+                        {
+                            "positionId": "valid-20x", "symbol": "ETHUSDT",
+                            "side": "SHORT", "size": 1, "entryPrice": 3000,
+                            "leverage": 20, "margin": 150, "pnlCurrency": "USDT",
+                        },
+                    ],
+                }
+
+        client = PositionClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            initial_state = {
+                "version": 2,
+                "initialized": True,
+                "diagnostics_date": datetime.now(timezone.utc).date().isoformat(),
+                "selection": [{
+                    "rank": 1, "trader_id": "A", "name": "Alpha",
+                    "sharpe_ratio": 2.5, "max_drawdown": 0.1,
+                }],
+                "selection_updated_at": datetime.now(timezone.utc).isoformat(),
+                "poll_index": 0,
+                "traders": {"A": {"positions": {}, "hidden": False, "diagnostics": {}}},
+                "telegram_outbox": [],
+            }
+            save_state(initial_state, state_path)
+            state, messages = run_monitor(
+                client=client, state_path=state_path, notify=False
+            )
+
+        self.assertEqual(len(messages), 1)
+        self.assertIn("ETHUSDT", messages[0])
+        self.assertNotIn("BTCUSDT", messages[0])
+        self.assertEqual(set(state["traders"]["A"]["positions"]), {"valid-20x"})
+        self.assertEqual(len(state["traders"]["A"]["excluded_positions"]), 1)
+        self.assertEqual(
+            state["traders"]["A"]["excluded_positions"][0]["filter"]["reason"],
+            "high_leverage_low_margin",
+        )
+
     def test_position_summary_reports_unrealized_pnl_by_currency(self):
         report = summarize_positions([
             {"symbol": "BTCUSDT", "side": "LONG", "unrealizedPnl": 12.5, "pnlCurrency": "USDT"},
@@ -355,9 +490,9 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 database = json.load(handle)
 
         history_calls = [call for call in client.calls if call[0] == "history"]
-        self.assertEqual(len(history_calls), 4)
-        self.assertEqual(sum(call[4] is not None for call in history_calls), 2)
-        for trader_id in ("A", "B"):
+        self.assertEqual(len(history_calls), 2)
+        self.assertEqual(sum(call[4] is not None for call in history_calls), 1)
+        for trader_id in ("A",):
             entry = database["traders"][trader_id]
             self.assertEqual(len(entry["history_trades"]), 2)
             self.assertEqual(entry["history_backfill_cursor"], "cursor-page-3")
@@ -483,9 +618,9 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             run_monitor(client=client, state_path=state_path, notify=False)
             run_monitor(client=client, state_path=state_path, notify=False)
 
-        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
-        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
-        self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 4)
+        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
+        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
+        self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
 
     def test_performance_summary_and_analytics_database(self):
         summary = summarize_performance({
@@ -570,14 +705,11 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             with analytics_path.open("r", encoding="utf-8") as handle:
                 database = json.load(handle)
 
-        today = datetime.now(timezone.utc).date()
-        self.assertEqual(database["performance_attempt_date"], today.isoformat())
-        self.assertIsNone(database.get("performance_date"))
-        self.assertEqual(database["performance_status"], "partial_or_no_data")
-        self.assertFalse(performance_refresh_due(database, today.isoformat()))
-        self.assertTrue(
-            performance_refresh_due(database, (today + timedelta(days=3)).isoformat())
+        self.assertEqual(
+            len([call for call in client.calls if call[0] == "performance"]), 0
         )
+        self.assertNotIn("performance_attempt_date", database)
+        self.assertIsNone(database.get("performance_date"))
 
     def test_first_run_baselines_without_false_open_alerts(self):
         client = FakeClient()
@@ -586,10 +718,10 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             state, messages = run_monitor(client=client, state_path=state_path, notify=False)
             self.assertTrue(state["initialized"])
             self.assertEqual(messages, [])
-            self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 2)
-            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 6)
+            self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 1)
+            self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
+            self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
+            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 0)
             self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
             self.assertEqual(
                 state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],

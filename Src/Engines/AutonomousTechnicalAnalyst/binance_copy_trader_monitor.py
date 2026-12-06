@@ -1,13 +1,15 @@
 """Monitor public Binance Futures Copy Trading portfolios through Kopyon.
 
 This module observes public position snapshots only. It never places orders.
-The free-plan mode polls once per hour to keep estimated usage below 10,000
-requests per 30-day month (2 leaderboard calls + up to 10 position calls/hour).
+The free-plan mode polls one selected trader every 10 minutes in rotation.
+Leaderboard selection is refreshed hourly to keep estimated usage below
+10,000 requests per 30-day month.
 """
 
 import hashlib
 import json
 import os
+import statistics
 from pathlib import Path
 from datetime import datetime, timezone
 import time
@@ -19,10 +21,15 @@ STATE_PATH = Path("Data/Signals/binance_copy_trader_state.json")
 ANALYTICS_PATH = Path("Data/Signals/binance_copy_trader_analytics.json")
 PERFORMANCE_PERIODS = ("7D", "30D", "90D")
 PERFORMANCE_REFRESH_DAYS = 3
+RANKING_REFRESH_SECONDS = 3600
 TOP_N = 10
 RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
+HIGH_LEVERAGE_FILTER_THRESHOLD = 50.0
+MAX_HIGH_LEVERAGE_MARGIN_USDT = 10.0
+
+
 
 
 class KopyonClient:
@@ -183,6 +190,103 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
     if return_diagnostics:
         return selected, diagnostics
     return selected
+
+
+def historical_median_margin(history_trades):
+    """Return a trader's median historical margin when at least five samples exist."""
+    margins = []
+    for trade in history_trades or []:
+        leverage = _number(trade.get("leverage"), None)
+        currency = str(trade.get("pnlCurrency") or "").upper()
+        if leverage is None or leverage <= 0 or currency not in {"USD", "USDT", "USDC", "BUSD"}:
+            continue
+        volume = _number(trade.get("maxOpenInterest"), None)
+        if volume is None or volume <= 0:
+            volume = _number(trade.get("openedVolume"), None)
+        entry_price = _number(trade.get("entryPrice"), None)
+        if volume is None or volume <= 0 or entry_price is None or entry_price <= 0:
+            continue
+        margin = abs(volume * entry_price) / leverage
+        if margin > 0:
+            margins.append(margin)
+    if len(margins) < 5:
+        return None
+    return statistics.median(margins)
+
+
+def position_quality_rejection(position, reference_median_margin=None):
+    """Return an audit reason for a high-leverage position with negligible margin."""
+    leverage = _number(position.get("leverage"), None)
+    if leverage is None or leverage < HIGH_LEVERAGE_FILTER_THRESHOLD:
+        return None
+
+    currency = str(position.get("pnlCurrency") or "").upper()
+    if currency not in {"USD", "USDT", "USDC", "BUSD"}:
+        return None
+
+    source_details = position.get("sourceDetails") or {}
+    notional = _number(source_details.get("notional"), None)
+    if notional is None or notional <= 0:
+        market_type = str(source_details.get("marketType") or "").upper()
+        size = _number(position.get("size"), None)
+        entry_price = _number(position.get("entryPrice"), None)
+        if market_type == "CM" or size is None or entry_price is None:
+            notional = None
+        else:
+            notional = abs(size * entry_price)
+
+    margin = _number(position.get("margin"), None)
+    if margin is None and notional is not None and leverage > 0:
+        margin = notional / leverage
+
+    if margin is None:
+        return None
+
+    absolute_low_margin = margin <= MAX_HIGH_LEVERAGE_MARGIN_USDT
+    relative_low_margin = (
+        reference_median_margin is not None
+        and reference_median_margin > 0
+        and margin <= reference_median_margin * 0.10
+    )
+    if not absolute_low_margin and not relative_low_margin:
+        return None
+
+    return {
+        "reason": (
+            "high_leverage_low_margin"
+            if absolute_low_margin else "high_leverage_below_trader_baseline"
+        ),
+        "leverage": leverage,
+        "notional": notional,
+        "margin": margin,
+        "currency": currency,
+        "reference_median_margin": reference_median_margin,
+        "relative_margin_ratio": (
+            margin / reference_median_margin
+            if reference_median_margin else None
+        ),
+        "leverage_threshold": HIGH_LEVERAGE_FILTER_THRESHOLD,
+        "max_margin_threshold": MAX_HIGH_LEVERAGE_MARGIN_USDT,
+        "relative_margin_threshold": 0.10,
+    }
+
+
+def filter_position_quality(positions, reference_median_margin=None):
+    """Separate eligible positions from suspicious positions kept for audit."""
+    eligible = []
+    excluded = []
+    for position in positions or []:
+        rejection = position_quality_rejection(
+            position, reference_median_margin=reference_median_margin
+        )
+        if rejection is None:
+            eligible.append(position)
+        else:
+            excluded.append({
+                "position": position,
+                "filter": rejection,
+            })
+    return eligible, excluded
 
 
 def summarize_positions(positions):
@@ -641,26 +745,46 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             raise RuntimeError("Missing KOPYON_API_KEY GitHub Actions secret.")
         client = KopyonClient(api_key)
 
-    ranking_30d = client.get_ranked_traders("30D")
-    ranking_90d = client.get_ranked_traders("90D")
-    selected, selection_diagnostics = select_top_traders(
-        ranking_30d, ranking_90d, return_diagnostics=True
-    )
+    state = load_state(state_path)
+    now = datetime.now(timezone.utc)
+    cached_selection = state.get("selection") or []
+    selection_updated_at = state.get("selection_updated_at")
+    refresh_selection = not cached_selection or not selection_updated_at
+    if not refresh_selection:
+        try:
+            age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
+            refresh_selection = age_seconds >= RANKING_REFRESH_SECONDS
+        except (TypeError, ValueError):
+            refresh_selection = True
+
+    if refresh_selection:
+        ranking_30d = client.get_ranked_traders("30D")
+        ranking_90d = client.get_ranked_traders("90D")
+        selected, selection_diagnostics = select_top_traders(
+            ranking_30d, ranking_90d, return_diagnostics=True
+        )
+        selection_updated_at = now.isoformat()
+    else:
+        selected = cached_selection
+        selection_diagnostics = state.get("selection_diagnostics") or {
+            "source": "hourly_cached_selection"
+        }
+
     if len(selected) < TOP_N:
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
-    state = load_state(state_path)
     if analytics_path is None:
         analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
     analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
     messages = []
     trader_reports = []
-    now = datetime.now(timezone.utc)
     today = now.date().isoformat()
     force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
     run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
-    run_performance = force_diagnostics or performance_refresh_due(analytics_database, today)
+    # Historical performance refresh is paused during the prospective forward test.
+    # This preserves the free API quota for frequent open-position monitoring.
+    run_performance = False
     history_backfill_ids = (
         select_history_backfill_traders(selected, today)
         if run_diagnostics else set()
@@ -669,14 +793,23 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     history_results = {}
     performance_succeeded = True
     diagnostics_succeeded = True
-    next_traders = {}
+    next_traders = dict(previous_traders)
+    poll_index = int(state.get("poll_index", 0)) % len(selected) if selected else 0
+    traders_to_poll = [selected[poll_index]] if selected else []
 
-    for trader in selected:
+    for trader in traders_to_poll:
         trader_id = trader["trader_id"]
         snapshot = client.get_open_positions(trader_id)
-        positions = snapshot.get("positions") or []
+        raw_positions = snapshot.get("positions") or []
         hidden = bool(snapshot.get("hidden", False))
-        current_index = _index_positions(positions)
+        analytics_trader = (analytics_database.get("traders") or {}).get(trader_id) or {}
+        historical_trades = analytics_trader.get("history_trades") or {}
+        reference_median_margin = historical_median_margin(historical_trades.values())
+        eligible_positions, excluded_positions = filter_position_quality(
+            raw_positions, reference_median_margin=reference_median_margin
+        )
+        raw_current_index = _index_positions(raw_positions)
+        current_index = _index_positions(eligible_positions)
         previous_entry = previous_traders.get(trader_id) or {}
         previous_index = previous_entry.get("positions") or {}
         diagnostics = previous_entry.get("diagnostics") or {}
@@ -780,7 +913,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                 "win_rate": trader.get("win_rate"),
             },
             "portfolio_hidden": hidden,
-            **summarize_positions(positions),
+            **summarize_positions(eligible_positions),
+            "excluded_position_count": len(excluded_positions),
+            "excluded_positions": excluded_positions,
+            "historical_median_margin_usdt": reference_median_margin,
             "profile_diagnostics": profile_report,
             "history_diagnostics": {
                 key: value for key, value in history_report.items()
@@ -795,14 +931,24 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             and not bool(previous_entry.get("hidden", False))
         )
         if can_compare:
+            # A position filtered out by quality rules is not a closure.
+            comparable_previous = {
+                key: position
+                for key, position in previous_index.items()
+                if key not in raw_current_index or key in current_index
+            }
             for event_type, position in compare_positions(
-                previous_index, current_index, hidden=False
+                comparable_previous, current_index, hidden=False
             ):
                 messages.append(_format_position_event(event_type, trader, position))
 
         next_traders[trader_id] = {
             "trader": trader,
             "positions": previous_index if hidden else current_index,
+            "excluded_positions": (
+                previous_entry.get("excluded_positions") or []
+                if hidden else excluded_positions
+            ),
             "hidden": hidden,
             "diagnostics": diagnostics,
         }
@@ -833,6 +979,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "updated_at": timestamp,
         "diagnostics_date": diagnostics_date,
         "selection": selected,
+        "selection_updated_at": selection_updated_at,
+        "selection_diagnostics": selection_diagnostics,
+        "poll_index": (poll_index + 1) % len(selected) if selected else 0,
+        "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
         "traders": next_traders,
         "telegram_outbox": state.get("telegram_outbox") or [],
     }
@@ -877,6 +1027,13 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_success": diagnostics_succeeded if run_diagnostics else None,
         "trader_reports": trader_reports,
         "position_alerts": len(messages),
+        "excluded_positions_this_run": sum(
+            len(item.get("excluded_positions") or []) for item in trader_reports
+        ),
+        "position_quality_filter": {
+            "high_leverage_threshold": HIGH_LEVERAGE_FILTER_THRESHOLD,
+            "max_margin_usdt": MAX_HIGH_LEVERAGE_MARGIN_USDT,
+        },
         "telegram_delivered": telegram_delivered,
         "telegram_delivery_success": telegram_delivery_success,
         "telegram_pending_alerts": len(next_state.get("telegram_outbox") or []),
