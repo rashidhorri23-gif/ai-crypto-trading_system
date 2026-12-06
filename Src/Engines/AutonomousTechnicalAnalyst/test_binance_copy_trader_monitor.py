@@ -21,6 +21,13 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     position_quality_rejection,
     filter_position_quality,
     historical_median_margin,
+    initialize_paper_trading,
+    create_paper_trade,
+    update_paper_trade_mark,
+    apply_paper_partial_close,
+    close_paper_trade,
+    paper_trading_summary,
+    find_closed_history_position,
     save_state,
     _queue_telegram_alerts,
     _deliver_telegram_outbox,
@@ -391,12 +398,194 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(len(messages), 1)
         self.assertIn("ETHUSDT", messages[0])
         self.assertNotIn("BTCUSDT", messages[0])
-        self.assertEqual(set(state["traders"]["A"]["positions"]), {"valid-20x"})
+        self.assertEqual(set(state["traders"]["A"]["positions"]), {"tiny-100x", "valid-20x"})
         self.assertEqual(len(state["traders"]["A"]["excluded_positions"]), 1)
         self.assertEqual(
             state["traders"]["A"]["excluded_positions"][0]["filter"]["reason"],
             "high_leverage_low_margin",
         )
+
+    def test_paper_trade_uses_detection_mark_and_fixed_margin(self):
+        now = datetime.now(timezone.utc)
+        paper_state = initialize_paper_trading(now - timedelta(days=1))
+        position = {
+            "positionId": "paper-1",
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "size": 0.01,
+            "entryPrice": 60000,
+            "markPrice": 61000,
+            "openedAt": int((now - timedelta(minutes=5)).timestamp() * 1000),
+            "leverage": 5,
+            "pnlCurrency": "USDT",
+        }
+        trade, reason = create_paper_trade(
+            {"trader_id": "A", "name": "Alpha", "rank": 1},
+            position, now, paper_state,
+        )
+        self.assertIsNone(reason)
+        self.assertEqual(trade["initial_margin_usdt"], 100)
+        self.assertEqual(trade["initial_notional_usdt"], 500)
+        self.assertEqual(trade["detection_mark_price"], 61000)
+        self.assertGreater(trade["entry_price"], 61000)
+        self.assertGreater(trade["detection_delay_seconds"], 0)
+
+    def test_paper_trade_rejects_positions_opened_before_test(self):
+        now = datetime.now(timezone.utc)
+        paper_state = initialize_paper_trading(now)
+        position = {
+            "positionId": "old-1", "symbol": "BTCUSDT", "side": "LONG",
+            "markPrice": 61000, "openedAt": int((now - timedelta(minutes=1)).timestamp() * 1000),
+            "leverage": 5, "pnlCurrency": "USDT",
+        }
+        trade, reason = create_paper_trade(
+            {"trader_id": "A", "name": "Alpha", "rank": 1},
+            position, now, paper_state,
+        )
+        self.assertIsNone(trade)
+        self.assertEqual(reason, "opened_before_paper_test")
+
+    def test_paper_partial_close_and_final_close_calculate_net_pnl(self):
+        now = datetime.now(timezone.utc)
+        paper_state = initialize_paper_trading(now - timedelta(days=1))
+        position = {
+            "positionId": "paper-2", "symbol": "BTCUSDT", "side": "LONG",
+            "size": 2, "entryPrice": 100, "markPrice": 100,
+            "openedAt": int((now - timedelta(minutes=5)).timestamp() * 1000),
+            "leverage": 2, "pnlCurrency": "USDT",
+        }
+        trade, reason = create_paper_trade(
+            {"trader_id": "A", "name": "Alpha", "rank": 1},
+            position, now, paper_state,
+        )
+        self.assertIsNone(reason)
+        reduced = dict(position, size=1, markPrice=110)
+        self.assertTrue(apply_paper_partial_close(trade, position, reduced, now))
+        self.assertAlmostEqual(trade["remaining_quantity"], trade["initial_quantity"] / 2)
+        closed_history = {
+            "positionId": "paper-2", "status": "CLOSED",
+            "closedAt": int((now + timedelta(minutes=1)).timestamp() * 1000),
+            "closePrice": 120,
+        }
+        self.assertTrue(close_paper_trade(trade, closed_history, 120, now + timedelta(minutes=1)))
+        self.assertEqual(trade["status"], "CLOSED")
+        self.assertGreater(trade["net_pnl_usdt"], 0)
+        self.assertAlmostEqual(trade["roi"], trade["net_pnl_usdt"] / 100)
+
+    def test_paper_summary_counts_closed_open_and_drawdown(self):
+        now = datetime.now(timezone.utc)
+        paper_state = initialize_paper_trading(now)
+        paper_state["trades"] = {
+            "closed": {
+                "trader_id": "A", "trader_name": "Alpha", "status": "CLOSED",
+                "net_pnl_usdt": -10, "fees_paid_usdt": 1,
+            },
+            "open": {
+                "trader_id": "B", "trader_name": "Beta", "status": "OPEN",
+                "unrealized_net_pnl_usdt": 5, "remaining_margin_usdt": 100,
+                "fees_paid_usdt": 1,
+            },
+        }
+        summary = paper_trading_summary(paper_state)
+        self.assertEqual(summary["closed_trades"], 1)
+        self.assertEqual(summary["open_trades"], 1)
+        self.assertEqual(summary["total_net_pnl_usdt"], -5)
+        self.assertAlmostEqual(summary["max_drawdown_pct"], 0.0005)
+
+    def test_closed_history_matching_uses_position_id_and_requires_closed_status(self):
+        trade = {
+            "position_id": "abc",
+            "symbol": "BTCUSDT",
+            "side": "LONG",
+            "opened_at_source": datetime.now(timezone.utc).isoformat(),
+        }
+        self.assertIsNone(find_closed_history_position({
+            "positions": [{"positionId": "abc", "status": "OPEN", "closedAt": None}]
+        }, trade))
+        match = {"positionId": "abc", "status": "CLOSED", "closedAt": 1796200000000}
+        self.assertEqual(
+            find_closed_history_position({"positions": [match]}, trade), match
+        )
+
+    def test_run_monitor_opens_and_closes_paper_trade_using_detection_prices(self):
+        class PaperClient(FakeClient):
+            def __init__(self):
+                super().__init__()
+                self.open_positions = True
+
+            def get_open_positions(self, trader_id):
+                self.calls.append(("positions", trader_id))
+                if self.open_positions:
+                    return {
+                        "hidden": False,
+                        "positions": [{
+                            "positionId": "paper-live-1",
+                            "symbol": "BTCUSDT",
+                            "side": "LONG",
+                            "size": 0.01,
+                            "entryPrice": 60000,
+                            "markPrice": 61000,
+                            "openedAt": int((datetime.now(timezone.utc) - timedelta(minutes=2)).timestamp() * 1000),
+                            "leverage": 5,
+                            "margin": 100,
+                            "pnlCurrency": "USDT",
+                        }],
+                    }
+                return {"hidden": False, "positions": []}
+
+            def get_position_history(self, trader_id, rows=20, sort_by="closed", cursor=None):
+                self.calls.append(("history", trader_id, rows, sort_by, cursor))
+                return {
+                    "positions": [{
+                        "positionId": "paper-live-1",
+                        "symbol": "BTCUSDT",
+                        "side": "LONG",
+                        "status": "CLOSED",
+                        "openedAt": int((datetime.now(timezone.utc) - timedelta(hours=1)).timestamp() * 1000),
+                        "closedAt": int(datetime.now(timezone.utc).timestamp() * 1000),
+                        "closePrice": 62000,
+                    }],
+                    "total": 1,
+                }
+
+        client = PaperClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            now = datetime.now(timezone.utc)
+            initial_state = {
+                "version": 2,
+                "initialized": True,
+                "diagnostics_date": now.date().isoformat(),
+                "selection": [{
+                    "rank": 1, "trader_id": "A", "name": "Alpha",
+                    "sharpe_ratio": 2.5, "max_drawdown": 0.1,
+                }],
+                "selection_updated_at": now.isoformat(),
+                "poll_index": 0,
+                "traders": {"A": {"positions": {}, "hidden": False, "diagnostics": {}}},
+                "telegram_outbox": [],
+                "paper_trading": initialize_paper_trading(now - timedelta(days=1)),
+            }
+            save_state(initial_state, state_path)
+            with patch(
+                "Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor.fetch_binance_mark_price",
+                return_value=62000,
+            ):
+                opened_state, open_messages = run_monitor(
+                    client=client, state_path=state_path, notify=False
+                )
+                self.assertEqual(len(open_messages), 1)
+                self.assertEqual(opened_state["paper_trading"]["trades"]["A:paper-live-1"]["status"], "OPEN")
+                client.open_positions = False
+                closed_state, close_messages = run_monitor(
+                    client=client, state_path=state_path, notify=False
+                )
+
+        trade = closed_state["paper_trading"]["trades"]["A:paper-live-1"]
+        self.assertEqual(trade["status"], "CLOSED")
+        self.assertGreater(trade["net_pnl_usdt"], 0)
+        self.assertTrue(any("PAPER TRADE CLOSED" in item for item in close_messages))
+        self.assertEqual(closed_state["paper_trading"]["close_history_calls"], 1)
 
     def test_position_summary_reports_unrealized_pnl_by_currency(self):
         report = summarize_positions([
