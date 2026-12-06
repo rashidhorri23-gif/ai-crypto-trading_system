@@ -55,8 +55,9 @@ MARKET DATA AND TIMEFRAMES:
 You will receive available market information for:
 
 1. 4H: Higher-timeframe market structure and broader context.
-2. 15M: Intermediate structure and the primary analysis timeframe.
-3. 5M: Lower-timeframe price action and execution context.
+2. 1H: Intermediate structure, breakout retests, and key reaction zones.
+3. 15M: Momentum confirmation and the primary analysis update timeframe.
+4. 5M: Lower-timeframe price action and execution context.
 
 The analysis is performed after a 15-minute candle has closed.
 
@@ -296,7 +297,7 @@ Required JSON schema:
   "analysis_id": "unique_analysis_id",
   "generated_at": "UTC ISO 8601 timestamp",
   "symbol": "BTC-USDT",
-  "timeframes": ["4H", "15M", "5M"],
+  "timeframes": ["4H", "1H", "15M", "5M"],
   "decision": "LONG",
   "confidence": 0,
   "market_bias": "BULLISH",
