@@ -273,14 +273,18 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
     latest_4h = four_hour[-1]
     close_4h_timestamp = latest_4h["timestamp"] + TIMEFRAMES["4H"][1]
     levels = breakout_levels or derive_breakout_levels(four_hour, generated_at)
-    four_hour_fresh = close_4h_timestamp > generated_at
+    four_hour_age = generated_at - close_4h_timestamp
+    four_hour_fresh = 0 <= four_hour_age <= 4 * 3600 + 60
 
     hourly_close_timestamp = (
         hourly[-1]["timestamp"] + TIMEFRAMES["1H"][1] if hourly else None
     )
     hourly_atr = average_true_range(hourly)
-    hourly_fresh_after_breakout = bool(
-        hourly and hourly_close_timestamp > close_4h_timestamp
+    hourly_fresh = bool(
+        hourly
+        and hourly_close_timestamp <= generated_at
+        and 0 <= generated_at - hourly_close_timestamp <= 90 * 60
+        and hourly_atr is not None
     )
 
     momentum = {}
@@ -288,7 +292,8 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
         fifteen_close_timestamp = fifteen[-1]["timestamp"] + TIMEFRAMES["15M"][1]
         snapshot = momentum_snapshot(fifteen)
         snapshot["candle_close_timestamp"] = fifteen_close_timestamp
-        snapshot["fresh_after_report"] = fifteen_close_timestamp > generated_at
+        fifteen_age = generated_at - fifteen_close_timestamp
+        snapshot["fresh_after_report"] = 0 <= fifteen_age <= 20 * 60
         momentum["15M"] = snapshot
     else:
         momentum["15M"] = {"known": False, "reason": "No confirmed 15M candles."}
@@ -315,31 +320,45 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
             max(hourly_atr * 0.25, breakout_level * 0.0005)
             if hourly_atr is not None else None
         )
-        retest_known = bool(
-            hourly and hourly_atr is not None and hourly_fresh_after_breakout
-        )
-        if retest_known:
-            latest_1h = hourly[-1]
-            if bullish:
-                retest_distance = abs(latest_1h["low"] - breakout_level)
-                retest_touch = (
-                    breakout_level - retest_tolerance
-                    <= latest_1h["low"]
-                    <= breakout_level + retest_tolerance
+        retest_known = hourly_fresh
+        retest_candle = None
+        retest_close_timestamp = None
+        retest_distance = None
+        retest_met = False
+
+        if retest_known and breakout_met:
+            candidates = []
+            for candle in hourly:
+                candle_close_time = candle["timestamp"] + TIMEFRAMES["1H"][1]
+                if not (
+                    close_4h_timestamp < candle_close_time <= generated_at
+                    and generated_at - candle_close_time <= 4 * 3600
+                ):
+                    continue
+                if bullish:
+                    wick = candle["low"]
+                    touched = breakout_level - retest_tolerance <= wick <= breakout_level + retest_tolerance
+                    held = candle["close"] > breakout_level
+                else:
+                    wick = candle["high"]
+                    touched = breakout_level - retest_tolerance <= wick <= breakout_level + retest_tolerance
+                    held = candle["close"] < breakout_level
+                if touched and held:
+                    candidates.append((candle_close_time, candle, abs(wick - breakout_level)))
+
+            if candidates:
+                retest_close_timestamp, retest_candle, retest_distance = candidates[-1]
+                later_candles = [
+                    candle for candle in hourly
+                    if candle["timestamp"] + TIMEFRAMES["1H"][1] > retest_close_timestamp
+                    and candle["timestamp"] + TIMEFRAMES["1H"][1] <= generated_at
+                ]
+                no_invalidation = all(
+                    candle["close"] > breakout_level if bullish
+                    else candle["close"] < breakout_level
+                    for candle in later_candles
                 )
-                retest_close_ok = latest_1h["close"] > breakout_level
-            else:
-                retest_distance = abs(latest_1h["high"] - breakout_level)
-                retest_touch = (
-                    breakout_level - retest_tolerance
-                    <= latest_1h["high"]
-                    <= breakout_level + retest_tolerance
-                )
-                retest_close_ok = latest_1h["close"] < breakout_level
-            retest_met = bool(breakout_met and retest_touch and retest_close_ok)
-        else:
-            retest_distance = None
-            retest_met = False
+                retest_met = bool(no_invalidation)
 
         checks["1H_RETEST"] = {
             "known": retest_known,
@@ -347,29 +366,27 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
             "level": breakout_level,
             "tolerance": retest_tolerance,
             "distance": retest_distance,
-            "candle_low": hourly[-1]["low"] if hourly else None,
-            "candle_high": hourly[-1]["high"] if hourly else None,
-            "close": hourly[-1]["close"] if hourly else None,
-            "candle_close_timestamp": hourly_close_timestamp,
-            "after_4h_breakout": hourly_fresh_after_breakout,
+            "candle_low": retest_candle["low"] if retest_candle else None,
+            "candle_high": retest_candle["high"] if retest_candle else None,
+            "close": retest_candle["close"] if retest_candle else None,
+            "candle_close_timestamp": retest_close_timestamp,
+            "latest_1h_close_timestamp": hourly_close_timestamp,
+            "after_4h_breakout": retest_close_timestamp is not None,
         }
 
         snap = momentum["15M"]
         fifteen_after_retest = bool(
-            hourly_close_timestamp is not None
+            retest_close_timestamp is not None
             and snap.get("candle_close_timestamp") is not None
-            and snap["candle_close_timestamp"] > hourly_close_timestamp
+            and snap["candle_close_timestamp"] > retest_close_timestamp
         )
-        momentum_fresh = bool(
-            snap.get("known")
-            and snap.get("fresh_after_report")
-            and fifteen_after_retest
-        )
+        momentum_known = bool(snap.get("known") and snap.get("fresh_after_report"))
         trend_ok = snap.get("ema_trend") == ("BULLISH" if bullish else "BEARISH")
         rsi_value = snap.get("rsi")
         macd_value = snap.get("macd_histogram")
         momentum_ok = (
-            momentum_fresh
+            momentum_known
+            and fifteen_after_retest
             and trend_ok
             and (
                 rsi_value > 50 and macd_value > 0
@@ -378,7 +395,7 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
         )
         checks["15M_MOMENTUM"] = {
             "met": bool(momentum_ok),
-            "known": momentum_fresh,
+            "known": momentum_known,
             "close": snap.get("close"),
             "ema_trend": snap.get("ema_trend"),
             "rsi": rsi_value,
@@ -690,7 +707,7 @@ def poll_telegram_commands(state):
             )
         elif command == "/status_on":
             state["status_updates_enabled"] = True
-            reply = "BTC status updates are ON. You will receive one concise update per new 5-minute closed candle (approximately every 15-minute monitor cycle)."
+            reply = "BTC status updates are ON. You will receive one concise update per new 15-minute closed candle."
         elif command == "/status_off":
             state["status_updates_enabled"] = False
             reply = "BTC status updates are OFF. LONG/SHORT activation alerts remain enabled."
