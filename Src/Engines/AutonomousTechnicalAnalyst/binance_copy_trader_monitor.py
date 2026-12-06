@@ -28,6 +28,13 @@ HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
 HIGH_LEVERAGE_FILTER_THRESHOLD = 50.0
 MAX_HIGH_LEVERAGE_MARGIN_USDT = 10.0
+PAPER_TEST_DAYS = 7
+PAPER_MARGIN_USDT = 100.0
+PAPER_STARTING_BALANCE_USDT = 10000.0
+PAPER_FEE_RATE = 0.0005
+PAPER_SLIPPAGE_RATE = 0.0002
+PAPER_CLOSE_HISTORY_CALLS_PER_DAY = 80
+BINANCE_FUTURES_MARK_PRICE_URL = "https://fapi.binance.com/fapi/v1/premiumIndex"
 
 
 
@@ -287,6 +294,355 @@ def filter_position_quality(positions, reference_median_margin=None):
                 "filter": rejection,
             })
     return eligible, excluded
+
+
+def initialize_paper_trading(now):
+    started_at = now.isoformat()
+    ends_at = (now + timedelta(days=PAPER_TEST_DAYS)).isoformat()
+    return {
+        "version": 1,
+        "status": "RUNNING",
+        "started_at": started_at,
+        "ends_at": ends_at,
+        "starting_balance_usdt": PAPER_STARTING_BALANCE_USDT,
+        "margin_per_trade_usdt": PAPER_MARGIN_USDT,
+        "fee_rate_per_side": PAPER_FEE_RATE,
+        "slippage_rate_per_side": PAPER_SLIPPAGE_RATE,
+        "trades": {},
+        "rejected_entries": [],
+        "close_history_calls_date": now.date().isoformat(),
+        "close_history_calls": 0,
+        "equity_peak_usdt": PAPER_STARTING_BALANCE_USDT,
+        "max_drawdown_usdt": 0.0,
+        "max_drawdown_pct": 0.0,
+        "equity_snapshots": [],
+    }
+
+
+def _paper_trade_key(trader_id, position):
+    return f"{trader_id}:{_position_key(position)}"
+
+
+def _timestamp_from_milliseconds(value):
+    timestamp = _number(value, None)
+    if timestamp is None or timestamp <= 0:
+        return None
+    try:
+        return datetime.fromtimestamp(timestamp / 1000.0, tz=timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+def _paper_fill_price(reference_price, side, is_entry):
+    price = _number(reference_price, None)
+    if price is None or price <= 0:
+        return None
+    direction = str(side).upper()
+    if is_entry:
+        return price * (1 + PAPER_SLIPPAGE_RATE if direction == "LONG" else 1 - PAPER_SLIPPAGE_RATE)
+    return price * (1 - PAPER_SLIPPAGE_RATE if direction == "LONG" else 1 + PAPER_SLIPPAGE_RATE)
+
+
+def create_paper_trade(trader, position, detected_at, paper_state):
+    """Create a prospective $100-margin paper position at the detection-time mark."""
+    source_opened_at = _timestamp_from_milliseconds(position.get("openedAt"))
+    if source_opened_at is None:
+        return None, "source_open_time_missing"
+
+    started_at = datetime.fromisoformat(paper_state["started_at"])
+    ends_at = datetime.fromisoformat(paper_state["ends_at"])
+    if source_opened_at < started_at:
+        return None, "opened_before_paper_test"
+    if source_opened_at > detected_at:
+        return None, "source_open_time_after_detection"
+    if detected_at > ends_at:
+        return None, "paper_test_entry_window_ended"
+
+    side = str(position.get("side") or "").upper()
+    if side not in {"LONG", "SHORT"}:
+        return None, "unsupported_position_side"
+    if str(position.get("pnlCurrency") or "").upper() != "USDT":
+        return None, "unsupported_pnl_currency"
+
+    leverage = _number(position.get("leverage"), None)
+    mark_price = _number(position.get("markPrice"), None)
+    if leverage is None or leverage <= 0:
+        return None, "missing_or_invalid_leverage"
+    if mark_price is None or mark_price <= 0:
+        return None, "missing_detection_mark_price"
+
+    entry_fill = _paper_fill_price(mark_price, side, is_entry=True)
+    if entry_fill is None:
+        return None, "invalid_detection_mark_price"
+
+    margin = _number(paper_state.get("margin_per_trade_usdt"), PAPER_MARGIN_USDT)
+    notional = margin * leverage
+    quantity = notional / entry_fill
+    entry_fee = notional * _number(paper_state.get("fee_rate_per_side"), PAPER_FEE_RATE)
+    delay_seconds = (detected_at - source_opened_at).total_seconds()
+
+    trade = {
+        "trade_id": _paper_trade_key(trader.get("trader_id"), position),
+        "trader_id": trader.get("trader_id"),
+        "trader_name": trader.get("name"),
+        "trader_rank": trader.get("rank"),
+        "position_id": position.get("positionId"),
+        "position_key": _position_key(position),
+        "symbol": position.get("symbol"),
+        "side": side,
+        "status": "OPEN",
+        "currency": "USDT",
+        "leverage": leverage,
+        "initial_margin_usdt": margin,
+        "remaining_margin_usdt": margin,
+        "initial_notional_usdt": notional,
+        "initial_quantity": quantity,
+        "remaining_quantity": quantity,
+        "source_size_at_open": _number(position.get("size"), None),
+        "last_source_size": _number(position.get("size"), None),
+        "source_entry_price": position.get("entryPrice"),
+        "detection_mark_price": mark_price,
+        "entry_price": entry_fill,
+        "entry_slippage_rate": PAPER_SLIPPAGE_RATE,
+        "fee_rate_per_side": PAPER_FEE_RATE,
+        "entry_fee_usdt": entry_fee,
+        "fees_paid_usdt": entry_fee,
+        "exit_fees_paid_usdt": 0.0,
+        "realized_gross_pnl_usdt": 0.0,
+        "unrealized_net_pnl_usdt": 0.0,
+        "opened_at_source": source_opened_at.isoformat(),
+        "opened_at_detected": detected_at.isoformat(),
+        "detection_delay_seconds": delay_seconds,
+        "last_mark_price": mark_price,
+        "last_mark_updated_at": detected_at.isoformat(),
+        "partial_closes": [],
+    }
+    return trade, None
+
+
+def update_paper_trade_mark(trade, position, observed_at):
+    mark_price = _number(position.get("markPrice"), None)
+    if mark_price is None or mark_price <= 0:
+        return
+    trade["last_mark_price"] = mark_price
+    trade["last_mark_updated_at"] = observed_at.isoformat()
+    side = trade["side"]
+    exit_fill = _paper_fill_price(mark_price, side, is_entry=False)
+    direction = 1.0 if side == "LONG" else -1.0
+    remaining_quantity = _number(trade.get("remaining_quantity"), 0.0)
+    unrealized_gross = direction * (exit_fill - trade["entry_price"]) * remaining_quantity
+    estimated_exit_fee = abs(exit_fill * remaining_quantity) * trade["fee_rate_per_side"]
+    trade["unrealized_net_pnl_usdt"] = (
+        trade["realized_gross_pnl_usdt"]
+        + unrealized_gross
+        - trade["fees_paid_usdt"]
+        - estimated_exit_fee
+    )
+
+
+def apply_paper_partial_close(trade, old_position, new_position, observed_at):
+    old_size = abs(_number(old_position.get("size"), 0.0))
+    new_size = abs(_number(new_position.get("size"), 0.0))
+    if old_size <= 0 or new_size >= old_size:
+        return False
+    fraction = min(max((old_size - new_size) / old_size, 0.0), 1.0)
+    quantity_to_close = trade["remaining_quantity"] * fraction
+    mark_price = _number(new_position.get("markPrice"), None)
+    if mark_price is None or mark_price <= 0 or quantity_to_close <= 0:
+        trade["partial_close_pending_price"] = True
+        return False
+
+    exit_fill = _paper_fill_price(mark_price, trade["side"], is_entry=False)
+    direction = 1.0 if trade["side"] == "LONG" else -1.0
+    gross_pnl = direction * (exit_fill - trade["entry_price"]) * quantity_to_close
+    exit_fee = abs(exit_fill * quantity_to_close) * trade["fee_rate_per_side"]
+    trade["realized_gross_pnl_usdt"] += gross_pnl
+    trade["fees_paid_usdt"] += exit_fee
+    trade["exit_fees_paid_usdt"] += exit_fee
+    trade["remaining_quantity"] = max(trade["remaining_quantity"] - quantity_to_close, 0.0)
+    trade["remaining_margin_usdt"] *= (1 - fraction)
+    trade["last_source_size"] = new_size
+    trade["partial_close_pending_price"] = False
+    trade.setdefault("partial_closes", []).append({
+        "observed_at": observed_at.isoformat(),
+        "source_size_before": old_size,
+        "source_size_after": new_size,
+        "fraction_closed": fraction,
+        "exit_mark_price": mark_price,
+        "exit_fill_price": exit_fill,
+        "gross_pnl_usdt": gross_pnl,
+        "exit_fee_usdt": exit_fee,
+    })
+    update_paper_trade_mark(trade, new_position, observed_at)
+    return True
+
+
+def find_closed_history_position(history, trade):
+    if not history or history.get("hidden"):
+        return None
+    positions = history.get("positions") or []
+    target_id = trade.get("position_id")
+    if target_id is not None:
+        for item in positions:
+            if str(item.get("positionId")) == str(target_id):
+                if str(item.get("status") or "").upper() == "CLOSED" and item.get("closedAt"):
+                    return item
+        return None
+
+    source_opened_at = datetime.fromisoformat(trade["opened_at_source"])
+    candidates = []
+    for item in positions:
+        if str(item.get("status") or "").upper() != "CLOSED" or not item.get("closedAt"):
+            continue
+        if item.get("symbol") != trade.get("symbol"):
+            continue
+        if str(item.get("side") or "").upper() != trade.get("side"):
+            continue
+        opened_at = _timestamp_from_milliseconds(item.get("openedAt"))
+        if opened_at is None or abs((opened_at - source_opened_at).total_seconds()) > 300:
+            continue
+        candidates.append(item)
+    return candidates[0] if candidates else None
+
+
+def fetch_binance_mark_price(symbol):
+    """Fetch the current public Binance Futures mark price; no trading endpoint is used."""
+    response = requests.get(
+        BINANCE_FUTURES_MARK_PRICE_URL,
+        params={"symbol": str(symbol).upper()},
+        timeout=REQUEST_TIMEOUT,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    price = _number(payload.get("markPrice"), None)
+    if price is None or price <= 0:
+        raise ValueError(f"Invalid Binance mark price for {symbol}")
+    return price
+
+
+def close_paper_trade(trade, history_position, detection_mark_price, detected_at):
+    mark_price = _number(detection_mark_price, None)
+    if mark_price is None or mark_price <= 0:
+        return False
+    exit_fill = _paper_fill_price(mark_price, trade["side"], is_entry=False)
+    direction = 1.0 if trade["side"] == "LONG" else -1.0
+    quantity = _number(trade.get("remaining_quantity"), 0.0)
+    gross_pnl = direction * (exit_fill - trade["entry_price"]) * quantity
+    exit_fee = abs(exit_fill * quantity) * trade["fee_rate_per_side"]
+    trade["realized_gross_pnl_usdt"] += gross_pnl
+    trade["fees_paid_usdt"] += exit_fee
+    trade["exit_fees_paid_usdt"] += exit_fee
+    trade["remaining_quantity"] = 0.0
+    trade["remaining_margin_usdt"] = 0.0
+    trade["status"] = "CLOSED"
+    trade["closed_at_source"] = _timestamp_from_milliseconds(
+        history_position.get("closedAt")
+    ).isoformat()
+    trade["closed_at_detected"] = detected_at.isoformat()
+    trade["exit_detection_delay_seconds"] = (
+        detected_at - datetime.fromisoformat(trade["closed_at_source"])
+    ).total_seconds()
+    trade["source_close_price"] = history_position.get("closePrice")
+    trade["detection_mark_price_at_exit"] = mark_price
+    trade["exit_price"] = exit_fill
+    trade["exit_price_source"] = "binance_futures_mark_price_at_detection"
+    trade["gross_pnl_usdt"] = trade["realized_gross_pnl_usdt"]
+    trade["net_pnl_usdt"] = trade["gross_pnl_usdt"] - trade["fees_paid_usdt"]
+    trade["roi"] = trade["net_pnl_usdt"] / trade["initial_margin_usdt"]
+    trade["unrealized_net_pnl_usdt"] = 0.0
+    return True
+
+
+def paper_trading_summary(paper_state):
+    trades = list((paper_state.get("trades") or {}).values())
+    closed = [item for item in trades if item.get("status") == "CLOSED"]
+    open_trades = [item for item in trades if item.get("status") == "OPEN"]
+    pending = [item for item in trades if item.get("status") == "PENDING_CLOSE"]
+    wins = [item for item in closed if _number(item.get("net_pnl_usdt")) > 0]
+    losses = [item for item in closed if _number(item.get("net_pnl_usdt")) < 0]
+    gross_profit = sum(_number(item.get("net_pnl_usdt")) for item in wins)
+    gross_loss = abs(sum(_number(item.get("net_pnl_usdt")) for item in losses))
+    closed_net = sum(_number(item.get("net_pnl_usdt")) for item in closed)
+    open_unrealized = sum(_number(item.get("unrealized_net_pnl_usdt")) for item in open_trades)
+    total_net = closed_net + open_unrealized
+    starting_balance = _number(
+        paper_state.get("starting_balance_usdt"), PAPER_STARTING_BALANCE_USDT
+    )
+    equity = starting_balance + total_net
+    peak = max(_number(paper_state.get("equity_peak_usdt"), starting_balance), equity)
+    drawdown = max(peak - equity, 0.0)
+    paper_state["equity_peak_usdt"] = peak
+    paper_state["max_drawdown_usdt"] = max(
+        _number(paper_state.get("max_drawdown_usdt"), 0.0), drawdown
+    )
+    paper_state["max_drawdown_pct"] = max(
+        _number(paper_state.get("max_drawdown_pct"), 0.0),
+        drawdown / peak if peak > 0 else 0.0,
+    )
+
+    by_trader = {}
+    for item in trades:
+        trader_id = item.get("trader_id")
+        bucket = by_trader.setdefault(trader_id, {
+            "trader_name": item.get("trader_name"),
+            "trades": 0,
+            "closed_trades": 0,
+            "open_trades": 0,
+            "net_pnl_usdt": 0.0,
+        })
+        bucket["trades"] += 1
+        if item.get("status") == "CLOSED":
+            bucket["closed_trades"] += 1
+            bucket["net_pnl_usdt"] += _number(item.get("net_pnl_usdt"))
+        elif item.get("status") == "OPEN":
+            bucket["open_trades"] += 1
+            bucket["net_pnl_usdt"] += _number(item.get("unrealized_net_pnl_usdt"))
+
+    return {
+        "status": paper_state.get("status"),
+        "started_at": paper_state.get("started_at"),
+        "ends_at": paper_state.get("ends_at"),
+        "entry_window_open": paper_state.get("status") == "RUNNING",
+        "margin_per_trade_usdt": paper_state.get("margin_per_trade_usdt"),
+        "starting_balance_usdt": starting_balance,
+        "equity_usdt": equity,
+        "total_net_pnl_usdt": total_net,
+        "closed_net_pnl_usdt": closed_net,
+        "open_unrealized_net_pnl_usdt": open_unrealized,
+        "closed_trades": len(closed),
+        "open_trades": len(open_trades),
+        "pending_close_trades": len(pending),
+        "wins": len(wins),
+        "losses": len(losses),
+        "win_rate": len(wins) / len(closed) if closed else None,
+        "profit_factor": gross_profit / gross_loss if gross_loss > 0 else None,
+        "max_drawdown_usdt": paper_state.get("max_drawdown_usdt"),
+        "max_drawdown_pct": paper_state.get("max_drawdown_pct"),
+        "total_margin_open_usdt": sum(
+            _number(item.get("remaining_margin_usdt")) for item in open_trades
+        ),
+        "fees_paid_usdt": sum(_number(item.get("fees_paid_usdt")) for item in trades),
+        "rejected_entries": len(paper_state.get("rejected_entries") or []),
+        "by_trader": by_trader,
+        "assumptions": {
+            "fee_rate_per_side": PAPER_FEE_RATE,
+            "slippage_rate_per_side": PAPER_SLIPPAGE_RATE,
+            "funding_fees": "not_modelled",
+            "entry_price": "current mark price at first detection plus adverse slippage",
+            "exit_price": "current Binance Futures mark price when closure is confirmed plus adverse slippage",
+        },
+    }
+
+
+def _reserve_paper_history_call(paper_state, today):
+    if paper_state.get("close_history_calls_date") != today:
+        paper_state["close_history_calls_date"] = today
+        paper_state["close_history_calls"] = 0
+    calls = int(paper_state.get("close_history_calls", 0))
+    if calls >= PAPER_CLOSE_HISTORY_CALLS_PER_DAY:
+        return False
+    paper_state["close_history_calls"] = calls + 1
+    return True
 
 
 def summarize_positions(positions):
@@ -777,6 +1133,11 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
     analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
+    paper_state = state.get("paper_trading") or initialize_paper_trading(now)
+    paper_ends_at = datetime.fromisoformat(paper_state["ends_at"])
+    if now >= paper_ends_at and paper_state.get("status") == "RUNNING":
+        paper_state["status"] = "COMPLETED"
+        paper_state["completed_at"] = now.isoformat()
     messages = []
     trader_reports = []
     today = now.date().isoformat()
@@ -924,27 +1285,133 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             },
         })
 
+        paper_trades = paper_state.setdefault("trades", {})
+        for position_key, position in raw_current_index.items():
+            paper_trade = paper_trades.get(f"{trader_id}:{position_key}")
+            if paper_trade and paper_trade.get("status") == "OPEN":
+                update_paper_trade_mark(paper_trade, position, now)
+
         can_compare = (
             state.get("initialized")
             and trader_id in previous_traders
             and not hidden
             and not bool(previous_entry.get("hidden", False))
         )
-        if can_compare:
-            # A position filtered out by quality rules is not a closure.
-            comparable_previous = {
-                key: position
-                for key, position in previous_index.items()
-                if key not in raw_current_index or key in current_index
-            }
-            for event_type, position in compare_positions(
-                comparable_previous, current_index, hidden=False
-            ):
-                messages.append(_format_position_event(event_type, trader, position))
+        trader_events = (
+            compare_positions(previous_index, raw_current_index, hidden=False)
+            if can_compare else []
+        )
+        pending_close_for_trader = False
+
+        for event_type, position in trader_events:
+            position_key = _position_key(position)
+            trade_key = f"{trader_id}:{position_key}"
+            paper_trade = paper_trades.get(trade_key)
+
+            if event_type == "OPENED":
+                if position_key not in current_index:
+                    continue
+                new_trade, rejection = create_paper_trade(
+                    trader, position, now, paper_state
+                )
+                if new_trade is not None:
+                    paper_trades[trade_key] = new_trade
+                    update_paper_trade_mark(new_trade, position, now)
+                    message = _format_position_event(event_type, trader, position)
+                    message += (
+                        f"\\nPaper trade: $100 USDT margin | {new_trade['leverage']:g}x"
+                        f"\\nPaper entry fill: {new_trade['entry_price']:.8g}"
+                        f"\\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
+                    )
+                    messages.append(message)
+                else:
+                    rejected = {
+                        "trader_id": trader_id,
+                        "trader_name": trader.get("name"),
+                        "position_id": position.get("positionId"),
+                        "symbol": position.get("symbol"),
+                        "side": position.get("side"),
+                        "detected_at": now.isoformat(),
+                        "reason": rejection,
+                    }
+                    paper_state.setdefault("rejected_entries", []).append(rejected)
+                    paper_state["rejected_entries"] = paper_state["rejected_entries"][-200:]
+                    message = _format_position_event(event_type, trader, position)
+                    message += f"\\nPaper tracking skipped: {rejection}"
+                    messages.append(message)
+
+            elif event_type == "INCREASED":
+                if paper_trade and paper_trade.get("status") == "OPEN":
+                    paper_trade["last_source_size"] = _number(position.get("size"), None)
+                    messages.append(_format_position_event(event_type, trader, position))
+
+            elif event_type == "REDUCED":
+                if paper_trade and paper_trade.get("status") == "OPEN":
+                    old_position = previous_index.get(position_key) or {}
+                    apply_paper_partial_close(
+                        paper_trade, old_position, position, now
+                    )
+                    messages.append(_format_position_event(event_type, trader, position))
+
+            elif event_type == "CLOSED":
+                if paper_trade and paper_trade.get("status") in {"OPEN", "PENDING_CLOSE"}:
+                    paper_trade["status"] = "PENDING_CLOSE"
+                    paper_trade.setdefault("close_detected_at", now.isoformat())
+                    pending_close_for_trader = True
+                    messages.append(
+                        _format_position_event(event_type, trader, position)
+                        + "\\nPaper result: waiting for close confirmation and detection-time market price."
+                    )
+
+        pending_trades = [
+            item for item in paper_trades.values()
+            if item.get("trader_id") == trader_id
+            and item.get("status") == "PENDING_CLOSE"
+        ]
+        if pending_trades:
+            history_for_close = history_results.get(trader_id)
+            if history_for_close is None:
+                if _reserve_paper_history_call(paper_state, today):
+                    try:
+                        history_for_close = client.get_position_history(
+                            trader_id, rows=20, sort_by="closed"
+                        )
+                        paper_state["last_close_history_error"] = None
+                    except (requests.exceptions.RequestException, RuntimeError, ValueError) as error:
+                        paper_state["last_close_history_error"] = {
+                            "trader_id": trader_id,
+                            "error_type": type(error).__name__,
+                            "observed_at": now.isoformat(),
+                        }
+                        history_for_close = None
+
+            for paper_trade in pending_trades:
+                history_position = find_closed_history_position(
+                    history_for_close, paper_trade
+                )
+                if history_position is None:
+                    continue
+                try:
+                    detection_mark = fetch_binance_mark_price(paper_trade["symbol"])
+                except (requests.exceptions.RequestException, RuntimeError, ValueError) as error:
+                    paper_trade["last_exit_price_error"] = type(error).__name__
+                    paper_trade["last_exit_price_attempt_at"] = now.isoformat()
+                    continue
+                if close_paper_trade(
+                    paper_trade, history_position, detection_mark, now
+                ):
+                    messages.append(
+                        f"Binance Futures | PAPER TRADE CLOSED"
+                        f"\\nTrader: {paper_trade.get('trader_name')}"
+                        f"\\nMarket: {paper_trade.get('symbol')} | Side: {paper_trade.get('side')}"
+                        f"\\nNet PnL: {paper_trade['net_pnl_usdt']:.4f} USDT"
+                        f"\\nROI on $100 margin: {paper_trade['roi'] * 100:.2f}%"
+                        f"\\nExit detection delay: {paper_trade['exit_detection_delay_seconds']:.1f}s"
+                    )
 
         next_traders[trader_id] = {
             "trader": trader,
-            "positions": previous_index if hidden else current_index,
+            "positions": previous_index if hidden else raw_current_index,
             "excluded_positions": (
                 previous_entry.get("excluded_positions") or []
                 if hidden else excluded_positions
@@ -973,6 +1440,17 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         diagnostics_date = state.get("diagnostics_date")
 
     timestamp = now.isoformat()
+    if now >= datetime.fromisoformat(paper_state["ends_at"]):
+        paper_state["status"] = "COMPLETED"
+        paper_state.setdefault("completed_at", timestamp)
+    paper_summary = paper_trading_summary(paper_state)
+    paper_state["updated_at"] = timestamp
+    paper_state.setdefault("equity_snapshots", []).append({
+        "observed_at": timestamp,
+        "equity_usdt": paper_summary["equity_usdt"],
+        "total_net_pnl_usdt": paper_summary["total_net_pnl_usdt"],
+    })
+    paper_state["equity_snapshots"] = paper_state["equity_snapshots"][-1100:]
     next_state = {
         "version": 2,
         "initialized": True,
@@ -984,6 +1462,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "poll_index": (poll_index + 1) % len(selected) if selected else 0,
         "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
         "traders": next_traders,
+        "paper_trading": paper_state,
         "telegram_outbox": state.get("telegram_outbox") or [],
     }
     _queue_telegram_alerts(next_state, messages, timestamp)
@@ -1027,6 +1506,8 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_success": diagnostics_succeeded if run_diagnostics else None,
         "trader_reports": trader_reports,
         "position_alerts": len(messages),
+        "paper_trading": paper_summary,
+        "paper_close_history_calls_today": paper_state.get("close_history_calls", 0),
         "excluded_positions_this_run": sum(
             len(item.get("excluded_positions") or []) for item in trader_reports
         ),
