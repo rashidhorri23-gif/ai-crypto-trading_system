@@ -26,7 +26,9 @@ TOP_N = 10
 RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
-HIGH_LEVERAGE_FILTER_THRESHOLD = 50.0
+MAX_COPY_LEVERAGE = 10.0
+TRADER_LEVERAGE_SAMPLE_SIZE = 20
+TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.50
 MAX_HIGH_LEVERAGE_MARGIN_USDT = 10.0
 PAPER_TEST_DAYS = 7
 PAPER_MARGIN_USDT = 100.0
@@ -224,7 +226,7 @@ def historical_median_margin(history_trades):
 def position_quality_rejection(position, reference_median_margin=None):
     """Return an audit reason for a high-leverage position with negligible margin."""
     leverage = _number(position.get("leverage"), None)
-    if leverage is None or leverage < HIGH_LEVERAGE_FILTER_THRESHOLD:
+    if leverage is None or leverage < MAX_COPY_LEVERAGE:
         return None
 
     currency = str(position.get("pnlCurrency") or "").upper()
@@ -1106,10 +1108,25 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         client = KopyonClient(api_key)
 
     state = load_state(state_path)
+    paper_status = (state.get("paper_trading") or {}).get("status")
+    if paper_status == "PAUSED":
+        print("Paper test and monitor are paused for trader-quality redesign.")
+        return state, []
     now = datetime.now(timezone.utc)
+    if analytics_path is None:
+        analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
+    analytics_database = load_analytics_database(analytics_path)
+    history_map = {
+        trader_id: entry.get("history_trades") or {}
+        for trader_id, entry in (analytics_database.get("traders") or {}).items()
+    }
+    strict_history = history_map if history_map else None
     cached_selection = state.get("selection") or []
     selection_updated_at = state.get("selection_updated_at")
-    refresh_selection = not cached_selection or not selection_updated_at
+    refresh_selection = (
+        not cached_selection or not selection_updated_at
+        or state.get("selection_policy_version") != 2
+    )
     if not refresh_selection:
         try:
             age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
@@ -1121,9 +1138,11 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         ranking_30d = client.get_ranked_traders("30D")
         ranking_90d = client.get_ranked_traders("90D")
         selected, selection_diagnostics = select_top_traders(
-            ranking_30d, ranking_90d, return_diagnostics=True
+            ranking_30d, ranking_90d, return_diagnostics=True,
+            history_trades_by_trader=strict_history,
         )
         selection_updated_at = now.isoformat()
+        state["selection_policy_version"] = 2
     else:
         selected = cached_selection
         selection_diagnostics = state.get("selection_diagnostics") or {
@@ -1133,11 +1152,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     if len(selected) < TOP_N:
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
-    if analytics_path is None:
-        analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
-    analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
     paper_state = state.get("paper_trading") or initialize_paper_trading(now)
+    if paper_state.get("status") == "READY":
+        paper_state = initialize_paper_trading(now)
     paper_ends_at = datetime.fromisoformat(paper_state["ends_at"])
     if now >= paper_ends_at and paper_state.get("status") == "RUNNING":
         paper_state["status"] = "COMPLETED"
