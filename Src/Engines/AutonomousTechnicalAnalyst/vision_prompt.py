@@ -234,7 +234,10 @@ Allowed previous_signal_action values:
 
 Do not keep an expired or invalid signal.
 Do not replace a valid signal without a reason.
-If there is no previous signal, use NONE.
+If the previous report decision was WAIT, it is still the prior analysis baseline
+but there is no active trade signal; use NONE for previous_signal_action while
+continuing to compare and preserve/update its conditional market scenarios.
+If there is no previous report, use NONE.
 
 OPEN PAPER TRADE:
 
