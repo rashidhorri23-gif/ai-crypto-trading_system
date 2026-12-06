@@ -578,7 +578,7 @@ def paper_trading_summary(paper_state):
     )
     paper_state["max_drawdown_pct"] = max(
         _number(paper_state.get("max_drawdown_pct"), 0.0),
-        drawdown / peak if peak > 0 else 0.0,
+        (drawdown / peak * 100) if peak > 0 else 0.0,
     )
 
     by_trader = {}
@@ -608,6 +608,8 @@ def paper_trading_summary(paper_state):
         "starting_balance_usdt": starting_balance,
         "equity_usdt": equity,
         "total_net_pnl_usdt": total_net,
+        "total_roi_pct": total_net / starting_balance * 100 if starting_balance > 0 else None,
+        "realized_roi_pct": closed_net / starting_balance * 100 if starting_balance > 0 else None,
         "closed_net_pnl_usdt": closed_net,
         "open_unrealized_net_pnl_usdt": open_unrealized,
         "closed_trades": len(closed),
