@@ -3,7 +3,7 @@ name: Daily BTC 08:00 Baku AI Analysis
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Setup Python
@@ -84,7 +84,7 @@ jobs:
               exit 1
             fi
 
-            if git push origin HEAD:main; then
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "BTC archives pushed successfully."
               exit 0
             fi
@@ -115,7 +115,8 @@ jobs:
 
           git add \
             Reports/BTC_4H_Vision_Report.json \
-            Data/Signals/current_btc_signal.json
+            Data/Signals/current_btc_signal.json \
+            Data/Signals/btc_analysis_history.json
 
           if git diff --cached --quiet; then
             echo "No report changes."
