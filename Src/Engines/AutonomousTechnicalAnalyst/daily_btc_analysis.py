@@ -678,7 +678,7 @@ def validate_vision_analysis(
     if analysis["symbol"] != "BTC-USDT":
         raise ValueError("Unexpected AI symbol.")
 
-    if analysis["timeframes"] != ["4H", "15M", "5M"]:
+    if analysis["timeframes"] != ["4H", "1H", "15M", "5M"]:
         raise ValueError("Unexpected AI timeframe list.")
 
     decision = analysis["decision"]
