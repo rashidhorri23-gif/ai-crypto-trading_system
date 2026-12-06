@@ -193,6 +193,70 @@ class TestScenarioEvaluation(unittest.TestCase):
         self.assertFalse(result["LONG"]["checks"]["4H_BREAKOUT"]["known"])
 
 
+class TestConditionalTradePlans(unittest.TestCase):
+    def setUp(self):
+        self.hourly = candles(3600, 240, mode="up")
+        self.forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 110.0,
+                    "target_zone_high": 120.0,
+                    "invalidation_price": 90.0,
+                },
+                "bearish": {
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 90.0,
+                    "invalidation_price": 130.0,
+                },
+            }
+        }
+
+    def test_builds_both_conditional_plans_with_risk_and_targets(self):
+        plans = monitor.build_conditional_trade_plans(
+            self.forecast,
+            {"LONG": 100.0, "SHORT": 120.0},
+            self.hourly,
+        )
+        for direction in ("LONG", "SHORT"):
+            self.assertIn(plans[direction]["status"], ("CONDITIONAL", "LOW_RR"))
+            self.assertLessEqual(
+                plans[direction]["entry_zone_low"],
+                plans[direction]["entry_price"],
+            )
+            self.assertGreaterEqual(
+                plans[direction]["entry_zone_high"],
+                plans[direction]["entry_price"],
+            )
+            self.assertIsNotNone(plans[direction]["stop_loss"])
+            self.assertIsNotNone(plans[direction]["take_profit_1"])
+            self.assertIsNotNone(plans[direction]["take_profit_2"])
+            self.assertIsNotNone(plans[direction]["take_profit_3"])
+            self.assertIn("tp1", plans[direction]["risk_reward"])
+
+    def test_rejects_forecast_targets_on_wrong_side_of_entry(self):
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 90.0,
+                    "target_zone_high": 95.0,
+                    "invalidation_price": 80.0,
+                },
+                "bearish": {
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 90.0,
+                    "invalidation_price": 130.0,
+                },
+            }
+        }
+        plans = monitor.build_conditional_trade_plans(
+            forecast,
+            {"LONG": 100.0, "SHORT": 120.0},
+            self.hourly,
+        )
+        self.assertEqual(plans["LONG"]["status"], "UNAVAILABLE")
+        self.assertIn("geometry", plans["LONG"]["reason"])
+
+
 class TestReportBreakoutLevels(unittest.TestCase):
     def test_reads_same_frozen_levels_as_daily_report(self):
         report = {
