@@ -7,13 +7,18 @@ from pathlib import Path
 
 import pandas as pd
 
-from .market_features import prepare_market_features
+from .market_features import build_market_features, prepare_market_features
 from .pattern_recognition import detect_chart_patterns
 from .vision_provider import ask_openrouter_vision
 from .vision_prompt import build_btc_analysis_prompt
 from .paper_trading import load_ledger
 from .telegram_report import send_telegram_chart_report
 from .tradingview_chart import render_tradingview_chart
+from .btc_scenario_monitor import (
+    build_conditional_trade_plans,
+    okx_candles,
+    report_breakout_levels,
+)
 
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
@@ -30,6 +35,7 @@ DATA_FILES = {
 
 CURRENT_SIGNAL_FILE = SIGNAL_DIR / "current_btc_signal.json"
 STATE_FILE = SIGNAL_DIR / "daily_btc_analysis_state.json"
+ANALYSIS_HISTORY_FILE = SIGNAL_DIR / "btc_analysis_history.json"
 
 CHART_FILE = OUTPUT_DIR / "BTC_4H_Vision_Chart.png"
 CONTEXT_FILE = OUTPUT_DIR / "BTC_MultiTF_Market_Context.json"
@@ -38,12 +44,14 @@ VISION_RAW_FILE = OUTPUT_DIR / "BTC_4H_Vision_Raw.txt"
 
 TIMEFRAME_INTERVALS_MS = {
     "4H": 4 * 60 * 60 * 1000,
+    "1H": 60 * 60 * 1000,
     "15M": 15 * 60 * 1000,
     "5M": 5 * 60 * 1000,
 }
 
 MAX_DATA_AGE_MINUTES = {
     "4H": 8 * 60,
+    "1H": 90,
     "15M": 30,
     "5M": 10,
 }
@@ -52,6 +60,7 @@ MAX_CHART_CANDLES = 120
 
 MAX_CONTEXT_CANDLES = {
     "4H": 32,
+    "1H": 32,
     "15M": 20,
     "5M": 20,
 }
@@ -334,6 +343,33 @@ def load_timeframe_data(timeframe, now):
     }
 
 
+def load_live_timeframe_data(timeframe, candles, now):
+    """Build the same validated feature context from live confirmed OKX candles."""
+    if not candles:
+        raise ValueError(f"{timeframe}: no confirmed live candles received.")
+
+    raw = pd.DataFrame(candles)
+    raw["timestamp"] = pd.to_numeric(raw["timestamp"], errors="raise") * 1000
+    features = build_market_features(raw)
+    features = normalize_market_data(features, timeframe)
+    closed = filter_closed_candles(features, timeframe, now)
+
+    if len(closed) < 205:
+        raise ValueError(
+            f"{timeframe}: at least 205 confirmed candles are required for EMA200 context."
+        )
+
+    freshness = get_data_freshness(closed, timeframe, now)
+    gaps = get_interval_gaps(closed, timeframe)
+    return {
+        "data": closed,
+        "freshness": freshness,
+        "gaps": gaps,
+        "raw_candle_count": len(raw),
+        "closed_candle_count": len(closed),
+    }
+
+
 def build_timeframe_context(timeframe, result):
     df = result["data"]
     recent = []
@@ -437,27 +473,8 @@ def load_previous_signal():
         raise ValueError("Previous signal has unexpected symbol.")
 
     entry = signal.get("entry")
-    is_inactive_wait = (
-        signal.get("decision") == "WAIT"
-        and isinstance(entry, dict)
-        and entry.get("entry_type", entry.get("type")) == "NONE"
-        and entry.get("entry_price", entry.get("price")) is None
-        and entry.get("entry_zone_low") is None
-        and entry.get("entry_zone_high") is None
-        and signal.get("stop_loss") is None
-        and signal.get("take_profit_1") is None
-        and signal.get("take_profit_2") is None
-        and signal.get("take_profit_3") is None
-        and signal.get("previous_signal_action") == "NONE"
-    )
-
-    if is_inactive_wait:
-        print(
-            "INFO: Previous record is an inactive WAIT decision; "
-            "it will not be treated as a pending signal."
-        )
-        return None
-
+    # WAIT analyses are still part of the market-analysis lineage. They may
+    # contain valid conditional scenarios even when no executable trade exists.
     return signal
 
 
@@ -486,26 +503,27 @@ def load_open_trades():
 
 
 def build_multi_timeframe_context(results, now):
+    timeframes = ("4H", "1H", "15M", "5M")
     contexts = {
         timeframe: build_timeframe_context(
             timeframe, results[timeframe]
         )
-        for timeframe in ("4H", "15M", "5M")
+        for timeframe in timeframes
     }
 
     return {
         "symbol": "BTC-USDT",
         "source": "OKX",
-        "analysis_trigger": "DAILY_0800_ASIA_BAKU",
+        "analysis_trigger": "CONTINUOUS_15M_CLOSED_CANDLE",
         "analysis_time_utc": now.isoformat(),
         "timeframes": contexts,
         "data_status": {
             timeframe: results[timeframe]["freshness"]
-            for timeframe in ("4H", "15M", "5M")
+            for timeframe in timeframes
         },
         "data_quality": {
             timeframe: results[timeframe]["gaps"]
-            for timeframe in ("4H", "15M", "5M")
+            for timeframe in timeframes
         },
     }
 
@@ -537,7 +555,10 @@ def baku_analysis_date(now=None):
 
 
 def already_analyzed(candle_id=None, analysis_date=None):
+    """Prevent duplicate analysis of the same confirmed 15-minute candle."""
     state = load_state()
+    if candle_id is not None:
+        return state.get("last_successful_15m_candle_id") == str(candle_id)
     target_date = analysis_date or baku_analysis_date()
     return state.get("last_successful_analysis_date_baku") == target_date
 
@@ -551,6 +572,45 @@ def save_successful_analysis(candle_id, analysis_id):
     state["last_successful_analysis_date_baku"] = baku_analysis_date()
 
     atomic_write_json(STATE_FILE, state)
+
+
+def append_analysis_history(analysis):
+    """Persist a compact, append-only lineage of successive BTC analyses."""
+    if ANALYSIS_HISTORY_FILE.is_file():
+        try:
+            history = json.loads(ANALYSIS_HISTORY_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise RuntimeError(f"Cannot read BTC analysis history: {error}") from error
+    else:
+        history = {"schema_version": "1.0", "symbol": "BTC-USDT", "analyses": []}
+
+    if not isinstance(history, dict) or not isinstance(history.get("analyses"), list):
+        raise ValueError("BTC analysis history has an invalid structure.")
+
+    analysis_id = analysis.get("analysis_id")
+    if any(item.get("analysis_id") == analysis_id for item in history["analyses"] if isinstance(item, dict)):
+        return
+
+    history["analyses"].append({
+        "analysis_id": analysis_id,
+        "analysis_parent_id": analysis.get("analysis_parent_id"),
+        "generated_at": analysis.get("generated_at"),
+        "decision": analysis.get("decision"),
+        "market_bias": analysis.get("market_bias"),
+        "confidence": analysis.get("confidence"),
+        "entry": analysis.get("entry"),
+        "stop_loss": analysis.get("stop_loss"),
+        "take_profit_1": analysis.get("take_profit_1"),
+        "take_profit_2": analysis.get("take_profit_2"),
+        "take_profit_3": analysis.get("take_profit_3"),
+        "forecast": analysis.get("forecast"),
+        "conditional_trade_plans": analysis.get("conditional_trade_plans"),
+        "reasoning": analysis.get("reasoning"),
+        "previous_signal_action": analysis.get("previous_signal_action"),
+    })
+    history["analyses"] = history["analyses"][-500:]
+    history["updated_at"] = utc_now().isoformat()
+    atomic_write_json(ANALYSIS_HISTORY_FILE, history)
 
 
 def validate_timestamp(value, field_name, required=False):
@@ -618,7 +678,7 @@ def validate_vision_analysis(
     if analysis["symbol"] != "BTC-USDT":
         raise ValueError("Unexpected AI symbol.")
 
-    if analysis["timeframes"] != ["4H", "15M", "5M"]:
+    if analysis["timeframes"] != ["4H", "1H", "15M", "5M"]:
         raise ValueError("Unexpected AI timeframe list.")
 
     decision = analysis["decision"]
@@ -790,11 +850,15 @@ def validate_vision_analysis(
     if previous_action not in ("NONE", "KEEP", "REPLACE", "CANCEL"):
         raise ValueError("Invalid previous signal action.")
 
-    if previous_signal is None and previous_action != "NONE":
-        raise ValueError("No previous signal exists; action must be NONE.")
+    previous_has_active_trade_signal = (
+        isinstance(previous_signal, dict)
+        and previous_signal.get("decision") in ("LONG", "SHORT")
+    )
+    if not previous_has_active_trade_signal and previous_action != "NONE":
+        raise ValueError("No active previous trade signal exists; action must be NONE.")
 
-    if previous_signal is not None and previous_action == "NONE":
-        raise ValueError("Previous signal exists; AI must evaluate it.")
+    if previous_has_active_trade_signal and previous_action == "NONE":
+        raise ValueError("An active previous trade signal exists; AI must evaluate it.")
 
     open_action = analysis["open_trade_action"]
     if open_action not in ("NONE", "HOLD", "CLOSE", "UPDATE_LEVELS"):
@@ -911,7 +975,7 @@ def compact_vision_context(market_context, previous_signal, open_trade):
     """Keep decision-relevant evidence while avoiding oversized prompts."""
     compact_timeframes = {}
 
-    for timeframe in ("4H", "15M", "5M"):
+    for timeframe in ("4H", "1H", "15M", "5M"):
         source = market_context["timeframes"][timeframe]
         candles = source.get("recent_confirmed_candles", [])
         compact_candles = [
@@ -1167,8 +1231,15 @@ def run_daily_btc_analysis():
             f"closed candles | age={freshness['age_minutes']}m"
         )
 
+    print("Loading live 1H market data...")
+    results["1H"] = load_live_timeframe_data("1H", okx_candles("1H"), now)
+    print(
+        f"1H: {results['1H']['closed_candle_count']} "
+        f"closed candles | age={results['1H']['freshness']['age_minutes']}m"
+    )
+
     stale = [
-        timeframe for timeframe in ("4H", "15M", "5M")
+        timeframe for timeframe in ("4H", "1H", "15M", "5M")
         if not results[timeframe]["freshness"]["is_fresh"]
     ]
 
@@ -1191,11 +1262,11 @@ def run_daily_btc_analysis():
         raise RuntimeError("Latest 15M candle is not closed.")
 
     analysis_date = baku_analysis_date(now)
-    if already_analyzed(analysis_date=analysis_date):
-        print(f"SKIPPED: daily BTC analysis already completed for Baku date {analysis_date}.")
+    if already_analyzed(candle_id=candle_id):
+        print(f"SKIPPED: BTC analysis already completed for 15M candle {candle_id}.")
         return {
             "status": "skipped",
-            "reason": "daily_analysis_already_completed",
+            "reason": "15m_candle_already_analyzed",
             "analysis_date_baku": analysis_date,
             "candle_id": candle_id,
         }
@@ -1235,8 +1306,40 @@ def run_daily_btc_analysis():
         )
         analysis = build_rule_based_chart_analysis(results)
 
+    # Link this analysis to the exact report used as its predecessor.
+    analysis["analysis_parent_id"] = (
+        previous_signal.get("analysis_id") if previous_signal else None
+    )
     # Freeze the same 20-candle 4H breakout levels in the report, chart, and monitor.
     analysis = attach_4h_breakout_levels(analysis, results)
+
+    # Publish both directional retest plans only when 1H volatility and
+    # forecast geometry support defensible entry, stop and target levels.
+    try:
+        hourly_frame = results["1H"]["data"]
+        hourly_candles = [
+            {
+                "timestamp": int(row["timestamp"]) // 1000,
+                "open": float(row["open"]),
+                "high": float(row["high"]),
+                "low": float(row["low"]),
+                "close": float(row["close"]),
+                "volume": float(row["volume"]),
+            }
+            for _, row in hourly_frame.iterrows()
+        ]
+        analysis["conditional_trade_plans"] = build_conditional_trade_plans(
+            analysis.get("forecast", {}).get("timeframes", {}),
+            report_breakout_levels(analysis),
+            hourly_candles,
+        )
+    except Exception as error:
+        reason = f"1H conditional plan unavailable: {type(error).__name__}: {error}"
+        analysis["conditional_trade_plans"] = {
+            "LONG": {"status": "UNAVAILABLE", "reason": reason},
+            "SHORT": {"status": "UNAVAILABLE", "reason": reason},
+        }
+        print(reason)
 
     # Render either validated AI scenarios or explicitly labeled technical fallback scenarios.
     render_tradingview_chart(results, CHART_FILE, analysis=analysis)
@@ -1246,6 +1349,7 @@ def run_daily_btc_analysis():
     print(f"Telegram report sent: {telegram_result}")
 
     if ai_analysis_succeeded:
+        append_analysis_history(analysis)
         atomic_write_json(VISION_REPORT_FILE, analysis)
         save_successful_analysis(candle_id, analysis["analysis_id"])
     else:

@@ -1,11 +1,14 @@
 import unittest
 import tempfile
+import json
 from pathlib import Path
 from datetime import datetime, timezone
 from unittest.mock import patch
 
 from Src.Engines.AutonomousTechnicalAnalyst import btc_scenario_monitor as monitor
 from Src.Engines.AutonomousTechnicalAnalyst import btc_scenario_performance as performance
+from Src.Engines.AutonomousTechnicalAnalyst import daily_btc_analysis as daily_analysis
+from Src.Engines.AutonomousTechnicalAnalyst import telegram_report
 
 
 def candles(interval, count, start=1_700_000_000, mode="up"):
@@ -26,6 +29,80 @@ def candles(interval, count, start=1_700_000_000, mode="up"):
             "volume": 10.0,
         })
     return rows
+
+
+class TestContinuousAnalysis(unittest.TestCase):
+    def test_analysis_checkpoint_uses_confirmed_15m_candle_id(self):
+        with patch.object(
+            daily_analysis,
+            "load_state",
+            return_value={"last_successful_15m_candle_id": "1700000000"},
+        ):
+            self.assertTrue(daily_analysis.already_analyzed(candle_id="1700000000"))
+            self.assertFalse(daily_analysis.already_analyzed(candle_id="1700000900"))
+
+    def test_analysis_history_is_append_only_and_links_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            history_path = Path(directory) / "btc_analysis_history.json"
+            analysis = {
+                "analysis_id": "analysis-two",
+                "analysis_parent_id": "analysis-one",
+                "generated_at": "2026-12-06T12:00:00+00:00",
+                "decision": "WAIT",
+                "market_bias": "NEUTRAL",
+                "confidence": 55,
+                "entry": {"entry_type": "NONE", "entry_price": None},
+                "stop_loss": None,
+                "take_profit_1": None,
+                "take_profit_2": None,
+                "take_profit_3": None,
+                "forecast": {"timeframes": {}},
+                "conditional_trade_plans": {"LONG": {"status": "UNAVAILABLE"}},
+                "reasoning": "Prior scenarios remain under review.",
+                "previous_signal_action": "NONE",
+            }
+            with patch.object(daily_analysis, "ANALYSIS_HISTORY_FILE", history_path):
+                daily_analysis.append_analysis_history(analysis)
+                daily_analysis.append_analysis_history(analysis)
+            saved = json.loads(history_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved["analyses"]), 1)
+            self.assertEqual(saved["analyses"][0]["analysis_parent_id"], "analysis-one")
+            self.assertIn("conditional_trade_plans", saved["analyses"][0])
+
+    def test_live_1h_context_builds_confirmed_features(self):
+        start = 1_700_000_000
+        hourly = candles(3600, 240, start=start, mode="up")
+        now = datetime.fromtimestamp(start + 240 * 3600 + 30, timezone.utc)
+        result = daily_analysis.load_live_timeframe_data("1H", hourly, now)
+        self.assertGreaterEqual(result["closed_candle_count"], 205)
+        self.assertTrue(result["freshness"]["is_fresh"])
+        self.assertIn("ema_200", result["data"].columns)
+        self.assertIn("market_structure", result["data"].columns)
+
+
+    def test_wait_telegram_report_shows_conditional_entry_and_exit_levels(self):
+        plan = {
+            "status": "CONDITIONAL",
+            "entry_zone_low": 99.0,
+            "entry_zone_high": 101.0,
+            "stop_loss": 95.0,
+            "take_profit_1": 110.0,
+            "take_profit_2": 115.0,
+            "take_profit_3": 120.0,
+            "risk_reward": {"tp1": 2.25, "tp2": 3.5, "tp3": 4.75},
+        }
+        analysis = {
+            "decision": "WAIT",
+            "market_bias": "NEUTRAL",
+            "conditional_trade_plans": {"LONG": plan, "SHORT": plan},
+            "reasoning": "شرایط ورود هنوز کامل نشده است.",
+        }
+        caption = telegram_report._build_caption(analysis, {"timeframes": {}})
+        self.assertIn("سناریوی LONG شرطی", caption)
+        self.assertIn("99.00 تا 101.00", caption)
+        self.assertIn("حد ضرر: 95.00", caption)
+        self.assertIn("110.00 | 115.00 | 120.00", caption)
+        self.assertIn("2.25 / 3.5 / 4.75", caption)
 
 
 class TestIndicators(unittest.TestCase):
@@ -74,48 +151,187 @@ class TestStatusChart(unittest.TestCase):
 class TestScenarioEvaluation(unittest.TestCase):
     def setUp(self):
         self.generated_at = 1_700_000_000
-        self.frames = {
-            "4H": candles(14400, 80, start=self.generated_at - 80 * 14400 + 60, mode="up"),
-            "15M": candles(900, 240, start=self.generated_at - 240 * 900 + 60, mode="up"),
-            "5M": candles(300, 240, start=self.generated_at - 240 * 300 + 60, mode="up"),
+
+    def build_frames(self, direction):
+        bullish = direction == "LONG"
+        mode = "up" if bullish else "down"
+        four_hour = candles(
+            14400, 80,
+            start=self.generated_at - 80 * 14400 - 60,
+            mode=mode,
+        )
+        level = (
+            max(c["high"] for c in four_hour[-21:-1])
+            if bullish else min(c["low"] for c in four_hour[-21:-1])
+        )
+        if bullish:
+            four_hour[-1]["close"] = level + 1.0
+            four_hour[-1]["high"] = level + 1.1
+        else:
+            four_hour[-1]["close"] = level - 1.0
+            four_hour[-1]["low"] = level - 1.1
+
+        hourly = candles(
+            3600, 240,
+            start=self.generated_at - 240 * 3600 - 30,
+            mode=mode,
+        )
+        if bullish:
+            hourly[-1].update({
+                "open": level + 0.05,
+                "high": level + 0.20,
+                "low": level + 0.01,
+                "close": level + 0.10,
+            })
+        else:
+            hourly[-1].update({
+                "open": level - 0.05,
+                "high": level - 0.01,
+                "low": level - 0.20,
+                "close": level - 0.10,
+            })
+
+        fifteen = candles(
+            900, 240,
+            start=self.generated_at - 240 * 900 - 10,
+            mode=mode,
+        )
+        return {
+            "4H": four_hour,
+            "1H": hourly,
+            "15M": fifteen,
+            "5M": [],
         }
 
-    def test_long_requires_all_three_timeframes(self):
-        self.frames["4H"][-1]["close"] = max(c["high"] for c in self.frames["4H"][-21:-1]) + 1
-        self.frames["4H"][-1]["high"] = self.frames["4H"][-1]["close"] + 0.1
-        result = monitor.evaluate_scenarios(self.frames, self.generated_at)
+    def test_long_requires_4h_breakout_1h_retest_and_15m_momentum(self):
+        frames = self.build_frames("LONG")
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
         self.assertTrue(result["LONG"]["ready"])
         self.assertFalse(result["SHORT"]["ready"])
+        self.assertEqual(
+            set(result["LONG"]["checks"]),
+            {"4H_BREAKOUT", "1H_RETEST", "15M_MOMENTUM"},
+        )
 
-    def test_short_requires_all_three_timeframes(self):
-        down = {
-            "4H": candles(14400, 80, start=self.generated_at - 80 * 14400 + 60, mode="down"),
-            "15M": candles(900, 240, start=self.generated_at - 240 * 900 + 60, mode="down"),
-            "5M": candles(300, 240, start=self.generated_at - 240 * 300 + 60, mode="down"),
-        }
-        down["4H"][-1]["close"] = min(c["low"] for c in down["4H"][-21:-1]) - 1
-        down["4H"][-1]["low"] = down["4H"][-1]["close"] - 0.1
-        result = monitor.evaluate_scenarios(down, self.generated_at)
+    def test_short_requires_4h_breakout_1h_retest_and_15m_momentum(self):
+        frames = self.build_frames("SHORT")
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
         self.assertTrue(result["SHORT"]["ready"])
         self.assertFalse(result["LONG"]["ready"])
 
-    def test_momentum_failure_blocks_activation(self):
-        self.frames["4H"][-1]["close"] = max(c["high"] for c in self.frames["4H"][-21:-1]) + 1
-        self.frames["4H"][-1]["high"] = self.frames["4H"][-1]["close"] + 0.1
-        self.frames["5M"] = candles(300, 240, start=self.generated_at - 240 * 300 + 60, mode="down")
-        result = monitor.evaluate_scenarios(self.frames, self.generated_at)
+    def test_5m_data_is_not_required_for_activation(self):
+        frames = self.build_frames("LONG")
+        frames["5M"] = []
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
+        self.assertTrue(result["LONG"]["ready"])
+
+    def test_wrong_direction_retest_blocks_activation(self):
+        frames = self.build_frames("LONG")
+        level = result_level = max(c["high"] for c in frames["4H"][-21:-1])
+        frames["1H"][-1].update({
+            "open": level - 0.05,
+            "high": level - 0.01,
+            "low": level - 0.20,
+            "close": level - 0.10,
+        })
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
         self.assertFalse(result["LONG"]["ready"])
 
-    def test_pre_report_candles_cannot_activate(self):
-        before_report = {
-            "4H": candles(14400, 80, start=self.generated_at - 80 * 14400 - 60, mode="up"),
-            "15M": candles(900, 240, start=self.generated_at - 240 * 900 - 60, mode="up"),
-            "5M": candles(300, 240, start=self.generated_at - 240 * 300 - 60, mode="up"),
-        }
-        before_report["4H"][-1]["close"] = max(c["high"] for c in before_report["4H"][-21:-1]) + 1
-        before_report["4H"][-1]["high"] = before_report["4H"][-1]["close"] + 0.1
-        result = monitor.evaluate_scenarios(before_report, self.generated_at)
+    def test_missing_hourly_retest_blocks_activation(self):
+        frames = self.build_frames("LONG")
+        frames["1H"] = []
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
         self.assertFalse(result["LONG"]["ready"])
+        self.assertFalse(result["LONG"]["checks"]["1H_RETEST"]["known"])
+
+    def test_15m_momentum_must_close_after_hourly_retest(self):
+        frames = self.build_frames("LONG")
+        frames["15M"] = candles(
+            900, 240,
+            start=self.generated_at - 240 * 900 - 1800,
+            mode="up",
+        )
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
+        self.assertFalse(result["LONG"]["ready"])
+        self.assertFalse(result["LONG"]["checks"]["15M_MOMENTUM"]["known"])
+
+    def test_pre_report_4h_breakout_cannot_activate(self):
+        frames = self.build_frames("LONG")
+        frames["4H"] = candles(
+            14400, 80,
+            start=self.generated_at - 80 * 14400 - 14400 - 120,
+            mode="up",
+        )
+        level = max(c["high"] for c in frames["4H"][-21:-1])
+        frames["4H"][-1]["close"] = level + 1.0
+        frames["4H"][-1]["high"] = level + 1.1
+        result = monitor.evaluate_scenarios(frames, self.generated_at)
+        self.assertFalse(result["LONG"]["ready"])
+        self.assertFalse(result["LONG"]["checks"]["4H_BREAKOUT"]["known"])
+
+
+class TestConditionalTradePlans(unittest.TestCase):
+    def setUp(self):
+        self.hourly = candles(3600, 240, mode="up")
+        self.forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 110.0,
+                    "target_zone_high": 120.0,
+                    "invalidation_price": 90.0,
+                },
+                "bearish": {
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 90.0,
+                    "invalidation_price": 130.0,
+                },
+            }
+        }
+
+    def test_builds_both_conditional_plans_with_risk_and_targets(self):
+        plans = monitor.build_conditional_trade_plans(
+            self.forecast,
+            {"LONG": 100.0, "SHORT": 120.0},
+            self.hourly,
+        )
+        for direction in ("LONG", "SHORT"):
+            self.assertIn(plans[direction]["status"], ("CONDITIONAL", "LOW_RR"))
+            self.assertLessEqual(
+                plans[direction]["entry_zone_low"],
+                plans[direction]["entry_price"],
+            )
+            self.assertGreaterEqual(
+                plans[direction]["entry_zone_high"],
+                plans[direction]["entry_price"],
+            )
+            self.assertIsNotNone(plans[direction]["stop_loss"])
+            self.assertIsNotNone(plans[direction]["take_profit_1"])
+            self.assertIsNotNone(plans[direction]["take_profit_2"])
+            self.assertIsNotNone(plans[direction]["take_profit_3"])
+            self.assertIn("tp1", plans[direction]["risk_reward"])
+
+    def test_rejects_forecast_targets_on_wrong_side_of_entry(self):
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 90.0,
+                    "target_zone_high": 95.0,
+                    "invalidation_price": 80.0,
+                },
+                "bearish": {
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 90.0,
+                    "invalidation_price": 130.0,
+                },
+            }
+        }
+        plans = monitor.build_conditional_trade_plans(
+            forecast,
+            {"LONG": 100.0, "SHORT": 120.0},
+            self.hourly,
+        )
+        self.assertEqual(plans["LONG"]["status"], "UNAVAILABLE")
+        self.assertIn("geometry", plans["LONG"]["reason"])
 
 
 class TestReportBreakoutLevels(unittest.TestCase):
@@ -172,6 +388,60 @@ class TestSession(unittest.TestCase):
         self.assertEqual(state["history"][-1]["status"], "NO_SCENARIO_ACTIVATED")
 
 
+    def test_session_is_preserved_across_new_reports_when_breakout_levels_match(self):
+        generated = 1_700_000_000
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "breakout_level": 110.0,
+                    "target_zone_low": 115.0,
+                    "target_zone_high": 120.0,
+                    "invalidation_price": 100.0,
+                },
+                "bearish": {
+                    "breakout_level": 90.0,
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 85.0,
+                    "invalidation_price": 100.0,
+                },
+            }
+        }
+        report_one = {
+            "analysis_id": "analysis-one",
+            "forecast": {"timeframes": forecast},
+        }
+        report_two = {
+            "analysis_id": "analysis-two",
+            "forecast": {"timeframes": forecast},
+        }
+        four_hour = candles(
+            14400, 21,
+            start=generated - 21 * 14400,
+            mode="flat",
+        )
+        state = {"current_session": None, "history": [], "notification_ids": []}
+        frames = {"4H": four_hour, "1H": [], "15M": [], "5M": []}
+
+        first = monitor.process_session(
+            report_one, generated, state,
+            now_timestamp=generated + 120,
+            candles_by_tf=frames,
+        )
+        second = monitor.process_session(
+            report_two, generated + 900, state,
+            now_timestamp=generated + 1020,
+            candles_by_tf=frames,
+        )
+
+        self.assertIs(first, second)
+        self.assertEqual(second["analysis_id"], "analysis-two")
+        self.assertEqual(
+            second["analysis_ids"],
+            ["analysis-one", "analysis-two"],
+        )
+        self.assertEqual(second["status"], "ACTIVE")
+
+
 class TestTelegramStatusControls(unittest.TestCase):
     def test_periodic_status_is_disabled_by_default(self):
         state = {}
@@ -209,11 +479,11 @@ class TestTelegramStatusControls(unittest.TestCase):
                 "LONG": {"observed_timestamp": 1800, "observed_price": 60000.0,
                          "checks": {"4H_BREAKOUT": {"known": True, "met": False},
                                     "15M_MOMENTUM": {"known": True, "met": True},
-                                    "5M_MOMENTUM": {"known": True, "met": True}}},
+                                    "1H_RETEST": {"known": True, "met": True}}},
                 "SHORT": {"observed_timestamp": 1800, "observed_price": 60000.0,
                           "checks": {"4H_BREAKOUT": {"known": True, "met": False},
                                      "15M_MOMENTUM": {"known": True, "met": True},
-                                     "5M_MOMENTUM": {"known": True, "met": True}}},
+                                     "1H_RETEST": {"known": True, "met": True}}},
             },
         }
         with patch.object(monitor, "send_telegram", return_value=True) as sender:
@@ -284,7 +554,7 @@ class TestScenarioPerformance(unittest.TestCase):
                     "checks": {
                         "4H_BREAKOUT": {"known": True, "met": True, "level": 99.0},
                         "15M_MOMENTUM": {"known": True, "met": True},
-                        "5M_MOMENTUM": {"known": True, "met": False},
+                        "1H_RETEST": {"known": True, "met": False},
                     },
                 },
                 "SHORT": {
@@ -293,7 +563,7 @@ class TestScenarioPerformance(unittest.TestCase):
                     "checks": {
                         "4H_BREAKOUT": {"known": True, "met": False, "level": 90.0},
                         "15M_MOMENTUM": {"known": True, "met": False},
-                        "5M_MOMENTUM": {"known": True, "met": False},
+                        "1H_RETEST": {"known": True, "met": False},
                     },
                 },
             },
@@ -381,13 +651,13 @@ class TestScenarioPerformance(unittest.TestCase):
                     "LONG": {
                         "status": "WAITING",
                         "classification": (
-                            "MOMENTUM_READY_BREAKOUT_PENDING" if index == 0 else "WAITING"
+                            "CONFIRMATIONS_READY_BREAKOUT_PENDING" if index == 0 else "WAITING"
                         ),
                         "near_miss": False,
                         "checks": {
                             "4H_BREAKOUT": {"known": True, "met": index == 0},
                             "15M_MOMENTUM": {"known": True, "met": True},
-                            "5M_MOMENTUM": {"known": index != 3, "met": index != 3},
+                            "1H_RETEST": {"known": index != 3, "met": index != 3},
                         },
                     },
                     "SHORT": {
@@ -399,7 +669,7 @@ class TestScenarioPerformance(unittest.TestCase):
                         "checks": {
                             "4H_BREAKOUT": {"known": True, "met": index == 1},
                             "15M_MOMENTUM": {"known": True, "met": index != 1},
-                            "5M_MOMENTUM": {"known": True, "met": index != 1},
+                            "1H_RETEST": {"known": True, "met": index != 1},
                         },
                     },
                 },
@@ -416,11 +686,11 @@ class TestScenarioPerformance(unittest.TestCase):
             100.0,
         )
         self.assertEqual(
-            long_report["condition_statistics"]["5M_MOMENTUM"]["known_count"],
+            long_report["condition_statistics"]["1H_RETEST"]["known_count"],
             3,
         )
         self.assertEqual(
-            long_report["momentum_ready_breakout_pending_observation_count"],
+            long_report["confirmations_ready_breakout_pending_observation_count"],
             1,
         )
         self.assertEqual(

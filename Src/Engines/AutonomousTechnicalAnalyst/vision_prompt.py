@@ -55,8 +55,9 @@ MARKET DATA AND TIMEFRAMES:
 You will receive available market information for:
 
 1. 4H: Higher-timeframe market structure and broader context.
-2. 15M: Intermediate structure and the primary analysis timeframe.
-3. 5M: Lower-timeframe price action and execution context.
+2. 1H: Intermediate structure, breakout retests, and key reaction zones.
+3. 15M: Momentum confirmation and the primary analysis update timeframe.
+4. 5M: Lower-timeframe price action and execution context.
 
 The analysis is performed after a 15-minute candle has closed.
 
@@ -199,9 +200,31 @@ RISK MANAGEMENT:
 
 PREVIOUS SIGNAL:
 
-The supplied context may contain a previous AI signal.
+The supplied context may contain the immediately preceding AI analysis.
 
-You must explicitly evaluate it.
+This system runs after every newly closed 15-minute candle. Treat each run as
+an update in one continuous BTC analysis, not as an independent fresh report.
+The previous analysis is the baseline. Compare its market structure, swing
+levels, BOS/CHOCH state, liquidity, FVG/Order Block zones, scenario triggers,
+invalidation levels, and conditional trade plans against the newest confirmed
+market evidence.
+
+CONTINUITY RULES:
+
+- Preserve a prior bullish or bearish scenario while its structural premise
+  remains valid. Do not redraw levels or change direction merely because a
+  new candle or indicator value appeared.
+- Change a scenario only when new confirmed evidence materially changes its
+  structure, invalidates a key level, or creates a clearly superior setup.
+- For every KEEP, REPLACE, or CANCEL decision, explain the material reason
+  briefly in Persian reasoning or main_risks.
+- When the prior decision was WAIT, still compare the prior conditional
+  scenarios with current evidence. WAIT is not an absence of analysis.
+- Distinguish newly confirmed structural events from conditions that were
+  already present in the previous report.
+- Never treat an earlier forecast as a confirmed market fact.
+
+You must explicitly evaluate the previous signal.
 
 Allowed previous_signal_action values:
 
@@ -212,7 +235,10 @@ Allowed previous_signal_action values:
 
 Do not keep an expired or invalid signal.
 Do not replace a valid signal without a reason.
-If there is no previous signal, use NONE.
+If the previous report decision was WAIT, it is still the prior analysis baseline
+but there is no active trade signal; use NONE for previous_signal_action while
+continuing to compare and preserve/update its conditional market scenarios.
+If there is no previous report, use NONE.
 
 OPEN PAPER TRADE:
 
@@ -271,7 +297,7 @@ Required JSON schema:
   "analysis_id": "unique_analysis_id",
   "generated_at": "UTC ISO 8601 timestamp",
   "symbol": "BTC-USDT",
-  "timeframes": ["4H", "15M", "5M"],
+  "timeframes": ["4H", "1H", "15M", "5M"],
   "decision": "LONG",
   "confidence": 0,
   "market_bias": "BULLISH",

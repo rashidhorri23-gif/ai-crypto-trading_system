@@ -7,6 +7,9 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/btc_scenario_monitor.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_btc_scenario_monitor.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/btc_scenario_performance.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/daily_btc_analysis.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/vision_prompt.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/telegram_report.py"
       - ".github/workflows/btc_scenario_monitor.yml"
   schedule:
     - cron: "5,20,35,50 * * * *"
@@ -26,7 +29,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Setup Python
@@ -39,11 +42,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Run BTC Analysis Compile and Import Checks
+        run: |
+          python -m compileall -q Src/Engines/AutonomousTechnicalAnalyst
+          python -c "from Src.Engines.AutonomousTechnicalAnalyst.daily_btc_analysis import run_daily_btc_analysis; print('BTC continuous analysis import successful.')"
+
       - name: Run Scenario Monitor Tests
         run: |
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_btc_scenario_monitor -v
 
       - name: Run BTC Dual Scenario Monitor
+        if: github.ref == 'refs/heads/main'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -52,7 +61,7 @@ jobs:
           python -m Src.Engines.AutonomousTechnicalAnalyst.btc_scenario_monitor
 
       - name: Save Scenario Monitoring State
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -72,7 +81,7 @@ jobs:
               echo "Rebase failed."
               exit 1
             fi
-            if git push origin HEAD:main; then
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "Scenario state saved."
               exit 0
             fi
