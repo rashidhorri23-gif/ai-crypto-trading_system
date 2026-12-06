@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "symbol": "BTC-USDT",
-  "generated_at": "2026-12-06T21:02:16.251406+00:00",
+  "generated_at": "2026-12-06T21:46:54.265608+00:00",
   "methodology": {
     "excursions": "MFE and MAE use confirmed 5-minute candle highs/lows after the observation or activation price.",
     "forward_return": "Direction-adjusted return at the first confirmed 5-minute close at or after each horizon.",
@@ -12,14 +12,14 @@
     "activation_rate": "Activations per 100 monitoring observations is descriptive only and is not a probability of trade success.",
     "not_a_trading_backtest": true
   },
-  "observations_count": 141,
+  "observations_count": 142,
   "near_miss_observations": {
     "LONG": 0,
     "SHORT": 4
   },
   "scenarios": {
     "LONG": {
-      "monitoring_observations": 141,
+      "monitoring_observations": 142,
       "activated_count": 0,
       "activated_observation_count": 0,
       "activations_per_100_observations": 0.0,
@@ -32,22 +32,22 @@
       "breakout_assessment_pending_count": 0,
       "condition_statistics": {
         "4H_BREAKOUT": {
-          "known_count": 127,
+          "known_count": 128,
           "passed_count": 0,
-          "failed_count": 127,
+          "failed_count": 128,
           "pass_rate_pct": 0.0
         },
         "15M_MOMENTUM": {
-          "known_count": 141,
+          "known_count": 142,
           "passed_count": 14,
-          "failed_count": 127,
-          "pass_rate_pct": 9.9291
+          "failed_count": 128,
+          "pass_rate_pct": 9.8592
         },
         "5M_MOMENTUM": {
-          "known_count": 141,
+          "known_count": 142,
           "passed_count": 21,
-          "failed_count": 120,
-          "pass_rate_pct": 14.8936
+          "failed_count": 121,
+          "pass_rate_pct": 14.7887
         }
       },
       "horizons": {
@@ -104,10 +104,10 @@
       }
     },
     "SHORT": {
-      "monitoring_observations": 141,
+      "monitoring_observations": 142,
       "activated_count": 1,
       "activated_observation_count": 9,
-      "activations_per_100_observations": 0.7092,
+      "activations_per_100_observations": 0.7042,
       "near_miss_candidate_count": 1,
       "near_miss_observation_count": 4,
       "momentum_ready_breakout_pending_observation_count": 14,
@@ -117,22 +117,22 @@
       "breakout_assessment_pending_count": 1,
       "condition_statistics": {
         "4H_BREAKOUT": {
-          "known_count": 127,
+          "known_count": 128,
           "passed_count": 13,
-          "failed_count": 114,
-          "pass_rate_pct": 10.2362
+          "failed_count": 115,
+          "pass_rate_pct": 10.1562
         },
         "15M_MOMENTUM": {
-          "known_count": 141,
+          "known_count": 142,
           "passed_count": 39,
-          "failed_count": 102,
-          "pass_rate_pct": 27.6596
+          "failed_count": 103,
+          "pass_rate_pct": 27.4648
         },
         "5M_MOMENTUM": {
-          "known_count": 141,
+          "known_count": 142,
           "passed_count": 28,
-          "failed_count": 113,
-          "pass_rate_pct": 19.8582
+          "failed_count": 114,
+          "pass_rate_pct": 19.7183
         }
       },
       "horizons": {
