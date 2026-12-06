@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T11:49:35.032681+00:00",
+  "updated_at": "2026-12-06T12:40:25.605717+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -54,10 +54,10 @@
       "name": "Tony梭哈小号",
       "sharpe_ratio": 9.3002907,
       "max_drawdown": 0.12193009,
-      "win_rate": 0.956522,
-      "copier_pnl": 29235.4271985,
-      "roi": 3.4490637263,
-      "pnl": 3753.36149869
+      "win_rate": 1,
+      "copier_pnl": 30043.07233724,
+      "roi": 3.4674247987,
+      "pnl": 3773.34249869
     },
     {
       "rank": 6,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.59931021,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 1971.99652028,
-      "roi": 0.2691288762,
-      "pnl": 3885.98298002
+      "copier_pnl": 1961.99052964,
+      "roi": 0.266961758,
+      "pnl": 3854.69171002
     }
   ],
-  "selection_updated_at": "2026-12-06T11:38:01.359084+00:00",
+  "selection_updated_at": "2026-12-06T12:40:25.605717+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 2,
-  "last_polled_trader_id": "5277243204565124353",
+  "poll_index": 3,
+  "last_polled_trader_id": "5292753071441970944",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -271,10 +271,10 @@
         "name": "algo kaptan",
         "sharpe_ratio": 12.42047023,
         "max_drawdown": 0.022492333,
-        "win_rate": 0.97351,
-        "copier_pnl": 165.74990119,
-        "roi": 0.4414737445,
-        "pnl": 225.109001
+        "win_rate": 0.973684,
+        "copier_pnl": 167.18699548,
+        "roi": 0.442416009,
+        "pnl": 225.58946495
       },
       "positions": {},
       "excluded_positions": [],
@@ -987,9 +987,14 @@
         "observed_at": "2026-12-06T11:49:35.032681+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T12:40:25.605717+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T11:49:35.032681+00:00"
+    "updated_at": "2026-12-06T12:40:25.605717+00:00"
   },
   "telegram_outbox": []
 }
