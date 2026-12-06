@@ -26,7 +26,9 @@ TOP_N = 10
 RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
-HIGH_LEVERAGE_FILTER_THRESHOLD = 50.0
+MAX_COPY_LEVERAGE = 10.0
+TRADER_LEVERAGE_SAMPLE_SIZE = 20
+TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.50
 MAX_HIGH_LEVERAGE_MARGIN_USDT = 10.0
 PAPER_TEST_DAYS = 7
 PAPER_MARGIN_USDT = 100.0
@@ -130,8 +132,35 @@ def _number(value, default=0.0):
         return default
 
 
-def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False):
-    """Blend 30D and 90D leaderboard ranks, then apply risk sanity checks."""
+def trader_leverage_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_SIZE):
+    """Assess the most recent 20 closed positions against the 10x copy limit."""
+    closed = [
+        trade for trade in (history_trades or [])
+        if str(trade.get("status") or "").upper() == "CLOSED"
+        and _number(trade.get("leverage"), None) is not None
+        and _number(trade.get("leverage"), 0) > 0
+    ]
+    closed.sort(key=lambda trade: _number(trade.get("closedAt"), 0), reverse=True)
+    sample = closed[:sample_size]
+    high_count = sum(1 for trade in sample if _number(trade.get("leverage"), 0) > MAX_COPY_LEVERAGE)
+    ratio = high_count / len(sample) if sample else None
+    return {
+        "sample_size": len(sample),
+        "required_sample_size": sample_size,
+        "high_leverage_count": high_count,
+        "high_leverage_ratio": ratio,
+        "max_copy_leverage": MAX_COPY_LEVERAGE,
+        "qualified": len(sample) >= sample_size and ratio <= TRADER_HIGH_LEVERAGE_MAX_RATIO,
+        "reason": (
+            "insufficient_leverage_history" if len(sample) < sample_size
+            else "majority_of_trades_above_10x" if ratio > TRADER_HIGH_LEVERAGE_MAX_RATIO
+            else None
+        ),
+    }
+
+
+def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None):
+    """Blend leaderboard ranks and optionally require qualified leverage history."""
     candidates = {}
     missing_trader_id = 0
 
@@ -160,6 +189,8 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         "rejected_nonpositive_sharpe": 0,
         "rejected_drawdown_over_50pct": 0,
         "rejected_nonpositive_copier_pnl": 0,
+        "rejected_insufficient_leverage_history": 0,
+        "rejected_majority_high_leverage": 0,
     }
     eligible = []
     for trader_id, item in candidates.items():
@@ -176,6 +207,15 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         if copier_pnl is not None and _number(copier_pnl) <= 0:
             diagnostics["rejected_nonpositive_copier_pnl"] += 1
             continue
+        if history_trades_by_trader is not None:
+            history = history_trades_by_trader.get(trader_id, {})
+            profile = trader_leverage_profile(history.values() if isinstance(history, dict) else history)
+            if not profile["qualified"]:
+                if profile["reason"] == "insufficient_leverage_history":
+                    diagnostics["rejected_insufficient_leverage_history"] += 1
+                else:
+                    diagnostics["rejected_majority_high_leverage"] += 1
+                continue
         average_rank = item["weighted_rank"] / max(item["weight_seen"], 0.01)
         eligible.append((average_rank, trader_id, trader))
 
@@ -222,60 +262,15 @@ def historical_median_margin(history_trades):
 
 
 def position_quality_rejection(position, reference_median_margin=None):
-    """Return an audit reason for a high-leverage position with negligible margin."""
+    """Reject missing leverage and any position above the 10x copy limit."""
     leverage = _number(position.get("leverage"), None)
-    if leverage is None or leverage < HIGH_LEVERAGE_FILTER_THRESHOLD:
-        return None
-
-    currency = str(position.get("pnlCurrency") or "").upper()
-    if currency not in {"USD", "USDT", "USDC", "BUSD"}:
-        return None
-
-    source_details = position.get("sourceDetails") or {}
-    notional = _number(source_details.get("notional"), None)
-    if notional is None or notional <= 0:
-        market_type = str(source_details.get("marketType") or "").upper()
-        size = _number(position.get("size"), None)
-        entry_price = _number(position.get("entryPrice"), None)
-        if market_type == "CM" or size is None or entry_price is None:
-            notional = None
-        else:
-            notional = abs(size * entry_price)
-
-    margin = _number(position.get("margin"), None)
-    if margin is None and notional is not None and leverage > 0:
-        margin = notional / leverage
-
-    if margin is None:
-        return None
-
-    absolute_low_margin = margin <= MAX_HIGH_LEVERAGE_MARGIN_USDT
-    relative_low_margin = (
-        reference_median_margin is not None
-        and reference_median_margin > 0
-        and margin <= reference_median_margin * 0.10
-    )
-    if not absolute_low_margin and not relative_low_margin:
-        return None
-
-    return {
-        "reason": (
-            "high_leverage_low_margin"
-            if absolute_low_margin else "high_leverage_below_trader_baseline"
-        ),
-        "leverage": leverage,
-        "notional": notional,
-        "margin": margin,
-        "currency": currency,
-        "reference_median_margin": reference_median_margin,
-        "relative_margin_ratio": (
-            margin / reference_median_margin
-            if reference_median_margin else None
-        ),
-        "leverage_threshold": HIGH_LEVERAGE_FILTER_THRESHOLD,
-        "max_margin_threshold": MAX_HIGH_LEVERAGE_MARGIN_USDT,
-        "relative_margin_threshold": 0.10,
-    }
+    if leverage is None or leverage <= 0:
+        return {"reason": "missing_or_invalid_leverage", "leverage": leverage,
+                "max_copy_leverage": MAX_COPY_LEVERAGE}
+    if leverage > MAX_COPY_LEVERAGE:
+        return {"reason": "leverage_above_copy_limit", "leverage": leverage,
+                "max_copy_leverage": MAX_COPY_LEVERAGE}
+    return None
 
 
 def filter_position_quality(positions, reference_median_margin=None):
@@ -368,6 +363,8 @@ def create_paper_trade(trader, position, detected_at, paper_state):
     mark_price = _number(position.get("markPrice"), None)
     if leverage is None or leverage <= 0:
         return None, "missing_or_invalid_leverage"
+    if leverage > MAX_COPY_LEVERAGE:
+        return None, "leverage_above_copy_limit"
     if mark_price is None or mark_price <= 0:
         return None, "missing_detection_mark_price"
 
@@ -1106,10 +1103,25 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         client = KopyonClient(api_key)
 
     state = load_state(state_path)
+    paper_status = (state.get("paper_trading") or {}).get("status")
+    if paper_status == "PAUSED":
+        print("Paper test and monitor are paused for trader-quality redesign.")
+        return state, []
     now = datetime.now(timezone.utc)
+    if analytics_path is None:
+        analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
+    analytics_database = load_analytics_database(analytics_path)
+    history_map = {
+        trader_id: entry.get("history_trades") or {}
+        for trader_id, entry in (analytics_database.get("traders") or {}).items()
+    }
+    strict_history = history_map if history_map else None
     cached_selection = state.get("selection") or []
     selection_updated_at = state.get("selection_updated_at")
-    refresh_selection = not cached_selection or not selection_updated_at
+    refresh_selection = (
+        not cached_selection or not selection_updated_at
+        or state.get("selection_policy_version") != 2
+    )
     if not refresh_selection:
         try:
             age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
@@ -1121,9 +1133,11 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         ranking_30d = client.get_ranked_traders("30D")
         ranking_90d = client.get_ranked_traders("90D")
         selected, selection_diagnostics = select_top_traders(
-            ranking_30d, ranking_90d, return_diagnostics=True
+            ranking_30d, ranking_90d, return_diagnostics=True,
+            history_trades_by_trader=strict_history,
         )
         selection_updated_at = now.isoformat()
+        state["selection_policy_version"] = 2
     else:
         selected = cached_selection
         selection_diagnostics = state.get("selection_diagnostics") or {
@@ -1133,11 +1147,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     if len(selected) < TOP_N:
         print(f"WARNING: only {len(selected)} eligible traders found; target is {TOP_N}.")
 
-    if analytics_path is None:
-        analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
-    analytics_database = load_analytics_database(analytics_path)
     previous_traders = state.get("traders") or {}
     paper_state = state.get("paper_trading") or initialize_paper_trading(now)
+    if paper_state.get("status") == "READY":
+        paper_state = initialize_paper_trading(now)
     paper_ends_at = datetime.fromisoformat(paper_state["ends_at"])
     if now >= paper_ends_at and paper_state.get("status") == "RUNNING":
         paper_state["status"] = "COMPLETED"
@@ -1462,6 +1475,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_date": diagnostics_date,
         "selection": selected,
         "selection_updated_at": selection_updated_at,
+        "selection_policy_version": 2,
         "selection_diagnostics": selection_diagnostics,
         "poll_index": (poll_index + 1) % len(selected) if selected else 0,
         "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
@@ -1516,7 +1530,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             len(item.get("excluded_positions") or []) for item in trader_reports
         ),
         "position_quality_filter": {
-            "high_leverage_threshold": HIGH_LEVERAGE_FILTER_THRESHOLD,
+            "max_copy_leverage": MAX_COPY_LEVERAGE,
             "max_margin_usdt": MAX_HIGH_LEVERAGE_MARGIN_USDT,
         },
         "telegram_delivered": telegram_delivered,

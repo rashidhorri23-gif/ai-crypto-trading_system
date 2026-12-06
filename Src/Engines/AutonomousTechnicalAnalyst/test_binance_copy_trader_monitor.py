@@ -203,6 +203,47 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(diagnostics["rejected_nonpositive_copier_pnl"], 1)
         self.assertEqual(diagnostics["eligible_candidates"], 1)
 
+    def test_trader_leverage_profile_requires_20_closed_positions_and_majority_over_10x(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import trader_leverage_profile
+
+        insufficient = trader_leverage_profile([
+            {"status": "CLOSED", "leverage": 5, "closedAt": index}
+            for index in range(19)
+        ])
+        self.assertFalse(insufficient["qualified"])
+        self.assertEqual(insufficient["reason"], "insufficient_leverage_history")
+
+        mostly_safe = [
+            {"status": "CLOSED", "leverage": 10 if index < 11 else 11, "closedAt": index}
+            for index in range(20)
+        ]
+        safe_profile = trader_leverage_profile(mostly_safe)
+        self.assertTrue(safe_profile["qualified"])
+        self.assertEqual(safe_profile["high_leverage_ratio"], 0.45)
+
+        mostly_high = [
+            {"status": "CLOSED", "leverage": 11 if index < 11 else 10, "closedAt": index}
+            for index in range(20)
+        ]
+        high_profile = trader_leverage_profile(mostly_high)
+        self.assertFalse(high_profile["qualified"])
+        self.assertEqual(high_profile["reason"], "majority_of_trades_above_10x")
+
+    def test_selection_rejects_traders_without_qualified_leverage_history(self):
+        safe = [{"status": "CLOSED", "leverage": 5, "closedAt": index} for index in range(20)]
+        high = [{"status": "CLOSED", "leverage": 20, "closedAt": index} for index in range(20)]
+        selected, diagnostics = select_top_traders(
+            [{"traderId": "SAFE", "sharpeRatio": 2, "maxDrawdown": 0.1}],
+            [{"traderId": "HIGH", "sharpeRatio": 2, "maxDrawdown": 0.1}],
+            return_diagnostics=True,
+            history_trades_by_trader={
+                "SAFE": {str(i): item for i, item in enumerate(safe)},
+                "HIGH": {str(i): item for i, item in enumerate(high)},
+            },
+        )
+        self.assertEqual([item["trader_id"] for item in selected], ["SAFE"])
+        self.assertEqual(diagnostics["rejected_majority_high_leverage"], 1)
+
     def test_kopyon_profile_and_history_endpoints_use_documented_parameters(self):
         session = FakeSession()
         client = KopyonClient("test-key", session=session)
@@ -285,10 +326,8 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "sourceDetails": {"notional": 70, "marketType": "UM"},
         }
         reason = position_quality_rejection(position)
-        self.assertEqual(reason["reason"], "high_leverage_low_margin")
+        self.assertEqual(reason["reason"], "leverage_above_copy_limit")
         self.assertEqual(reason["leverage"], 100)
-        self.assertEqual(reason["notional"], 70)
-        self.assertEqual(reason["margin"], 0.70)
 
     def test_high_leverage_with_material_margin_is_not_excluded(self):
         position = {
@@ -299,13 +338,13 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "pnlCurrency": "USDT",
             "sourceDetails": {"notional": 2500},
         }
-        self.assertIsNone(position_quality_rejection(position))
+        self.assertEqual(position_quality_rejection(position)["reason"], "leverage_above_copy_limit")
 
     def test_low_leverage_small_position_is_not_excluded(self):
         position = {
             "symbol": "BTCUSDT",
             "side": "LONG",
-            "leverage": 20,
+            "leverage": 10,
             "margin": 1,
             "pnlCurrency": "USDT",
             "sourceDetails": {"notional": 20},
@@ -335,8 +374,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "sourceDetails": {"notional": 2000},
         }
         reason = position_quality_rejection(position, reference_median_margin=300)
-        self.assertEqual(reason["reason"], "high_leverage_below_trader_baseline")
-        self.assertEqual(reason["relative_margin_ratio"], 20 / 300)
+        self.assertEqual(reason["reason"], "leverage_above_copy_limit")
 
     def test_quality_filter_keeps_rejected_positions_in_audit_list(self):
         rejected = {
@@ -344,14 +382,14 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "margin": 2, "pnlCurrency": "USDT",
         }
         accepted = {
-            "symbol": "ETHUSDT", "side": "SHORT", "leverage": 20,
+            "symbol": "ETHUSDT", "side": "SHORT", "leverage": 10,
             "margin": 5, "pnlCurrency": "USDT",
         }
         eligible, excluded = filter_position_quality([rejected, accepted])
         self.assertEqual(eligible, [accepted])
         self.assertEqual(len(excluded), 1)
         self.assertEqual(excluded[0]["position"], rejected)
-        self.assertEqual(excluded[0]["filter"]["reason"], "high_leverage_low_margin")
+        self.assertEqual(excluded[0]["filter"]["reason"], "leverage_above_copy_limit")
 
     def test_run_monitor_does_not_alert_or_track_filtered_position(self):
         class PositionClient(FakeClient):
@@ -369,7 +407,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                         {
                             "positionId": "valid-20x", "symbol": "ETHUSDT",
                             "side": "SHORT", "size": 1, "entryPrice": 3000,
-                            "leverage": 20, "margin": 150, "pnlCurrency": "USDT",
+                            "leverage": 10, "margin": 150, "pnlCurrency": "USDT",
                         },
                     ],
                 }
@@ -402,7 +440,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(len(state["traders"]["A"]["excluded_positions"]), 1)
         self.assertEqual(
             state["traders"]["A"]["excluded_positions"][0]["filter"]["reason"],
-            "high_leverage_low_margin",
+            "leverage_above_copy_limit",
         )
 
     def test_paper_trade_uses_detection_mark_and_fixed_margin(self):
@@ -429,6 +467,20 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(trade["detection_mark_price"], 61000)
         self.assertGreater(trade["entry_price"], 61000)
         self.assertGreater(trade["detection_delay_seconds"], 0)
+
+    def test_paper_trade_rejects_leverage_above_10x(self):
+        now = datetime.now(timezone.utc)
+        paper_state = initialize_paper_trading(now - timedelta(days=1))
+        position = {
+            "positionId": "too-high-leverage", "symbol": "BTCUSDT", "side": "LONG",
+            "markPrice": 60000, "openedAt": int((now - timedelta(minutes=1)).timestamp() * 1000),
+            "leverage": 11, "pnlCurrency": "USDT",
+        }
+        trade, reason = create_paper_trade(
+            {"trader_id": "A", "name": "Alpha", "rank": 1}, position, now, paper_state
+        )
+        self.assertIsNone(trade)
+        self.assertEqual(reason, "leverage_above_copy_limit")
 
     def test_paper_trade_rejects_positions_opened_before_test(self):
         now = datetime.now(timezone.utc)
@@ -562,6 +614,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                     "sharpe_ratio": 2.5, "max_drawdown": 0.1,
                 }],
                 "selection_updated_at": now.isoformat(),
+                "selection_policy_version": 2,
                 "poll_index": 0,
                 "traders": {"A": {"positions": {}, "hidden": False, "diagnostics": {}}},
                 "telegram_outbox": [],
