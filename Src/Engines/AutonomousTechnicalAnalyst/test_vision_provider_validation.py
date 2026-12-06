@@ -223,7 +223,7 @@ class VisionContextCompressionTests(unittest.TestCase):
                         "lines": [{"points": [{"time": 1, "value": 2}] * 100}],
                     }],
                 }
-                for timeframe in ("4H", "15M", "5M")
+                for timeframe in ("4H", "1H", "15M", "5M")
             },
             "data_status": {},
             "data_quality": {},
