@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T04:17:46.049731+00:00",
+  "updated_at": "2026-12-06T05:29:37.936644+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -21,8 +21,8 @@
       "name": "华美世界的trytogo",
       "sharpe_ratio": 15.07926987,
       "max_drawdown": 0.01046335,
-      "win_rate": 0.957447,
-      "copier_pnl": 78.54411023,
+      "win_rate": 0.9375,
+      "copier_pnl": 77.00160481,
       "roi": 0.1103225074,
       "pnl": 55.16172542
     },
@@ -43,8 +43,8 @@
       "name": "包稳包赢",
       "sharpe_ratio": 10.68756422,
       "max_drawdown": 0.038159126,
-      "win_rate": 0.901639,
-      "copier_pnl": 1084.20278711,
+      "win_rate": 0.896739,
+      "copier_pnl": 1049.72250965,
       "roi": 0.7187769972,
       "pnl": 718.77699728
     },
@@ -54,8 +54,8 @@
       "name": "创造奇迹666",
       "sharpe_ratio": 10.66968491,
       "max_drawdown": 0.033140235,
-      "win_rate": 0.918919,
-      "copier_pnl": 1188.83257986,
+      "win_rate": 0.913978,
+      "copier_pnl": 1160.72784047,
       "roi": 0.6564105369,
       "pnl": 656.41053692
     },
@@ -88,9 +88,9 @@
       "sharpe_ratio": 8.80115044,
       "max_drawdown": 0.16758478,
       "win_rate": 0.803571,
-      "copier_pnl": 86547.51393775,
-      "roi": 5.627294084,
-      "pnl": 150687.4089749
+      "copier_pnl": 85793.91989642,
+      "roi": 5.6455676123,
+      "pnl": 151176.73663264
     },
     {
       "rank": 9,
@@ -99,9 +99,9 @@
       "sharpe_ratio": 8.04957706,
       "max_drawdown": 0.28920911,
       "win_rate": 0.385135,
-      "copier_pnl": 270.16860096,
-      "roi": 1.7406454121,
-      "pnl": 2373.55190114
+      "copier_pnl": 271.6232933,
+      "roi": 1.742264123,
+      "pnl": 2375.75918254
     },
     {
       "rank": 10,
@@ -110,11 +110,24 @@
       "sharpe_ratio": 7.59931021,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 2014.03258877,
-      "roi": 0.2589040811,
-      "pnl": 3780.3335295
+      "copier_pnl": 2028.62585911,
+      "roi": 0.2593137088,
+      "pnl": 3786.31462284
     }
   ],
+  "selection_updated_at": "2026-12-06T05:29:37.936644+00:00",
+  "selection_diagnostics": {
+    "ranking_rows_30d": 20,
+    "ranking_rows_90d": 20,
+    "missing_trader_id_rows": 0,
+    "unique_candidates": 20,
+    "rejected_nonpositive_sharpe": 0,
+    "rejected_drawdown_over_50pct": 1,
+    "rejected_nonpositive_copier_pnl": 7,
+    "eligible_candidates": 12
+  },
+  "poll_index": 1,
+  "last_polled_trader_id": "5292846940217951489",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -129,6 +142,7 @@
         "pnl": 113.45303855
       },
       "positions": {},
+      "excluded_positions": [],
       "hidden": true,
       "diagnostics": {
         "profile": {
@@ -962,6 +976,31 @@
         }
       }
     }
+  },
+  "paper_trading": {
+    "version": 1,
+    "status": "RUNNING",
+    "started_at": "2026-12-06T05:29:37.936644+00:00",
+    "ends_at": "2026-12-13T05:29:37.936644+00:00",
+    "starting_balance_usdt": 10000.0,
+    "margin_per_trade_usdt": 100.0,
+    "fee_rate_per_side": 0.0005,
+    "slippage_rate_per_side": 0.0002,
+    "trades": {},
+    "rejected_entries": [],
+    "close_history_calls_date": "2026-12-06",
+    "close_history_calls": 0,
+    "equity_peak_usdt": 10000.0,
+    "max_drawdown_usdt": 0.0,
+    "max_drawdown_pct": 0.0,
+    "equity_snapshots": [
+      {
+        "observed_at": "2026-12-06T05:29:37.936644+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
+      }
+    ],
+    "updated_at": "2026-12-06T05:29:37.936644+00:00"
   },
   "telegram_outbox": []
 }
