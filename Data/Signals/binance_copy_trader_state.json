@@ -115,7 +115,7 @@
       "pnl": 3929.18184682
     }
   ],
-  "selection_updated_at": "2026-12-06T09:34:15.863909+00:00",
+  "selection_updated_at": null,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
     "ranking_rows_90d": 20,
@@ -1003,66 +1003,73 @@
     }
   },
   "paper_trading": {
-    "version": 1,
-    "status": "PAUSED",
-    "started_at": "2026-12-06T05:29:37.936644+00:00",
-    "ends_at": "2026-12-13T05:29:37.936644+00:00",
-    "starting_balance_usdt": 10000,
-    "margin_per_trade_usdt": 100,
-    "fee_rate_per_side": 0.0005,
-    "slippage_rate_per_side": 0.0002,
-    "trades": {},
-    "rejected_entries": [
-      {
-        "trader_id": "5296787312748711425",
-        "trader_name": "CUN BNB",
-        "position_id": null,
-        "symbol": "BTCUSDT",
-        "side": "SHORT",
-        "detected_at": "2026-12-06T10:32:39.480533+00:00",
-        "reason": "source_open_time_missing"
-      }
-    ],
-    "close_history_calls_date": "2026-12-06",
-    "close_history_calls": 0,
-    "equity_peak_usdt": 10000,
-    "max_drawdown_usdt": 0,
-    "max_drawdown_pct": 0,
-    "equity_snapshots": [
-      {
-        "observed_at": "2026-12-06T05:29:37.936644+00:00",
-        "equity_usdt": 10000,
-        "total_net_pnl_usdt": 0
-      },
-      {
-        "observed_at": "2026-12-06T06:26:56.992056+00:00",
-        "equity_usdt": 10000,
-        "total_net_pnl_usdt": 0
-      },
-      {
-        "observed_at": "2026-12-06T07:47:22.215256+00:00",
-        "equity_usdt": 10000,
-        "total_net_pnl_usdt": 0
-      },
-      {
-        "observed_at": "2026-12-06T08:38:42.725222+00:00",
-        "equity_usdt": 10000,
-        "total_net_pnl_usdt": 0
-      },
-      {
-        "observed_at": "2026-12-06T09:34:15.863909+00:00",
-        "equity_usdt": 10000,
-        "total_net_pnl_usdt": 0
-      },
-      {
-        "observed_at": "2026-12-06T10:32:39.480533+00:00",
-        "equity_usdt": 10000,
-        "total_net_pnl_usdt": 0
-      }
-    ],
-    "updated_at": "2026-12-06T10:32:39.480533+00:00",
-    "paused_at": "2026-12-06T10:52:44.030Z",
-    "pause_reason": "Paused for trader-quality and leverage-filter redesign."
+    "status": "READY",
+    "reset_reason": "Restart after strict trader leverage screening rollout."
   },
-  "telegram_outbox": []
+  "telegram_outbox": [],
+  "previous_paper_tests": [
+    {
+      "version": 1,
+      "status": "PAUSED",
+      "started_at": "2026-12-06T05:29:37.936644+00:00",
+      "ends_at": "2026-12-13T05:29:37.936644+00:00",
+      "starting_balance_usdt": 10000,
+      "margin_per_trade_usdt": 100,
+      "fee_rate_per_side": 0.0005,
+      "slippage_rate_per_side": 0.0002,
+      "trades": {},
+      "rejected_entries": [
+        {
+          "trader_id": "5296787312748711425",
+          "trader_name": "CUN BNB",
+          "position_id": null,
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "detected_at": "2026-12-06T10:32:39.480533+00:00",
+          "reason": "source_open_time_missing"
+        }
+      ],
+      "close_history_calls_date": "2026-12-06",
+      "close_history_calls": 0,
+      "equity_peak_usdt": 10000,
+      "max_drawdown_usdt": 0,
+      "max_drawdown_pct": 0,
+      "equity_snapshots": [
+        {
+          "observed_at": "2026-12-06T05:29:37.936644+00:00",
+          "equity_usdt": 10000,
+          "total_net_pnl_usdt": 0
+        },
+        {
+          "observed_at": "2026-12-06T06:26:56.992056+00:00",
+          "equity_usdt": 10000,
+          "total_net_pnl_usdt": 0
+        },
+        {
+          "observed_at": "2026-12-06T07:47:22.215256+00:00",
+          "equity_usdt": 10000,
+          "total_net_pnl_usdt": 0
+        },
+        {
+          "observed_at": "2026-12-06T08:38:42.725222+00:00",
+          "equity_usdt": 10000,
+          "total_net_pnl_usdt": 0
+        },
+        {
+          "observed_at": "2026-12-06T09:34:15.863909+00:00",
+          "equity_usdt": 10000,
+          "total_net_pnl_usdt": 0
+        },
+        {
+          "observed_at": "2026-12-06T10:32:39.480533+00:00",
+          "equity_usdt": 10000,
+          "total_net_pnl_usdt": 0
+        }
+      ],
+      "updated_at": "2026-12-06T10:32:39.480533+00:00",
+      "paused_at": "2026-12-06T10:52:44.030Z",
+      "pause_reason": "Paused for trader-quality and leverage-filter redesign."
+    }
+  ],
+  "selection_policy_version": 1
 }
