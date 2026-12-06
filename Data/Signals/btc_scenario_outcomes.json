@@ -87,12 +87,15 @@
         },
         "24H": {
           "target_timestamp": 1796378100,
-          "max_favorable_price": 50847.0,
+          "max_favorable_price": 44329.6,
           "max_adverse_price": 55063.2,
-          "last_candle_timestamp": 1796360400,
-          "resolved": false,
-          "max_favorable_excursion_pct": 3.6242089042459,
-          "max_adverse_excursion_pct": 4.36720869006484
+          "last_candle_timestamp": 1796445900,
+          "resolved": true,
+          "max_favorable_excursion_pct": 15.977338506532524,
+          "max_adverse_excursion_pct": 4.36720869006484,
+          "forward_close": 44370.9,
+          "forward_return_pct": 15.899058171955167,
+          "resolved_at": "2026-12-05T04:50:00+00:00"
         }
       },
       "breakout_assessment": {
@@ -101,5 +104,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T05:06:34.548438+00:00"
+  "updated_at": "2026-12-06T05:41:18.423139+00:00"
 }
