@@ -437,27 +437,8 @@ def load_previous_signal():
         raise ValueError("Previous signal has unexpected symbol.")
 
     entry = signal.get("entry")
-    is_inactive_wait = (
-        signal.get("decision") == "WAIT"
-        and isinstance(entry, dict)
-        and entry.get("entry_type", entry.get("type")) == "NONE"
-        and entry.get("entry_price", entry.get("price")) is None
-        and entry.get("entry_zone_low") is None
-        and entry.get("entry_zone_high") is None
-        and signal.get("stop_loss") is None
-        and signal.get("take_profit_1") is None
-        and signal.get("take_profit_2") is None
-        and signal.get("take_profit_3") is None
-        and signal.get("previous_signal_action") == "NONE"
-    )
-
-    if is_inactive_wait:
-        print(
-            "INFO: Previous record is an inactive WAIT decision; "
-            "it will not be treated as a pending signal."
-        )
-        return None
-
+    # WAIT analyses are still part of the market-analysis lineage. They may
+    # contain valid conditional scenarios even when no executable trade exists.
     return signal
 
 
@@ -537,7 +518,10 @@ def baku_analysis_date(now=None):
 
 
 def already_analyzed(candle_id=None, analysis_date=None):
+    """Prevent duplicate analysis of the same confirmed 15-minute candle."""
     state = load_state()
+    if candle_id is not None:
+        return state.get("last_successful_15m_candle_id") == str(candle_id)
     target_date = analysis_date or baku_analysis_date()
     return state.get("last_successful_analysis_date_baku") == target_date
 
@@ -1191,11 +1175,11 @@ def run_daily_btc_analysis():
         raise RuntimeError("Latest 15M candle is not closed.")
 
     analysis_date = baku_analysis_date(now)
-    if already_analyzed(analysis_date=analysis_date):
-        print(f"SKIPPED: daily BTC analysis already completed for Baku date {analysis_date}.")
+    if already_analyzed(candle_id=candle_id):
+        print(f"SKIPPED: BTC analysis already completed for 15M candle {candle_id}.")
         return {
             "status": "skipped",
-            "reason": "daily_analysis_already_completed",
+            "reason": "15m_candle_already_analyzed",
             "analysis_date_baku": analysis_date,
             "candle_id": candle_id,
         }
@@ -1235,6 +1219,10 @@ def run_daily_btc_analysis():
         )
         analysis = build_rule_based_chart_analysis(results)
 
+    # Link this analysis to the exact report used as its predecessor.
+    analysis["analysis_parent_id"] = (
+        previous_signal.get("analysis_id") if previous_signal else None
+    )
     # Freeze the same 20-candle 4H breakout levels in the report, chart, and monitor.
     analysis = attach_4h_breakout_levels(analysis, results)
 
