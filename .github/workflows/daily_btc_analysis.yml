@@ -2,6 +2,16 @@ name: Daily BTC 08:00 Baku AI Analysis
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/daily_btc_analysis.yml"
+      - "Src/Engines/AutonomousTechnicalAnalyst/daily_btc_analysis.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/vision_prompt.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/tradingview_chart.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/update_btc_4h_data.py"
+      - "requirements.txt"
   schedule:
     - cron: "*/15 * * * *"
 
