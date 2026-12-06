@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T10:32:39.480533+00:00",
+  "updated_at": "2026-12-06T11:38:01.359084+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -32,24 +32,13 @@
       "name": "algo kaptan",
       "sharpe_ratio": 12.42047023,
       "max_drawdown": 0.022492333,
-      "win_rate": 0.97351,
-      "copier_pnl": 165.74990119,
-      "roi": 0.4414737445,
-      "pnl": 225.109001
+      "win_rate": 0.973684,
+      "copier_pnl": 167.18699548,
+      "roi": 0.442416009,
+      "pnl": 225.58946495
     },
     {
       "rank": 4,
-      "trader_id": "5235866035567427328",
-      "name": "包稳包赢",
-      "sharpe_ratio": 10.68756422,
-      "max_drawdown": 0.038159126,
-      "win_rate": 0.902174,
-      "copier_pnl": 1188.28451738,
-      "roi": 0.7231129251,
-      "pnl": 723.11292518
-    },
-    {
-      "rank": 5,
       "trader_id": "5235865619880386816",
       "name": "创造奇迹666",
       "sharpe_ratio": 10.66968491,
@@ -60,62 +49,30 @@
       "pnl": 659.87211775
     },
     {
-      "rank": 6,
-      "trader_id": "5296787312748711425",
-      "name": "CUN BNB",
-      "sharpe_ratio": 9.64695074,
-      "max_drawdown": 0.043423141,
-      "win_rate": 0.659847,
-      "copier_pnl": 268.43047665,
-      "roi": 0.8819816616,
-      "pnl": 480.22436014
-    },
-    {
-      "rank": 7,
+      "rank": 5,
       "trader_id": "5298756035999092224",
       "name": "Tony梭哈小号",
       "sharpe_ratio": 9.3002907,
       "max_drawdown": 0.12193009,
-      "win_rate": 1,
-      "copier_pnl": 28750.04863417,
+      "win_rate": 0.956522,
+      "copier_pnl": 29235.4271985,
       "roi": 3.4490637263,
       "pnl": 3753.36149869
     },
     {
-      "rank": 8,
-      "trader_id": "5279472349303626752",
-      "name": "先及格",
-      "sharpe_ratio": 8.80115044,
-      "max_drawdown": 0.16758478,
-      "win_rate": 0.803571,
-      "copier_pnl": 86463.96596403,
-      "roi": 5.6513247249,
-      "pnl": 151330.90031691
-    },
-    {
-      "rank": 9,
-      "trader_id": "5297246275239450625",
-      "name": "斐波那蟹",
-      "sharpe_ratio": 8.04957706,
-      "max_drawdown": 0.28920911,
-      "win_rate": 0.377483,
-      "copier_pnl": 233.85994507,
-      "roi": 1.7210852223,
-      "pnl": 2346.87953841
-    },
-    {
-      "rank": 10,
+      "rank": 6,
       "trader_id": "5292643512784756737",
       "name": "FaresKM",
       "sharpe_ratio": 7.59931021,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 2007.86444225,
-      "roi": 0.2721206707,
-      "pnl": 3929.18184682
+      "copier_pnl": 1971.99652028,
+      "roi": 0.2691288762,
+      "pnl": 3885.98298002
     }
   ],
-  "selection_updated_at": null,
+  "selection_updated_at": "2026-12-06T11:38:01.359084+00:00",
+  "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
     "ranking_rows_90d": 20,
@@ -123,11 +80,13 @@
     "unique_candidates": 20,
     "rejected_nonpositive_sharpe": 0,
     "rejected_drawdown_over_50pct": 1,
-    "rejected_nonpositive_copier_pnl": 7,
-    "eligible_candidates": 12
+    "rejected_nonpositive_copier_pnl": 8,
+    "rejected_insufficient_leverage_history": 2,
+    "rejected_majority_high_leverage": 3,
+    "eligible_candidates": 6
   },
-  "poll_index": 6,
-  "last_polled_trader_id": "5296787312748711425",
+  "poll_index": 1,
+  "last_polled_trader_id": "5292846940217951489",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -135,11 +94,11 @@
         "trader_id": "5292846940217951489",
         "name": "Foc极光",
         "sharpe_ratio": 15.11968336,
-        "max_drawdown": 0.0001189207,
+        "max_drawdown": 0.0001189206,
         "win_rate": 0.836283,
         "copier_pnl": 0.06130112,
-        "roi": 0.0975965602,
-        "pnl": 113.45303855
+        "roi": 0.0870457301,
+        "pnl": 102.17014645
       },
       "positions": {},
       "excluded_positions": [],
@@ -167,7 +126,7 @@
           },
           "history_pnl_by_currency": {
             "USDT": {
-              "grossPnl": 3.4075931500000003
+              "grossPnl": 1.0570664599999997
             }
           },
           "history_position_ids": [
@@ -191,26 +150,26 @@
             "1180093624788348928",
             "1180079478780882944",
             "1180077407478378496",
-            "1180075764565307392",
-            "1180076259866472448",
-            "1180070337681190912",
-            "1180062026894307328",
-            "1180053337261109248",
-            "1180036497596116992",
-            "1179990967981600768",
-            "1179989899080003584",
-            "1179984276967813120",
-            "1179984541146050560",
-            "1179970277702266880",
-            "1179960937029201920",
-            "1179820242704429056",
-            "1179815164866097152",
-            "1179808254108528640",
-            "1179796047433986048",
-            "1179784623651450880",
-            "1179779142958608384",
-            "1179767730492305408",
-            "1179762740671442944"
+            "1179762143524188160",
+            "1179759000350519296",
+            "1179757334339416064",
+            "1179744181530554368",
+            "1179742699766837248",
+            "1179743719196618752",
+            "1179740345160069120",
+            "1179731393898770432",
+            "1179727776600977408",
+            "1179723512939966464",
+            "1179704255132889088",
+            "1179696085849239552",
+            "1179684023265816576",
+            "1179679420663099392",
+            "1179679584823963648",
+            "1179621889521643520",
+            "1179609898631458816",
+            "1179596895320174592",
+            "1179590368676966400",
+            "1179573840917196800"
           ],
           "history_backfill_status": "more_pages",
           "history_backfill_pages_fetched": 2
@@ -1003,73 +962,29 @@
     }
   },
   "paper_trading": {
-    "status": "READY",
-    "reset_reason": "Restart after strict trader leverage screening rollout."
+    "version": 1,
+    "status": "RUNNING",
+    "started_at": "2026-12-06T11:38:01.359084+00:00",
+    "ends_at": "2026-12-13T11:38:01.359084+00:00",
+    "starting_balance_usdt": 10000.0,
+    "margin_per_trade_usdt": 100.0,
+    "fee_rate_per_side": 0.0005,
+    "slippage_rate_per_side": 0.0002,
+    "trades": {},
+    "rejected_entries": [],
+    "close_history_calls_date": "2026-12-06",
+    "close_history_calls": 0,
+    "equity_peak_usdt": 10000.0,
+    "max_drawdown_usdt": 0.0,
+    "max_drawdown_pct": 0.0,
+    "equity_snapshots": [
+      {
+        "observed_at": "2026-12-06T11:38:01.359084+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
+      }
+    ],
+    "updated_at": "2026-12-06T11:38:01.359084+00:00"
   },
-  "telegram_outbox": [],
-  "previous_paper_tests": [
-    {
-      "version": 1,
-      "status": "PAUSED",
-      "started_at": "2026-12-06T05:29:37.936644+00:00",
-      "ends_at": "2026-12-13T05:29:37.936644+00:00",
-      "starting_balance_usdt": 10000,
-      "margin_per_trade_usdt": 100,
-      "fee_rate_per_side": 0.0005,
-      "slippage_rate_per_side": 0.0002,
-      "trades": {},
-      "rejected_entries": [
-        {
-          "trader_id": "5296787312748711425",
-          "trader_name": "CUN BNB",
-          "position_id": null,
-          "symbol": "BTCUSDT",
-          "side": "SHORT",
-          "detected_at": "2026-12-06T10:32:39.480533+00:00",
-          "reason": "source_open_time_missing"
-        }
-      ],
-      "close_history_calls_date": "2026-12-06",
-      "close_history_calls": 0,
-      "equity_peak_usdt": 10000,
-      "max_drawdown_usdt": 0,
-      "max_drawdown_pct": 0,
-      "equity_snapshots": [
-        {
-          "observed_at": "2026-12-06T05:29:37.936644+00:00",
-          "equity_usdt": 10000,
-          "total_net_pnl_usdt": 0
-        },
-        {
-          "observed_at": "2026-12-06T06:26:56.992056+00:00",
-          "equity_usdt": 10000,
-          "total_net_pnl_usdt": 0
-        },
-        {
-          "observed_at": "2026-12-06T07:47:22.215256+00:00",
-          "equity_usdt": 10000,
-          "total_net_pnl_usdt": 0
-        },
-        {
-          "observed_at": "2026-12-06T08:38:42.725222+00:00",
-          "equity_usdt": 10000,
-          "total_net_pnl_usdt": 0
-        },
-        {
-          "observed_at": "2026-12-06T09:34:15.863909+00:00",
-          "equity_usdt": 10000,
-          "total_net_pnl_usdt": 0
-        },
-        {
-          "observed_at": "2026-12-06T10:32:39.480533+00:00",
-          "equity_usdt": 10000,
-          "total_net_pnl_usdt": 0
-        }
-      ],
-      "updated_at": "2026-12-06T10:32:39.480533+00:00",
-      "paused_at": "2026-12-06T10:52:44.030Z",
-      "pause_reason": "Paused for trader-quality and leverage-filter redesign."
-    }
-  ],
-  "selection_policy_version": 1
+  "telegram_outbox": []
 }
