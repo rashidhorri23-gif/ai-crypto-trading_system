@@ -1,6 +1,6 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-06T22:26:06.956638+00:00",
+  "updated_at": "2026-12-06T22:30:13.126993+00:00",
   "current_session": {
     "activation_logic_version": 2,
     "analysis_id": "36005097-7236-46f1-91f0-dd083b943378",
@@ -81,7 +81,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-06T22:26:06.956638+00:00",
+    "last_checked_at": "2026-12-06T22:30:13.126993+00:00",
     "breakout_levels": {
       "LONG": 60203.1,
       "SHORT": 40787.1
@@ -138,17 +138,17 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46421.2,
+            "close": 46150.3,
             "ema_trend": "BULLISH",
-            "rsi": 50.64529027398129,
-            "macd_histogram": -37.52963923451563,
-            "candle_close_timestamp": 1796595300,
+            "rsi": 44.43073586780923,
+            "macd_histogram": -62.32044430074663,
+            "candle_close_timestamp": 1796596200,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 46421.2,
-        "observed_timestamp": 1796595300
+        "observed_price": 46150.3,
+        "observed_timestamp": 1796596200
       },
       "SHORT": {
         "checks": {
@@ -175,17 +175,17 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46421.2,
+            "close": 46150.3,
             "ema_trend": "BULLISH",
-            "rsi": 50.64529027398129,
-            "macd_histogram": -37.52963923451563,
-            "candle_close_timestamp": 1796595300,
+            "rsi": 44.43073586780923,
+            "macd_histogram": -62.32044430074663,
+            "candle_close_timestamp": 1796596200,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 46421.2,
-        "observed_timestamp": 1796595300
+        "observed_price": 46150.3,
+        "observed_timestamp": 1796596200
       }
     }
   },

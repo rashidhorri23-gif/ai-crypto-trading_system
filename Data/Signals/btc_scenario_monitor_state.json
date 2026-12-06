@@ -80,7 +80,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-06T22:26:06.956638+00:00",
+    "last_checked_at": "2026-12-06T22:30:13.126993+00:00",
     "breakout_levels": {
       "LONG": 60203.1,
       "SHORT": 40787.1
@@ -137,17 +137,17 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46421.2,
+            "close": 46150.3,
             "ema_trend": "BULLISH",
-            "rsi": 50.64529027398129,
-            "macd_histogram": -37.52963923451563,
-            "candle_close_timestamp": 1796595300,
+            "rsi": 44.43073586780923,
+            "macd_histogram": -62.32044430074663,
+            "candle_close_timestamp": 1796596200,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 46421.2,
-        "observed_timestamp": 1796595300
+        "observed_price": 46150.3,
+        "observed_timestamp": 1796596200
       },
       "SHORT": {
         "checks": {
@@ -174,17 +174,17 @@
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46421.2,
+            "close": 46150.3,
             "ema_trend": "BULLISH",
-            "rsi": 50.64529027398129,
-            "macd_histogram": -37.52963923451563,
-            "candle_close_timestamp": 1796595300,
+            "rsi": 44.43073586780923,
+            "macd_histogram": -62.32044430074663,
+            "candle_close_timestamp": 1796596200,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 46421.2,
-        "observed_timestamp": 1796595300
+        "observed_price": 46150.3,
+        "observed_timestamp": 1796596200
       }
     }
   },
@@ -1430,9 +1430,10 @@
     "267add2383844bd8b916cfea5447d0b9430e677d8e5353e0492f7d10c2636a2a",
     "01c0b72162abed08101dc28b375ef21a2fa15f60b012e85521e30e61704481be",
     "011b2d6f1ac7e7e845711c3a396756df300aa75d500ee405d26f2a7c5258db70",
-    "9f7ecc767a050aeaa2a51aaadd181d7209c440ce89ec55ad92e9a0d5a742a2d7"
+    "9f7ecc767a050aeaa2a51aaadd181d7209c440ce89ec55ad92e9a0d5a742a2d7",
+    "4f990bdfc7c6ece976a808f3a6ba280290ae9bed6a681f26c357879c19905b24"
   ],
   "telegram_update_offset": 952764981,
   "status_updates_enabled": true,
-  "status_update_last_candle": 1796595300
+  "status_update_last_candle": 1796596200
 }
