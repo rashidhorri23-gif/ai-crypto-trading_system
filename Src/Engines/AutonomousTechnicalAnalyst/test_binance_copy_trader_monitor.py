@@ -614,6 +614,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                     "sharpe_ratio": 2.5, "max_drawdown": 0.1,
                 }],
                 "selection_updated_at": now.isoformat(),
+                "selection_policy_version": 2,
                 "poll_index": 0,
                 "traders": {"A": {"positions": {}, "hidden": False, "diagnostics": {}}},
                 "telegram_outbox": [],
