@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T13:52:18.340320+00:00",
+  "updated_at": "2026-12-06T14:42:25.061265+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 4,
-  "last_polled_trader_id": "5235865619880386816",
+  "poll_index": 5,
+  "last_polled_trader_id": "5298756035999092224",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -616,17 +616,18 @@
     },
     "5298756035999092224": {
       "trader": {
-        "rank": 7,
+        "rank": 5,
         "trader_id": "5298756035999092224",
         "name": "Tony梭哈小号",
-        "sharpe_ratio": 9.3002907,
+        "sharpe_ratio": 9.17728932,
         "max_drawdown": 0.12193009,
         "win_rate": 1,
-        "copier_pnl": 28750.04863417,
-        "roi": 3.4490637263,
-        "pnl": 3753.36149869
+        "copier_pnl": 30043.07233724,
+        "roi": 3.4715820227,
+        "pnl": 3777.86649869
       },
       "positions": {},
+      "excluded_positions": [],
       "hidden": true,
       "diagnostics": {
         "profile": {
@@ -997,9 +998,14 @@
         "observed_at": "2026-12-06T13:52:18.340320+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T14:42:25.061265+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T13:52:18.340320+00:00"
+    "updated_at": "2026-12-06T14:42:25.061265+00:00"
   },
   "telegram_outbox": []
 }
