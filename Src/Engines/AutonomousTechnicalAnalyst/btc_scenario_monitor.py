@@ -29,6 +29,7 @@ TIMEFRAMES = {"4H": ("4H", 14400), "1H": ("1H", 3600), "15M": ("15m", 900), "5M"
 REQUEST_TIMEOUT = 20
 MAX_CANDLES = 300
 MAX_SESSION_HISTORY = 90
+ACTIVATION_LOGIC_VERSION = 2
 STATUS_CHART_BAR = "1H"
 
 
@@ -907,6 +908,7 @@ def finalize_session(session, state, finalized_at, reason):
 
 def start_session(report, generated_at):
     return {
+        "activation_logic_version": ACTIVATION_LOGIC_VERSION,
         "analysis_id": report["analysis_id"],
         "analysis_ids": [report["analysis_id"]],
         "generated_at": utc_iso(generated_at),
@@ -957,6 +959,14 @@ def process_session(report, generated_at, state, now_timestamp=None, candles_by_
     now = float(now_timestamp if now_timestamp is not None else utc_now().timestamp())
     current = state.get("current_session")
     analysis_id = report["analysis_id"]
+
+    if current and current.get("activation_logic_version") != ACTIVATION_LOGIC_VERSION:
+        current["status"] = "SUPERSEDED_BY_ACTIVATION_RULE_UPDATE"
+        current["finalized_at"] = utc_iso(now)
+        current["finalization_reason"] = "ACTIVATION_LOGIC_VERSION_CHANGED"
+        append_history(state, current)
+        current = None
+        state["current_session"] = None
 
     if current and current.get("analysis_id") != analysis_id:
         preserve_session = False
