@@ -11,7 +11,7 @@ import json
 import os
 import statistics
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import time
 
 import requests
@@ -558,12 +558,13 @@ def paper_trading_summary(paper_state):
     closed = [item for item in trades if item.get("status") == "CLOSED"]
     open_trades = [item for item in trades if item.get("status") == "OPEN"]
     pending = [item for item in trades if item.get("status") == "PENDING_CLOSE"]
+    active_trades = open_trades + pending
     wins = [item for item in closed if _number(item.get("net_pnl_usdt")) > 0]
     losses = [item for item in closed if _number(item.get("net_pnl_usdt")) < 0]
     gross_profit = sum(_number(item.get("net_pnl_usdt")) for item in wins)
     gross_loss = abs(sum(_number(item.get("net_pnl_usdt")) for item in losses))
     closed_net = sum(_number(item.get("net_pnl_usdt")) for item in closed)
-    open_unrealized = sum(_number(item.get("unrealized_net_pnl_usdt")) for item in open_trades)
+    open_unrealized = sum(_number(item.get("unrealized_net_pnl_usdt")) for item in active_trades)
     total_net = closed_net + open_unrealized
     starting_balance = _number(
         paper_state.get("starting_balance_usdt"), PAPER_STARTING_BALANCE_USDT
@@ -594,7 +595,7 @@ def paper_trading_summary(paper_state):
         if item.get("status") == "CLOSED":
             bucket["closed_trades"] += 1
             bucket["net_pnl_usdt"] += _number(item.get("net_pnl_usdt"))
-        elif item.get("status") == "OPEN":
+        elif item.get("status") in {"OPEN", "PENDING_CLOSE"}:
             bucket["open_trades"] += 1
             bucket["net_pnl_usdt"] += _number(item.get("unrealized_net_pnl_usdt"))
 
@@ -612,6 +613,7 @@ def paper_trading_summary(paper_state):
         "closed_trades": len(closed),
         "open_trades": len(open_trades),
         "pending_close_trades": len(pending),
+        "active_trades_including_pending": len(active_trades),
         "wins": len(wins),
         "losses": len(losses),
         "win_rate": len(wins) / len(closed) if closed else None,
@@ -619,7 +621,7 @@ def paper_trading_summary(paper_state):
         "max_drawdown_usdt": paper_state.get("max_drawdown_usdt"),
         "max_drawdown_pct": paper_state.get("max_drawdown_pct"),
         "total_margin_open_usdt": sum(
-            _number(item.get("remaining_margin_usdt")) for item in open_trades
+            _number(item.get("remaining_margin_usdt")) for item in active_trades
         ),
         "fees_paid_usdt": sum(_number(item.get("fees_paid_usdt")) for item in trades),
         "rejected_entries": len(paper_state.get("rejected_entries") or []),
@@ -1319,9 +1321,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                     update_paper_trade_mark(new_trade, position, now)
                     message = _format_position_event(event_type, trader, position)
                     message += (
-                        f"\\nPaper trade: $100 USDT margin | {new_trade['leverage']:g}x"
-                        f"\\nPaper entry fill: {new_trade['entry_price']:.8g}"
-                        f"\\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
+                        f"\nPaper trade: $100 USDT margin | {new_trade['leverage']:g}x"
+                        f"\nPaper entry fill: {new_trade['entry_price']:.8g}"
+                        f"\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
                     )
                     messages.append(message)
                 else:
@@ -1337,7 +1339,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                     paper_state.setdefault("rejected_entries", []).append(rejected)
                     paper_state["rejected_entries"] = paper_state["rejected_entries"][-200:]
                     message = _format_position_event(event_type, trader, position)
-                    message += f"\\nPaper tracking skipped: {rejection}"
+                    message += f"\nPaper tracking skipped: {rejection}"
                     messages.append(message)
 
             elif event_type == "INCREASED":
@@ -1360,7 +1362,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                     pending_close_for_trader = True
                     messages.append(
                         _format_position_event(event_type, trader, position)
-                        + "\\nPaper result: waiting for close confirmation and detection-time market price."
+                        + "\nPaper result: waiting for close confirmation and detection-time market price."
                     )
 
         pending_trades = [
@@ -1402,11 +1404,11 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                 ):
                     messages.append(
                         f"Binance Futures | PAPER TRADE CLOSED"
-                        f"\\nTrader: {paper_trade.get('trader_name')}"
-                        f"\\nMarket: {paper_trade.get('symbol')} | Side: {paper_trade.get('side')}"
-                        f"\\nNet PnL: {paper_trade['net_pnl_usdt']:.4f} USDT"
-                        f"\\nROI on $100 margin: {paper_trade['roi'] * 100:.2f}%"
-                        f"\\nExit detection delay: {paper_trade['exit_detection_delay_seconds']:.1f}s"
+                        f"\nTrader: {paper_trade.get('trader_name')}"
+                        f"\nMarket: {paper_trade.get('symbol')} | Side: {paper_trade.get('side')}"
+                        f"\nNet PnL: {paper_trade['net_pnl_usdt']:.4f} USDT"
+                        f"\nROI on $100 margin: {paper_trade['roi'] * 100:.2f}%"
+                        f"\nExit detection delay: {paper_trade['exit_detection_delay_seconds']:.1f}s"
                     )
 
         next_traders[trader_id] = {
