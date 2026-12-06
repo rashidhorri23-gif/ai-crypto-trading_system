@@ -1,6 +1,6 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-06T12:19:58.222596+00:00",
+  "updated_at": "2026-12-06T12:20:24.892647+00:00",
   "current_session": {
     "analysis_id": "36005097-7236-46f1-91f0-dd083b943378",
     "generated_at": "2026-12-06T04:58:28.803320+00:00",
@@ -77,7 +77,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-06T12:19:58.222596+00:00",
+    "last_checked_at": "2026-12-06T12:20:24.892647+00:00",
     "breakout_levels": {
       "LONG": 60203.1,
       "SHORT": 40787.1
@@ -104,16 +104,16 @@
           "5M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 45162.8,
+            "close": 45391.9,
             "ema_trend": "BULLISH",
-            "rsi": 60.88939277248424,
-            "macd_histogram": -28.126600795692497,
-            "candle_close_timestamp": 1796559300
+            "rsi": 67.44529846136038,
+            "macd_histogram": -10.088800095795705,
+            "candle_close_timestamp": 1796559600
           }
         },
         "ready": false,
-        "observed_price": 45162.8,
-        "observed_timestamp": 1796559300
+        "observed_price": 45391.9,
+        "observed_timestamp": 1796559600
       },
       "SHORT": {
         "checks": {
@@ -136,16 +136,16 @@
           "5M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 45162.8,
+            "close": 45391.9,
             "ema_trend": "BULLISH",
-            "rsi": 60.88939277248424,
-            "macd_histogram": -28.126600795692497,
-            "candle_close_timestamp": 1796559300
+            "rsi": 67.44529846136038,
+            "macd_histogram": -10.088800095795705,
+            "candle_close_timestamp": 1796559600
           }
         },
         "ready": false,
-        "observed_price": 45162.8,
-        "observed_timestamp": 1796559300
+        "observed_price": 45391.9,
+        "observed_timestamp": 1796559600
       }
     }
   },
