@@ -1,6 +1,6 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-06T12:31:56.482887+00:00",
+  "updated_at": "2026-12-06T12:32:24.484222+00:00",
   "current_session": {
     "analysis_id": "36005097-7236-46f1-91f0-dd083b943378",
     "generated_at": "2026-12-06T04:58:28.803320+00:00",
@@ -77,7 +77,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-06T12:31:56.482887+00:00",
+    "last_checked_at": "2026-12-06T12:32:24.484222+00:00",
     "breakout_levels": {
       "LONG": 60203.1,
       "SHORT": 40787.1
