@@ -26,7 +26,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Setup Python
@@ -72,7 +72,7 @@ jobs:
               echo "Rebase failed."
               exit 1
             fi
-            if git push origin HEAD:main; then
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "Scenario state saved."
               exit 0
             fi
