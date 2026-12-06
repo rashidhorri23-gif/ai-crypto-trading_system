@@ -8,6 +8,7 @@ from unittest.mock import patch
 from Src.Engines.AutonomousTechnicalAnalyst import btc_scenario_monitor as monitor
 from Src.Engines.AutonomousTechnicalAnalyst import btc_scenario_performance as performance
 from Src.Engines.AutonomousTechnicalAnalyst import daily_btc_analysis as daily_analysis
+from Src.Engines.AutonomousTechnicalAnalyst import telegram_report
 
 
 def candles(interval, count, start=1_700_000_000, mode="up"):
@@ -77,6 +78,31 @@ class TestContinuousAnalysis(unittest.TestCase):
         self.assertTrue(result["freshness"]["is_fresh"])
         self.assertIn("ema_200", result["data"].columns)
         self.assertIn("market_structure", result["data"].columns)
+
+
+    def test_wait_telegram_report_shows_conditional_entry_and_exit_levels(self):
+        plan = {
+            "status": "CONDITIONAL",
+            "entry_zone_low": 99.0,
+            "entry_zone_high": 101.0,
+            "stop_loss": 95.0,
+            "take_profit_1": 110.0,
+            "take_profit_2": 115.0,
+            "take_profit_3": 120.0,
+            "risk_reward": {"tp1": 2.25, "tp2": 3.5, "tp3": 4.75},
+        }
+        analysis = {
+            "decision": "WAIT",
+            "market_bias": "NEUTRAL",
+            "conditional_trade_plans": {"LONG": plan, "SHORT": plan},
+            "reasoning": "شرایط ورود هنوز کامل نشده است.",
+        }
+        caption = telegram_report._build_caption(analysis, {"timeframes": {}})
+        self.assertIn("سناریوی LONG شرطی", caption)
+        self.assertIn("99.00 تا 101.00", caption)
+        self.assertIn("حد ضرر: 95.00", caption)
+        self.assertIn("110.00 | 115.00 | 120.00", caption)
+        self.assertIn("2.25 / 3.5 / 4.75", caption)
 
 
 class TestIndicators(unittest.TestCase):
