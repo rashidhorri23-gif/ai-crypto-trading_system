@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T19:49:51.993081+00:00",
+  "updated_at": "2026-12-06T20:35:48.147957+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -32,10 +32,10 @@
       "name": "algo kaptan",
       "sharpe_ratio": 12.21593748,
       "max_drawdown": 0.022492333,
-      "win_rate": 0.968153,
-      "copier_pnl": 173.88894525,
-      "roi": 0.4484471562,
-      "pnl": 228.66476792
+      "win_rate": 0.974522,
+      "copier_pnl": 178.07813998,
+      "roi": 0.4496943721,
+      "pnl": 229.30072767
     },
     {
       "rank": 4,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.29333165,
       "max_drawdown": 0.048415503,
       "win_rate": 0.52381,
-      "copier_pnl": 1945.10438823,
-      "roi": 0.2667172375,
-      "pnl": 3851.16105058
+      "copier_pnl": 1927.38494387,
+      "roi": 0.2631444211,
+      "pnl": 3799.57274058
     }
   ],
-  "selection_updated_at": "2026-12-06T18:57:08.430341+00:00",
+  "selection_updated_at": "2026-12-06T20:35:48.147957+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 5,
-  "last_polled_trader_id": "5298756035999092224",
+  "poll_index": 0,
+  "last_polled_trader_id": "5292643512784756737",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -883,9 +883,9 @@
         "sharpe_ratio": 7.29333165,
         "max_drawdown": 0.048415503,
         "win_rate": 0.52381,
-        "copier_pnl": 1949.41472429,
-        "roi": 0.2656098021,
-        "pnl": 3835.17066274
+        "copier_pnl": 1927.38494387,
+        "roi": 0.2631444211,
+        "pnl": 3799.57274058
       },
       "positions": {
         "PUMPUSDT:SHORT": {
@@ -893,16 +893,16 @@
           "side": "SHORT",
           "size": 845710,
           "entryPrice": 0.002523,
-          "markPrice": 0.00234332,
+          "markPrice": 0.00237056,
           "leverage": 4,
           "marginMode": "ISOLATED",
-          "unrealizedPnl": 151.9571728,
+          "unrealizedPnl": 128.9200324,
           "pnlCurrency": "USDT",
-          "margin": 495.4422893,
-          "roi": 0.3067101378,
+          "margin": 501.2015744,
+          "roi": 0.2572219222,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -1981.7691572,
+            "notional": -2004.8062976,
             "realizedPnl": 46.089719,
             "breakEvenPrice": 0.0025224954
           }
@@ -1034,9 +1034,14 @@
         "observed_at": "2026-12-06T19:49:51.993081+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T20:35:48.147957+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T19:49:51.993081+00:00"
+    "updated_at": "2026-12-06T20:35:48.147957+00:00"
   },
   "telegram_outbox": []
 }
