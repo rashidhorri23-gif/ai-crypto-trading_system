@@ -9,8 +9,6 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/test_binance_copy_trader_monitor.py"
       - ".github/workflows/binance_copy_trader_monitor.yml"
   workflow_dispatch:
-  schedule:
-    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
