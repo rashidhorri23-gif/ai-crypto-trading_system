@@ -973,8 +973,12 @@ def process_session(report, generated_at, state, now_timestamp=None, candles_by_
                 for direction in ("LONG", "SHORT")
             )
         if preserve_session:
-            current.setdefault("analysis_ids", []).append(analysis_id)
-            current["analysis_ids"] = current["analysis_ids"][-100:]
+            lineage = current.setdefault(
+                "analysis_ids", [current.get("analysis_id")]
+            )
+            if analysis_id not in lineage:
+                lineage.append(analysis_id)
+            current["analysis_ids"] = lineage[-100:]
             current["analysis_id"] = analysis_id
             current["generated_at"] = utc_iso(generated_at)
             current["generated_at_timestamp"] = generated_at
