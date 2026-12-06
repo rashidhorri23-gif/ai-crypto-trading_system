@@ -25,7 +25,7 @@ STATE_FILE = ROOT_DIR / "Data" / "Signals" / "btc_scenario_monitor_state.json"
 EVENTS_FILE = ROOT_DIR / "Data" / "Signals" / "btc_scenario_events.json"
 OKX_BASE_URL = os.getenv("OKX_BASE_URL", "https://www.okx.com").rstrip("/")
 SYMBOL = "BTC-USDT"
-TIMEFRAMES = {"4H": ("4H", 14400), "15M": ("15m", 900), "5M": ("5m", 300)}
+TIMEFRAMES = {"4H": ("4H", 14400), "1H": ("1H", 3600), "15M": ("15m", 900), "5M": ("5m", 300)}
 REQUEST_TIMEOUT = 20
 MAX_CANDLES = 300
 MAX_SESSION_HISTORY = 90
@@ -230,7 +230,7 @@ def momentum_snapshot(candles):
         "ema_trend": trend,
         "rsi": current_rsi,
         "macd_histogram": histogram,
-        "candle_close_timestamp": candles[-1]["timestamp"] + TIMEFRAMES["5M" if len(candles) == -1 else "5M"][1],
+        "candle_close_timestamp": None,
     }
 
 
@@ -248,27 +248,50 @@ def derive_breakout_levels(candles, generated_at):
     }
 
 
+def average_true_range(candles, period=14):
+    if len(candles) < period + 1:
+        return None
+    true_ranges = []
+    for previous, current in zip(candles[:-1], candles[1:]):
+        true_ranges.append(max(
+            current["high"] - current["low"],
+            abs(current["high"] - previous["close"]),
+            abs(current["low"] - previous["close"]),
+        ))
+    value = sum(true_ranges[-period:]) / period
+    return value if math.isfinite(value) and value > 0 else None
+
+
 def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
-    four_hour = candles_by_tf["4H"]
-    fifteen = candles_by_tf["15M"]
-    five = candles_by_tf["5M"]
+    four_hour = candles_by_tf.get("4H", [])
+    hourly = candles_by_tf.get("1H", [])
+    fifteen = candles_by_tf.get("15M", [])
+    five = candles_by_tf.get("5M", [])
     if len(four_hour) < 21:
         raise ValueError("At least 21 confirmed 4H candles are required.")
+
     latest_4h = four_hour[-1]
     close_4h_timestamp = latest_4h["timestamp"] + TIMEFRAMES["4H"][1]
     levels = breakout_levels or derive_breakout_levels(four_hour, generated_at)
     four_hour_fresh = close_4h_timestamp > generated_at
+
+    hourly_close_timestamp = (
+        hourly[-1]["timestamp"] + TIMEFRAMES["1H"][1] if hourly else None
+    )
+    hourly_atr = average_true_range(hourly)
+    hourly_fresh_after_breakout = bool(
+        hourly and hourly_close_timestamp > close_4h_timestamp
+    )
+
     momentum = {}
-    for tf, candles in (("15M", fifteen), ("5M", five)):
-        if not candles:
-            momentum[tf] = {"known": False, "reason": "No confirmed candles."}
-            continue
-        interval = TIMEFRAMES[tf][1]
-        close_timestamp = candles[-1]["timestamp"] + interval
-        snapshot = momentum_snapshot(candles)
-        snapshot["candle_close_timestamp"] = close_timestamp
-        snapshot["fresh_after_report"] = close_timestamp > generated_at
-        momentum[tf] = snapshot
+    if fifteen:
+        fifteen_close_timestamp = fifteen[-1]["timestamp"] + TIMEFRAMES["15M"][1]
+        snapshot = momentum_snapshot(fifteen)
+        snapshot["candle_close_timestamp"] = fifteen_close_timestamp
+        snapshot["fresh_after_report"] = fifteen_close_timestamp > generated_at
+        momentum["15M"] = snapshot
+    else:
+        momentum["15M"] = {"known": False, "reason": "No confirmed 15M candles."}
 
     results = {}
     for direction in ("LONG", "SHORT"):
@@ -287,32 +310,90 @@ def evaluate_scenarios(candles_by_tf, generated_at, breakout_levels=None):
                 "candle_close_timestamp": close_4h_timestamp,
             }
         }
-        for tf in ("15M", "5M"):
-            snap = momentum[tf]
-            fresh = bool(snap.get("fresh_after_report"))
-            known = bool(snap.get("known")) and fresh
-            trend_ok = snap.get("ema_trend") == ("BULLISH" if bullish else "BEARISH")
-            rsi_value = snap.get("rsi")
-            macd_value = snap.get("macd_histogram")
-            momentum_ok = (
-                known
-                and trend_ok
-                and (rsi_value > 50 and macd_value > 0 if bullish else rsi_value < 50 and macd_value < 0)
+
+        retest_tolerance = (
+            max(hourly_atr * 0.25, breakout_level * 0.0005)
+            if hourly_atr is not None else None
+        )
+        retest_known = bool(
+            hourly and hourly_atr is not None and hourly_fresh_after_breakout
+        )
+        if retest_known:
+            latest_1h = hourly[-1]
+            if bullish:
+                retest_distance = abs(latest_1h["low"] - breakout_level)
+                retest_touch = (
+                    breakout_level - retest_tolerance
+                    <= latest_1h["low"]
+                    <= breakout_level + retest_tolerance
+                )
+                retest_close_ok = latest_1h["close"] > breakout_level
+            else:
+                retest_distance = abs(latest_1h["high"] - breakout_level)
+                retest_touch = (
+                    breakout_level - retest_tolerance
+                    <= latest_1h["high"]
+                    <= breakout_level + retest_tolerance
+                )
+                retest_close_ok = latest_1h["close"] < breakout_level
+            retest_met = bool(breakout_met and retest_touch and retest_close_ok)
+        else:
+            retest_distance = None
+            retest_met = False
+
+        checks["1H_RETEST"] = {
+            "known": retest_known,
+            "met": retest_met,
+            "level": breakout_level,
+            "tolerance": retest_tolerance,
+            "distance": retest_distance,
+            "candle_low": hourly[-1]["low"] if hourly else None,
+            "candle_high": hourly[-1]["high"] if hourly else None,
+            "close": hourly[-1]["close"] if hourly else None,
+            "candle_close_timestamp": hourly_close_timestamp,
+            "after_4h_breakout": hourly_fresh_after_breakout,
+        }
+
+        snap = momentum["15M"]
+        fifteen_after_retest = bool(
+            hourly_close_timestamp is not None
+            and snap.get("candle_close_timestamp") is not None
+            and snap["candle_close_timestamp"] > hourly_close_timestamp
+        )
+        momentum_fresh = bool(
+            snap.get("known")
+            and snap.get("fresh_after_report")
+            and fifteen_after_retest
+        )
+        trend_ok = snap.get("ema_trend") == ("BULLISH" if bullish else "BEARISH")
+        rsi_value = snap.get("rsi")
+        macd_value = snap.get("macd_histogram")
+        momentum_ok = (
+            momentum_fresh
+            and trend_ok
+            and (
+                rsi_value > 50 and macd_value > 0
+                if bullish else rsi_value < 50 and macd_value < 0
             )
-            checks[f"{tf}_MOMENTUM"] = {
-                "met": bool(momentum_ok),
-                "known": known,
-                "close": snap.get("close"),
-                "ema_trend": snap.get("ema_trend"),
-                "rsi": rsi_value,
-                "macd_histogram": macd_value,
-                "candle_close_timestamp": snap.get("candle_close_timestamp"),
-            }
+        )
+        checks["15M_MOMENTUM"] = {
+            "met": bool(momentum_ok),
+            "known": momentum_fresh,
+            "close": snap.get("close"),
+            "ema_trend": snap.get("ema_trend"),
+            "rsi": rsi_value,
+            "macd_histogram": macd_value,
+            "candle_close_timestamp": snap.get("candle_close_timestamp"),
+            "after_1h_retest": fifteen_after_retest,
+        }
+
         results[direction] = {
             "checks": checks,
             "ready": all(item["known"] and item["met"] for item in checks.values()),
-            "observed_price": five[-1]["close"] if five else None,
-            "observed_timestamp": five[-1]["timestamp"] + TIMEFRAMES["5M"][1] if five else None,
+            "observed_price": fifteen[-1]["close"] if fifteen else None,
+            "observed_timestamp": (
+                fifteen[-1]["timestamp"] + TIMEFRAMES["15M"][1] if fifteen else None
+            ),
         }
     return results
 
