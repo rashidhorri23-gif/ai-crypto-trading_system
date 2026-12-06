@@ -1,6 +1,6 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-06T19:10:06.665187+00:00",
+  "updated_at": "2026-12-06T20:07:06.804138+00:00",
   "current_session": {
     "analysis_id": "36005097-7236-46f1-91f0-dd083b943378",
     "generated_at": "2026-12-06T04:58:28.803320+00:00",
@@ -77,7 +77,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-06T19:10:06.665187+00:00",
+    "last_checked_at": "2026-12-06T20:07:06.804138+00:00",
     "breakout_levels": {
       "LONG": 60203.1,
       "SHORT": 40787.1
@@ -88,64 +88,64 @@
           "4H_BREAKOUT": {
             "met": false,
             "known": true,
-            "close": 46415.9,
+            "close": 46692.9,
             "level": 60203.1,
-            "candle_close_timestamp": 1796572800
+            "candle_close_timestamp": 1796587200
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46066.8,
+            "close": 46692.9,
             "ema_trend": "NEUTRAL",
-            "rsi": 48.5339689382908,
-            "macd_histogram": -140.242235610222,
-            "candle_close_timestamp": 1796583600
+            "rsi": 60.69498459410949,
+            "macd_histogram": -68.1357453014515,
+            "candle_close_timestamp": 1796587200
           },
           "5M_MOMENTUM": {
-            "met": false,
+            "met": true,
             "known": true,
-            "close": 46082.0,
-            "ema_trend": "NEUTRAL",
-            "rsi": 42.14880332183786,
-            "macd_histogram": -13.613448488757115,
-            "candle_close_timestamp": 1796584200
+            "close": 46725.0,
+            "ema_trend": "BULLISH",
+            "rsi": 65.30820177003913,
+            "macd_histogram": 92.1368042562199,
+            "candle_close_timestamp": 1796587500
           }
         },
         "ready": false,
-        "observed_price": 46082.0,
-        "observed_timestamp": 1796584200
+        "observed_price": 46725.0,
+        "observed_timestamp": 1796587500
       },
       "SHORT": {
         "checks": {
           "4H_BREAKOUT": {
             "met": false,
             "known": true,
-            "close": 46415.9,
+            "close": 46692.9,
             "level": 40787.1,
-            "candle_close_timestamp": 1796572800
+            "candle_close_timestamp": 1796587200
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46066.8,
+            "close": 46692.9,
             "ema_trend": "NEUTRAL",
-            "rsi": 48.5339689382908,
-            "macd_histogram": -140.242235610222,
-            "candle_close_timestamp": 1796583600
+            "rsi": 60.69498459410949,
+            "macd_histogram": -68.1357453014515,
+            "candle_close_timestamp": 1796587200
           },
           "5M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 46082.0,
-            "ema_trend": "NEUTRAL",
-            "rsi": 42.14880332183786,
-            "macd_histogram": -13.613448488757115,
-            "candle_close_timestamp": 1796584200
+            "close": 46725.0,
+            "ema_trend": "BULLISH",
+            "rsi": 65.30820177003913,
+            "macd_histogram": 92.1368042562199,
+            "candle_close_timestamp": 1796587500
           }
         },
         "ready": false,
-        "observed_price": 46082.0,
-        "observed_timestamp": 1796584200
+        "observed_price": 46725.0,
+        "observed_timestamp": 1796587500
       }
     }
   },
