@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-06T11:38:01.359084+00:00",
+  "updated_at": "2026-12-06T11:49:35.032681+00:00",
   "diagnostics_date": "2026-12-06",
   "selection": [
     {
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 1,
-  "last_polled_trader_id": "5292846940217951489",
+  "poll_index": 2,
+  "last_polled_trader_id": "5277243204565124353",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -182,11 +182,11 @@
         "trader_id": "5277243204565124353",
         "name": "华美世界的trytogo",
         "sharpe_ratio": 15.07926987,
-        "max_drawdown": 0.01046335,
+        "max_drawdown": 0.01068845,
         "win_rate": 0.9375,
-        "copier_pnl": 77.00160481,
-        "roi": 0.1103225074,
-        "pnl": 55.16172542
+        "copier_pnl": 72.05867688,
+        "roi": 0.0850301188,
+        "pnl": 42.51538356
       },
       "positions": {},
       "excluded_positions": [],
@@ -982,9 +982,14 @@
         "observed_at": "2026-12-06T11:38:01.359084+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-06T11:49:35.032681+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-06T11:38:01.359084+00:00"
+    "updated_at": "2026-12-06T11:49:35.032681+00:00"
   },
   "telegram_outbox": []
 }
