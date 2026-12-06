@@ -46,7 +46,24 @@ def _build_caption(analysis, market_context):
             f"هدف ۱: {_format_price(analysis.get('take_profit_1'))} | هدف ۲: {_format_price(analysis.get('take_profit_2'))} | هدف ۳: {_format_price(analysis.get('take_profit_3'))}",
         ])
     else:
-        lines.append("فعلاً نقطه ورود تأییدشده‌ای وجود ندارد؛ سطوح معاملاتی عمداً نمایش داده نشده‌اند.")
+        lines.append("تصمیم فعلی WAIT است؛ هنوز ورود معاملاتی فعال نشده است.")
+        plans = analysis.get("conditional_trade_plans") or {}
+        for direction in ("LONG", "SHORT"):
+            plan = plans.get(direction) or {}
+            if plan.get("status") in ("CONDITIONAL", "LOW_RR"):
+                ratios = plan.get("risk_reward") or {}
+                lines.extend([
+                    f"سناریوی {direction} شرطی ({plan['status']}):",
+                    f"ورود: {_format_price(plan.get('entry_zone_low'))} تا {_format_price(plan.get('entry_zone_high'))}",
+                    f"حد ضرر: {_format_price(plan.get('stop_loss'))}",
+                    f"اهداف: {_format_price(plan.get('take_profit_1'))} | {_format_price(plan.get('take_profit_2'))} | {_format_price(plan.get('take_profit_3'))}",
+                    f"R:R: {ratios.get('tp1', '—')} / {ratios.get('tp2', '—')} / {ratios.get('tp3', '—')}",
+                ])
+            else:
+                lines.append(
+                    f"سناریوی {direction}: سطوح معتبر در دسترس نیست؛ "
+                    f"{plan.get('reason', 'ساختار قیمت تأیید نشده است.')}"
+                )
     lines.extend([
         f"حمایت 4H: {_format_price(support)} | مقاومت 4H: {_format_price(resistance)}",
         "", "جمع‌بندی:", str(analysis.get("reasoning", "—")).strip(),
