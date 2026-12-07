@@ -781,9 +781,6 @@ def evaluate_due_forecasts(state, model=None):
         outcome = evaluation.get("outcome")
         if outcome not in ("YES", "NO", "UNCLEAR"):
             raise ValueError("Forecast evaluator returned an invalid outcome.")
-        if outcome in ("YES", "NO") and not evidence_urls:
-            raise ValueError("Resolved forecast outcomes must cite supporting news evidence.")
-
         evidence_basis = evaluation.get("evidence_basis")
         if evidence_basis not in (
             "DIRECT_CONFIRMATION",
@@ -796,6 +793,8 @@ def evaluate_due_forecasts(state, model=None):
             outcome = "UNCLEAR"
         elif outcome == "NO" and evidence_basis != "DIRECT_CONTRADICTION":
             outcome = "UNCLEAR"
+        if outcome in ("YES", "NO") and not evidence_urls:
+            raise ValueError("Resolved forecast outcomes must cite supporting news evidence.")
 
         item = eligible_by_id[forecast_id]
         item["evaluation"] = {
