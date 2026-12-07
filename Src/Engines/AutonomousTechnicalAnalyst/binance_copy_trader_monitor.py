@@ -1492,6 +1492,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         for trader_id, entry in (analytics_database.get("traders") or {}).items()
     }
     strict_history = history_map if history_map else None
+    cached_selection = state.get("selection") or []
     selection_updated_at = state.get("selection_updated_at")
     force_selection_refresh = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
     refresh_selection = selection_refresh_due(
