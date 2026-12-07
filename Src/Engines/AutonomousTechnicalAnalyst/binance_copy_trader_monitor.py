@@ -29,7 +29,10 @@ REQUEST_TIMEOUT = 30
 HEARTBEAT_INTERVAL_SECONDS = 3600
 MAX_COPY_LEVERAGE = 10.0
 TRADER_LEVERAGE_SAMPLE_SIZE = 20
-TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.50
+TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.30
+TRADER_MIN_COPY_WIN_RATE = 0.60
+TRADER_MIN_COPY_PROFIT_FACTOR = 1.20
+TRADER_MAX_DRAWDOWN = 0.25
 MAX_HIGH_LEVERAGE_MARGIN_USDT = 10.0
 PAPER_TEST_DAYS = 7
 PAPER_MARGIN_USDT = 100.0
@@ -160,6 +163,58 @@ def trader_leverage_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_S
     }
 
 
+def trader_copy_quality_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_SIZE):
+    """Evaluate recent closed USDT trades before a trader can generate copy signals."""
+    closed = [
+        trade for trade in (history_trades or [])
+        if str(trade.get("status") or "").upper() == "CLOSED"
+        and str(trade.get("pnlCurrency") or "").upper() == "USDT"
+        and _number(trade.get("leverage"), None) is not None
+        and 0 < _number(trade.get("leverage"), 0)
+        and (trade.get("netPnl") is not None or trade.get("grossPnl") is not None)
+    ]
+    closed.sort(key=lambda trade: _number(trade.get("closedAt"), 0), reverse=True)
+    sample = closed[:sample_size]
+    pnl_field = (
+        "netPnl" if sample and all(trade.get("netPnl") is not None for trade in sample)
+        else "grossPnl"
+    )
+    pnls = [_number(trade.get(pnl_field), 0.0) for trade in sample]
+    wins = [value for value in pnls if value > 0]
+    losses = [value for value in pnls if value < 0]
+    gross_profit = sum(wins)
+    gross_loss = abs(sum(losses))
+    win_rate = len(wins) / len(pnls) if pnls else None
+    profit_factor = gross_profit / gross_loss if gross_loss > 0 else None
+    leverage_profile = trader_leverage_profile(sample, sample_size=sample_size)
+
+    reason = None
+    if len(sample) < sample_size:
+        reason = "insufficient_closed_usdt_history"
+    elif not leverage_profile["qualified"]:
+        reason = "high_leverage_ratio_above_limit"
+    elif win_rate is None or win_rate < TRADER_MIN_COPY_WIN_RATE:
+        reason = "win_rate_below_copy_minimum"
+    elif sum(pnls) <= 0:
+        reason = "nonpositive_recent_pnl"
+    elif gross_loss > 0 and profit_factor < TRADER_MIN_COPY_PROFIT_FACTOR:
+        reason = "profit_factor_below_copy_minimum"
+
+    return {
+        "qualified": reason is None,
+        "reason": reason,
+        "sample_size": len(sample),
+        "required_sample_size": sample_size,
+        "win_rate": win_rate,
+        "pnl": sum(pnls) if pnls else None,
+        "profit_factor": profit_factor,
+        "pnl_basis": "net" if pnl_field == "netPnl" else "gross_before_fees",
+        "high_leverage_count": leverage_profile["high_leverage_count"],
+        "high_leverage_ratio": leverage_profile["high_leverage_ratio"],
+        "max_copy_leverage": MAX_COPY_LEVERAGE,
+    }
+
+
 def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None):
     """Blend leaderboard ranks and optionally require qualified leverage history."""
     candidates = {}
@@ -188,10 +243,12 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         "missing_trader_id_rows": missing_trader_id,
         "unique_candidates": len(candidates),
         "rejected_nonpositive_sharpe": 0,
-        "rejected_drawdown_over_50pct": 0,
+        "rejected_drawdown_over_limit": 0,
         "rejected_nonpositive_copier_pnl": 0,
+        "rejected_low_win_rate": 0,
         "rejected_insufficient_leverage_history": 0,
-        "rejected_majority_high_leverage": 0,
+        "rejected_high_leverage_ratio": 0,
+        "rejected_low_copy_quality": 0,
     }
     eligible = []
     for trader_id, item in candidates.items():
@@ -202,28 +259,37 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         if sharpe <= 0:
             diagnostics["rejected_nonpositive_sharpe"] += 1
             continue
-        if drawdown > 0.50:
-            diagnostics["rejected_drawdown_over_50pct"] += 1
+        if drawdown > TRADER_MAX_DRAWDOWN:
+            diagnostics["rejected_drawdown_over_limit"] += 1
+            continue
+        win_rate = trader.get("winRate")
+        if win_rate is not None and _number(win_rate, 0.0) < TRADER_MIN_COPY_WIN_RATE:
+            diagnostics["rejected_low_win_rate"] += 1
             continue
         if copier_pnl is not None and _number(copier_pnl) <= 0:
             diagnostics["rejected_nonpositive_copier_pnl"] += 1
             continue
+        copy_quality = None
         if history_trades_by_trader is not None:
             history = history_trades_by_trader.get(trader_id, {})
-            profile = trader_leverage_profile(history.values() if isinstance(history, dict) else history)
-            if not profile["qualified"]:
-                if profile["reason"] == "insufficient_leverage_history":
+            copy_quality = trader_copy_quality_profile(
+                history.values() if isinstance(history, dict) else history
+            )
+            if not copy_quality["qualified"]:
+                if copy_quality["reason"] == "insufficient_closed_usdt_history":
                     diagnostics["rejected_insufficient_leverage_history"] += 1
+                elif copy_quality["reason"] == "high_leverage_ratio_above_limit":
+                    diagnostics["rejected_high_leverage_ratio"] += 1
                 else:
-                    diagnostics["rejected_majority_high_leverage"] += 1
+                    diagnostics["rejected_low_copy_quality"] += 1
                 continue
         average_rank = item["weighted_rank"] / max(item["weight_seen"], 0.01)
-        eligible.append((average_rank, trader_id, trader))
+        eligible.append((average_rank, trader_id, trader, copy_quality))
 
     diagnostics["eligible_candidates"] = len(eligible)
     eligible.sort(key=lambda row: (row[0], -_number(row[2].get("sharpeRatio"))))
     selected = []
-    for rank, (_, trader_id, trader) in enumerate(eligible[:limit], start=1):
+    for rank, (_, trader_id, trader, copy_quality) in enumerate(eligible[:limit], start=1):
         selected.append({
             "rank": rank,
             "trader_id": trader_id,
@@ -234,6 +300,7 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
             "copier_pnl": trader.get("copierPnl"),
             "roi": trader.get("roi"),
             "pnl": trader.get("pnl"),
+            "copy_quality": copy_quality,
         })
     if return_diagnostics:
         return selected, diagnostics
@@ -1183,7 +1250,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     selection_updated_at = state.get("selection_updated_at")
     refresh_selection = (
         not cached_selection or not selection_updated_at
-        or state.get("selection_policy_version") != 2
+        or state.get("selection_policy_version") != 3
     )
     if not refresh_selection:
         try:
@@ -1200,7 +1267,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             history_trades_by_trader=strict_history,
         )
         selection_updated_at = now.isoformat()
-        state["selection_policy_version"] = 2
+        state["selection_policy_version"] = 3
     else:
         selected = cached_selection
         selection_diagnostics = state.get("selection_diagnostics") or {
