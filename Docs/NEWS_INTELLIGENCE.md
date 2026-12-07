@@ -19,7 +19,9 @@ It does not issue trading signals or price forecasts.
 
 ## Forecasting rules
 
-- Every forecast must state its time window, probability, rationale, supporting source URLs, confidence, and invalidation conditions.
+- Every forecast must state its time window, probability, rationale, supporting source URLs, confidence, invalidation conditions, a falsifiable yes/no evaluation question, success criteria, and a deadline within seven days.
+- Forecasts are evaluated after their deadline using only subsequently collected news evidence. Outcomes are YES, NO, or UNCLEAR; insufficient coverage must remain inconclusive rather than being scored as a miss.
+- Resolved forecasts receive a Brier score. The aggregate scorecard is stored at `Data/Reports/NewsIntelligence/forecast_scorecard.json`; lower scores are better.
 - Forecasts are hypotheses, not facts or guarantees.
 - Scheduled events must be explicitly present in an official calendar source. The model must not invent dates.
 - The model must separate verified facts from interpretation and forecast.
