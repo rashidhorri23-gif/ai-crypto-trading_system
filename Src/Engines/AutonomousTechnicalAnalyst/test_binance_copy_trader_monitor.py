@@ -904,7 +904,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
     def test_untracked_high_leverage_position_is_not_detected_for_paper(self):
         position = {
             "positionId": "high-1", "symbol": "BTCUSDT", "side": "LONG",
-            "leverage": 20, "markPrice": 61000, "pnlCurrency": "USDT",
+            "leverage": 21, "markPrice": 61000, "pnlCurrency": "USDT",
         }
         events = add_untracked_detected_positions(
             [], {"high-1": position}, {}, "A"
