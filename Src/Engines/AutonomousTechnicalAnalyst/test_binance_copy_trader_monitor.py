@@ -426,9 +426,31 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "leverage": 10,
             "margin": 1,
             "pnlCurrency": "USDT",
+            "openedAt": int(datetime.now(timezone.utc).timestamp() * 1000),
             "sourceDetails": {"notional": 20},
         }
         self.assertIsNone(position_quality_rejection(position))
+
+
+    def test_position_quality_rejects_stale_or_missing_open_time(self):
+        now = datetime.now(timezone.utc)
+        stale = {
+            "symbol": "BTCUSDT", "side": "LONG", "leverage": 5,
+            "pnlCurrency": "USDT",
+            "openedAt": int((now - timedelta(minutes=16)).timestamp() * 1000),
+        }
+        missing = {
+            "symbol": "ETHUSDT", "side": "SHORT", "leverage": 3,
+            "pnlCurrency": "USDT",
+        }
+        self.assertEqual(
+            position_quality_rejection(stale, observed_at=now)["reason"],
+            "source_position_too_old",
+        )
+        self.assertEqual(
+            position_quality_rejection(missing, observed_at=now)["reason"],
+            "missing_or_invalid_source_open_time",
+        )
 
     def test_historical_median_margin_requires_five_valid_samples(self):
         trades = [
@@ -463,6 +485,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         accepted = {
             "symbol": "ETHUSDT", "side": "SHORT", "leverage": 10,
             "margin": 5, "pnlCurrency": "USDT",
+            "openedAt": int(datetime.now(timezone.utc).timestamp() * 1000),
         }
         eligible, excluded = filter_position_quality([rejected, accepted])
         self.assertEqual(eligible, [accepted])
@@ -487,6 +510,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                             "positionId": "valid-20x", "symbol": "ETHUSDT",
                             "side": "SHORT", "size": 1, "entryPrice": 3000,
                             "leverage": 10, "margin": 150, "pnlCurrency": "USDT",
+                            "openedAt": int(datetime.now(timezone.utc).timestamp() * 1000),
                         },
                     ],
                 }
@@ -561,7 +585,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertIsNone(trade)
         self.assertEqual(reason, "leverage_above_copy_limit")
 
-    def test_paper_trade_accepts_late_detection_at_current_mark_price(self):
+    def test_paper_trade_rejects_stale_source_position(self):
         now = datetime.now(timezone.utc)
         paper_state = initialize_paper_trading(now)
         position = {
@@ -574,14 +598,10 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             {"trader_id": "A", "name": "Alpha", "rank": 1},
             position, now, paper_state,
         )
-        self.assertIsNone(reason)
-        self.assertIsNotNone(trade)
-        self.assertEqual(trade["source_entry_price"], 50000)
-        self.assertEqual(trade["detection_mark_price"], 61000)
-        self.assertGreater(trade["entry_price"], 61000)
-        self.assertGreater(trade["detection_delay_seconds"], 24 * 3600)
+        self.assertIsNone(trade)
+        self.assertEqual(reason, "source_position_too_old")
 
-    def test_paper_trade_accepts_missing_source_open_time(self):
+    def test_paper_trade_rejects_missing_source_open_time(self):
         now = datetime.now(timezone.utc)
         paper_state = initialize_paper_trading(now)
         position = {
@@ -593,11 +613,8 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             {"trader_id": "A", "name": "Alpha", "rank": 1},
             position, now, paper_state,
         )
-        self.assertIsNone(reason)
-        self.assertIsNotNone(trade)
-        self.assertEqual(trade["detection_mark_price"], 2800)
-        self.assertIsNone(trade["opened_at_source"])
-        self.assertIsNone(trade["detection_delay_seconds"])
+        self.assertIsNone(trade)
+        self.assertEqual(reason, "missing_or_invalid_source_open_time")
 
     def test_paper_partial_close_and_final_close_calculate_net_pnl(self):
         now = datetime.now(timezone.utc)
