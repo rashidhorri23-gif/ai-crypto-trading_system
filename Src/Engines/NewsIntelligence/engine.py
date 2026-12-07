@@ -186,51 +186,75 @@ class _PageTextParser(HTMLParser):
             self.parts.append(data.strip())
 
 
-EVENT_CALENDAR_SOURCES = [
-    {
-        "name": "Federal Reserve FOMC Calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-    },
-    {
-        "name": "US Bureau of Labor Statistics Release Schedule",
-        "url": "https://www.bls.gov/schedule/news_release/bls.ics",
-    },
-    {
+def build_event_calendar_sources(now=None):
+    now = now or datetime.now(timezone.utc)
+    year = now.year
+    month = now.month
+    next_year = year + (1 if month == 12 else 0)
+    next_month = 1 if month == 12 else month + 1
+    bls_months = [(year, month), (next_year, next_month)]
+
+    sources = [
+        {
+            "name": "Federal Reserve FOMC Calendar",
+            "urls": ["https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"],
+        },
+    ]
+    for calendar_year, calendar_month in bls_months:
+        path = f"/schedule/{calendar_year}/{calendar_month:02d}_sched_list.htm"
+        sources.append({
+            "name": f"US Bureau of Labor Statistics Release Schedule {calendar_year}-{calendar_month:02d}",
+            "urls": [
+                f"https://www.bls.gov{path}",
+                f"https://blsmon1.bls.gov{path}",
+            ],
+        })
+    sources.append({
         "name": "US Bureau of Economic Analysis Release Schedule",
-        "url": "https://www.bea.gov/news/schedule",
-    },
-]
+        "urls": ["https://www.bea.gov/news/schedule"],
+    })
+    return sources
 
 
 def collect_event_calendars(sources=None):
     pages = []
     errors = []
-    for source in sources or EVENT_CALENDAR_SOURCES:
-        try:
-            response = requests.get(
-                source["url"],
-                headers={"User-Agent": USER_AGENT},
-                timeout=REQUEST_TIMEOUT,
-            )
-            response.raise_for_status()
-            parser = _PageTextParser()
-            parser.feed(response.text)
-            page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
-            if not page_text:
-                raise ValueError("Official calendar page contained no readable text.")
-            pages.append({
-                "source": source["name"],
-                "url": source["url"],
-                "retrieved_at": _now(),
-                "content": page_text[:14000],
-            })
-            print(f"Calendar {source['name']}: retrieved {len(page_text)} characters")
-        except Exception as exc:
-            errors.append({
-                "source": source["name"],
-                "error": f"{type(exc).__name__}: {exc}",
-            })
-            print(f"Calendar {source['name']} failed: {errors[-1]['error']}")
+    for source in sources or build_event_calendar_sources():
+        candidate_urls = source.get("urls") or [source.get("url", "")]
+        source_errors = []
+        retrieved = False
+        for source_url in candidate_urls:
+            try:
+                response = requests.get(
+                    source_url,
+                    headers={
+                        "User-Agent": USER_AGENT,
+                        "Accept": "text/html,application/xhtml+xml,text/calendar;q=0.9,*/*;q=0.8",
+                        "Referer": "https://www.bls.gov/",
+                    },
+                    timeout=REQUEST_TIMEOUT,
+                )
+                response.raise_for_status()
+                parser = _PageTextParser()
+                parser.feed(response.text)
+                page_text = re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+                if not page_text:
+                    raise ValueError("Official calendar page contained no readable text.")
+                pages.append({
+                    "source": source["name"],
+                    "url": source_url,
+                    "retrieved_at": _now(),
+                    "content": page_text[:14000],
+                })
+                print(f"Calendar {source['name']}: retrieved {len(page_text)} characters from {source_url}")
+                retrieved = True
+                break
+            except Exception as exc:
+                source_errors.append(f"{source_url}: {type(exc).__name__}: {exc}")
+        if not retrieved:
+            error = " | ".join(source_errors) or "No calendar URL configured."
+            errors.append({"source": source["name"], "error": error})
+            print(f"Calendar {source['name']} failed: {error}")
     return pages, errors
 
 
