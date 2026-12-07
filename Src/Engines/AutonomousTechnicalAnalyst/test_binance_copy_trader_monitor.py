@@ -516,20 +516,43 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertIsNone(trade)
         self.assertEqual(reason, "leverage_above_copy_limit")
 
-    def test_paper_trade_rejects_positions_opened_before_test(self):
+    def test_paper_trade_accepts_late_detection_at_current_mark_price(self):
         now = datetime.now(timezone.utc)
         paper_state = initialize_paper_trading(now)
         position = {
             "positionId": "old-1", "symbol": "BTCUSDT", "side": "LONG",
-            "markPrice": 61000, "openedAt": int((now - timedelta(minutes=1)).timestamp() * 1000),
+            "entryPrice": 50000, "markPrice": 61000,
+            "openedAt": int((now - timedelta(days=2)).timestamp() * 1000),
             "leverage": 5, "pnlCurrency": "USDT",
         }
         trade, reason = create_paper_trade(
             {"trader_id": "A", "name": "Alpha", "rank": 1},
             position, now, paper_state,
         )
-        self.assertIsNone(trade)
-        self.assertEqual(reason, "opened_before_paper_test")
+        self.assertIsNone(reason)
+        self.assertIsNotNone(trade)
+        self.assertEqual(trade["source_entry_price"], 50000)
+        self.assertEqual(trade["detection_mark_price"], 61000)
+        self.assertGreater(trade["entry_price"], 61000)
+        self.assertGreater(trade["detection_delay_seconds"], 24 * 3600)
+
+    def test_paper_trade_accepts_missing_source_open_time(self):
+        now = datetime.now(timezone.utc)
+        paper_state = initialize_paper_trading(now)
+        position = {
+            "positionId": "no-open-time", "symbol": "ETHUSDT", "side": "SHORT",
+            "entryPrice": 3000, "markPrice": 2800,
+            "leverage": 3, "pnlCurrency": "USDT",
+        }
+        trade, reason = create_paper_trade(
+            {"trader_id": "A", "name": "Alpha", "rank": 1},
+            position, now, paper_state,
+        )
+        self.assertIsNone(reason)
+        self.assertIsNotNone(trade)
+        self.assertEqual(trade["detection_mark_price"], 2800)
+        self.assertIsNone(trade["opened_at_source"])
+        self.assertIsNone(trade["detection_delay_seconds"])
 
     def test_paper_partial_close_and_final_close_calculate_net_pnl(self):
         now = datetime.now(timezone.utc)
