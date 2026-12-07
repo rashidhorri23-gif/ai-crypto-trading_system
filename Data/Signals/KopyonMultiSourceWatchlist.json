@@ -1,0 +1,542 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-07T15:37:57.344340+00:00",
+  "source_count": 7,
+  "sample_size_per_source": 20,
+  "api_request_count": 698,
+  "api_request_limit": 750,
+  "api_budget_exhausted": false,
+  "selection_policy": {
+    "maximum_traders": 10,
+    "tier_a_first": true,
+    "tier_b_watchlist_only": true,
+    "maximum_entry_leverage": 10,
+    "maximum_positive_roi_percent_exclusive": 20,
+    "position_age_limit_minutes": null,
+    "ranking_factors": [
+      "quality_tier",
+      "win_rate",
+      "profit_factor",
+      "drawdown",
+      "historical_leverage_compatibility",
+      "sample_size",
+      "current_entry_readiness"
+    ]
+  },
+  "summary": {
+    "tier_a": 10,
+    "tier_b_watchlist_only": 0,
+    "entry_ready": 0,
+    "candidate_count": 10,
+    "qualified_candidates_before_limit": 50,
+    "selected_limit": 10
+  },
+  "safety": {
+    "read_only": true,
+    "tier_b_can_open_paper_trade": false,
+    "tier_c_included": false,
+    "paper_trading_state_modified": false,
+    "real_exchange_orders_placed": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==",
+      "source": "bybit-copy-trading",
+      "source_label": "Bybit Copy Trading",
+      "trader_id": "hQQ1aRCgt7K4B7YP9zwxMA==",
+      "name": "Red Shark",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.95,
+      "pnl": 691.1683897600001,
+      "pnl_currency": "USDT",
+      "pnl_basis": "net",
+      "profit_factor": 13.932041913521871,
+      "high_leverage_ratio": 0.0,
+      "average_historical_leverage": 5.25,
+      "at_or_below_10x_ratio": 1.0,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.0,
+      "portfolio_visible": true,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "no_open_positions"
+      ],
+      "selection_score": 161.375,
+      "rank": 1
+    },
+    {
+      "candidate_id": "binance-copy-trading:5277243204565124353",
+      "source": "binance-copy-trading",
+      "source_label": "Binance Copy Trading",
+      "trader_id": "5277243204565124353",
+      "name": "华美世界的trytogo",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.9,
+      "pnl": 21.58355161,
+      "pnl_currency": "USDT",
+      "pnl_basis": "gross",
+      "profit_factor": 2.989975728798851,
+      "high_leverage_ratio": 0.0,
+      "average_historical_leverage": 4.6,
+      "at_or_below_10x_ratio": 1.0,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.01068845,
+      "portfolio_visible": false,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "portfolio_visibility_not_confirmed"
+      ],
+      "selection_score": 160.5964,
+      "rank": 2
+    },
+    {
+      "candidate_id": "bingx-copy-trading:1396014308746518532_1495738400332230661",
+      "source": "bingx-copy-trading",
+      "source_label": "BingX Copy Trading",
+      "trader_id": "1396014308746518532_1495738400332230661",
+      "name": "Hacker style",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.6,
+      "pnl": 89.53400000000003,
+      "pnl_currency": "USDT",
+      "pnl_basis": "net",
+      "profit_factor": 2.8279146208262302,
+      "high_leverage_ratio": 0.0,
+      "average_historical_leverage": 2.8,
+      "at_or_below_10x_ratio": 1.0,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.018154921683428398,
+      "portfolio_visible": true,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "no_open_positions"
+      ],
+      "selection_score": 154.6488,
+      "rank": 3
+    },
+    {
+      "candidate_id": "okx-copy-trading:8C756A028EDC2FE7",
+      "source": "okx-copy-trading",
+      "source_label": "OKX Copy Trading",
+      "trader_id": "8C756A028EDC2FE7",
+      "name": "dontbbb",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.75,
+      "pnl": 28516.82623610434,
+      "pnl_currency": "USDT",
+      "pnl_basis": "gross",
+      "profit_factor": 15.478316324771841,
+      "high_leverage_ratio": 0.0,
+      "average_historical_leverage": 6.05,
+      "at_or_below_10x_ratio": 1.0,
+      "leverage_data_complete": true,
+      "max_drawdown": null,
+      "portfolio_visible": true,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "leverage": 4.0,
+          "roi_percent": -0.36524121138336,
+          "unrealized_pnl": -1.8252,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "leverage": 4.0,
+          "roi_percent": -6.64540545833316,
+          "unrealized_pnl": -1660.3276,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "leverage": 4.0,
+          "roi_percent": -34.05797101449276,
+          "unrealized_pnl": -851.3674,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "leverage": 4.0,
+          "roi_percent": -38.46630412335652,
+          "unrealized_pnl": -961.5551,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "leverage": 4.0,
+          "roi_percent": -42.57520076221588,
+          "unrealized_pnl": -10643.6456,
+          "pnl_currency": "USDT"
+        }
+      ],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "negative_roi_open_position_alert_only",
+        "non_crypto_or_unsupported_symbol"
+      ],
+      "selection_score": 154.475,
+      "rank": 4
+    },
+    {
+      "candidate_id": "bitget-copy-trading:beb04a778bb53c51a59c",
+      "source": "bitget-copy-trading",
+      "source_label": "Bitget Copy Trading",
+      "trader_id": "beb04a778bb53c51a59c",
+      "name": "无寂",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.9,
+      "pnl": 91113.31769999999,
+      "pnl_currency": "USDT",
+      "pnl_basis": "net",
+      "profit_factor": 2.903593845119425,
+      "high_leverage_ratio": 0.25,
+      "average_historical_leverage": 9.85,
+      "at_or_below_10x_ratio": 0.75,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.1696,
+      "portfolio_visible": false,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "portfolio_visibility_not_confirmed"
+      ],
+      "selection_score": 154.245,
+      "rank": 5
+    },
+    {
+      "candidate_id": "bitget-copy-trading:1508304524058513408",
+      "source": "bitget-copy-trading",
+      "source_label": "Bitget Copy Trading",
+      "trader_id": "1508304524058513408",
+      "name": "VALOR1",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.9,
+      "pnl": 132.8744014450673,
+      "pnl_currency": "USDT",
+      "pnl_basis": "net",
+      "profit_factor": 2.3160140513087493,
+      "high_leverage_ratio": 0.05,
+      "average_historical_leverage": 9.3,
+      "at_or_below_10x_ratio": 0.95,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.0493,
+      "portfolio_visible": false,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "portfolio_visibility_not_confirmed"
+      ],
+      "selection_score": 154.1836,
+      "rank": 6
+    },
+    {
+      "candidate_id": "gate-copy-trading:36547",
+      "source": "gate-copy-trading",
+      "source_label": "Gate Copy Trading",
+      "trader_id": "36547",
+      "name": "Waiting for the bright moon over the sea",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.75,
+      "pnl": 420.59000000000003,
+      "pnl_currency": "USDT",
+      "pnl_basis": "net",
+      "profit_factor": 4.243291178285008,
+      "high_leverage_ratio": 0.1,
+      "average_historical_leverage": 10.5,
+      "at_or_below_10x_ratio": 0.9,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.0,
+      "portfolio_visible": false,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "portfolio_visibility_not_confirmed"
+      ],
+      "selection_score": 154.0,
+      "rank": 7
+    },
+    {
+      "candidate_id": "binance-copy-trading:5294259184223543552",
+      "source": "binance-copy-trading",
+      "source_label": "Binance Copy Trading",
+      "trader_id": "5294259184223543552",
+      "name": "Jesse Livermore successor",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.9,
+      "pnl": 0.12438959,
+      "pnl_currency": "USDT",
+      "pnl_basis": "gross",
+      "profit_factor": 1.8075424938259053,
+      "high_leverage_ratio": 0.0,
+      "average_historical_leverage": 5.0,
+      "at_or_below_10x_ratio": 1.0,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.16674774,
+      "portfolio_visible": true,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "CLUSDT",
+          "side": "LONG",
+          "leverage": 5.0,
+          "roi_percent": -3.16789782,
+          "unrealized_pnl": -0.1210258,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "CLUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -2.4188764000000003,
+          "unrealized_pnl": -0.09642816,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "XAUUSDT",
+          "side": "LONG",
+          "leverage": 5.0,
+          "roi_percent": -1.2613865199999998,
+          "unrealized_pnl": -0.04766058,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "XAUUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -2.7320730500000003,
+          "unrealized_pnl": -0.10322941,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "XAGUSDT",
+          "side": "LONG",
+          "leverage": 5.0,
+          "roi_percent": -4.5791132800000005,
+          "unrealized_pnl": -0.1812157,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "XAGUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -2.28289696,
+          "unrealized_pnl": -0.09158189,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "COPPERUSDT",
+          "side": "LONG",
+          "leverage": 5.0,
+          "roi_percent": -1.1982645,
+          "unrealized_pnl": -0.04677599,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "COPPERUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -1.7605085400000002,
+          "unrealized_pnl": -0.068724,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "XPTUSDT",
+          "side": "LONG",
+          "leverage": 5.0,
+          "roi_percent": -5.61581246,
+          "unrealized_pnl": -0.21549762,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "XPTUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -0.52803214,
+          "unrealized_pnl": -0.02026237,
+          "pnl_currency": "USDT"
+        }
+      ],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "negative_roi_open_position_alert_only",
+        "roi_at_or_above_20_percent"
+      ],
+      "selection_score": 153.704,
+      "rank": 8
+    },
+    {
+      "candidate_id": "binance-copy-trading:5292846940217951489",
+      "source": "binance-copy-trading",
+      "source_label": "Binance Copy Trading",
+      "trader_id": "5292846940217951489",
+      "name": "Foc极光",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.9,
+      "pnl": 0.43256018999999984,
+      "pnl_currency": "USDT",
+      "pnl_basis": "gross",
+      "profit_factor": 1.3811869836334563,
+      "high_leverage_ratio": 0.1,
+      "average_historical_leverage": 3.1,
+      "at_or_below_10x_ratio": 0.9,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.0001189206,
+      "portfolio_visible": false,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "portfolio_visibility_not_confirmed"
+      ],
+      "selection_score": 152.3553,
+      "rank": 9
+    },
+    {
+      "candidate_id": "bybit-copy-trading:vN35x9dxLsYp4+ueLW11cg==",
+      "source": "bybit-copy-trading",
+      "source_label": "Bybit Copy Trading",
+      "trader_id": "vN35x9dxLsYp4+ueLW11cg==",
+      "name": "NIX TRIX",
+      "tier": "A",
+      "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
+      "sample_size": 20,
+      "win_rate": 0.9,
+      "pnl": 0.4564434500000003,
+      "pnl_currency": "USDT",
+      "pnl_basis": "net",
+      "profit_factor": 1.1578508194458124,
+      "high_leverage_ratio": 0.05,
+      "average_historical_leverage": 17.0,
+      "at_or_below_10x_ratio": 0.95,
+      "leverage_data_complete": true,
+      "max_drawdown": 0.0,
+      "portfolio_visible": true,
+      "entry_ready": false,
+      "entry_ready_positions": [],
+      "open_position_alerts": [],
+      "entry_policy": {
+        "maximum_leverage": 10,
+        "maximum_positive_roi_percent_exclusive": 20,
+        "negative_roi_positions": "alert_only_no_new_paper_trade",
+        "position_age_limit_minutes": null
+      },
+      "quality_rejection_reasons": [],
+      "entry_rejection_reasons": [
+        "no_open_positions"
+      ],
+      "selection_score": 148.2893,
+      "rank": 10
+    }
+  ]
+}
