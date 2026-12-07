@@ -284,9 +284,14 @@ def _validate_report(report, allowed_urls):
             raise ValueError("Forecast probability must be between 0 and 100.")
         if any(url not in allowed_urls for url in forecast.get("supporting_source_urls", [])):
             raise ValueError("AI cited a source URL that was not supplied.")
-    for event in report.get("upcoming_events", []):
-        if any(url not in allowed_urls for url in event.get("source_urls", [])):
-            raise ValueError("AI cited an event URL that was not supplied.")
+    for section, rows, url_key in (
+        ("key_facts", report.get("key_facts", []), "source_urls"),
+        ("asset_impacts", report.get("asset_impacts", []), "source_urls"),
+        ("upcoming_events", report.get("upcoming_events", []), "source_urls"),
+    ):
+        for row in rows:
+            if any(url not in allowed_urls for url in row.get(url_key, [])):
+                raise ValueError(f"AI cited an unprovided URL in {section}.")
     report.setdefault("key_facts", [])
     report.setdefault("asset_impacts", [])
     report.setdefault("upcoming_events", [])
