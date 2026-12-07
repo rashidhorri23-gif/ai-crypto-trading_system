@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "a2aa0120-86e3-4956-b46e-57fe3ff8c54e",
-  "generated_at": "2026-12-07T12:46:09.182238+00:00",
+  "analysis_id": "301659a2-e1f3-4de7-b558-4ebfcdb917e0",
+  "generated_at": "2026-12-07T16:39:58.029325+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -10,7 +10,7 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 58,
+  "confidence": 55,
   "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
@@ -23,7 +23,7 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "ساختار 1H صعودی است اما 15M و 5M BOS نزولی دارند و قیمت زیر حمایت‌های کوتاه‌مدت است. تضاد تایم‌فریم‌ها و عدم وجود ورود دفاع‌پذیر با استاپ واضح باعث عدم تایید معامله می‌شود. تا تایید ساختاری در یک تایم‌فریم اصلی یا شکست سطح کلیدی، حالت انتظار ادامه دارد.",
+  "reasoning": "ساختار 4H نزولی است در حالی که تایم‌فریم‌های پایین الگوهای صعودی تایید شده دارند. تضاد ساختاری بین تایم‌فریم‌ها و عدم وجود BOS/CHOCH قاطع ورود را دفاع‌پذیر نمی‌کند. تا تایید ساختاری در تایم‌فریم اصلی یا شکست سطح کلیدی، حالت انتظار ادامه دارد.",
   "forecast": {
     "timeframes": {
       "4H": {
@@ -34,7 +34,7 @@
           "horizon_candles": 6,
           "confidence": 40,
           "trigger": "بسته شدن 4H بالای 48460 با حجم و تثبیت بالای EMA20",
-          "breakout_level": 53641.5
+          "breakout_level": 52750.5
         },
         "bearish": {
           "target_zone_low": 45000.0,
@@ -66,17 +66,17 @@
       },
       "5M": {
         "bullish": {
-          "target_zone_low": 47400.0,
-          "target_zone_high": 47600.0,
-          "invalidation_price": 47000.0,
+          "target_zone_low": 47600.0,
+          "target_zone_high": 47800.0,
+          "invalidation_price": 47200.0,
           "horizon_candles": 12,
           "confidence": 45,
           "trigger": "بسته شدن 5M بالای 47500.8 با افزایش حجم"
         },
         "bearish": {
-          "target_zone_low": 46800.0,
-          "target_zone_high": 47000.0,
-          "invalidation_price": 47500.8,
+          "target_zone_low": 47000.0,
+          "target_zone_high": 47200.0,
+          "invalidation_price": 47600.0,
           "horizon_candles": 12,
           "confidence": 50,
           "trigger": "شکست 47131.2 و تثبیت زیر 47000"
@@ -85,14 +85,14 @@
     }
   },
   "main_risks": [
-    "تضاد ساختار 1H صعودی با 15M/5M نزولی",
-    "ریسک فیک‌بریک نزدیکی به سطوح حمایت کوتاه‌مدت",
+    "تضاد ساختار 4H نزولی با الگوهای صعودی 15M و 5M",
+    "ریسک فیک‌بریک نزدیکی به سطوح مقاومت و حمایت",
     "عدم تایید حجم در شکست‌های اخیر"
   ],
   "data_limitations": [
     "سطح شکست 4H منجمد در payload فعلی مشخص نیست",
     "داده-depth بازار یا دفتر سفارش موجود نیست",
-    "کندل 4H حدود ۴۵ دقیقه قدمت دارد"
+    "کندل 4H حدود ۳۹ دقیقه قدمت دارد"
   ],
   "previous_signal_action": "NONE",
   "open_trade_action": "NONE",
@@ -103,12 +103,12 @@
     "take_profit_3": null
   },
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "analysis_parent_id": "8f4df280-2859-4a2b-afcd-becc2195efda",
+  "analysis_parent_id": "a2aa0120-86e3-4956-b46e-57fe3ff8c54e",
   "conditional_trade_plans": {
     "LONG": {
       "status": "UNAVAILABLE",
       "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
-      "breakout_level": 53641.5
+      "breakout_level": 52750.5
     },
     "SHORT": {
       "status": "UNAVAILABLE",
