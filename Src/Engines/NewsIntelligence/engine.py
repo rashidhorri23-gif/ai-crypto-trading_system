@@ -311,6 +311,89 @@ def _extract_json(text):
         return json.loads(text[start:end + 1])
 
 
+def _sanitize_report_evidence(report, allowed_urls):
+    if not isinstance(report, dict):
+        return report
+
+    cleaned = dict(report)
+    limitations = cleaned.get("limitations")
+    if not isinstance(limitations, list):
+        limitations = []
+    else:
+        limitations = list(limitations)
+
+    valid_forecasts = []
+    removed_forecasts = 0
+    stripped_forecast_urls = 0
+    generated_at = datetime.now(timezone.utc)
+    for forecast in cleaned.get("future_news_forecasts", []):
+        if not isinstance(forecast, dict):
+            removed_forecasts += 1
+            continue
+
+        deadline_text = forecast.get("evaluation_deadline_utc", "")
+        try:
+            deadline = datetime.fromisoformat(deadline_text.replace("Z", "+00:00"))
+            if deadline.tzinfo is None:
+                raise ValueError("Timezone is required.")
+        except (AttributeError, TypeError, ValueError):
+            removed_forecasts += 1
+            continue
+
+        if deadline <= generated_at or deadline > generated_at + timedelta(days=7):
+            removed_forecasts += 1
+            continue
+
+        cleaned_forecast = dict(forecast)
+        source_urls = cleaned_forecast.get("supporting_source_urls", [])
+        if not isinstance(source_urls, list):
+            source_urls = []
+        filtered_urls = [url for url in source_urls if url in allowed_urls]
+        stripped_forecast_urls += len(source_urls) - len(filtered_urls)
+        cleaned_forecast["supporting_source_urls"] = filtered_urls
+        valid_forecasts.append(cleaned_forecast)
+
+    if isinstance(cleaned.get("future_news_forecasts"), list):
+        cleaned["future_news_forecasts"] = valid_forecasts
+    else:
+        return cleaned
+
+    stripped_section_urls = 0
+    for section, url_key in (
+        ("key_facts", "source_urls"),
+        ("asset_impacts", "source_urls"),
+        ("upcoming_events", "source_urls"),
+    ):
+        rows = cleaned.get(section, [])
+        if not isinstance(rows, list):
+            continue
+        filtered_rows = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            cleaned_row = dict(row)
+            source_urls = cleaned_row.get(url_key, [])
+            if not isinstance(source_urls, list):
+                source_urls = []
+            filtered_urls = [url for url in source_urls if url in allowed_urls]
+            stripped_section_urls += len(source_urls) - len(filtered_urls)
+            cleaned_row[url_key] = filtered_urls
+            filtered_rows.append(cleaned_row)
+        cleaned[section] = filtered_rows
+
+    if removed_forecasts:
+        limitations.append(
+            f"{removed_forecasts} forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window."
+        )
+    removed_urls = stripped_forecast_urls + stripped_section_urls
+    if removed_urls:
+        limitations.append(
+            f"{removed_urls} unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+        )
+    cleaned["limitations"] = limitations
+    return cleaned
+
+
 def _validate_report(report, allowed_urls):
     if not isinstance(report, dict):
         raise ValueError("AI report must be a JSON object.")
@@ -408,10 +491,9 @@ def analyze_news(articles, calendar_pages=None, model=None):
             continue
 
         try:
-            report = _validate_report(
-                _extract_json(result.get("response_text", "")),
-                allowed_urls,
-            )
+            raw_report = _extract_json(result.get("response_text", ""))
+            sanitized_report = _sanitize_report_evidence(raw_report, allowed_urls)
+            report = _validate_report(sanitized_report, allowed_urls)
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
             errors.append(f"{selected_model}: invalid report: {exc}")
             continue
