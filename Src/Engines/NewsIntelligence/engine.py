@@ -261,7 +261,7 @@ def collect_event_calendars(sources=None):
                 )
                 continue
 
-            if retrieved and source["name"] == "US Bureau of Labor Statistics Release Schedule":
+            if retrieved and candidate_url == source["url"]:
                 break
 
         if not retrieved:
