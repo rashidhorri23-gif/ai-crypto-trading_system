@@ -289,6 +289,36 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
 
 
 
+
+    def test_copy_quality_requires_same_day_history_and_qualified_sample(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import copy_quality_is_current_and_verified
+
+        now = datetime.now(timezone.utc)
+        trader = {"copy_quality": {"qualified": True}}
+        good = [
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 3,
+             "closedAt": index, "grossPnl": 2 if index < 16 else -1}
+            for index in range(20)
+        ]
+        self.assertTrue(
+            copy_quality_is_current_and_verified(trader, good, now.isoformat(), now)
+        )
+        yesterday = (now - timedelta(days=1)).isoformat()
+        self.assertFalse(
+            copy_quality_is_current_and_verified(trader, good, yesterday, now)
+        )
+        weak = [
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 3,
+             "closedAt": index, "grossPnl": -1}
+            for index in range(20)
+        ]
+        self.assertFalse(
+            copy_quality_is_current_and_verified(trader, weak, now.isoformat(), now)
+        )
+        self.assertFalse(
+            copy_quality_is_current_and_verified({}, good, now.isoformat(), now)
+        )
+
     def test_selection_rejects_known_hidden_portfolios_after_trade_quality(self):
         rankings = [
             {"traderId": "A", "name": "Hidden", "sharpeRatio": 5,
