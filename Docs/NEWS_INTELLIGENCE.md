@@ -11,7 +11,7 @@ It does not issue trading signals or price forecasts.
 1. Collect RSS articles from CoinDesk, Cointelegraph, Bitcoin Magazine, the Federal Reserve, and SEC press releases.
 2. Collect official calendar-page text from the Federal Reserve FOMC calendar, the US Bureau of Labor Statistics release schedule, and the US Bureau of Economic Analysis release schedule.
 3. Deduplicate articles by URL-derived identifier.
-4. Send the current evidence snapshot to the existing OpenRouter integration.
+4. Send the current evidence snapshot to the OpenRouter free-model router (`openrouter/free`) by default. Override it with the `NEWS_OPENROUTER_MODEL` environment variable when needed.
 5. Produce a structured news report with verified facts, asset-level narrative impact, upcoming scheduled events, and probabilistic forecasts of possible future news developments.
 6. Validate that cited URLs came from the supplied evidence and that forecast probabilities are between 0 and 100.
 7. Persist articles and forecast history separately from all trading ledgers.
