@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import Mock, patch
 from datetime import datetime, timezone
 
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_top10_position_watcher import (
     PAPER_MARGIN_USDT,
     _new_ledger,
+    fetch_okx_mark_prices,
     _paper_roi,
     evaluate_open_position,
     run_top10_watcher,
@@ -38,6 +40,29 @@ class KopyonPaperTradingTests(unittest.TestCase):
             "trader_id": "1", "name": "Trader 1", "tier": "A", "rank": 1,
         }]}
         self.client = FakeClient({("test-source", "1"): {"hidden": False, "positions": [self.position]}})
+
+    @patch("Src.Engines.AutonomousTechnicalAnalyst.kopyon_top10_position_watcher.requests.get")
+    def test_mark_prices_use_okx_public_mark_price_endpoint(self, mock_get):
+        response = Mock()
+        response.json.return_value = {
+            "code": "0",
+            "data": [
+                {"instId": "BTC-USDT-SWAP", "markPx": "90000.5"},
+                {"instId": "ETH-USDT-SWAP", "markPx": "3000.25"},
+                {"instId": "BTC-USDC-SWAP", "markPx": "90100"},
+            ],
+        }
+        mock_get.return_value = response
+        prices = fetch_okx_mark_prices()
+        mock_get.assert_called_once_with(
+            "https://www.okx.com/api/v5/public/mark-price",
+            params={"instType": "SWAP"},
+            timeout=15,
+        )
+        self.assertEqual(prices, {
+            "BTC-USDT-SWAP": 90000.5,
+            "ETH-USDT-SWAP": 3000.25,
+        })
 
     def test_tier_a_positive_roi_below_twenty_and_leverage_ten_is_candidate(self):
         result = evaluate_open_position({
