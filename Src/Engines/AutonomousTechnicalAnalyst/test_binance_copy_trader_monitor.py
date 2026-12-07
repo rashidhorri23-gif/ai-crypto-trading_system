@@ -18,6 +18,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     summarize_performance,
     update_analytics_database,
     performance_refresh_due,
+    build_copy_trader_audit_report,
     select_history_backfill_traders,
     position_quality_rejection,
     filter_position_quality,
@@ -216,6 +217,61 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             ],
         )
         self.assertEqual([item["trader_id"] for item in selected], ["A"])
+
+    def test_selection_audit_preserves_both_periods_and_rejection_reason(self):
+        selected, diagnostics = select_top_traders(
+            [
+                {"traderId": "A", "name": "Alpha", "sharpeRatio": 2.0, "maxDrawdown": 0.10,
+                 "copierPnl": 10, "pnl": 25, "winRate": 0.70},
+                {"traderId": "B", "name": "Beta", "sharpeRatio": 1.5, "maxDrawdown": 0.10,
+                 "copierPnl": -2, "pnl": 20, "winRate": 0.70},
+            ],
+            [
+                {"traderId": "A", "name": "Alpha", "sharpeRatio": 1.8, "maxDrawdown": 0.12,
+                 "copierPnl": 8, "pnl": 22, "winRate": 0.68},
+                {"traderId": "B", "name": "Beta", "sharpeRatio": 1.4, "maxDrawdown": 0.11,
+                 "copierPnl": -1, "pnl": 18, "winRate": 0.65},
+            ],
+            return_diagnostics=True,
+        )
+        self.assertEqual([item["trader_id"] for item in selected], ["A"])
+        audit = {item["trader_id"]: item for item in diagnostics["candidate_audit"]}
+        self.assertEqual(audit["A"]["decision"], "SELECTED")
+        self.assertEqual(audit["A"]["ranking_30d"]["rank"], 1)
+        self.assertEqual(audit["A"]["ranking_90d"]["rank"], 1)
+        self.assertEqual(audit["B"]["decision"], "REJECTED")
+        self.assertEqual(audit["B"]["rejection_reason"], "nonpositive_copier_pnl")
+
+    def test_trade_window_stats_marks_missing_net_pnl_unavailable(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import _trade_window_stats
+        cutoff = 1000
+        stats = _trade_window_stats([
+            {"status": "CLOSED", "closedAt": 2000, "pnlCurrency": "USDT", "grossPnl": 5},
+            {"status": "CLOSED", "closedAt": 3000, "pnlCurrency": "USDT", "grossPnl": -2, "netPnl": -2.2},
+        ], cutoff)["USDT"]
+        self.assertEqual(stats["gross_pnl"], 3)
+        self.assertEqual(stats["net_pnl"], -2.2)
+        self.assertEqual(stats["net_trade_count"], 1)
+        self.assertEqual(stats["net_coverage_ratio"], 0.5)
+
+    def test_copy_trader_audit_report_joins_performance_and_history(self):
+        report = build_copy_trader_audit_report(
+            {"candidate_audit": [{
+                "trader_id": "A", "name": "Alpha", "decision": "SELECTED",
+                "ranking_30d": {"rank": 1}, "ranking_90d": {"rank": 2},
+            }], "unique_candidates": 1},
+            {"traders": {"A": {
+                "snapshots": {"30D": [{"observed_at": "2026-12-01T00:00:00+00:00", "pnl": 10, "copier_pnl": -2}]},
+                "trade_history_sample": {"coverage": "PARTIAL_INCREMENTAL_SAMPLE"},
+            }}},
+            [{"trader_id": "A", "rank": 1}],
+            "2026-12-07T00:00:00+00:00",
+            selection_updated_at="2026-12-07T00:00:00+00:00",
+        )
+        self.assertEqual(report["candidate_count"], 1)
+        self.assertEqual(report["candidates"][0]["performance"]["30D"]["copier_pnl"], -2)
+        self.assertEqual(report["candidates"][0]["trade_history_sample"]["coverage"], "PARTIAL_INCREMENTAL_SAMPLE")
+        self.assertEqual(report["candidates"][0]["performance_freshness"]["age_days"], 6.0)
 
     def test_selection_diagnostics_explain_rejections(self):
         selected, diagnostics = select_top_traders(
@@ -1255,10 +1311,10 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 database = json.load(handle)
 
         self.assertEqual(
-            len([call for call in client.calls if call[0] == "performance"]), 0
+            len([call for call in client.calls if call[0] == "performance"]), 3
         )
-        self.assertNotIn("performance_attempt_date", database)
-        self.assertIsNone(database.get("performance_date"))
+        self.assertEqual(database["traders"]["A"]["performance_status"], "complete")
+        self.assertEqual(database["traders"]["A"]["performance_last_attempt_date"], datetime.now(timezone.utc).date().isoformat())
 
     def test_first_run_baselines_without_false_open_alerts(self):
         client = FakeClient()
@@ -1270,7 +1326,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 1)
             self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
             self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
-            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 0)
+            self.assertEqual(len([call for call in client.calls if call[0] == "performance"]), 3)
             self.assertTrue(state["traders"]["A"]["diagnostics"]["profile"]["positions_shared"] is False)
             self.assertEqual(
                 state["traders"]["A"]["diagnostics"]["history"]["history_pnl_by_currency"]["USDT"]["grossPnl"],
