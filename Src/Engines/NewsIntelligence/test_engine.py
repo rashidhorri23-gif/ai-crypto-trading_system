@@ -238,7 +238,7 @@ class NewsIntelligenceTests(unittest.TestCase):
             self.assertEqual(engine.load_state(path)["version"], 1)
 
 
-    def test_news_analysis_uses_openrouter_free_router_by_default(self):
+    def test_news_analysis_uses_configured_nonreasoning_free_model_by_default(self):
         article = {"url": "https://example.com/story", "title": "Example"}
         valid_report = {
             "executive_summary": "News summary",
@@ -250,16 +250,16 @@ class NewsIntelligenceTests(unittest.TestCase):
             "status": "success",
             "response_text": json.dumps(valid_report),
             "provider": "openrouter",
-            "model": "openrouter/free",
+            "model": "baidu/ernie-5.5-flash-preview:free",
         }
         with patch.dict("os.environ", {}, clear=True):
             with patch.object(engine, "ask_openrouter", return_value=model_result) as ask:
                 engine.analyze_news([article])
-        self.assertEqual(ask.call_args.kwargs["model_override"], "openrouter/free")
-        self.assertIsNone(ask.call_args.kwargs["reasoning_effort"])
+        self.assertEqual(ask.call_args.kwargs["model_override"], "baidu/ernie-5.5-flash-preview:free")
+        self.assertEqual(ask.call_args.kwargs["reasoning_effort"], "none")
         self.assertEqual(ask.call_args.kwargs["max_tokens_override"], 12000)
 
-    def test_news_analysis_retries_after_unusable_router_response(self):
+    def test_news_analysis_retries_with_distinct_nonreasoning_free_model(self):
         article = {"url": "https://example.com/story", "title": "Example"}
         model_result = {
             "status": "success",
@@ -270,7 +270,7 @@ class NewsIntelligenceTests(unittest.TestCase):
                 "future_news_forecasts": [],
             }),
             "provider": "openrouter",
-            "model": "openrouter/free",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         }
         failed_result = {
             "status": "error",
@@ -286,8 +286,9 @@ class NewsIntelligenceTests(unittest.TestCase):
 
         self.assertEqual(report["overall_news_bias"], "NEUTRAL")
         self.assertEqual(ask.call_count, 2)
+        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "nvidia/nemotron-3-ultra-550b-a55b:free")
         self.assertEqual(ask.call_args_list[1].kwargs["max_tokens_override"], 16000)
-        self.assertIsNone(ask.call_args_list[1].kwargs["reasoning_effort"])
+        self.assertEqual(ask.call_args_list[1].kwargs["reasoning_effort"], "none")
 
 
 if __name__ == "__main__":
