@@ -9,7 +9,7 @@ It does not issue trading signals or price forecasts.
 ## Current pipeline
 
 1. Collect RSS articles from CoinDesk, Cointelegraph, Bitcoin Magazine, the Federal Reserve, and SEC press releases.
-2. Collect official calendar-page text from the Federal Reserve FOMC calendar, the US Bureau of Labor Statistics release schedule, and the US Bureau of Economic Analysis release schedule.
+2. Collect official calendar-page text from the Federal Reserve FOMC calendar, the current and next monthly US Bureau of Labor Statistics release schedules, and the US Bureau of Economic Analysis release schedule. BLS monthly HTML pages are used instead of the ICS feed; requests try the primary `www.bls.gov` host and then the official `blsmon1.bls.gov` host.
 3. Deduplicate articles by URL-derived identifier.
 4. Send the current evidence snapshot to the OpenRouter free-model router (`openrouter/free`) by default. Override it with the `NEWS_OPENROUTER_MODEL` environment variable when needed.
 5. Produce a structured news report with verified facts, asset-level narrative impact, upcoming scheduled events, and probabilistic forecasts of possible future news developments.
@@ -52,7 +52,7 @@ These files are independent from Kopyon Paper Trading, Binance monitoring, and A
 
 ## Known limitations in this first version
 
-- Calendar extraction uses official public HTML pages. If a provider changes its page layout or blocks automated requests, that source is recorded as unavailable and the report must not fabricate its events.
+- Calendar extraction uses official public HTML pages. BLS collection covers the current and next calendar month and retries the official `blsmon1.bls.gov` host if the primary `www.bls.gov` host rejects the request. If both hosts fail or a provider changes its page layout, that source is recorded as unavailable and the report must not fabricate its events.
 - Forecast evaluation runs as part of the regular engine cycle after each forecast deadline. A forecast can only be evaluated if it remains in the retained forecast history and its relevant article evidence remains in the retained article history.
 - Probability estimates are model-generated judgments, not statistically calibrated probabilities until sufficient forecast outcomes have been collected and scored.
 - RSS collection is limited to the configured feeds and their most recent entries; it is not exhaustive news coverage.
