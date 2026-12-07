@@ -193,7 +193,7 @@ EVENT_CALENDAR_SOURCES = [
     },
     {
         "name": "US Bureau of Labor Statistics Release Schedule",
-        "url": "https://www.bls.gov/schedule/news_release/",
+        "url": "https://www.bls.gov/schedule/news_release/bls.ics",
     },
     {
         "name": "US Bureau of Economic Analysis Release Schedule",
