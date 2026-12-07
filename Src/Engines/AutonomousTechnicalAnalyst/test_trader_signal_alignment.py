@@ -144,6 +144,10 @@ class TraderSignalAlignmentTests(unittest.TestCase):
         )
         match = report["ai_signal_comparison"]["signal_details"][0]["matched_trades"][0]
         self.assertAlmostEqual(match["entry_price_difference_pct_vs_ai"], 1.0)
+        self.assertAlmostEqual(match["entry_adverse_gap_pct_vs_ai"], 1.0)
+        self.assertEqual(match["exit_price_at_or_beyond_ai_tp1"], False)
+        self.assertEqual(match["exit_price_at_or_beyond_ai_sl"], False)
+        self.assertAlmostEqual(match["trade_duration_minutes"], 5.0)
         self.assertAlmostEqual(match["exit_distance_to_ai_tp1_pct"], 100 / 109)
         self.assertAlmostEqual(match["exit_distance_to_ai_sl_pct"], 1400 / 109)
         self.assertFalse(match["explicit_trader_tpsl_available"])
