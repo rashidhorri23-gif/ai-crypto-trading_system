@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T18:43:29.707387+00:00",
-  "total_forecasts": 4,
+  "generated_at": "2026-12-07T20:09:40.742491+00:00",
+  "total_forecasts": 8,
   "resolved_forecasts": 0,
   "inconclusive_forecasts": 0,
-  "pending_forecasts": 4,
+  "pending_forecasts": 8,
   "brier_score": null,
   "brier_interpretation": "Not enough resolved forecasts to calculate a Brier score.",
   "outcomes": {
