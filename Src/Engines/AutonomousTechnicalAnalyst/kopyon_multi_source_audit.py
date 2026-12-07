@@ -8,6 +8,7 @@ import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,6 +19,7 @@ REQUEST_TIMEOUT = 30
 MAX_ATTEMPTS = 3
 PERIOD = "30D"
 DEFAULT_SAMPLE_SIZE = 20
+DEFAULT_AUDIT_WORKERS = 4
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
@@ -567,10 +569,14 @@ def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE, observ
     source_result["leaderboard_total"] = leaderboard["data"].get("total")
     source_result["leaderboard_has_more"] = bool(leaderboard["data"].get("hasMore"))
     source_result["leaderboard_rows_received"] = len(rows)
-    source_result["traders"] = [
-        audit_trader(client, source, trader, config, observed_at=observed_at)
-        for trader in rows[:sample_size]
-    ]
+    worker_count = int(os.getenv("KOPYON_AUDIT_WORKERS", str(DEFAULT_AUDIT_WORKERS)))
+    if worker_count < 1 or worker_count > 8:
+        raise ValueError("KOPYON_AUDIT_WORKERS must be between 1 and 8.")
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        source_result["traders"] = list(executor.map(
+            lambda trader: audit_trader(client, source, trader, config, observed_at=observed_at),
+            rows[:sample_size],
+        ))
     source_result["status"] = "OK"
     source_result["summary"] = summarize_source(source_result)
     return source_result
