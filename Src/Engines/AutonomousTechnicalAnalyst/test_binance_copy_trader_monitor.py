@@ -991,15 +991,19 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertEqual(retry_sent, [second])
             self.assertEqual(state["telegram_outbox"], [])
 
-    def test_profile_and_history_are_not_polled_again_same_utc_day(self):
+    def test_profile_and_history_refresh_each_selected_trader_once_per_utc_day(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
             state_path = Path(directory) / "state.json"
             run_monitor(client=client, state_path=state_path, notify=False)
             run_monitor(client=client, state_path=state_path, notify=False)
 
-        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
-        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
+        profile_calls = [call for call in client.calls if call[0] == "profile"]
+        history_calls = [call for call in client.calls if call[0] == "history"]
+        self.assertEqual(len(profile_calls), 2)
+        self.assertEqual({call[1] for call in profile_calls}, {"A", "B"})
+        self.assertEqual(len(history_calls), 2)
+        self.assertEqual({call[1] for call in history_calls}, {"A", "B"})
         self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
 
     def test_performance_summary_and_analytics_database(self):
