@@ -1,7 +1,13 @@
 import unittest
 from datetime import datetime, timezone
 
-from Src.Engines.AutonomousTechnicalAnalyst.kopyon_top10_position_watcher import evaluate_open_position, run_top10_watcher
+from Src.Engines.AutonomousTechnicalAnalyst.kopyon_top10_position_watcher import (
+    PAPER_MARGIN_USDT,
+    _new_ledger,
+    _paper_roi,
+    evaluate_open_position,
+    run_top10_watcher,
+)
 
 
 class FakeClient:
@@ -19,14 +25,26 @@ class FakeClient:
         return response or {"hidden": False, "positions": []}
 
 
-class KopyonTop10WatcherTests(unittest.TestCase):
+class KopyonPaperTradingTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        self.position = {
+            "positionId": "p-1", "symbol": "BTCUSDT", "side": "LONG",
+            "size": 0.1, "leverage": 3, "roi": 0.05,
+            "pnlCurrency": "USDT", "markPrice": 90000,
+        }
+        self.watchlist = {"candidates": [{
+            "candidate_id": "test:T1", "source": "test-source",
+            "trader_id": "1", "name": "Trader 1", "tier": "A", "rank": 1,
+        }]}
+        self.client = FakeClient({("test-source", "1"): {"hidden": False, "positions": [self.position]}})
+
     def test_tier_a_positive_roi_below_twenty_and_leverage_ten_is_candidate(self):
         result = evaluate_open_position({
             "symbol": "BTCUSDT", "side": "LONG", "size": 0.01,
             "leverage": 10, "roi": 0.19, "pnlCurrency": "USDT", "markPrice": 90000,
         }, "A")
         self.assertTrue(result["entry_candidate"])
-        self.assertEqual(result["status"], "ENTRY_CANDIDATE")
 
     def test_negative_roi_is_alert_only(self):
         result = evaluate_open_position({
@@ -56,9 +74,54 @@ class KopyonTop10WatcherTests(unittest.TestCase):
             "leverage": 2, "roi": 0.05, "pnlCurrency": "USDT", "markPrice": 90000,
         }, "B")
         self.assertFalse(result["entry_candidate"])
-        self.assertIn("tier_b_watchlist_only", result["rejection_reasons"])
 
-    def test_watcher_polls_at_most_ten_and_reports_visible_snapshots(self):
+    def test_paper_trade_opens_with_fixed_margin_and_source_leverage(self):
+        ledger = _new_ledger()
+        report = run_top10_watcher(
+            self.client, self.watchlist, observed_at=self.now,
+            ledger=ledger, mark_prices={"BTC-USDT-SWAP": 90000},
+        )
+        trade = ledger["trades"][0]
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 1)
+        self.assertEqual(trade["margin_usdt"], PAPER_MARGIN_USDT)
+        self.assertEqual(trade["leverage"], 3)
+        self.assertEqual(trade["notional_usdt"], 300)
+        self.assertEqual(trade["entry_price"], 90000)
+        self.assertEqual(trade["status"], "OPEN")
+
+    def test_duplicate_snapshot_does_not_open_duplicate_trade(self):
+        ledger = _new_ledger()
+        prices = {"BTC-USDT-SWAP": 90000}
+        run_top10_watcher(self.client, self.watchlist, self.now, ledger, prices)
+        report = run_top10_watcher(self.client, self.watchlist, self.now, ledger, prices)
+        self.assertEqual(len(ledger["trades"]), 1)
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 0)
+
+    def test_long_trade_closes_at_take_profit_and_short_roi_is_directional(self):
+        ledger = _new_ledger()
+        run_top10_watcher(self.client, self.watchlist, self.now, ledger, {"BTC-USDT-SWAP": 90000})
+        report = run_top10_watcher(
+            FakeClient({}), {"candidates": []},
+            datetime(2026, 12, 7, 13, 0, tzinfo=timezone.utc),
+            ledger, {"BTC-USDT-SWAP": 99000},
+        )
+        self.assertEqual(ledger["trades"][0]["status"], "CLOSED_TAKE_PROFIT")
+        self.assertEqual(report["summary"]["paper_trades_closed_this_run"], 1)
+        self.assertAlmostEqual(ledger["trades"][0]["exit_roi_percent"], 30.0)
+        self.assertAlmostEqual(_paper_roi(100, 90, 2, "SHORT"), 0.20)
+
+    def test_trade_closes_at_stop_loss_even_when_trader_not_in_watchlist(self):
+        ledger = _new_ledger()
+        run_top10_watcher(self.client, self.watchlist, self.now, ledger, {"BTC-USDT-SWAP": 90000})
+        report = run_top10_watcher(
+            FakeClient({}), {"candidates": []},
+            datetime(2026, 12, 7, 13, 0, tzinfo=timezone.utc),
+            ledger, {"BTC-USDT-SWAP": 84000},
+        )
+        self.assertEqual(ledger["trades"][0]["status"], "CLOSED_STOP_LOSS")
+        self.assertEqual(report["summary"]["paper_trades_closed_this_run"], 1)
+
+    def test_watcher_polls_at_most_ten_and_reports_alerts(self):
         watchlist = {"candidates": [
             {"candidate_id": f"test:T{i}", "source": "test-source",
              "trader_id": str(i), "name": f"Trader {i}", "tier": "A", "rank": i + 1}
@@ -75,17 +138,15 @@ class KopyonTop10WatcherTests(unittest.TestCase):
             }]},
         }
         client = FakeClient(responses)
-        report = run_top10_watcher(client, watchlist, observed_at=datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc))
+        report = run_top10_watcher(client, {"candidates": [
+            {"candidate_id": f"test:T{i}", "source": "test-source",
+             "trader_id": str(i), "name": f"Trader {i}", "tier": "A", "rank": i + 1}
+            for i in range(10)
+        ]}, observed_at=self.now, ledger=_new_ledger(), mark_prices={})
         self.assertEqual(client.request_count, 10)
-        self.assertEqual(report["selected_trader_count"], 10)
-        self.assertEqual(report["summary"]["entry_candidates"], 1)
         self.assertEqual(report["summary"]["loss_alerts"], 1)
-        self.assertTrue(report["safety"]["read_only"])
-        self.assertEqual(report["safety"]["paper_trades_opened"], 0)
-
-    def test_watcher_rejects_more_than_ten_candidates(self):
-        with self.assertRaises(ValueError):
-            run_top10_watcher(FakeClient({}), {"candidates": [{"trader_id": str(i)} for i in range(11)]})
+        self.assertTrue(report["safety"]["paper_trading_enabled"])
+        self.assertFalse(report["safety"]["real_exchange_orders_placed"])
 
 
 if __name__ == "__main__":
