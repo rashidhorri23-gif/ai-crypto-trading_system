@@ -1,35 +1,10 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T20:12:07.942512+00:00",
+  "updated_at": "2026-12-07T21:19:47.840659+00:00",
   "diagnostics_date": "2026-12-07",
-  "selection": [
-    {
-      "rank": 1,
-      "trader_id": "5245177485371724800",
-      "name": "Felix Asher",
-      "sharpe_ratio": 8.52943305,
-      "max_drawdown": 0.048527451,
-      "win_rate": 0.99875,
-      "copier_pnl": 19.80360802,
-      "roi": 0.3558401283,
-      "pnl": 345.63661024,
-      "copy_quality": {
-        "qualified": true,
-        "reason": null,
-        "sample_size": 20,
-        "required_sample_size": 20,
-        "win_rate": 1.0,
-        "pnl": 1.22158774,
-        "profit_factor": null,
-        "pnl_basis": "gross_before_fees",
-        "high_leverage_count": 0,
-        "high_leverage_ratio": 0.0,
-        "max_copy_leverage": 10.0
-      }
-    }
-  ],
-  "selection_updated_at": "2026-12-07T20:12:07.942512+00:00",
+  "selection": [],
+  "selection_updated_at": "2026-12-07T21:19:47.840659+00:00",
   "selection_policy_version": 3,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -43,11 +18,11 @@
     "rejected_insufficient_leverage_history": 1,
     "rejected_high_leverage_ratio": 0,
     "rejected_low_copy_quality": 0,
-    "rejected_noncopyable_portfolio": 7,
-    "eligible_candidates": 1
+    "rejected_noncopyable_portfolio": 8,
+    "eligible_candidates": 0
   },
   "poll_index": 0,
-  "last_polled_trader_id": "5245177485371724800",
+  "last_polled_trader_id": null,
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -1230,10 +1205,15 @@
         "observed_at": "2026-12-07T20:12:07.942512+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T21:19:47.840659+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T20:12:07.942512+00:00"
+    "updated_at": "2026-12-07T21:19:47.840659+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T20:12:07.942512+00:00"
+  "last_heartbeat_at": "2026-12-07T21:19:47.840659+00:00"
 }
