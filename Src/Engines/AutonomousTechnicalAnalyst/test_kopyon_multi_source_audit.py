@@ -537,6 +537,7 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(watchlist["summary"], {
             "tier_a": 1, "tier_b_watchlist_only": 2,
             "entry_ready": 1, "candidate_count": 3,
+            "qualified_candidates_before_limit": 3, "selected_limit": 10,
         })
         self.assertTrue(by_id["A1"]["entry_ready"])
         self.assertFalse(by_id["B1"]["entry_ready"])
