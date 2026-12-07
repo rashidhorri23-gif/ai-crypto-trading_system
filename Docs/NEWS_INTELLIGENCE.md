@@ -20,8 +20,9 @@ It does not issue trading signals or price forecasts.
 ## Forecasting rules
 
 - Every forecast must state its time window, probability, rationale, supporting source URLs, confidence, invalidation conditions, a falsifiable yes/no evaluation question, success criteria, and a deadline within seven days.
-- Forecasts are evaluated after their deadline using only subsequently collected news evidence. Outcomes are YES, NO, or UNCLEAR; insufficient coverage must remain inconclusive rather than being scored as a miss.
-- Resolved forecasts receive a Brier score. The aggregate scorecard is stored at `Data/Reports/NewsIntelligence/forecast_scorecard.json`; lower scores are better.
+- Forecasts are evaluated after their deadline using only news evidence collected between that forecast's issue time and deadline. Evidence is isolated per forecast; an article attached to one forecast cannot be used to score another.
+- If no retained news evidence exists for a due forecast, it is closed as INCONCLUSIVE. The evaluator must return exactly one result per eligible forecast, and YES/NO outcomes must cite URLs from that forecast's own evidence.
+- Outcomes are YES, NO, or UNCLEAR. Insufficient coverage remains inconclusive rather than being scored as a miss. Resolved forecasts receive a Brier score. The aggregate scorecard is stored at `Data/Reports/NewsIntelligence/forecast_scorecard.json`; lower scores are better.
 - Forecasts are hypotheses, not facts or guarantees.
 - Scheduled events must be explicitly present in an official calendar source. The model must not invent dates.
 - The model must separate verified facts from interpretation and forecast.
@@ -52,6 +53,6 @@ These files are independent from Kopyon Paper Trading, Binance monitoring, and A
 ## Known limitations in this first version
 
 - Calendar extraction uses official public HTML pages. If a provider changes its page layout or blocks automated requests, that source is recorded as unavailable and the report must not fabricate its events.
-- This version does not yet include a dedicated historical forecast-scoring job. Forecasts are retained with PENDING evaluation status so calibration can be added as a separate tested stage.
+- Forecast evaluation runs as part of the regular engine cycle after each forecast deadline. A forecast can only be evaluated if it remains in the retained forecast history and its relevant article evidence remains in the retained article history.
 - Probability estimates are model-generated judgments, not statistically calibrated probabilities until sufficient forecast outcomes have been collected and scored.
 - RSS collection is limited to the configured feeds and their most recent entries; it is not exhaustive news coverage.
