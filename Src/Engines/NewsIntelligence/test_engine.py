@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from Src.Engines.NewsIntelligence import engine
 
@@ -81,6 +81,46 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertIn("FOMC meeting December 9", " ".join(parser.parts))
         self.assertNotIn("hidden css", " ".join(parser.parts))
         self.assertNotIn("hidden js", " ".join(parser.parts))
+
+    def test_bls_schedule_fallback_urls_include_month_boundary(self):
+        now = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+        urls = engine._bls_schedule_fallback_urls(now)
+        self.assertEqual(
+            urls,
+            [
+                "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+                "https://blsmon1.bls.gov/schedule/2027/01_sched_list.htm",
+            ],
+        )
+
+    def test_bls_calendar_uses_official_monthly_fallback_after_ics_forbidden(self):
+        primary_response = Mock()
+        primary_response.raise_for_status.side_effect = engine.requests.HTTPError("403 Forbidden")
+        fallback_response = Mock()
+        fallback_response.raise_for_status.return_value = None
+        fallback_response.text = (
+            "<html><body><h1>December 2026</h1>"
+            "<p>Tuesday, December 8, 2026 08:30 AM Productivity and Costs</p>"
+            "</body></html>"
+        )
+        with patch.object(
+            engine.requests,
+            "get",
+            side_effect=[primary_response, fallback_response],
+        ) as get:
+            pages, errors = engine.collect_event_calendars(sources=[{
+                "name": "US Bureau of Labor Statistics Release Schedule",
+                "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+            }])
+
+        self.assertEqual(errors, [])
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(
+            pages[0]["url"],
+            engine._bls_schedule_fallback_urls()[0],
+        )
+        self.assertIn("Productivity and Costs", pages[0]["content"])
+        self.assertEqual(get.call_count, 2)
 
     def test_forecast_scorecard_uses_brier_score(self):
         state = {
