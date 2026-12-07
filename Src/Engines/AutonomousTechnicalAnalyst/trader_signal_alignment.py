@@ -319,20 +319,45 @@ def build_alignment_report(signal_history, analytics, trader_state, generated_at
             gap = None
             if signal_entry is not None and trade["entry_price"] is not None and signal_entry > 0:
                 gap = (trade["entry_price"] - signal_entry) / signal_entry * 100.0
+            entry_adverse_gap = None
+            if gap is not None and trade["side"] == decision:
+                entry_adverse_gap = gap if decision == "LONG" else -gap
+            close_price = trade["close_price"]
+            tp1_reached_at_close = None
+            sl_reached_at_close = None
+            if close_price is not None and trade["side"] in {"LONG", "SHORT"}:
+                if tp1 is not None:
+                    tp1_reached_at_close = (
+                        close_price >= tp1 if trade["side"] == "LONG"
+                        else close_price <= tp1
+                    )
+                if sl is not None:
+                    sl_reached_at_close = (
+                        close_price <= sl if trade["side"] == "LONG"
+                        else close_price >= sl
+                    )
+            duration_minutes = (
+                (trade["closed_at"] - trade["opened_at"]) / 60.0
+                if trade["closed_at"] is not None else None
+            )
             match_rows.append({
                 "trader_name": trade["trader_name"],
                 "side": trade["side"],
                 "status": trade["status"],
                 "opened_at": _iso(trade["opened_at"]),
                 "closed_at": _iso(trade["closed_at"]),
+                "trade_duration_minutes": duration_minutes,
                 "trader_entry_price": trade["entry_price"],
-                "trader_close_price": trade["close_price"],
+                "trader_close_price": close_price,
                 "entry_price_difference_pct_vs_ai": gap,
+                "entry_adverse_gap_pct_vs_ai": entry_adverse_gap,
                 "trader_leverage": trade["leverage"],
                 "trader_roi": trade["roi"],
                 "trader_gross_pnl": trade["gross_pnl"],
-                "exit_distance_to_ai_tp1_pct": _distance_pct(trade["close_price"], tp1),
-                "exit_distance_to_ai_sl_pct": _distance_pct(trade["close_price"], sl),
+                "exit_distance_to_ai_tp1_pct": _distance_pct(close_price, tp1),
+                "exit_distance_to_ai_sl_pct": _distance_pct(close_price, sl),
+                "exit_price_at_or_beyond_ai_tp1": tp1_reached_at_close,
+                "exit_price_at_or_beyond_ai_sl": sl_reached_at_close,
                 "explicit_trader_tpsl_available": trade["explicit_tpsl_available"],
             })
 
