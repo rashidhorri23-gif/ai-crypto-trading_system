@@ -1173,7 +1173,100 @@
       },
       "reasoning": "ساختار 4H نزولی است در حالی که تایم‌فریم 5M الگوهای صعودی تایید شده دارد. تضاد ساختاری بین تایم‌فریم بالا و پایین و عدم BOS/CHOCH قاطع ورود را دفاع‌پذیر نمی‌کند. تا تایید ساختاری در تایم‌فریم اصلی یا شکست سطح کلیدی، حالت انتظار ادامه دارد.",
       "previous_signal_action": "NONE"
+    },
+    {
+      "analysis_id": "aa92c0a2-41d3-4167-aca4-26e6ab0ed1f4",
+      "analysis_parent_id": "83410290-a9d2-427d-ba57-8a31e3787b78",
+      "generated_at": "2026-12-07T19:08:39.568136+00:00",
+      "decision": "WAIT",
+      "market_bias": "NEUTRAL",
+      "confidence": 55,
+      "entry": {
+        "entry_type": "NONE",
+        "entry_price": null,
+        "entry_zone_low": null,
+        "entry_zone_high": null,
+        "entry_expires_at": null
+      },
+      "stop_loss": null,
+      "take_profit_1": null,
+      "take_profit_2": null,
+      "take_profit_3": null,
+      "forecast": {
+        "timeframes": {
+          "4H": {
+            "bullish": {
+              "target_zone_low": 48500.0,
+              "target_zone_high": 49500.0,
+              "invalidation_price": 47000.0,
+              "horizon_candles": 6,
+              "confidence": 40,
+              "trigger": "بسته شدن 4H بالای 48460 با حجم و تثبیت بالای EMA20",
+              "breakout_level": 52750.5
+            },
+            "bearish": {
+              "target_zone_low": 45000.0,
+              "target_zone_high": 46000.0,
+              "invalidation_price": 48764.0,
+              "horizon_candles": 6,
+              "confidence": 45,
+              "trigger": "شکست و تثبیت زیر 47130 با ادامه ضعف مومنتوم",
+              "breakout_level": 40787.1
+            }
+          },
+          "15M": {
+            "bullish": {
+              "target_zone_low": 47700.0,
+              "target_zone_high": 48100.0,
+              "invalidation_price": 47000.0,
+              "horizon_candles": 8,
+              "confidence": 40,
+              "trigger": "بازپس‌گیری 47737.9 و بسته شدن 15M بالای آن"
+            },
+            "bearish": {
+              "target_zone_low": 46500.0,
+              "target_zone_high": 47000.0,
+              "invalidation_price": 47848.2,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "شکست 47168.7 با حجم و تثبیت زیر 47000"
+            }
+          },
+          "5M": {
+            "bullish": {
+              "target_zone_low": 47600.0,
+              "target_zone_high": 47800.0,
+              "invalidation_price": 47200.0,
+              "horizon_candles": 12,
+              "confidence": 45,
+              "trigger": "بسته شدن 5M بالای 47500.8 با افزایش حجم"
+            },
+            "bearish": {
+              "target_zone_low": 47000.0,
+              "target_zone_high": 47200.0,
+              "invalidation_price": 47600.0,
+              "horizon_candles": 12,
+              "confidence": 50,
+              "trigger": "شکست 47131.2 و تثبیت زیر 47000"
+            }
+          }
+        }
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 52750.5
+        },
+        "SHORT": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 40787.1
+        }
+      },
+      "reasoning": "ساختار 4H نزولی است و تایید باساس ندارد برای لונג. تایم‌فریم‌های پایین الگوهای صعودی ناقص و در حال تشکیل دارند. تضاد ساختاری بین تایم‌فریم بالا و پایین ورود را دفاع‌پذیر نمی‌کند.",
+      "previous_signal_action": "NONE"
     }
   ],
-  "updated_at": "2026-12-07T17:47:20.609057+00:00"
+  "updated_at": "2026-12-07T19:08:42.310605+00:00"
 }
