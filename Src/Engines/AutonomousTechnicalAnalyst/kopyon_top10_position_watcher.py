@@ -20,7 +20,7 @@ DEFAULT_WATCHER_MAX_REQUESTS = 10
 PAPER_MARGIN_USDT = 100.0
 TAKE_PROFIT_ROI = 0.30
 STOP_LOSS_ROI = -0.20
-OKX_TICKERS_URL = "https://www.okx.com/api/v5/market/tickers"
+OKX_MARK_PRICE_URL = "https://www.okx.com/api/v5/public/mark-price"
 
 
 def _symbol_to_okx_swap(symbol):
@@ -35,12 +35,12 @@ def _symbol_to_okx_swap(symbol):
 
 
 def fetch_okx_mark_prices(timeout=15):
-    """Fetch one public OKX SWAP ticker snapshot; no credentials are required."""
-    response = requests.get(OKX_TICKERS_URL, params={"instType": "SWAP"}, timeout=timeout)
+    """Fetch one public OKX SWAP mark-price snapshot; no credentials are required."""
+    response = requests.get(OKX_MARK_PRICE_URL, params={"instType": "SWAP"}, timeout=timeout)
     response.raise_for_status()
     payload = response.json()
     if str(payload.get("code")) != "0":
-        raise RuntimeError(f"OKX ticker API error: {payload.get('msg') or payload.get('code')}")
+        raise RuntimeError(f"OKX mark-price API error: {payload.get('msg') or payload.get('code')}")
     prices = {}
     for ticker in payload.get("data") or []:
         instrument = str(ticker.get("instId") or "").upper()
