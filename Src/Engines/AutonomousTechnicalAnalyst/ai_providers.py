@@ -268,7 +268,12 @@ def _request_with_retry(url, headers, payload):
     }
 
 
-def ask_openrouter(prompt, model_override=None):
+def ask_openrouter(
+    prompt,
+    model_override=None,
+    reasoning_effort="low",
+    max_tokens_override=None,
+):
     started_at = time.time()
 
     try:
@@ -288,6 +293,27 @@ def ask_openrouter(prompt, model_override=None):
             "",
             started_at,
             error="Prompt must be a non-empty string.",
+        )
+
+    if max_tokens_override is not None and (
+        not isinstance(max_tokens_override, int)
+        or max_tokens_override <= 0
+    ):
+        return _make_result(
+            "openrouter",
+            model_override or "",
+            started_at,
+            error="max_tokens_override must be a positive integer.",
+        )
+
+    if reasoning_effort is not None and reasoning_effort not in (
+        "none", "minimal", "low", "medium", "high", "xhigh", "max"
+    ):
+        return _make_result(
+            "openrouter",
+            model_override or "",
+            started_at,
+            error="Invalid reasoning_effort value.",
         )
 
     if model_override is not None:
@@ -340,11 +366,11 @@ def ask_openrouter(prompt, model_override=None):
                     "content": prompt,
                 }
             ],
-            "reasoning": {
-                "effort": "low",
-            },
-            "max_tokens": Config.MAX_OUTPUT_TOKENS,
+            "max_tokens": max_tokens_override or Config.MAX_OUTPUT_TOKENS,
         }
+
+        if reasoning_effort is not None:
+            payload["reasoning"] = {"effort": reasoning_effort}
 
         result = _request_with_retry(
             url,

@@ -204,7 +204,38 @@ class NewsIntelligenceTests(unittest.TestCase):
             with patch.object(engine, "ask_openrouter", return_value=model_result) as ask:
                 engine.analyze_news([article])
         self.assertEqual(ask.call_args.kwargs["model_override"], "openrouter/free")
+        self.assertIsNone(ask.call_args.kwargs["reasoning_effort"])
+        self.assertEqual(ask.call_args.kwargs["max_tokens_override"], 12000)
 
+    def test_news_analysis_retries_after_unusable_router_response(self):
+        article = {"url": "https://example.com/story", "title": "Example"}
+        model_result = {
+            "status": "success",
+            "response_text": json.dumps({
+                "executive_summary": "News summary",
+                "overall_news_bias": "NEUTRAL",
+                "alert_level": "LOW",
+                "future_news_forecasts": [],
+            }),
+            "provider": "openrouter",
+            "model": "openrouter/free",
+        }
+        failed_result = {
+            "status": "error",
+            "error": "openrouter/free: Response validation failed: no readable text",
+        }
+        with patch.dict("os.environ", {}, clear=True):
+            with patch.object(
+                engine,
+                "ask_openrouter",
+                side_effect=[failed_result, model_result],
+            ) as ask:
+                report = engine.analyze_news([article])
+
+        self.assertEqual(report["overall_news_bias"], "NEUTRAL")
+        self.assertEqual(ask.call_count, 2)
+        self.assertEqual(ask.call_args_list[1].kwargs["max_tokens_override"], 16000)
+        self.assertIsNone(ask.call_args_list[1].kwargs["reasoning_effort"])
 
 
 if __name__ == "__main__":
