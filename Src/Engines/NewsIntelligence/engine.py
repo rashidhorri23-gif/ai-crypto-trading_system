@@ -210,7 +210,7 @@ def collect_event_calendars(sources=None):
             response.raise_for_status()
             parser = _PageTextParser()
             parser.feed(response.text)
-            page_text = re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+            page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
             if not page_text:
                 raise ValueError("Official calendar page contained no readable text.")
             pages.append({
@@ -296,9 +296,9 @@ def _validate_report(report, allowed_urls):
 
 
 def analyze_news(articles, calendar_pages=None, model=None):
-    if not articles:
-        raise ValueError("At least one article is required for news analysis.")
     calendar_pages = calendar_pages or []
+    if not articles and not calendar_pages:
+        raise ValueError("News articles or official calendar pages are required for analysis.")
     evidence = {
         "current_utc_time": _now(),
         "news_articles": articles[:MAX_ARTICLES],
@@ -306,9 +306,9 @@ def analyze_news(articles, calendar_pages=None, model=None):
     }
     prompt = (
         SYSTEM_RULES
-        + "\\n\\nAnalyze only the supplied articles and official calendar page extracts. "
+        + "\n\nAnalyze only the supplied articles and official calendar page extracts. "
         + "Use the official calendar pages to identify scheduled events in the next seven days. "
-        + "All source URLs are the only permitted evidence references.\\n"
+        + "All source URLs are the only permitted evidence references.\n"
         + json.dumps(evidence, ensure_ascii=False, indent=2)
     )
     result = ask_openrouter(prompt, model_override=model or Config.OPENROUTER_MODEL)
@@ -401,12 +401,19 @@ def run(force_analysis=False, send_telegram=True):
     errors.extend(calendar_errors)
     known = {item.get("id") for item in state.get("articles", [])}
     new_articles = [item for item in articles if item["id"] not in known]
+    calendar_digest = hashlib.sha256(
+        json.dumps(
+            [{"url": page["url"], "content": page["content"]} for page in calendar_pages],
+            sort_keys=True,
+        ).encode("utf-8")
+    ).hexdigest()
+    calendar_changed = bool(calendar_pages) and calendar_digest != state.get("calendar_digest")
     print(f"Collected: {len(articles)}; new: {len(new_articles)}; source errors: {len(errors)}")
 
     report = None
-    if new_articles or force_analysis:
-        if not articles:
-            print("No articles available; skipping AI analysis.")
+    if new_articles or force_analysis or calendar_changed:
+        if not articles and not calendar_pages:
+            print("No news or calendar evidence available; skipping AI analysis.")
         else:
             report = analyze_news(articles[:MAX_ARTICLES], calendar_pages=calendar_pages)
             REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -419,6 +426,8 @@ def run(force_analysis=False, send_telegram=True):
         state, _ = merge_state(state, articles, None)
         print("No new articles; AI analysis skipped.")
 
+    if calendar_pages:
+        state["calendar_digest"] = calendar_digest
     save_state(state)
     print(json.dumps({
         "status": "success",
