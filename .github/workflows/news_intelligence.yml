@@ -1,0 +1,72 @@
+name: Crypto News Intelligence
+
+on:
+  schedule:
+    - cron: "13 */4 * * *"
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-news-intelligence
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run News Intelligence Tests
+        run: python -m unittest Src.Engines.NewsIntelligence.test_engine -v
+
+  monitor:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      NEWS_FORCE_ANALYSIS: ${{ github.event.schedule == '0 7 * * 1' && '1' || '0' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run Independent News Intelligence Engine
+        run: python -m Src.Engines.NewsIntelligence.engine
+      - name: Persist News Intelligence State
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data/NewsIntelligence/state.json Data/Reports/NewsIntelligence/latest_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update crypto news intelligence state"
+            git push
+          fi
+      - name: Upload News Intelligence Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crypto-news-intelligence-report
+          path: |
+            Data/Reports/NewsIntelligence/latest_report.json
+            Data/NewsIntelligence/state.json
+          if-no-files-found: warn
+          retention-days: 30
