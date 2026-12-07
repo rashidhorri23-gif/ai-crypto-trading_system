@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       sample_size:
-        description: "Number of top traders to inspect per source (1-10)"
+        description: "Number of top traders to inspect per source (1-50)"
         required: true
-        default: "5"
+        default: "20"
         type: string
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     needs: tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -60,7 +60,7 @@ jobs:
       - name: Run Read-Only Kopyon Audit
         env:
           KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
-          KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '5' }}
+          KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '20' }}
           PYTHONUNBUFFERED: "1"
         run: |
           python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit

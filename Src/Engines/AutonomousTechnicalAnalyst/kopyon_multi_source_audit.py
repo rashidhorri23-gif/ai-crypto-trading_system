@@ -17,45 +17,45 @@ API_ROOT = "https://api.kopyon.com/v5"
 REQUEST_TIMEOUT = 30
 MAX_ATTEMPTS = 3
 PERIOD = "30D"
-DEFAULT_SAMPLE_SIZE = 5
+DEFAULT_SAMPLE_SIZE = 20
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
     "binance-copy-trading": {
         "label": "Binance Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "okx-copy-trading": {
         "label": "OKX Copy Trading",
-        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
+        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "bybit-copy-trading": {
         "label": "Bybit Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": False,
     },
     "bitget-copy-trading": {
         "label": "Bitget Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 50},
         "has_order_history": False,
     },
     "gate-copy-trading": {
         "label": "Gate Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "bingx-copy-trading": {
         "label": "BingX Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "hyperliquid": {
         "label": "Hyperliquid",
         "leaderboard": {
             "period": PERIOD, "sortBy": "pnl", "order": "DESC",
-            "minAccountValue": "10000", "minVolume": "10000", "page": 1, "rows": 20,
+            "minAccountValue": "10000", "minVolume": "10000", "page": 1, "rows": 50,
         },
         "has_order_history": True,
     },
@@ -322,10 +322,27 @@ def _history_row_pnl(row):
     return None, None
 
 
-def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
-    """Apply strict copy-quality and live-entry gates to one Kopyon trader snapshot.
+def _is_supported_crypto_usdt_symbol(symbol):
+    """Reject known tokenized equities, ETFs, indices, and non-crypto instruments."""
+    text = str(symbol or "").upper().replace("/", "").replace("-", "").replace("_", "")
+    if not text.endswith("USDT"):
+        return False
+    base = text[:-4]
+    non_crypto_bases = {
+        "NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "GOOG",
+        "COIN", "MSTR", "NFLX", "AMD", "INTC", "BABA", "PLTR", "ORCL",
+        "SPY", "QQQ", "IWM", "DIA", "USO", "GLD", "SLV", "UNG",
+    }
+    return bool(base) and base not in non_crypto_bases and base.isalnum()
 
-    This is a read-only assessment. It does not create or alter Paper Trades.
+
+def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
+    """Classify a trader into A/B/C and separately assess immediate Paper Trade eligibility.
+
+    Tier A: stronger evidence and metrics; can proceed to fresh-position entry checks.
+    Tier B: promising but weaker/shorter evidence; watchlist only.
+    Tier C: fails minimum quality or data-integrity requirements.
+    This is read-only and never creates or alters Paper Trades.
     """
     observed_at = observed_at or datetime.now(timezone.utc)
     if observed_at.tzinfo is None:
@@ -362,48 +379,76 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
     high_leverage_ratio = high_leverage_count / len(sample) if sample else None
     pnl_bases = {item[3] for item in sample}
     pnl_basis = next(iter(pnl_bases)) if len(pnl_bases) == 1 else "mixed" if pnl_bases else None
-
-    reasons = []
-    if history.get("hidden"):
-        reasons.append("history_hidden")
-    if len(sample) < sample_size:
-        reasons.append("insufficient_closed_usdt_history")
-    if win_rate is None or win_rate < 0.60:
-        reasons.append("win_rate_below_60_percent")
-    if pnls and sum(pnls) <= 0:
-        reasons.append("nonpositive_recent_pnl")
-    if gross_loss > 0 and profit_factor < 1.20:
-        reasons.append("profit_factor_below_1_20")
-    if high_leverage_ratio is not None and high_leverage_ratio > 0.30:
-        reasons.append("high_leverage_ratio_above_30_percent")
+    net_pnl = sum(pnls) if pnls else None
+    gross_activity = sum(abs(value) for value in pnls)
+    near_breakeven_floor = -(gross_activity * 0.02) if gross_activity else 0.0
 
     leaderboard = trader_result.get("leaderboard") or {}
     performance = (trader_result.get("performance") or {}).get("data") or {}
     max_drawdown = _as_number(leaderboard.get("maxDrawdown"))
     if max_drawdown is None:
         max_drawdown = _as_number(performance.get("maxDrawdown"))
-    if max_drawdown is not None and max_drawdown > 0.25:
-        reasons.append("max_drawdown_above_25_percent")
+    if max_drawdown is not None and max_drawdown > 1:
+        max_drawdown /= 100.0
 
     leaderboard_win_rate = _as_number(leaderboard.get("winRate"))
-    if leaderboard_win_rate is not None:
-        if leaderboard_win_rate > 1:
-            leaderboard_win_rate /= 100.0
-        if leaderboard_win_rate < 0.60:
-            reasons.append("leaderboard_win_rate_below_60_percent")
+    if leaderboard_win_rate is not None and leaderboard_win_rate > 1:
+        leaderboard_win_rate /= 100.0
 
     sharpe = _as_number(leaderboard.get("sharpeRatio"))
     if sharpe is None:
         sharpe = _as_number(performance.get("sharpeRatio"))
-    if sharpe is not None and sharpe <= 0:
-        reasons.append("nonpositive_sharpe_ratio")
 
     copier_pnl = _as_number(leaderboard.get("copierPnl"))
     if copier_pnl is None:
         copier_pnl = _as_number(performance.get("copierPnl"))
     copiers = _as_number(leaderboard.get("copiers"))
+
+    common_reasons = []
+    if history.get("hidden"):
+        common_reasons.append("history_hidden")
+    if len(sample) < 10:
+        common_reasons.append("fewer_than_10_valid_closed_usdt_trades")
+    if win_rate is None or win_rate < 0.52:
+        common_reasons.append("win_rate_below_52_percent")
+    if net_pnl is None or net_pnl < near_breakeven_floor:
+        common_reasons.append("recent_pnl_below_near_breakeven")
+    if gross_loss > 0 and (profit_factor is None or profit_factor < 1.05):
+        common_reasons.append("profit_factor_below_1_05")
+    if max_drawdown is not None and max_drawdown > 0.35:
+        common_reasons.append("max_drawdown_above_35_percent")
+    if leaderboard_win_rate is not None and leaderboard_win_rate < 0.52:
+        common_reasons.append("leaderboard_win_rate_below_52_percent")
+    if sharpe is not None and sharpe <= 0:
+        common_reasons.append("nonpositive_sharpe_ratio")
     if copier_pnl is not None and copier_pnl <= 0 and (copiers is None or copiers > 0):
-        reasons.append("nonpositive_copier_pnl")
+        common_reasons.append("nonpositive_copier_pnl")
+
+    tier_a_reasons = []
+    if len(sample) < 20:
+        tier_a_reasons.append("fewer_than_20_valid_closed_usdt_trades")
+    if win_rate is None or win_rate < 0.55:
+        tier_a_reasons.append("win_rate_below_55_percent")
+    if net_pnl is None or net_pnl <= 0:
+        tier_a_reasons.append("nonpositive_recent_pnl")
+    if gross_loss > 0 and (profit_factor is None or profit_factor < 1.15):
+        tier_a_reasons.append("profit_factor_below_1_15")
+    if max_drawdown is not None and max_drawdown > 0.30:
+        tier_a_reasons.append("max_drawdown_above_30_percent")
+    if leaderboard_win_rate is not None and leaderboard_win_rate < 0.55:
+        tier_a_reasons.append("leaderboard_win_rate_below_55_percent")
+    if high_leverage_ratio is not None and high_leverage_ratio > 0.30:
+        tier_a_reasons.append("historical_high_leverage_ratio_above_30_percent")
+
+    if common_reasons:
+        tier = "C"
+        quality_reasons = common_reasons
+    elif not tier_a_reasons:
+        tier = "A"
+        quality_reasons = []
+    else:
+        tier = "B"
+        quality_reasons = tier_a_reasons
 
     profile_data = (trader_result.get("profile") or {}).get("data") or {}
     profile_details = profile_data.get("sourceDetails") or {}
@@ -418,14 +463,11 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         portfolio_visible = False
     elif open_response.get("ok") and snapshot_hidden is False:
         portfolio_visible = True
-    if portfolio_visible is False:
-        reasons.append("portfolio_not_shareable_or_hidden")
-
-    quality_reasons = list(reasons)
-    quality_qualified = not quality_reasons
 
     entry_ready_positions = []
     entry_rejections = []
+    if tier != "A":
+        entry_rejections.append("tier_b_or_c_not_eligible_for_new_paper_trade")
     if portfolio_visible is not True:
         entry_rejections.append("portfolio_visibility_not_confirmed")
     elif not open_response.get("ok"):
@@ -441,6 +483,8 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
                 position_reasons.append("leverage_missing_or_above_10x")
             if str(position.get("pnlCurrency") or "").upper() != "USDT":
                 position_reasons.append("pnl_currency_not_usdt")
+            if not _is_supported_crypto_usdt_symbol(position.get("symbol")):
+                position_reasons.append("non_crypto_or_unsupported_symbol")
             opened_at = _as_number(position.get("openedAt"))
             if opened_at is None or opened_at <= 0:
                 position_reasons.append("open_timestamp_missing")
@@ -470,14 +514,14 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
             else:
                 entry_rejections.extend(position_reasons)
 
-    if not entry_ready_positions and not entry_rejections:
-        entry_rejections.append("no_eligible_open_position")
     return {
-        "qualified": quality_qualified,
+        "tier": tier,
+        "qualified": tier in {"A", "B"},
         "sample_size": len(sample),
-        "required_sample_size": sample_size,
+        "required_sample_size": 20,
+        "minimum_watchlist_sample_size": 10,
         "win_rate": win_rate,
-        "pnl": sum(pnls) if pnls else None,
+        "pnl": net_pnl,
         "pnl_basis": pnl_basis,
         "profit_factor": profit_factor,
         "high_leverage_count": high_leverage_count,
@@ -485,11 +529,12 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "max_drawdown": max_drawdown,
         "portfolio_visible": portfolio_visible,
         "quality_rejection_reasons": quality_reasons,
-        "entry_ready": quality_qualified and bool(entry_ready_positions),
+        "tier_a_reasons": tier_a_reasons,
+        "common_rejection_reasons": common_reasons,
+        "entry_ready": tier == "A" and bool(entry_ready_positions),
         "entry_ready_positions": entry_ready_positions,
         "entry_rejection_reasons": sorted(set(entry_rejections)),
     }
-
 
 def _tp_sl_interpretation(positions, order_history):
     open_fields = sum(1 for position in positions if position.get("exit_fields"))
@@ -551,9 +596,13 @@ def summarize_source(source_result):
         trader.get("position_history", {}).get("rows_fetched", 0)
         for trader in traders
     )
-    quality_candidates = sum(
+    tier_a_traders = sum(
         1 for trader in traders
-        if trader.get("copy_quality_assessment", {}).get("qualified")
+        if trader.get("copy_quality_assessment", {}).get("tier") == "A"
+    )
+    tier_b_traders = sum(
+        1 for trader in traders
+        if trader.get("copy_quality_assessment", {}).get("tier") == "B"
     )
     entry_ready_traders = sum(
         1 for trader in traders
@@ -566,7 +615,9 @@ def summarize_source(source_result):
         "closed_history_rows": history_rows,
         "open_positions_with_tp_sl_fields": tp_sl_open,
         "order_rows_with_exit_related_fields": tp_sl_orders,
-        "quality_qualified_traders": quality_candidates,
+        "tier_a_traders": tier_a_traders,
+        "tier_b_watchlist_traders": tier_b_traders,
+        "quality_qualified_traders": tier_a_traders + tier_b_traders,
         "entry_ready_traders": entry_ready_traders,
     }
 
@@ -580,8 +631,8 @@ def build_markdown_report(report):
         f"- API requests attempted: {report['api_request_count']}",
         "- Mode: read-only diagnostic; no Paper Trading state changes and no exchange orders.",
         "",
-        "| Source | Status | Traders sampled | Visible open positions | Hidden portfolios | Closed-history rows | Quality-qualified | Entry-ready now | Open positions with TP/SL fields | Order rows with exit-related fields |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Source | Status | Traders sampled | Visible open positions | Hidden portfolios | Closed-history rows | Tier A | Tier B watchlist | Entry-ready now | Open positions with TP/SL fields | Order rows with exit-related fields |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for source in report["sources"]:
         summary = source.get("summary", {})
@@ -591,24 +642,34 @@ def build_markdown_report(report):
             f"{summary.get('visible_open_positions', 0)} | "
             f"{summary.get('traders_with_hidden_positions', 0)} | "
             f"{summary.get('closed_history_rows', 0)} | "
+            f"{summary.get('tier_a_traders', 0)} | "
+            f"{summary.get('tier_b_watchlist_traders', 0)} | "
+            f"{summary.get('entry_ready_traders', 0)} | "
             f"{summary.get('open_positions_with_tp_sl_fields', 0)} | "
             f"{summary.get('order_rows_with_exit_related_fields', 0)} |"
         )
     lines.extend(["", "## Copy-quality screening (read-only)", ""])
-    lines.append("A quality-qualified trader is not automatically copyable. A new entry also requires a visible portfolio and a fresh open position within the leverage and ROI limits.")
+    lines.append("Tier A meets the stronger evidence thresholds and may proceed to fresh-position checks. Tier B is watchlist-only. Tier C fails minimum quality. A new Paper Trade still requires a visible portfolio and a fresh, supported crypto position within leverage and ROI limits.")
     lines.append("")
     for source_result in report["sources"]:
         for trader in source_result.get("traders", []):
             assessment = trader.get("copy_quality_assessment") or {}
-            if assessment.get("qualified") or assessment.get("entry_ready"):
+            if assessment.get("tier") in {"A", "B"}:
+                win_rate_text = (
+                    f"{assessment.get('win_rate'):.1%}"
+                    if assessment.get('win_rate') is not None else "n/a"
+                )
+                pnl_value = assessment.get("pnl")
+                pnl_text = f"{pnl_value:.4f}" if pnl_value is not None else "n/a"
                 lines.append(
-                    f"- **{trader.get('name') or trader.get('trader_id')}** "
+                    f"- **[{assessment.get('tier')}] {trader.get('name') or trader.get('trader_id')}** "
                     f"({source_result['label']}): "
-                    f"{assessment.get('sample_size', 0)}/{assessment.get('required_sample_size', 20)} trades, "
-                    f"win rate={assessment.get('win_rate'):.1%}, "
-                    f"PnL={assessment.get('pnl'):.4f} USDT ({assessment.get('pnl_basis')}), "
+                    f"{assessment.get('sample_size', 0)} valid trades, "
+                    f"win rate={win_rate_text}, "
+                    f"PnL={pnl_text} USDT ({assessment.get('pnl_basis')}), "
                     f"PF={assessment.get('profit_factor')}, "
                     f">10x={assessment.get('high_leverage_count')}, "
+                    f"portfolio_visible={assessment.get('portfolio_visible')}, "
                     f"entry_ready={assessment.get('entry_ready')}"
                 )
                 if assessment.get("quality_rejection_reasons"):
@@ -648,8 +709,8 @@ def build_markdown_report(report):
 def run_audit(api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR, client=None):
     if not api_key:
         raise ValueError("KOPYON_API_KEY is required. Add it as a GitHub Actions secret.")
-    if sample_size < 1 or sample_size > 10:
-        raise ValueError("sample_size must be between 1 and 10.")
+    if sample_size < 1 or sample_size > 50:
+        raise ValueError("sample_size must be between 1 and 50.")
 
     api_client = client or KopyonAuditClient(api_key)
     observed_at = datetime.now(timezone.utc)
