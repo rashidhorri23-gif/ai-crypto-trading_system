@@ -25,22 +25,22 @@ OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMulti
 SOURCE_CONFIGS = {
     "binance-copy-trading": {
         "label": "Binance Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "okx-copy-trading": {
         "label": "OKX Copy Trading",
-        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 50},
+        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "bybit-copy-trading": {
         "label": "Bybit Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "bitget-copy-trading": {
         "label": "Bitget Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "gate-copy-trading": {
@@ -50,7 +50,7 @@ SOURCE_CONFIGS = {
     },
     "bingx-copy-trading": {
         "label": "BingX Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
         "has_order_history": True,
     },
     "hyperliquid": {
