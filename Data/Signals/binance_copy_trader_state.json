@@ -1,10 +1,10 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T17:38:37.960385+00:00",
+  "updated_at": "2026-12-07T18:40:09.466259+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [],
-  "selection_updated_at": "2026-12-07T17:38:37.960385+00:00",
+  "selection_updated_at": "2026-12-07T18:40:09.466259+00:00",
   "selection_policy_version": 3,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -1094,10 +1094,15 @@
         "observed_at": "2026-12-07T17:38:37.960385+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T18:40:09.466259+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T17:38:37.960385+00:00"
+    "updated_at": "2026-12-07T18:40:09.466259+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T17:38:37.960385+00:00"
+  "last_heartbeat_at": "2026-12-07T18:40:09.466259+00:00"
 }
