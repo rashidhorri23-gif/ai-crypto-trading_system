@@ -495,6 +495,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         portfolio_visible = True
 
     entry_ready_positions = []
+    open_position_alerts = []
     entry_rejections = []
     if tier != "A":
         entry_rejections.append("tier_b_or_c_not_eligible_for_new_paper_trade")
@@ -507,32 +508,42 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         if not raw_positions:
             entry_rejections.append("no_open_positions")
         for position in raw_positions:
-            position_reasons = []
             leverage = _as_number(position.get("leverage"))
-            if leverage is None or leverage <= 0 or leverage > 10:
-                position_reasons.append("leverage_missing_or_above_10x")
+            roi = _as_number(position.get("roi"))
+            position_is_open = True  # The position is present in the current openPositions snapshot.
+
+            if roi is not None and roi < 0 and position_is_open:
+                open_position_alerts.append({
+                    "status": "OPEN_POSITION_IN_LOSS",
+                    "symbol": position.get("symbol"),
+                    "side": position.get("side"),
+                    "leverage": leverage,
+                    "roi_percent": roi * 100.0,
+                    "unrealized_pnl": position.get("unrealizedPnl"),
+                    "pnl_currency": position.get("pnlCurrency"),
+                })
+
+            position_reasons = []
+            if leverage is None or leverage <= 0:
+                position_reasons.append("leverage_missing_or_invalid")
+            elif leverage > 3:
+                position_reasons.append("leverage_above_3x")
             if str(position.get("pnlCurrency") or "").upper() != "USDT":
                 position_reasons.append("pnl_currency_not_usdt")
             if not _is_supported_crypto_usdt_symbol(position.get("symbol")):
                 position_reasons.append("non_crypto_or_unsupported_symbol")
-            opened_at = _as_number(position.get("openedAt"))
-            if opened_at is None or opened_at <= 0:
-                position_reasons.append("open_timestamp_missing")
-            else:
-                opened_seconds = opened_at / 1000.0 if opened_at > 100000000000 else opened_at
-                age_seconds = observed_at.timestamp() - opened_seconds
-                if age_seconds < -60:
-                    position_reasons.append("open_timestamp_in_future")
-                elif age_seconds > 15 * 60:
-                    position_reasons.append("source_position_older_than_15_minutes")
-            roi = _as_number(position.get("roi"))
             if roi is None:
                 position_reasons.append("roi_missing")
-            elif roi > 0.20 or roi < -0.20:
-                position_reasons.append("roi_outside_copy_range")
+            elif roi < 0:
+                position_reasons.append("negative_roi_open_position_alert_only")
+            elif roi == 0:
+                position_reasons.append("roi_not_positive")
+            elif roi >= 0.20:
+                position_reasons.append("roi_at_or_above_20_percent")
             size = _as_number(position.get("size"))
             if size is not None and size <= 0:
                 position_reasons.append("position_size_not_positive")
+
             if not position_reasons:
                 entry_ready_positions.append({
                     "symbol": position.get("symbol"),
@@ -540,6 +551,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
                     "leverage": leverage,
                     "roi_percent": roi * 100.0,
                     "opened_at": position.get("openedAt"),
+                    "position_status": "OPEN",
                 })
             else:
                 entry_rejections.extend(position_reasons)
@@ -565,6 +577,13 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "common_rejection_reasons": common_reasons,
         "entry_ready": tier == "A" and bool(entry_ready_positions),
         "entry_ready_positions": entry_ready_positions,
+        "open_position_alerts": open_position_alerts,
+        "entry_policy": {
+            "maximum_leverage": 3,
+            "maximum_positive_roi_percent_exclusive": 20,
+            "negative_roi_positions": "alert_only_no_new_paper_trade",
+            "position_age_limit_minutes": None,
+        },
         "entry_rejection_reasons": sorted(set(entry_rejections)),
     }
 
@@ -716,6 +735,8 @@ def build_quality_watchlist(report):
                 "entry_ready_positions": (
                     assessment.get("entry_ready_positions") or [] if entry_ready else []
                 ),
+                "open_position_alerts": assessment.get("open_position_alerts") or [],
+                "entry_policy": assessment.get("entry_policy") or {},
                 "quality_rejection_reasons": assessment.get("quality_rejection_reasons") or [],
                 "entry_rejection_reasons": assessment.get("entry_rejection_reasons") or [],
             })

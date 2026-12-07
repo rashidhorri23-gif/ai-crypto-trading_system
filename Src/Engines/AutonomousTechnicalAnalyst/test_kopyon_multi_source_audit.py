@@ -34,7 +34,7 @@ class FakeClient:
 
 
 class KopyonMultiSourceAuditTests(unittest.TestCase):
-    def test_cross_exchange_quality_accepts_closed_at_rows_and_requires_fresh_entry(self):
+    def test_cross_exchange_quality_accepts_low_leverage_position_without_age_limit(self):
         observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
         observed_ms = int(observed_at.timestamp() * 1000)
         history_rows = []
@@ -67,9 +67,9 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
                         "symbol": "BTCUSDT",
                         "side": "LONG",
                         "size": 0.01,
-                        "leverage": 5,
+                        "leverage": 3,
                         "pnlCurrency": "USDT",
-                        "openedAt": observed_ms - 5 * 60000,
+                        "openedAt": observed_ms - 3 * 60 * 60 * 1000,
                         "roi": 0.10,
                     }],
                 },
@@ -86,6 +86,81 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertAlmostEqual(assessment["profit_factor"], 6.0)
         self.assertTrue(assessment["entry_ready"])
         self.assertEqual(assessment["entry_ready_positions"][0]["symbol"], "BTCUSDT")
+
+    def test_negative_roi_open_position_is_alerted_but_not_entry_ready(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        observed_ms = int(observed_at.timestamp() * 1000)
+        history_rows = [{
+            "status": "CLOSED", "leverage": 3,
+            "closedAt": observed_ms - index * 1000,
+            "pnlCurrency": "USDT", "netPnl": 10 if index < 15 else -5,
+        } for index in range(20)]
+        trader = {
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.10, "sharpeRatio": 2.0, "copierPnl": 20},
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": [{
+                "symbol": "BTCUSDT", "side": "LONG", "size": 0.01,
+                "leverage": 3, "pnlCurrency": "USDT", "roi": -0.08,
+                "unrealizedPnl": -4,
+                "openedAt": observed_ms - 4 * 60 * 60 * 1000,
+            }]}},
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertEqual(assessment["tier"], "A")
+        self.assertFalse(assessment["entry_ready"])
+        self.assertEqual(len(assessment["open_position_alerts"]), 1)
+        self.assertEqual(assessment["open_position_alerts"][0]["status"], "OPEN_POSITION_IN_LOSS")
+        self.assertAlmostEqual(assessment["open_position_alerts"][0]["roi_percent"], -8.0)
+        self.assertIn("negative_roi_open_position_alert_only", assessment["entry_rejection_reasons"])
+
+    def test_roi_at_twenty_percent_or_above_is_not_entry_ready(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        observed_ms = int(observed_at.timestamp() * 1000)
+        history_rows = [{
+            "status": "CLOSED", "leverage": 3,
+            "closedAt": observed_ms - index * 1000,
+            "pnlCurrency": "USDT", "netPnl": 10 if index < 15 else -5,
+        } for index in range(20)]
+        trader = {
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.10, "sharpeRatio": 2.0, "copierPnl": 20},
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": [{
+                "symbol": "BTCUSDT", "side": "LONG", "size": 0.01,
+                "leverage": 3, "pnlCurrency": "USDT", "roi": 0.20,
+            }]}},
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertFalse(assessment["entry_ready"])
+        self.assertIn("roi_at_or_above_20_percent", assessment["entry_rejection_reasons"])
+
+    def test_leverage_above_three_is_not_entry_ready(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        observed_ms = int(observed_at.timestamp() * 1000)
+        history_rows = [{
+            "status": "CLOSED", "leverage": 3,
+            "closedAt": observed_ms - index * 1000,
+            "pnlCurrency": "USDT", "netPnl": 10 if index < 15 else -5,
+        } for index in range(20)]
+        trader = {
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.10, "sharpeRatio": 2.0, "copierPnl": 20},
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": [{
+                "symbol": "BTCUSDT", "side": "LONG", "size": 0.01,
+                "leverage": 5, "pnlCurrency": "USDT", "roi": 0.10,
+            }]}},
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertFalse(assessment["entry_ready"])
+        self.assertIn("leverage_above_3x", assessment["entry_rejection_reasons"])
 
     def test_cross_exchange_quality_rejects_high_leverage_history(self):
         history_rows = []
