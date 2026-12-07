@@ -186,5 +186,27 @@ class NewsIntelligenceTests(unittest.TestCase):
             self.assertEqual(engine.load_state(path)["version"], 1)
 
 
+    def test_news_analysis_uses_openrouter_free_router_by_default(self):
+        article = {"url": "https://example.com/story", "title": "Example"}
+        valid_report = {
+            "executive_summary": "News summary",
+            "overall_news_bias": "NEUTRAL",
+            "future_news_forecasts": [],
+        }
+        model_result = {
+            "status": "success",
+            "response_text": json.dumps(valid_report),
+            "provider": "openrouter",
+            "model": "openrouter/free",
+        }
+        with patch.dict("os.environ", {}, clear=False):
+            import os
+            os.environ.pop("NEWS_OPENROUTER_MODEL", None)
+            with patch.object(engine, "ask_openrouter", return_value=model_result) as ask:
+                engine.analyze_news([article])
+        self.assertEqual(ask.call_args.kwargs["model_override"], "openrouter/free")
+
+
+
 if __name__ == "__main__":
     unittest.main()
