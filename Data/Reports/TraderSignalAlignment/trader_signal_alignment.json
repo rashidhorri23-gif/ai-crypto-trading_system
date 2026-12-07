@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-07T11:49:36.246184+00:00",
+  "generated_at": "2026-12-07T13:46:04.088851+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -15,117 +15,56 @@
     "read_only": true
   },
   "source_coverage": {
-    "ai_analyses_available": 9,
+    "ai_analyses_available": 10,
     "ai_signal_counts": {
       "LONG": 1,
       "SHORT": 0,
-      "WAIT": 8
+      "WAIT": 9
     },
-    "selected_traders_available": 6,
-    "selected_traders_with_analytics": 6,
-    "trader_coverage": [
-      {
-        "trader_name": "华美世界的trytogo",
-        "history_rows_stored": 40,
-        "btc_closed_rows_stored": 0,
-        "open_btc_positions_visible": 0,
-        "portfolio_hidden": true,
-        "history_last_fetched_at": "2026-12-06T01:33:01.734381+00:00",
-        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 74
-      },
-      {
-        "trader_name": "Foc极光",
-        "history_rows_stored": 60,
-        "btc_closed_rows_stored": 0,
-        "open_btc_positions_visible": 0,
-        "portfolio_hidden": true,
-        "history_last_fetched_at": "2026-12-06T11:38:01.359084+00:00",
-        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 638
-      },
-      {
-        "trader_name": "algo kaptan",
-        "history_rows_stored": 40,
-        "btc_closed_rows_stored": 1,
-        "open_btc_positions_visible": 0,
-        "portfolio_hidden": true,
-        "history_last_fetched_at": "2026-12-06T01:33:01.734381+00:00",
-        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 151
-      },
-      {
-        "trader_name": "创造奇迹666",
-        "history_rows_stored": 60,
-        "btc_closed_rows_stored": 11,
-        "open_btc_positions_visible": 0,
-        "portfolio_hidden": true,
-        "history_last_fetched_at": "2026-12-07T00:02:02.075561+00:00",
-        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 186
-      },
-      {
-        "trader_name": "Tony梭哈小号",
-        "history_rows_stored": 20,
-        "btc_closed_rows_stored": 1,
-        "open_btc_positions_visible": 0,
-        "portfolio_hidden": true,
-        "history_last_fetched_at": "2026-12-06T01:33:01.734381+00:00",
-        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 25
-      },
-      {
-        "trader_name": "FaresKM",
-        "history_rows_stored": 20,
-        "btc_closed_rows_stored": 0,
-        "open_btc_positions_visible": 0,
-        "portfolio_hidden": false,
-        "history_last_fetched_at": "2026-12-06T01:33:01.734381+00:00",
-        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 49
-      }
-    ]
+    "selected_traders_available": 0,
+    "selected_traders_with_analytics": 0,
+    "trader_coverage": []
   },
   "trader_btc_activity": {
-    "btc_trades_observed": 13,
-    "closed_btc_trades_observed": 13,
+    "btc_trades_observed": 0,
+    "closed_btc_trades_observed": 0,
     "open_btc_positions_observed": 0,
-    "copyable_leverage_trades": 2,
-    "above_10x_trades_excluded_from_copyable_benchmark": 11,
+    "copyable_leverage_trades": 0,
+    "above_10x_trades_excluded_from_copyable_benchmark": 0,
     "unknown_leverage_trades_excluded_from_copyable_benchmark": 0,
     "explicit_trader_tpsl_records": 0,
     "direction_statistics": {
       "all_observed": {
         "LONG": {
-          "trades": 8,
-          "closed_trades": 8,
-          "profitable_closed_trades": 7,
-          "losing_closed_trades": 1,
-          "gross_pnl_known_trades": 8,
-          "gross_pnl": 465.86942208,
-          "positive_roi_count": 7,
-          "negative_roi_count": 1
+          "trades": 0,
+          "closed_trades": 0,
+          "profitable_closed_trades": 0,
+          "losing_closed_trades": 0,
+          "gross_pnl_known_trades": 0,
+          "gross_pnl": 0,
+          "positive_roi_count": 0,
+          "negative_roi_count": 0
         },
         "SHORT": {
-          "trades": 5,
-          "closed_trades": 5,
-          "profitable_closed_trades": 4,
-          "losing_closed_trades": 1,
-          "gross_pnl_known_trades": 5,
-          "gross_pnl": 9.8641493,
-          "positive_roi_count": 4,
-          "negative_roi_count": 1
+          "trades": 0,
+          "closed_trades": 0,
+          "profitable_closed_trades": 0,
+          "losing_closed_trades": 0,
+          "gross_pnl_known_trades": 0,
+          "gross_pnl": 0,
+          "positive_roi_count": 0,
+          "negative_roi_count": 0
         }
       },
       "copyable_leverage_only": {
         "LONG": {
-          "trades": 2,
-          "closed_trades": 2,
-          "profitable_closed_trades": 2,
+          "trades": 0,
+          "closed_trades": 0,
+          "profitable_closed_trades": 0,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 2,
-          "gross_pnl": 446.48623823,
-          "positive_roi_count": 2,
+          "gross_pnl_known_trades": 0,
+          "gross_pnl": 0,
+          "positive_roi_count": 0,
           "negative_roi_count": 0
         },
         "SHORT": {
@@ -140,11 +79,11 @@
         }
       }
     },
-    "closed_copyable_trade_gross_pnl": 446.48623823
+    "closed_copyable_trade_gross_pnl": 0
   },
   "ai_signal_comparison": {
     "actionable_signal_count": 1,
-    "wait_signal_count": 8,
+    "wait_signal_count": 9,
     "signals_with_copyable_trader_activity": 0,
     "matched_directional_trader_entries": 0,
     "same_direction_entries": 0,
@@ -301,6 +240,24 @@
         "generated_at": "2026-12-07T11:39:45.533390+00:00",
         "decision": "WAIT",
         "confidence": 42.0,
+        "entry_type": "NONE",
+        "ai_entry_price": null,
+        "ai_entry_expires_at": null,
+        "ai_stop_loss": null,
+        "ai_take_profit_1": null,
+        "copyable_trader_entries_in_signal_window": 0,
+        "same_direction_entries": 0,
+        "opposite_direction_entries": 0,
+        "trader_entries_while_ai_waited": 0,
+        "copyable_trader_positions_already_open_at_signal_time": 0,
+        "matched_trades": [],
+        "status": "NO_TRADER_ENTRY_IN_SIGNAL_WINDOW"
+      },
+      {
+        "analysis_id": "a2aa0120-86e3-4956-b46e-57fe3ff8c54e",
+        "generated_at": "2026-12-07T12:46:09.182238+00:00",
+        "decision": "WAIT",
+        "confidence": 58.0,
         "entry_type": "NONE",
         "ai_entry_price": null,
         "ai_entry_expires_at": null,
