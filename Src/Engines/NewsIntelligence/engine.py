@@ -10,6 +10,7 @@ import json
 import os
 import re
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -46,8 +47,12 @@ hypotheses. Forecast future news direction as probabilities, not certainties.
 Every forecast must include a time window, probability from 0 to 100,
 supporting source URLs, rationale, and invalidation conditions. If evidence
 is weak, say so and use low confidence. Do not invent dates for scheduled
-events. Only list an upcoming scheduled event if a supplied source explicitly
-establishes it. If no such event is present, return an empty event list.
+events. Only list an upcoming scheduled event if a supplied official calendar
+page or source explicitly establishes it. Limit upcoming_events to the next
+seven days from the supplied current UTC timestamp. Never infer a scheduled
+date from a vague article. Do not invent market consensus or expected values
+unless the supplied evidence explicitly provides them. If no verified event
+is present, return an empty event list.
 
 Return ONLY one valid JSON object with this schema:
 {
@@ -156,6 +161,74 @@ def collect_articles(sources=None):
     return list(unique.values()), errors
 
 
+
+class _PageTextParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() in ("script", "style", "noscript"):
+            self.skip_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag.lower() in ("script", "style", "noscript") and self.skip_depth:
+            self.skip_depth -= 1
+
+    def handle_data(self, data):
+        if not self.skip_depth and data.strip():
+            self.parts.append(data.strip())
+
+
+EVENT_CALENDAR_SOURCES = [
+    {
+        "name": "Federal Reserve FOMC Calendar",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    },
+    {
+        "name": "US Bureau of Labor Statistics Release Schedule",
+        "url": "https://www.bls.gov/schedule/news_release/",
+    },
+    {
+        "name": "US Bureau of Economic Analysis Release Schedule",
+        "url": "https://www.bea.gov/news/schedule",
+    },
+]
+
+
+def collect_event_calendars(sources=None):
+    pages = []
+    errors = []
+    for source in sources or EVENT_CALENDAR_SOURCES:
+        try:
+            response = requests.get(
+                source["url"],
+                headers={"User-Agent": USER_AGENT},
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+            parser = _PageTextParser()
+            parser.feed(response.text)
+            page_text = re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+            if not page_text:
+                raise ValueError("Official calendar page contained no readable text.")
+            pages.append({
+                "source": source["name"],
+                "url": source["url"],
+                "retrieved_at": _now(),
+                "content": page_text[:14000],
+            })
+            print(f"Calendar {source['name']}: retrieved {len(page_text)} characters")
+        except Exception as exc:
+            errors.append({
+                "source": source["name"],
+                "error": f"{type(exc).__name__}: {exc}",
+            })
+            print(f"Calendar {source['name']} failed: {errors[-1]['error']}")
+    return pages, errors
+
+
 def load_state(path=STATE_PATH):
     path = Path(path)
     if not path.exists():
@@ -222,23 +295,34 @@ def _validate_report(report, allowed_urls):
     return report
 
 
-def analyze_news(articles, model=None):
+def analyze_news(articles, calendar_pages=None, model=None):
     if not articles:
         raise ValueError("At least one article is required for news analysis.")
+    calendar_pages = calendar_pages or []
+    evidence = {
+        "current_utc_time": _now(),
+        "news_articles": articles[:MAX_ARTICLES],
+        "official_event_calendars": calendar_pages,
+    }
     prompt = (
         SYSTEM_RULES
-        + "\n\nAnalyze the following collected articles. Source URLs are the only permitted evidence references.\n"
-        + json.dumps(articles[:MAX_ARTICLES], ensure_ascii=False, indent=2)
+        + "\\n\\nAnalyze only the supplied articles and official calendar page extracts. "
+        + "Use the official calendar pages to identify scheduled events in the next seven days. "
+        + "All source URLs are the only permitted evidence references.\\n"
+        + json.dumps(evidence, ensure_ascii=False, indent=2)
     )
     result = ask_openrouter(prompt, model_override=model or Config.OPENROUTER_MODEL)
     if result.get("status") != "success":
         raise RuntimeError("OpenRouter analysis failed: " + str(result.get("error")))
-    report = _validate_report(_extract_json(result.get("response_text", "")), {item["url"] for item in articles})
+    allowed_urls = {item["url"] for item in articles}
+    allowed_urls.update(page["url"] for page in calendar_pages)
+    report = _validate_report(_extract_json(result.get("response_text", "")), allowed_urls)
     report["ai_provider"] = result.get("provider")
     report["ai_model"] = result.get("model")
     report["ai_latency_seconds"] = result.get("latency_seconds")
     report["source_article_count"] = len(articles)
-    report["source_urls"] = sorted({item["url"] for item in articles})
+    report["calendar_source_count"] = len(calendar_pages)
+    report["source_urls"] = sorted(allowed_urls)
     return report
 
 
@@ -313,6 +397,8 @@ def send_telegram_message(message):
 def run(force_analysis=False, send_telegram=True):
     state = load_state()
     articles, errors = collect_articles()
+    calendar_pages, calendar_errors = collect_event_calendars()
+    errors.extend(calendar_errors)
     known = {item.get("id") for item in state.get("articles", [])}
     new_articles = [item for item in articles if item["id"] not in known]
     print(f"Collected: {len(articles)}; new: {len(new_articles)}; source errors: {len(errors)}")
@@ -322,7 +408,7 @@ def run(force_analysis=False, send_telegram=True):
         if not articles:
             print("No articles available; skipping AI analysis.")
         else:
-            report = analyze_news(articles[:MAX_ARTICLES])
+            report = analyze_news(articles[:MAX_ARTICLES], calendar_pages=calendar_pages)
             REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
             REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             state, added = merge_state(state, articles, report)
