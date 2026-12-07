@@ -373,24 +373,24 @@ def analyze_news(articles, calendar_pages=None, model=None):
         + "All source URLs are the only permitted evidence references.\n"
         + json.dumps(evidence, ensure_ascii=False, indent=2)
     )
-    news_model = model or os.getenv("NEWS_OPENROUTER_MODEL", "openrouter/free")
+    news_model = model or os.getenv("NEWS_OPENROUTER_MODEL", Config.OPENROUTER_MODEL)
     primary_max_tokens = int(os.getenv("NEWS_OPENROUTER_MAX_TOKENS", "12000"))
     result = ask_openrouter(
         prompt,
         model_override=news_model,
-        reasoning_effort=None,
+        reasoning_effort="none",
         max_tokens_override=primary_max_tokens,
     )
 
     error_text = str(result.get("error", ""))
     if result.get("status") != "success" and "Response validation failed" in error_text:
-        retry_model = os.getenv("NEWS_OPENROUTER_RETRY_MODEL", news_model)
+        retry_model = os.getenv("NEWS_OPENROUTER_RETRY_MODEL", Config.FALLBACK_MODELS[0])
         retry_max_tokens = int(os.getenv("NEWS_OPENROUTER_RETRY_MAX_TOKENS", "16000"))
         print(f"Retrying news analysis after an unusable model response: {retry_model}")
         result = ask_openrouter(
             prompt,
             model_override=retry_model,
-            reasoning_effort=None,
+            reasoning_effort="none",
             max_tokens_override=retry_max_tokens,
         )
 
