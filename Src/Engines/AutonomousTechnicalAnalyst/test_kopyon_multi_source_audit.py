@@ -184,6 +184,32 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertFalse(assessment["entry_ready"])
         self.assertIn("non_crypto_or_unsupported_symbol", assessment["entry_rejection_reasons"])
 
+    def test_hyperliquid_history_is_assessed_in_native_usdc(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        history_rows = [{
+            "status": "CLOSED",
+            "symbol": "BTCUSD",
+            "leverage": 3,
+            "closedAt": int(observed_at.timestamp() * 1000) - index * 1000,
+            "closePrice": 100,
+            "closedVolume": 1,
+            "pnlCurrency": "USDC",
+            "netPnl": 5 if index < 15 else -2,
+        } for index in range(20)]
+        trader = {
+            "source": "hyperliquid",
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.10},
+            "position_history": {"hidden": False, "rows": history_rows},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": []}},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertEqual(assessment["pnl_currency"], "USDC")
+        self.assertEqual(assessment["sample_size"], 20)
+        self.assertEqual(assessment["tier"], "A")
+        self.assertFalse(assessment["entry_ready"])
+
     def test_exit_field_detection_finds_nested_tp_sl_and_trigger_fields(self):
         payload = {
             "sourceDetails": {
