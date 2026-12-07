@@ -65,6 +65,13 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertEqual(added[0]["id"], "a2")
         self.assertEqual({row["id"] for row in merged["articles"]}, {"a1", "a2"})
 
+    def test_calendar_parser_ignores_script_and_style_content(self):
+        parser = engine._PageTextParser()
+        parser.feed("<html><style>hidden css</style><script>hidden js</script><body>FOMC meeting December 9</body></html>")
+        self.assertIn("FOMC meeting December 9", " ".join(parser.parts))
+        self.assertNotIn("hidden css", " ".join(parser.parts))
+        self.assertNotIn("hidden js", " ".join(parser.parts))
+
     def test_state_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
