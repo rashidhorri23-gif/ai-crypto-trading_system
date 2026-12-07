@@ -977,6 +977,31 @@ def _index_positions(positions):
     return {_position_key(position): position for position in positions or []}
 
 
+def add_untracked_detected_positions(events, current_positions, paper_trades, trader_id):
+    """Treat eligible current positions without a paper record as newly detected."""
+    represented = {_position_key(position) for _, position in events}
+    for position_key, position in current_positions.items():
+        if position_key in represented:
+            continue
+        trade_key = f"{trader_id}:{position_key}"
+        if paper_trades.get(trade_key):
+            continue
+        leverage = _number(position.get("leverage"), None)
+        mark_price = _number(position.get("markPrice"), None)
+        side = str(position.get("side") or "").upper()
+        currency = str(position.get("pnlCurrency") or "").upper()
+        if (
+            leverage is not None
+            and 0 < leverage <= MAX_COPY_LEVERAGE
+            and mark_price is not None
+            and mark_price > 0
+            and side in {"LONG", "SHORT"}
+            and currency == "USDT"
+        ):
+            events.append(("DETECTED", position))
+    return events
+
+
 def load_state(path=STATE_PATH):
     if not path.exists():
         return {"version": 1, "initialized": False, "traders": {}, "updated_at": None}
@@ -996,6 +1021,7 @@ def save_state(state, path=STATE_PATH):
 def _format_position_event(event_type, trader, position):
     labels = {
         "OPENED": "NEW POSITION",
+        "DETECTED": "POSITION DETECTED",
         "INCREASED": "POSITION INCREASED",
         "REDUCED": "POSITION REDUCED",
         "CLOSED": "POSITION CLOSED",
@@ -1355,6 +1381,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             compare_positions(previous_index, raw_current_index, hidden=False)
             if can_compare else []
         )
+        trader_events = add_untracked_detected_positions(
+            trader_events, current_index, paper_trades, trader_id
+        )
         pending_close_for_trader = False
 
         for event_type, position in trader_events:
@@ -1362,7 +1391,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             trade_key = f"{trader_id}:{position_key}"
             paper_trade = paper_trades.get(trade_key)
 
-            if event_type == "OPENED":
+            if event_type in {"OPENED", "DETECTED"}:
                 if position_key not in current_index:
                     continue
                 new_trade, rejection = create_paper_trade(
