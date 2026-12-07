@@ -44,6 +44,14 @@ def _closing_side(position_side):
     return None
 
 
+def _normalize_coin(symbol):
+    coin = str(symbol or "").upper()
+    for suffix in ("USDT", "USDC", "USD"):
+        if coin.endswith(suffix):
+            return coin[:-len(suffix)]
+    return coin
+
+
 def match_exit_orders(positions, orders):
     """Match active reduce-only trigger orders to visible positions by coin and closing side."""
     matches = []
@@ -54,7 +62,7 @@ def match_exit_orders(positions, orders):
         coin = str(order.get("coin") or "").upper()
         candidates = [
             position for position in positions
-            if str(position.get("symbol") or "").upper().replace("USD", "").replace("USDT", "") == coin
+            if _normalize_coin(position.get("symbol")) == coin
             and _closing_side(position.get("side")) == order.get("side")
         ]
         record = {
