@@ -1635,7 +1635,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "diagnostics_date": diagnostics_date,
         "selection": selected,
         "selection_updated_at": selection_updated_at,
-        "selection_policy_version": 2,
+        "selection_policy_version": 3,
         "selection_diagnostics": selection_diagnostics,
         "poll_index": (poll_index + 1) % len(selected) if selected else 0,
         "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
