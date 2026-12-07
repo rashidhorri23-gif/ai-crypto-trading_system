@@ -1,8 +1,10 @@
-"""Low-frequency, read-only position watcher for selected Kopyon traders."""
+"""Hourly Kopyon monitor and independent, persistent Paper Trading engine."""
 import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+
+import requests
 
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import (
     DEFAULT_MAX_API_REQUESTS,
@@ -12,12 +14,101 @@ from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import (
 )
 
 WATCHLIST_PATH = Path(os.getenv("KOPYON_TOP10_WATCHLIST_PATH", "Data/Signals/KopyonMultiSourceWatchlist.json"))
+LEDGER_PATH = Path(os.getenv("KOPYON_PAPER_TRADING_LEDGER_PATH", "Data/Signals/KopyonPaperTradingLedger.json"))
 OUTPUT_DIR = Path(os.getenv("KOPYON_TOP10_WATCHER_OUTPUT_DIR", "Data/Reports/KopyonTop10Watcher"))
 DEFAULT_WATCHER_MAX_REQUESTS = 10
+PAPER_MARGIN_USDT = 100.0
+TAKE_PROFIT_ROI = 0.30
+STOP_LOSS_ROI = -0.20
+OKX_TICKERS_URL = "https://www.okx.com/api/v5/market/tickers"
+
+
+def _symbol_to_okx_swap(symbol):
+    """Convert supported USDT perpetual symbols to OKX instrument IDs."""
+    value = str(symbol or "").upper().replace("/", "").replace("-", "").replace("_", "")
+    if not value.endswith("USDT"):
+        return None
+    base = value[:-4]
+    if not base:
+        return None
+    return f"{base}-USDT-SWAP"
+
+
+def fetch_okx_mark_prices(timeout=15):
+    """Fetch one public OKX SWAP ticker snapshot; no credentials are required."""
+    response = requests.get(OKX_TICKERS_URL, params={"instType": "SWAP"}, timeout=timeout)
+    response.raise_for_status()
+    payload = response.json()
+    if str(payload.get("code")) != "0":
+        raise RuntimeError(f"OKX ticker API error: {payload.get('msg') or payload.get('code')}")
+    prices = {}
+    for ticker in payload.get("data") or []:
+        instrument = str(ticker.get("instId") or "").upper()
+        mark = _as_number(ticker.get("markPx"))
+        if instrument.endswith("-USDT-SWAP") and mark is not None and mark > 0:
+            prices[instrument] = mark
+    return prices
+
+
+def _position_key(source, trader_id, position):
+    position_id = str(position.get("positionId") or "").strip()
+    if position_id:
+        identity = f"id:{position_id}"
+    else:
+        identity = "fallback:{}:{}:{}".format(
+            str(position.get("symbol") or "").upper(),
+            str(position.get("side") or "").upper(),
+            str(position.get("openedAt") or ""),
+        )
+    return f"{source}:{trader_id}:{identity}"
+
+
+def _paper_roi(entry_price, current_price, leverage, side):
+    if entry_price <= 0 or current_price <= 0 or leverage <= 0:
+        raise ValueError("Entry price, current price, and leverage must be positive")
+    direction = 1.0 if str(side).upper() == "LONG" else -1.0
+    return direction * ((current_price - entry_price) / entry_price) * leverage
+
+
+def _new_ledger():
+    return {"version": 1, "currency": "USDT", "margin_per_trade": PAPER_MARGIN_USDT, "trades": []}
+
+
+def _update_existing_trades(ledger, mark_prices, observed_at):
+    closed_now = 0
+    for trade in ledger["trades"]:
+        if trade.get("status") != "OPEN":
+            continue
+        instrument = trade.get("okx_instrument")
+        current_price = mark_prices.get(instrument)
+        if current_price is None or current_price <= 0:
+            trade["last_price_status"] = "UNAVAILABLE"
+            trade["last_checked_at"] = observed_at.isoformat()
+            continue
+        roi = _paper_roi(
+            float(trade["entry_price"]), float(current_price),
+            float(trade["leverage"]), trade["side"],
+        )
+        trade["last_price"] = current_price
+        trade["last_roi_percent"] = roi * 100.0
+        trade["last_checked_at"] = observed_at.isoformat()
+        trade["last_price_status"] = "OK"
+        if roi >= TAKE_PROFIT_ROI:
+            trade["status"] = "CLOSED_TAKE_PROFIT"
+        elif roi <= STOP_LOSS_ROI:
+            trade["status"] = "CLOSED_STOP_LOSS"
+        else:
+            continue
+        trade["exit_price"] = current_price
+        trade["exit_roi_percent"] = roi * 100.0
+        trade["realized_pnl_usdt_gross"] = float(trade["margin_usdt"]) * roi
+        trade["closed_at"] = observed_at.isoformat()
+        closed_now += 1
+    return closed_now
 
 
 def evaluate_open_position(position, tier):
-    """Classify one live open position without creating a Paper Trade."""
+    """Classify a source position under the existing Kopyon entry policy."""
     leverage = _as_number(position.get("leverage"))
     roi = _as_number(position.get("roi"))
     size = _as_number(position.get("size"))
@@ -54,6 +145,8 @@ def evaluate_open_position(position, tier):
         reasons.append("position_size_not_positive")
     if mark_price is None or mark_price <= 0:
         reasons.append("mark_price_missing_or_invalid")
+    if str(position.get("side") or "").upper() not in {"LONG", "SHORT"}:
+        reasons.append("unsupported_position_side")
     if tier != "A":
         reasons.append("tier_b_watchlist_only")
 
@@ -62,7 +155,7 @@ def evaluate_open_position(position, tier):
         "status": "ENTRY_CANDIDATE" if eligible else "OPEN_POSITION_IN_LOSS" if alert else "OPEN_POSITION_NOT_ELIGIBLE",
         "entry_candidate": eligible,
         "symbol": position.get("symbol"),
-        "side": position.get("side"),
+        "side": str(position.get("side") or "").upper(),
         "leverage": leverage,
         "roi_percent": roi * 100.0 if roi is not None else None,
         "unrealized_pnl": position.get("unrealizedPnl"),
@@ -76,14 +169,21 @@ def evaluate_open_position(position, tier):
     }
 
 
-def run_top10_watcher(client, watchlist, observed_at=None):
-    """Poll no more than ten selected traders, using one request per trader."""
+def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_prices=None):
+    """Poll up to ten traders, then independently manage persistent Paper Trades."""
     observed_at = observed_at or datetime.now(timezone.utc)
+    ledger = ledger if ledger is not None else _new_ledger()
+    ledger.setdefault("trades", [])
+    mark_prices = mark_prices or {}
     candidates = watchlist.get("candidates") or []
     if len(candidates) > 10:
         raise ValueError("Top-ten watchlist contains more than ten traders")
 
+    closed_count = _update_existing_trades(ledger, mark_prices, observed_at)
+    known_keys = {trade.get("trade_key") for trade in ledger["trades"]}
     results = []
+    opened_count = 0
+
     for candidate in candidates:
         source = candidate.get("source")
         trader_id = str(candidate.get("trader_id") or "").strip()
@@ -122,10 +222,52 @@ def run_top10_watcher(client, watchlist, observed_at=None):
             item["positions"].append(evaluated)
             if evaluated.get("alert"):
                 item["alerts"].append(evaluated["alert"])
+            if not evaluated["entry_candidate"]:
+                continue
+            trade_key = _position_key(source, trader_id, position)
+            if trade_key in known_keys:
+                evaluated["paper_trade_action"] = "ALREADY_TRACKED"
+                continue
+            instrument = _symbol_to_okx_swap(position.get("symbol"))
+            entry_price = mark_prices.get(instrument)
+            if not instrument or entry_price is None or entry_price <= 0:
+                evaluated["paper_trade_action"] = "WAITING_FOR_OKX_MARK_PRICE"
+                continue
+            leverage = float(evaluated["leverage"])
+            trade = {
+                "trade_key": trade_key,
+                "source": source,
+                "trader_id": trader_id,
+                "trader_name": candidate.get("name"),
+                "source_position_id": position.get("positionId"),
+                "symbol": evaluated["symbol"],
+                "side": evaluated["side"],
+                "okx_instrument": instrument,
+                "entry_price": float(entry_price),
+                "last_price": float(entry_price),
+                "leverage": leverage,
+                "margin_usdt": PAPER_MARGIN_USDT,
+                "notional_usdt": PAPER_MARGIN_USDT * leverage,
+                "quantity": (PAPER_MARGIN_USDT * leverage) / float(entry_price),
+                "take_profit_roi_percent": TAKE_PROFIT_ROI * 100.0,
+                "stop_loss_roi_percent": STOP_LOSS_ROI * 100.0,
+                "status": "OPEN",
+                "opened_at": observed_at.isoformat(),
+                "last_checked_at": observed_at.isoformat(),
+                "last_roi_percent": 0.0,
+                "pnl_model": "gross_before_fees_and_funding",
+            }
+            ledger["trades"].append(trade)
+            known_keys.add(trade_key)
+            opened_count += 1
+            evaluated["paper_trade_action"] = "PAPER_TRADE_OPENED"
+            evaluated["paper_trade_entry_price"] = float(entry_price)
         results.append(item)
 
+    open_trades = [trade for trade in ledger["trades"] if trade.get("status") == "OPEN"]
+    closed_trades = [trade for trade in ledger["trades"] if trade.get("status", "").startswith("CLOSED_")]
     return {
-        "version": 1,
+        "version": 2,
         "generated_at": observed_at.astimezone(timezone.utc).isoformat(),
         "watchlist_generated_at": watchlist.get("generated_at"),
         "selected_trader_count": len(candidates),
@@ -139,30 +281,54 @@ def run_top10_watcher(client, watchlist, observed_at=None):
             "open_positions": sum(item.get("open_position_count", 0) for item in results),
             "entry_candidates": sum(1 for item in results for position in item["positions"] if position.get("entry_candidate")),
             "loss_alerts": sum(len(item["alerts"]) for item in results),
+            "paper_trades_opened_this_run": opened_count,
+            "paper_trades_closed_this_run": closed_count,
+            "paper_trades_open": len(open_trades),
+            "paper_trades_closed_total": len(closed_trades),
+            "paper_trading_gross_realized_pnl_usdt": sum(float(trade.get("realized_pnl_usdt_gross") or 0) for trade in closed_trades),
         },
         "safety": {
-            "read_only": True,
-            "paper_trades_opened": 0,
-            "paper_trades_closed": 0,
-            "paper_trading_state_modified": False,
+            "read_only_exchange_access": True,
+            "paper_trading_enabled": True,
+            "paper_margin_per_trade_usdt": PAPER_MARGIN_USDT,
+            "take_profit_roi_percent": TAKE_PROFIT_ROI * 100.0,
+            "stop_loss_roi_percent": STOP_LOSS_ROI * 100.0,
+            "paper_trades_opened": opened_count,
+            "paper_trades_closed": closed_count,
+            "paper_trading_state_modified": bool(opened_count or closed_count or open_trades),
             "real_exchange_orders_placed": False,
             "tier_b_can_open_paper_trade": False,
+            "pnl_excludes_fees_and_funding": True,
         },
         "traders": results,
+        "paper_trades": ledger["trades"],
     }
 
 
 def build_markdown_report(report):
+    summary = report["summary"]
     lines = [
-        "# Kopyon Top-10 Position Watch",
+        "# Kopyon Top-10 Watch and Paper Trading",
         "",
         f"- Generated at: {report['generated_at']}",
         f"- Selected traders: {report['selected_trader_count']}",
-        f"- API requests: {report.get('api_request_count')}/{report.get('api_request_limit')}",
+        f"- Kopyon API requests: {report.get('api_request_count')}/{report.get('api_request_limit')}",
         f"- API budget exhausted: {report.get('api_budget_exhausted')}",
-        "- Mode: read-only snapshot; no Paper Trade state changes and no exchange orders.",
+        "- Market prices: public OKX USDT perpetual mark-price snapshot.",
+        "- Paper Trading: independent ledger; no real exchange orders.",
         "",
-        "| Rank | Trader | Source | Tier | Snapshot | Open positions | Entry candidates | Loss alerts |",
+        "## Paper Trading",
+        "",
+        f"- Margin per trade: {PAPER_MARGIN_USDT:.2f} USDT",
+        f"- Take profit: +{TAKE_PROFIT_ROI * 100:.0f}% ROI",
+        f"- Stop loss: {STOP_LOSS_ROI * 100:.0f}% ROI",
+        "- ROI and PnL are gross, before fees and funding.",
+        f"- Opened this run: {summary['paper_trades_opened_this_run']}",
+        f"- Closed this run: {summary['paper_trades_closed_this_run']}",
+        f"- Currently open: {summary['paper_trades_open']}",
+        f"- Gross realized PnL: {summary['paper_trading_gross_realized_pnl_usdt']:.4f} USDT",
+        "",
+        "| Rank | Trader | Source | Tier | Snapshot | Source positions | Entry candidates | Loss alerts |",
         "|---:|---|---|:---:|---|---:|---:|---:|",
     ]
     for trader in report["traders"]:
@@ -177,8 +343,9 @@ def build_markdown_report(report):
                 f"  - LOSS ALERT: {alert.get('symbol')} {alert.get('side')} "
                 f"ROI {alert.get('roi_percent')}% at {alert.get('leverage')}x"
             )
-    lines.extend(["", "## Safety", "", "- Paper trades opened: 0", "- Paper trades closed: 0",
-                  "- Existing Paper Trading ledgers modified: no", "- Real exchange orders: none"])
+    lines.extend(["", "## Safety", "", "- Paper trades only; no live orders.",
+                  "- Existing Binance and AI Paper Trading ledgers are not accessed or modified.",
+                  "- Open Kopyon Paper Trades remain monitored even if the source trader leaves the current shortlist."])
     return "\n".join(lines) + "\n"
 
 
@@ -192,8 +359,12 @@ def main():
     if not WATCHLIST_PATH.exists():
         raise FileNotFoundError(f"Top-ten watchlist not found: {WATCHLIST_PATH}")
     watchlist = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
+    ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else _new_ledger()
     client = KopyonAuditClient(api_key, max_requests=max_requests)
-    report = run_top10_watcher(client, watchlist)
+    mark_prices = fetch_okx_mark_prices()
+    report = run_top10_watcher(client, watchlist, ledger=ledger, mark_prices=mark_prices)
+    LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER_PATH.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "kopyon_top10_position_watch.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (OUTPUT_DIR / "kopyon_top10_position_watch.md").write_text(build_markdown_report(report), encoding="utf-8")
