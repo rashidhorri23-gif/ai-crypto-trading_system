@@ -1,11 +1,13 @@
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import (
     SOURCE_CONFIGS,
     _find_exit_fields,
     _position_summary,
+    assess_copy_quality,
     audit_source,
     summarize_source,
     build_markdown_report,
@@ -29,6 +31,89 @@ class FakeClient:
 
 
 class KopyonMultiSourceAuditTests(unittest.TestCase):
+    def test_cross_exchange_quality_accepts_closed_at_rows_and_requires_fresh_entry(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        observed_ms = int(observed_at.timestamp() * 1000)
+        history_rows = []
+        for index in range(20):
+            history_rows.append({
+                "positionId": str(index),
+                "symbol": "BTCUSDT",
+                "side": "LONG",
+                "leverage": 5,
+                "closePrice": 101,
+                "closedVolume": 1,
+                "closedAt": observed_ms - (index + 1) * 60000,
+                "pnlCurrency": "USDT",
+                "netPnl": 10 if index < 15 else -5,
+            })
+        trader = {
+            "leaderboard": {
+                "winRate": 0.75,
+                "maxDrawdown": 0.10,
+                "sharpeRatio": 2.0,
+                "copierPnl": 20,
+                "copiers": 4,
+            },
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {
+                "ok": True,
+                "data": {
+                    "hidden": False,
+                    "positions": [{
+                        "symbol": "BTCUSDT",
+                        "side": "LONG",
+                        "size": 0.01,
+                        "leverage": 5,
+                        "pnlCurrency": "USDT",
+                        "openedAt": observed_ms - 5 * 60000,
+                        "roi": 0.10,
+                    }],
+                },
+            },
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertTrue(assessment["qualified"])
+        self.assertEqual(assessment["sample_size"], 20)
+        self.assertAlmostEqual(assessment["win_rate"], 0.75)
+        self.assertAlmostEqual(assessment["pnl"], 125.0)
+        self.assertAlmostEqual(assessment["profit_factor"], 6.0)
+        self.assertTrue(assessment["entry_ready"])
+        self.assertEqual(assessment["entry_ready_positions"][0]["symbol"], "BTCUSDT")
+
+    def test_cross_exchange_quality_rejects_high_leverage_history(self):
+        history_rows = []
+        for index in range(20):
+            history_rows.append({
+                "positionId": str(index),
+                "symbol": "BTCUSDT",
+                "side": "SHORT",
+                "leverage": 20 if index < 8 else 5,
+                "closePrice": 99,
+                "closedVolume": 1,
+                "closedAt": 1796600000000 - index * 1000,
+                "pnlCurrency": "USDT",
+                "netPnl": 5,
+            })
+        trader = {
+            "leaderboard": {"winRate": 0.9, "maxDrawdown": 0.05, "copierPnl": 10, "copiers": 2},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": []}},
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(
+            trader,
+            observed_at=datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc),
+        )
+
+        self.assertFalse(assessment["qualified"])
+        self.assertEqual(assessment["high_leverage_count"], 8)
+        self.assertIn("high_leverage_ratio_above_30_percent", assessment["quality_rejection_reasons"])
+        self.assertFalse(assessment["entry_ready"])
+
     def test_exit_field_detection_finds_nested_tp_sl_and_trigger_fields(self):
         payload = {
             "sourceDetails": {
