@@ -2,7 +2,9 @@ import unittest
 
 from Src.Engines.AutonomousTechnicalAnalyst.hyperliquid_direct_tpsl_audit import (
     _is_exit_order,
+    flatten_frontend_orders,
     match_exit_orders,
+    summarize_historical_exit_orders,
 )
 
 
@@ -52,6 +54,39 @@ class HyperliquidDirectAuditTests(unittest.TestCase):
         )
         self.assertEqual(matched, [])
         self.assertEqual(unmatched[0]["classification"], "AMBIGUOUS_MATCH")
+
+    def test_flattens_and_deduplicates_nested_child_tpsl_orders(self):
+        child = {
+            "coin": "BTC", "side": "A", "isTrigger": True, "reduceOnly": True,
+            "isPositionTpsl": False, "triggerPx": "65000",
+            "orderType": "Stop Market", "oid": 456, "children": [],
+        }
+        parent = {"coin": "BTC", "side": "B", "oid": 100, "children": [child]}
+        flattened = flatten_frontend_orders([parent, child])
+        self.assertEqual([x["oid"] for x in flattened], [100, 456])
+        matched, unmatched = match_exit_orders([{"symbol": "BTCUSD", "side": "LONG"}], [parent, child])
+        self.assertEqual(len(matched), 1)
+        self.assertEqual(unmatched, [])
+
+    def test_summarizes_historical_exit_orders_by_status(self):
+        records = [
+            {"order": {"coin": "ETH", "side": "A", "isTrigger": True,
+                "reduceOnly": True, "triggerPx": "3000",
+                "orderType": "Take Profit Market", "oid": 1},
+             "status": "triggered", "statusTimestamp": 100},
+            {"order": {"coin": "ETH", "side": "A", "isTrigger": True,
+                "reduceOnly": True, "triggerPx": "2800",
+                "orderType": "Stop Market", "oid": 2},
+             "status": "canceled", "statusTimestamp": 200},
+            {"order": {"coin": "ETH", "side": "A", "isTrigger": False,
+                "reduceOnly": False, "triggerPx": "0",
+                "orderType": "Limit", "oid": 3},
+             "status": "filled", "statusTimestamp": 300},
+        ]
+        summary = summarize_historical_exit_orders(records)
+        self.assertEqual(summary["total"], 2)
+        self.assertEqual(summary["by_status"], {"canceled": 1, "triggered": 1})
+        self.assertEqual(len(summary["examples"]), 2)
 
 
 if __name__ == "__main__":
