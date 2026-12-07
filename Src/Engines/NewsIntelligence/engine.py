@@ -376,14 +376,14 @@ def analyze_news(articles, calendar_pages=None, model=None):
 
     primary_model = model or os.getenv(
         "NEWS_OPENROUTER_MODEL",
-        "baidu/ernie-5.5-flash-preview:free",
+        "openrouter/free",
     )
     retry_model = os.getenv(
         "NEWS_OPENROUTER_RETRY_MODEL",
-        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
     )
     if retry_model == primary_model:
-        retry_model = "google/gemma-4-26b-a4b-it:free"
+        retry_model = "nvidia/nemotron-3.5-lightning:free"
 
     attempts = [
         (primary_model, int(os.getenv("NEWS_OPENROUTER_MAX_TOKENS", "12000"))),

@@ -251,12 +251,12 @@ class NewsIntelligenceTests(unittest.TestCase):
             "status": "success",
             "response_text": json.dumps(valid_report),
             "provider": "openrouter",
-            "model": "baidu/ernie-5.5-flash-preview:free",
+            "model": "openrouter/free",
         }
         with patch.dict("os.environ", {}, clear=True):
             with patch.object(engine, "ask_openrouter", return_value=model_result) as ask:
                 engine.analyze_news([article])
-        self.assertEqual(ask.call_args.kwargs["model_override"], "baidu/ernie-5.5-flash-preview:free")
+        self.assertEqual(ask.call_args.kwargs["model_override"], "openrouter/free")
         self.assertEqual(ask.call_args.kwargs["reasoning_effort"], "none")
         self.assertEqual(ask.call_args.kwargs["max_tokens_override"], 12000)
         self.assertEqual(ask.call_args.kwargs["response_format"], {"type": "json_object"})
@@ -272,7 +272,7 @@ class NewsIntelligenceTests(unittest.TestCase):
                 "future_news_forecasts": [],
             }),
             "provider": "openrouter",
-            "model": "google/gemma-4-31b-it:free",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         }
         failed_result = {
             "status": "error",
@@ -288,7 +288,7 @@ class NewsIntelligenceTests(unittest.TestCase):
 
         self.assertEqual(report["overall_news_bias"], "NEUTRAL")
         self.assertEqual(ask.call_count, 2)
-        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "google/gemma-4-31b-it:free")
+        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "nvidia/nemotron-3-ultra-550b-a55b:free")
         self.assertEqual(ask.call_args_list[1].kwargs["max_tokens_override"], 16000)
         self.assertEqual(ask.call_args_list[1].kwargs["reasoning_effort"], "none")
         self.assertEqual(ask.call_args_list[1].kwargs["response_format"], {"type": "json_object"})
@@ -306,13 +306,13 @@ class NewsIntelligenceTests(unittest.TestCase):
             "status": "success",
             "response_text": "This is not JSON",
             "provider": "openrouter",
-            "model": "baidu/ernie-5.5-flash-preview:free",
+            "model": "openrouter/free",
         }
         fallback_result = {
             "status": "success",
             "response_text": json.dumps(valid_report),
             "provider": "openrouter",
-            "model": "google/gemma-4-31b-it:free",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         }
         with patch.dict("os.environ", {}, clear=True):
             with patch.object(
@@ -324,7 +324,7 @@ class NewsIntelligenceTests(unittest.TestCase):
 
         self.assertEqual(report["executive_summary"], "Fallback summary")
         self.assertEqual(ask.call_count, 2)
-        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "google/gemma-4-31b-it:free")
+        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "nvidia/nemotron-3-ultra-550b-a55b:free")
 
 
 
@@ -348,7 +348,7 @@ class NewsIntelligenceTests(unittest.TestCase):
             ) as request:
                 result = ai_providers.ask_openrouter(
                     "Return JSON",
-                    model_override="google/gemma-4-31b-it:free",
+                    model_override="nvidia/nemotron-3-ultra-550b-a55b:free",
                     reasoning_effort="none",
                     max_tokens_override=100,
                     response_format={"type": "json_object"},
