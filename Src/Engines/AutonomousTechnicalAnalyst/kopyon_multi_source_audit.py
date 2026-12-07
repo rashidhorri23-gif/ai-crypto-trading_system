@@ -1,0 +1,463 @@
+"""Read-only audit of Kopyon trader data across supported futures sources.
+
+This diagnostic is intentionally separate from the live Binance monitor. It
+never changes Paper Trading state and never places exchange orders.
+"""
+
+import json
+import os
+import re
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+API_ROOT = "https://api.kopyon.com/v5"
+REQUEST_TIMEOUT = 30
+MAX_ATTEMPTS = 3
+PERIOD = "30D"
+DEFAULT_SAMPLE_SIZE = 5
+OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
+
+SOURCE_CONFIGS = {
+    "binance-copy-trading": {
+        "label": "Binance Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 20},
+        "has_order_history": True,
+    },
+    "okx-copy-trading": {
+        "label": "OKX Copy Trading",
+        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
+        "has_order_history": True,
+    },
+    "bybit-copy-trading": {
+        "label": "Bybit Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
+        "has_order_history": False,
+    },
+    "bitget-copy-trading": {
+        "label": "Bitget Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
+        "has_order_history": False,
+    },
+    "gate-copy-trading": {
+        "label": "Gate Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
+        "has_order_history": True,
+    },
+    "bingx-copy-trading": {
+        "label": "BingX Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
+        "has_order_history": True,
+    },
+    "hyperliquid": {
+        "label": "Hyperliquid",
+        "leaderboard": {
+            "period": PERIOD, "sortBy": "pnl", "order": "DESC",
+            "minAccountValue": "10000", "minVolume": "10000", "page": 1, "rows": 20,
+        },
+        "has_order_history": True,
+    },
+}
+
+EXIT_FIELD_TOKENS = (
+    "takeprofit", "stoploss", "tpordpx", "slordpx", "tptrigger", "sltrigger", "triggerpx",
+    "triggerprice", "positiontpsl", "reduceonly", "algoorder",
+    "conditionalorder", "stoporder",
+)
+
+
+class KopyonAPIError(RuntimeError):
+    pass
+
+
+class KopyonAuditClient:
+    def __init__(self, api_key, session=None):
+        self.api_key = api_key
+        self.session = session or requests.Session()
+        self.request_count = 0
+
+    def get(self, source, endpoint, params=None):
+        url = f"{API_ROOT}/{source}/{endpoint}"
+        last_error = None
+        for attempt in range(MAX_ATTEMPTS):
+            self.request_count += 1
+            try:
+                response = self.session.get(
+                    url,
+                    headers={"X-API-KEY": self.api_key},
+                    params=params or {},
+                    timeout=REQUEST_TIMEOUT,
+                )
+                status = getattr(response, "status_code", 200)
+                if status in {429, 500, 502, 503, 504} and attempt < MAX_ATTEMPTS - 1:
+                    retry_after = getattr(response, "headers", {}).get("Retry-After")
+                    try:
+                        delay = min(max(float(retry_after), 1.0), 15.0)
+                    except (TypeError, ValueError):
+                        delay = 2 ** (attempt + 1)
+                    time.sleep(delay)
+                    continue
+                response.raise_for_status()
+                payload = response.json()
+                if not isinstance(payload, dict):
+                    raise KopyonAPIError(f"Unexpected response type from {source}/{endpoint}")
+                if payload.get("error"):
+                    raise KopyonAPIError(f"{source}/{endpoint}: {payload['error']}")
+                data = payload.get("data")
+                if not isinstance(data, dict):
+                    raise KopyonAPIError(f"Missing data object from {source}/{endpoint}")
+                return data
+            except requests.exceptions.RequestException as error:
+                last_error = error
+                if attempt >= MAX_ATTEMPTS - 1:
+                    raise
+                time.sleep(2 ** (attempt + 1))
+        raise KopyonAPIError(f"Request failed for {source}/{endpoint}: {last_error}")
+
+
+def _safe_call(client, source, endpoint, params=None):
+    try:
+        return {"ok": True, "data": client.get(source, endpoint, params)}
+    except Exception as error:  # Keep one unavailable endpoint from hiding other results.
+        return {"ok": False, "error": f"{type(error).__name__}: {error}"}
+
+
+def _as_number(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _find_exit_fields(value, prefix=""):
+    """Return only explicit TP/SL/trigger-related fields; never infer a price."""
+    found = {}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            key_text = str(key)
+            normalized = re.sub(r"[^a-z0-9]", "", key_text.lower())
+            child_text = str(child).lower() if isinstance(child, (str, int, float)) else ""
+            key_is_exit = any(token in normalized for token in EXIT_FIELD_TOKENS)
+            value_is_exit_order_type = (
+                normalized in {"ordertype", "type"}
+                and any(token in child_text for token in ("take_profit", "stop_loss", "stop", "trigger"))
+            )
+            path = f"{prefix}.{key_text}" if prefix else key_text
+            if key_is_exit or value_is_exit_order_type:
+                if isinstance(child, (str, int, float, bool)) or child is None:
+                    found[path] = child
+                else:
+                    found[path] = {"value_type": type(child).__name__}
+            else:
+                found.update(_find_exit_fields(child, path))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            found.update(_find_exit_fields(child, f"{prefix}[{index}]"))
+    return found
+
+
+def _position_summary(position):
+    roi = _as_number(position.get("roi"))
+    return {
+        "symbol": position.get("symbol"),
+        "side": position.get("side"),
+        "size": position.get("size"),
+        "entry_price": position.get("entryPrice"),
+        "mark_price": position.get("markPrice"),
+        "leverage": position.get("leverage"),
+        "roi_fraction": roi,
+        "roi_percent": roi * 100.0 if roi is not None else None,
+        "unrealized_pnl": position.get("unrealizedPnl"),
+        "pnl_currency": position.get("pnlCurrency"),
+        "margin": position.get("margin"),
+        "position_id": position.get("positionId"),
+        "opened_at": position.get("openedAt"),
+        "exit_fields": _find_exit_fields(position),
+        "raw": position,
+    }
+
+
+def _order_summary(order):
+    return {
+        "symbol": order.get("symbol"),
+        "side": order.get("side"),
+        "position_side": order.get("positionSide"),
+        "order_type": order.get("orderType"),
+        "price": order.get("price"),
+        "trigger_price": order.get("triggerPx"),
+        "reduce_only": order.get("reduceOnly"),
+        "created_at": order.get("createdAt"),
+        "updated_at": order.get("updatedAt"),
+        "exit_fields": _find_exit_fields(order),
+        "raw": order,
+    }
+
+
+def audit_trader(client, source, trader, config):
+    trader_id = str(trader.get("traderId") or "").strip()
+    if not trader_id:
+        return {"trader": trader, "error": "missing_trader_id"}
+
+    result = {
+        "trader_id": trader_id,
+        "name": trader.get("name"),
+        "leaderboard": trader,
+    }
+
+    profile = _safe_call(client, source, "traderProfile", {"traderId": trader_id})
+    result["profile"] = profile
+
+    performance = _safe_call(
+        client, source, "performance", {"traderId": trader_id, "period": PERIOD}
+    )
+    result["performance"] = performance
+
+    open_result = _safe_call(client, source, "openPositions", {"traderId": trader_id})
+    result["open_positions_response"] = open_result
+    if open_result["ok"]:
+        open_data = open_result["data"]
+        positions = open_data.get("positions") or []
+        result["open_positions"] = [_position_summary(item) for item in positions]
+        result["positions_hidden"] = bool(open_data.get("hidden", False))
+        result["hidden_position_count"] = open_data.get("hiddenPositions")
+    else:
+        result["open_positions"] = []
+        result["positions_hidden"] = None
+        result["hidden_position_count"] = None
+
+    history = _safe_call(
+        client, source, "positionHistory", {"traderId": trader_id, "rows": 20}
+    )
+    result["position_history_response"] = history
+    if history["ok"]:
+        history_data = history["data"]
+        history_positions = history_data.get("positions") or []
+        result["position_history"] = {
+            "hidden": bool(history_data.get("hidden", False)),
+            "rows_fetched": len(history_positions),
+            "next_cursor_available": bool(history_data.get("nextCursor")),
+            "statuses": _count_statuses(history_positions),
+            "rows": history_positions,
+        }
+    else:
+        result["position_history"] = {"error": history["error"], "rows": []}
+
+    if config.get("has_order_history"):
+        orders = _safe_call(
+            client, source, "orderHistory", {"traderId": trader_id, "rows": 20}
+        )
+        result["order_history_response"] = orders
+        if orders["ok"]:
+            order_data = orders["data"]
+            order_rows = order_data.get("orders") or []
+            result["order_history"] = {
+                "hidden": bool(order_data.get("hidden", False)),
+                "rows_fetched": len(order_rows),
+                "next_cursor_available": bool(order_data.get("nextCursor")),
+                "rows": [_order_summary(item) for item in order_rows],
+            }
+        else:
+            result["order_history"] = {"error": orders["error"], "rows": []}
+    else:
+        result["order_history"] = {
+            "available": False,
+            "reason": "Endpoint is not listed for this source in Kopyon documentation.",
+            "rows": [],
+        }
+
+    open_tp_sl_count = sum(
+        1 for position in result.get("open_positions", [])
+        if position.get("exit_fields")
+    )
+    order_rows = result.get("order_history", {}).get("rows", [])
+    order_exit_count = sum(1 for order in order_rows if order.get("exit_fields"))
+    result["tp_sl_audit"] = {
+        "open_positions_with_explicit_exit_fields": open_tp_sl_count,
+        "order_history_rows_with_exit_related_fields": order_exit_count,
+        "open_positions_checked": len(result.get("open_positions", [])),
+        "order_history_rows_checked": len(order_rows),
+        "interpretation": _tp_sl_interpretation(
+            result.get("open_positions", []), result.get("order_history", {})
+        ),
+    }
+    return result
+
+
+def _count_statuses(rows):
+    counts = {}
+    for row in rows:
+        status = str(row.get("status") or "UNKNOWN").upper()
+        counts[status] = counts.get(status, 0) + 1
+    return counts
+
+
+def _tp_sl_interpretation(positions, order_history):
+    open_fields = sum(1 for position in positions if position.get("exit_fields"))
+    order_fields = sum(1 for order in order_history.get("rows", []) if order.get("exit_fields"))
+    if open_fields:
+        return "Explicit TP/SL or trigger-related fields were present in open-position payloads; inspect exact fields before using them."
+    if order_fields:
+        return "Exit-related fields were found in order history, but this does not prove a currently active TP/SL is attached to an open position."
+    if order_history.get("hidden"):
+        return "Order history is hidden; TP/SL availability cannot be determined."
+    if order_history.get("available") is False:
+        return "Kopyon does not list order history for this source; TP/SL availability remains unknown."
+    return "No explicit TP/SL fields were exposed in the sampled open positions or order-history rows."
+
+
+def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE):
+    leaderboard = _safe_call(client, source, "traders", config["leaderboard"])
+    source_result = {
+        "source": source,
+        "label": config["label"],
+        "leaderboard": leaderboard,
+        "traders": [],
+    }
+    if not leaderboard["ok"]:
+        source_result["status"] = "LEADERBOARD_FAILED"
+        source_result["error"] = leaderboard["error"]
+        return source_result
+
+    rows = leaderboard["data"].get("traders") or []
+    source_result["leaderboard_total"] = leaderboard["data"].get("total")
+    source_result["leaderboard_has_more"] = bool(leaderboard["data"].get("hasMore"))
+    source_result["leaderboard_rows_received"] = len(rows)
+    source_result["traders"] = [
+        audit_trader(client, source, trader, config)
+        for trader in rows[:sample_size]
+    ]
+    source_result["status"] = "OK"
+    source_result["summary"] = summarize_source(source_result)
+    return source_result
+
+
+def summarize_source(source_result):
+    traders = source_result.get("traders", [])
+    open_positions = [
+        position
+        for trader in traders
+        for position in trader.get("open_positions", [])
+    ]
+    hidden_traders = sum(1 for trader in traders if trader.get("positions_hidden"))
+    tp_sl_open = sum(
+        trader.get("tp_sl_audit", {}).get("open_positions_with_explicit_exit_fields", 0)
+        for trader in traders
+    )
+    tp_sl_orders = sum(
+        trader.get("tp_sl_audit", {}).get("order_history_rows_with_exit_related_fields", 0)
+        for trader in traders
+    )
+    history_rows = sum(
+        trader.get("position_history", {}).get("rows_fetched", 0)
+        for trader in traders
+    )
+    return {
+        "sampled_traders": len(traders),
+        "visible_open_positions": len(open_positions),
+        "traders_with_hidden_positions": hidden_traders,
+        "closed_history_rows": history_rows,
+        "open_positions_with_tp_sl_fields": tp_sl_open,
+        "order_rows_with_exit_related_fields": tp_sl_orders,
+    }
+
+
+def build_markdown_report(report):
+    lines = [
+        "# Kopyon Multi-Source Data Audit",
+        "",
+        f"- Generated at: {report['generated_at']}",
+        f"- Sample size per source: {report['sample_size']}",
+        f"- API requests attempted: {report['api_request_count']}",
+        "- Mode: read-only diagnostic; no Paper Trading state changes and no exchange orders.",
+        "",
+        "| Source | Status | Traders sampled | Visible open positions | Hidden portfolios | Closed-history rows | Open positions with TP/SL fields | Order rows with exit-related fields |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for source in report["sources"]:
+        summary = source.get("summary", {})
+        lines.append(
+            f"| {source['label']} | {source['status']} | "
+            f"{summary.get('sampled_traders', 0)} | "
+            f"{summary.get('visible_open_positions', 0)} | "
+            f"{summary.get('traders_with_hidden_positions', 0)} | "
+            f"{summary.get('closed_history_rows', 0)} | "
+            f"{summary.get('open_positions_with_tp_sl_fields', 0)} | "
+            f"{summary.get('order_rows_with_exit_related_fields', 0)} |"
+        )
+    lines.extend(["", "## Trader-level TP/SL findings", ""])
+    for source in report["sources"]:
+        lines.append(f"### {source['label']}")
+        if not source.get("traders"):
+            lines.append(f"- No trader samples. {source.get('error', '')}")
+            lines.append("")
+            continue
+        for trader in source["traders"]:
+            lines.append(
+                f"- **{trader.get('name') or trader.get('trader_id')}** "
+                f"({trader.get('trader_id')}): {trader.get('tp_sl_audit', {}).get('interpretation', 'Not assessed')}"
+            )
+            for position in trader.get("open_positions", []):
+                lines.append(
+                    f"  - {position.get('symbol')} {position.get('side')}: "
+                    f"ROI={position.get('roi_percent')}%, leverage={position.get('leverage')}x, "
+                    f"exit fields={json.dumps(position.get('exit_fields', {}), ensure_ascii=False)}"
+                )
+        lines.append("")
+    lines.extend([
+        "## Interpretation notes",
+        "",
+        "- ROI is reported by Kopyon as a fraction in normalized position data; this report also displays it as percent (fraction × 100).",
+        "- A missing field is not treated as zero and an empty visible list is not treated as a closed position when the source marks data hidden.",
+        "- Executed order history is not proof of an active TP/SL order. Any trigger-related field must be matched to the correct open position before it can be used.",
+        "- This audit does not alter the existing Binance monitor or Paper Trading records.",
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def run_audit(api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR, client=None):
+    if not api_key:
+        raise ValueError("KOPYON_API_KEY is required. Add it as a GitHub Actions secret.")
+    if sample_size < 1 or sample_size > 10:
+        raise ValueError("sample_size must be between 1 and 10.")
+
+    api_client = client or KopyonAuditClient(api_key)
+    sources = [
+        audit_source(api_client, source, config, sample_size)
+        for source, config in SOURCE_CONFIGS.items()
+    ]
+    report = {
+        "version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "sample_size": sample_size,
+        "api_request_count": api_client.request_count,
+        "source_count": len(sources),
+        "sources": sources,
+        "safety": {
+            "read_only": True,
+            "paper_trading_state_modified": False,
+            "real_exchange_orders_placed": False,
+        },
+    }
+
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+    json_path = output_path / "kopyon_multi_source_audit.json"
+    markdown_path = output_path / "kopyon_multi_source_audit.md"
+    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    markdown_path.write_text(build_markdown_report(report), encoding="utf-8")
+    print(f"Audit complete. Sources: {len(sources)}. API requests attempted: {api_client.request_count}.")
+    print(f"JSON report: {json_path}")
+    print(f"Markdown report: {markdown_path}")
+    return report
+
+
+def main():
+    api_key = os.getenv("KOPYON_API_KEY")
+    sample_size = int(os.getenv("KOPYON_AUDIT_SAMPLE_SIZE", str(DEFAULT_SAMPLE_SIZE)))
+    run_audit(api_key, sample_size=sample_size)
+
+
+if __name__ == "__main__":
+    main()
