@@ -2,12 +2,13 @@
   "version": 1,
   "current_session": {
     "activation_logic_version": 2,
-    "analysis_id": "301659a2-e1f3-4de7-b558-4ebfcdb917e0",
+    "analysis_id": "83410290-a9d2-427d-ba57-8a31e3787b78",
     "analysis_ids": [
-      "301659a2-e1f3-4de7-b558-4ebfcdb917e0"
+      "301659a2-e1f3-4de7-b558-4ebfcdb917e0",
+      "83410290-a9d2-427d-ba57-8a31e3787b78"
     ],
-    "generated_at": "2026-12-07T16:39:58.029325+00:00",
-    "generated_at_timestamp": 1796661598.029325,
+    "generated_at": "2026-12-07T17:47:17.245942+00:00",
+    "generated_at_timestamp": 1796665637.245942,
     "expires_at": 1796702400.0,
     "status": "ACTIVE",
     "forecast": {
@@ -80,7 +81,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-07T17:32:00.571564+00:00",
+    "last_checked_at": "2026-12-07T18:27:22.085857+00:00",
     "breakout_levels": {
       "LONG": 52750.5,
       "SHORT": 40787.1
@@ -111,29 +112,29 @@
             "known": true,
             "met": false,
             "level": 52750.5,
-            "tolerance": 187.5339285714286,
+            "tolerance": 180.88750000000007,
             "distance": null,
             "candle_low": null,
             "candle_high": null,
             "close": null,
             "candle_close_timestamp": null,
-            "latest_1h_close_timestamp": 1796662800,
+            "latest_1h_close_timestamp": 1796666400,
             "after_4h_breakout": false
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 47244.2,
-            "ema_trend": "NEUTRAL",
-            "rsi": 48.58975292685579,
-            "macd_histogram": 68.61766304075739,
-            "candle_close_timestamp": 1796664600,
+            "close": 47793.4,
+            "ema_trend": "BULLISH",
+            "rsi": 57.667539371953595,
+            "macd_histogram": 66.32091853752428,
+            "candle_close_timestamp": 1796667300,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 47244.2,
-        "observed_timestamp": 1796664600
+        "observed_price": 47793.4,
+        "observed_timestamp": 1796667300
       },
       "SHORT": {
         "checks": {
@@ -148,29 +149,29 @@
             "known": true,
             "met": false,
             "level": 40787.1,
-            "tolerance": 187.5339285714286,
+            "tolerance": 180.88750000000007,
             "distance": null,
             "candle_low": null,
             "candle_high": null,
             "close": null,
             "candle_close_timestamp": null,
-            "latest_1h_close_timestamp": 1796662800,
+            "latest_1h_close_timestamp": 1796666400,
             "after_4h_breakout": false
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 47244.2,
-            "ema_trend": "NEUTRAL",
-            "rsi": 48.58975292685579,
-            "macd_histogram": 68.61766304075739,
-            "candle_close_timestamp": 1796664600,
+            "close": 47793.4,
+            "ema_trend": "BULLISH",
+            "rsi": 57.667539371953595,
+            "macd_histogram": 66.32091853752428,
+            "candle_close_timestamp": 1796667300,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 47244.2,
-        "observed_timestamp": 1796664600
+        "observed_price": 47793.4,
+        "observed_timestamp": 1796667300
       }
     }
   },
@@ -2564,9 +2565,10 @@
     "83ce29bd4008996beba9bb255164605e742ac1d70b8e65f6c13c5f9617a8b890",
     "f0d96f30aeebf63bb39485d18e4db3a65fe9bd19b1101ca5a626748e127d0179",
     "c311a63c1e59b40e0579eafaff1c2ac742472c7cf23f6e86cbbaf9c25265b85d",
-    "ddcbbfe27bce94a772ddfe969cdad2dddde2b74db991e1b4a798832b011dc57e"
+    "ddcbbfe27bce94a772ddfe969cdad2dddde2b74db991e1b4a798832b011dc57e",
+    "e1490e04556414dd731b99975304d919f2c617211dfb0ed4b1e4d4752ea8b625"
   ],
   "telegram_update_offset": 952764981,
   "status_updates_enabled": true,
-  "status_update_last_candle": 1796664600
+  "status_update_last_candle": 1796667300
 }
