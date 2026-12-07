@@ -96,31 +96,43 @@ class NewsIntelligenceTests(unittest.TestCase):
     def test_bls_calendar_uses_official_monthly_fallback_after_ics_forbidden(self):
         primary_response = Mock()
         primary_response.raise_for_status.side_effect = engine.requests.HTTPError("403 Forbidden")
-        fallback_response = Mock()
-        fallback_response.raise_for_status.return_value = None
-        fallback_response.text = (
-            "<html><body><h1>December 2026</h1>"
-            "<p>Tuesday, December 8, 2026 08:30 AM Productivity and Costs</p>"
-            "</body></html>"
-        )
+        fallback_responses = []
+        for month_name in ("December 2026", "January 2027"):
+            response = Mock()
+            response.raise_for_status.return_value = None
+            response.text = f"<html><body><h1>{month_name}</h1><p>Official release schedule</p></body></html>"
+            fallback_responses.append(response)
+
         with patch.object(
-            engine.requests,
-            "get",
-            side_effect=[primary_response, fallback_response],
-        ) as get:
-            pages, errors = engine.collect_event_calendars(sources=[{
-                "name": "US Bureau of Labor Statistics Release Schedule",
-                "url": "https://www.bls.gov/schedule/news_release/bls.ics",
-            }])
+            engine,
+            "_bls_schedule_fallback_urls",
+            return_value=[
+                "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+                "https://blsmon1.bls.gov/schedule/2027/01_sched_list.htm",
+            ],
+        ):
+            with patch.object(
+                engine.requests,
+                "get",
+                side_effect=[primary_response] + fallback_responses,
+            ) as get:
+                pages, errors = engine.collect_event_calendars(sources=[{
+                    "name": "US Bureau of Labor Statistics Release Schedule",
+                    "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+                }])
 
         self.assertEqual(errors, [])
-        self.assertEqual(len(pages), 1)
+        self.assertEqual(len(pages), 2)
         self.assertEqual(
-            pages[0]["url"],
-            engine._bls_schedule_fallback_urls()[0],
+            [page["url"] for page in pages],
+            [
+                "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+                "https://blsmon1.bls.gov/schedule/2027/01_sched_list.htm",
+            ],
         )
-        self.assertIn("Productivity and Costs", pages[0]["content"])
-        self.assertEqual(get.call_count, 2)
+        self.assertIn("December 2026", pages[0]["content"])
+        self.assertIn("January 2027", pages[1]["content"])
+        self.assertEqual(get.call_count, 3)
 
     def test_forecast_scorecard_uses_brier_score(self):
         state = {
