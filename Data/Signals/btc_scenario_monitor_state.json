@@ -2,12 +2,12 @@
   "version": 1,
   "current_session": {
     "activation_logic_version": 2,
-    "analysis_id": "a2aa0120-86e3-4956-b46e-57fe3ff8c54e",
+    "analysis_id": "301659a2-e1f3-4de7-b558-4ebfcdb917e0",
     "analysis_ids": [
-      "a2aa0120-86e3-4956-b46e-57fe3ff8c54e"
+      "301659a2-e1f3-4de7-b558-4ebfcdb917e0"
     ],
-    "generated_at": "2026-12-07T12:46:09.182238+00:00",
-    "generated_at_timestamp": 1796647569.182238,
+    "generated_at": "2026-12-07T16:39:58.029325+00:00",
+    "generated_at_timestamp": 1796661598.029325,
     "expires_at": 1796702400.0,
     "status": "ACTIVE",
     "forecast": {
@@ -19,7 +19,7 @@
           "horizon_candles": 6,
           "confidence": 40,
           "trigger": "بسته شدن 4H بالای 48460 با حجم و تثبیت بالای EMA20",
-          "breakout_level": 53641.5
+          "breakout_level": 52750.5
         },
         "bearish": {
           "target_zone_low": 45000.0,
@@ -51,17 +51,17 @@
       },
       "5M": {
         "bullish": {
-          "target_zone_low": 47400.0,
-          "target_zone_high": 47600.0,
-          "invalidation_price": 47000.0,
+          "target_zone_low": 47600.0,
+          "target_zone_high": 47800.0,
+          "invalidation_price": 47200.0,
           "horizon_candles": 12,
           "confidence": 45,
           "trigger": "بسته شدن 5M بالای 47500.8 با افزایش حجم"
         },
         "bearish": {
-          "target_zone_low": 46800.0,
-          "target_zone_high": 47000.0,
-          "invalidation_price": 47500.8,
+          "target_zone_low": 47000.0,
+          "target_zone_high": 47200.0,
+          "invalidation_price": 47600.0,
           "horizon_candles": 12,
           "confidence": 50,
           "trigger": "شکست 47131.2 و تثبیت زیر 47000"
@@ -80,16 +80,16 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-07T16:33:48.496530+00:00",
+    "last_checked_at": "2026-12-07T17:32:00.571564+00:00",
     "breakout_levels": {
-      "LONG": 53641.5,
+      "LONG": 52750.5,
       "SHORT": 40787.1
     },
     "conditional_trade_plans": {
       "LONG": {
         "status": "UNAVAILABLE",
         "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
-        "breakout_level": 53641.5
+        "breakout_level": 52750.5
       },
       "SHORT": {
         "status": "UNAVAILABLE",
@@ -104,36 +104,36 @@
             "met": false,
             "known": true,
             "close": 47616.3,
-            "level": 53641.5,
+            "level": 52750.5,
             "candle_close_timestamp": 1796659200
           },
           "1H_RETEST": {
             "known": true,
             "met": false,
-            "level": 53641.5,
-            "tolerance": 187.6303571428572,
+            "level": 52750.5,
+            "tolerance": 187.5339285714286,
             "distance": null,
             "candle_low": null,
             "candle_high": null,
             "close": null,
             "candle_close_timestamp": null,
-            "latest_1h_close_timestamp": 1796659200,
+            "latest_1h_close_timestamp": 1796662800,
             "after_4h_breakout": false
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 47421.7,
-            "ema_trend": "BULLISH",
-            "rsi": 52.596411500572174,
-            "macd_histogram": 126.71339162109999,
-            "candle_close_timestamp": 1796661000,
+            "close": 47244.2,
+            "ema_trend": "NEUTRAL",
+            "rsi": 48.58975292685579,
+            "macd_histogram": 68.61766304075739,
+            "candle_close_timestamp": 1796664600,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 47421.7,
-        "observed_timestamp": 1796661000
+        "observed_price": 47244.2,
+        "observed_timestamp": 1796664600
       },
       "SHORT": {
         "checks": {
@@ -148,29 +148,29 @@
             "known": true,
             "met": false,
             "level": 40787.1,
-            "tolerance": 187.6303571428572,
+            "tolerance": 187.5339285714286,
             "distance": null,
             "candle_low": null,
             "candle_high": null,
             "close": null,
             "candle_close_timestamp": null,
-            "latest_1h_close_timestamp": 1796659200,
+            "latest_1h_close_timestamp": 1796662800,
             "after_4h_breakout": false
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 47421.7,
-            "ema_trend": "BULLISH",
-            "rsi": 52.596411500572174,
-            "macd_histogram": 126.71339162109999,
-            "candle_close_timestamp": 1796661000,
+            "close": 47244.2,
+            "ema_trend": "NEUTRAL",
+            "rsi": 48.58975292685579,
+            "macd_histogram": 68.61766304075739,
+            "candle_close_timestamp": 1796664600,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 47421.7,
-        "observed_timestamp": 1796661000
+        "observed_price": 47244.2,
+        "observed_timestamp": 1796664600
       }
     }
   },
@@ -2219,6 +2219,182 @@
       },
       "finalized_at": "2026-12-07T14:06:04.944530+00:00",
       "finalization_reason": "SUPERSEDED_BY_NEW_ANALYSIS"
+    },
+    {
+      "activation_logic_version": 2,
+      "analysis_id": "a2aa0120-86e3-4956-b46e-57fe3ff8c54e",
+      "analysis_ids": [
+        "a2aa0120-86e3-4956-b46e-57fe3ff8c54e"
+      ],
+      "generated_at": "2026-12-07T12:46:09.182238+00:00",
+      "generated_at_timestamp": 1796647569.182238,
+      "expires_at": 1796702400.0,
+      "status": "SUPERSEDED_BY_NEW_ANALYSIS",
+      "forecast": {
+        "4H": {
+          "bullish": {
+            "target_zone_low": 48500.0,
+            "target_zone_high": 49500.0,
+            "invalidation_price": 47000.0,
+            "horizon_candles": 6,
+            "confidence": 40,
+            "trigger": "بسته شدن 4H بالای 48460 با حجم و تثبیت بالای EMA20",
+            "breakout_level": 53641.5
+          },
+          "bearish": {
+            "target_zone_low": 45000.0,
+            "target_zone_high": 46000.0,
+            "invalidation_price": 48764.0,
+            "horizon_candles": 6,
+            "confidence": 45,
+            "trigger": "شکست و تثبیت زیر 47130 با ادامه ضعف مومنتوم",
+            "breakout_level": 40787.1
+          }
+        },
+        "15M": {
+          "bullish": {
+            "target_zone_low": 47700.0,
+            "target_zone_high": 48100.0,
+            "invalidation_price": 47000.0,
+            "horizon_candles": 8,
+            "confidence": 40,
+            "trigger": "بازپس‌گیری 47737.9 و بسته شدن 15M بالای آن"
+          },
+          "bearish": {
+            "target_zone_low": 46500.0,
+            "target_zone_high": 47000.0,
+            "invalidation_price": 47848.2,
+            "horizon_candles": 8,
+            "confidence": 50,
+            "trigger": "شکست 47168.7 با حجم و تثبیت زیر 47000"
+          }
+        },
+        "5M": {
+          "bullish": {
+            "target_zone_low": 47400.0,
+            "target_zone_high": 47600.0,
+            "invalidation_price": 47000.0,
+            "horizon_candles": 12,
+            "confidence": 45,
+            "trigger": "بسته شدن 5M بالای 47500.8 با افزایش حجم"
+          },
+          "bearish": {
+            "target_zone_low": 46800.0,
+            "target_zone_high": 47000.0,
+            "invalidation_price": 47500.8,
+            "horizon_candles": 12,
+            "confidence": 50,
+            "trigger": "شکست 47131.2 و تثبیت زیر 47000"
+          }
+        }
+      },
+      "scenarios": {
+        "LONG": {
+          "status": "WAITING",
+          "activation": null,
+          "notification_sent": false
+        },
+        "SHORT": {
+          "status": "WAITING",
+          "activation": null,
+          "notification_sent": false
+        }
+      },
+      "last_checked_at": "2026-12-07T16:33:48.496530+00:00",
+      "breakout_levels": {
+        "LONG": 53641.5,
+        "SHORT": 40787.1
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 53641.5
+        },
+        "SHORT": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 40787.1
+        }
+      },
+      "latest_checks": {
+        "LONG": {
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 47616.3,
+              "level": 53641.5,
+              "candle_close_timestamp": 1796659200
+            },
+            "1H_RETEST": {
+              "known": true,
+              "met": false,
+              "level": 53641.5,
+              "tolerance": 187.6303571428572,
+              "distance": null,
+              "candle_low": null,
+              "candle_high": null,
+              "close": null,
+              "candle_close_timestamp": null,
+              "latest_1h_close_timestamp": 1796659200,
+              "after_4h_breakout": false
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 47421.7,
+              "ema_trend": "BULLISH",
+              "rsi": 52.596411500572174,
+              "macd_histogram": 126.71339162109999,
+              "candle_close_timestamp": 1796661000,
+              "after_1h_retest": false
+            }
+          },
+          "ready": false,
+          "observed_price": 47421.7,
+          "observed_timestamp": 1796661000
+        },
+        "SHORT": {
+          "checks": {
+            "4H_BREAKOUT": {
+              "met": false,
+              "known": true,
+              "close": 47616.3,
+              "level": 40787.1,
+              "candle_close_timestamp": 1796659200
+            },
+            "1H_RETEST": {
+              "known": true,
+              "met": false,
+              "level": 40787.1,
+              "tolerance": 187.6303571428572,
+              "distance": null,
+              "candle_low": null,
+              "candle_high": null,
+              "close": null,
+              "candle_close_timestamp": null,
+              "latest_1h_close_timestamp": 1796659200,
+              "after_4h_breakout": false
+            },
+            "15M_MOMENTUM": {
+              "met": false,
+              "known": true,
+              "close": 47421.7,
+              "ema_trend": "BULLISH",
+              "rsi": 52.596411500572174,
+              "macd_histogram": 126.71339162109999,
+              "candle_close_timestamp": 1796661000,
+              "after_1h_retest": false
+            }
+          },
+          "ready": false,
+          "observed_price": 47421.7,
+          "observed_timestamp": 1796661000
+        }
+      },
+      "finalized_at": "2026-12-07T17:32:00.571564+00:00",
+      "finalization_reason": "SUPERSEDED_BY_NEW_ANALYSIS"
     }
   ],
   "notification_ids": [
@@ -2387,9 +2563,10 @@
     "c2c61ed88df42856bbdb76ad663aa0f14515d4945e07c9fc55efd65e872d6ac7",
     "83ce29bd4008996beba9bb255164605e742ac1d70b8e65f6c13c5f9617a8b890",
     "f0d96f30aeebf63bb39485d18e4db3a65fe9bd19b1101ca5a626748e127d0179",
-    "c311a63c1e59b40e0579eafaff1c2ac742472c7cf23f6e86cbbaf9c25265b85d"
+    "c311a63c1e59b40e0579eafaff1c2ac742472c7cf23f6e86cbbaf9c25265b85d",
+    "ddcbbfe27bce94a772ddfe969cdad2dddde2b74db991e1b4a798832b011dc57e"
   ],
   "telegram_update_offset": 952764981,
   "status_updates_enabled": true,
-  "status_update_last_candle": 1796661000
+  "status_update_last_candle": 1796664600
 }
