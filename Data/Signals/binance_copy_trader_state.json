@@ -1,92 +1,28 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T11:41:06.714800+00:00",
+  "updated_at": "2026-12-07T12:46:23.845923+00:00",
   "diagnostics_date": "2026-12-07",
-  "selection": [
-    {
-      "rank": 1,
-      "trader_id": "5277243204565124353",
-      "name": "华美世界的trytogo",
-      "sharpe_ratio": 15.50312242,
-      "max_drawdown": 0.01068845,
-      "win_rate": 0.94,
-      "copier_pnl": 97.02164547,
-      "roi": 0.0977633947,
-      "pnl": 48.88207008
-    },
-    {
-      "rank": 2,
-      "trader_id": "5292846940217951489",
-      "name": "Foc极光",
-      "sharpe_ratio": 14.78504073,
-      "max_drawdown": 0.0001189206,
-      "win_rate": 0.834101,
-      "copier_pnl": 0.25898252,
-      "roi": 0.0791717703,
-      "pnl": 93.60943776
-    },
-    {
-      "rank": 3,
-      "trader_id": "5292753071441970944",
-      "name": "algo kaptan",
-      "sharpe_ratio": 12.52387072,
-      "max_drawdown": 0.022492333,
-      "win_rate": 0.975155,
-      "copier_pnl": 181.84196395,
-      "roi": 0.4527709771,
-      "pnl": 230.86949929
-    },
-    {
-      "rank": 4,
-      "trader_id": "5235865619880386816",
-      "name": "创造奇迹666",
-      "sharpe_ratio": 11.08976334,
-      "max_drawdown": 0.033140235,
-      "win_rate": 0.921053,
-      "copier_pnl": 1692.35069062,
-      "roi": 0.6791557656,
-      "pnl": 679.15576561
-    },
-    {
-      "rank": 5,
-      "trader_id": "5298756035999092224",
-      "name": "Tony梭哈小号",
-      "sharpe_ratio": 9.19044133,
-      "max_drawdown": 0.12193009,
-      "win_rate": 1,
-      "copier_pnl": 33647.92401248,
-      "roi": 3.5526735506,
-      "pnl": 3866.11242366
-    },
-    {
-      "rank": 6,
-      "trader_id": "5292643512784756737",
-      "name": "FaresKM",
-      "sharpe_ratio": 7.20314534,
-      "max_drawdown": 0.048415503,
-      "win_rate": 0.5,
-      "copier_pnl": 1932.2168771,
-      "roi": 0.2640060296,
-      "pnl": 3798.09246484
-    }
-  ],
-  "selection_updated_at": "2026-12-07T11:41:06.714800+00:00",
-  "selection_policy_version": 2,
+  "selection": [],
+  "selection_updated_at": "2026-12-07T12:46:23.845923+00:00",
+  "selection_policy_version": 3,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
     "ranking_rows_90d": 20,
     "missing_trader_id_rows": 0,
     "unique_candidates": 20,
     "rejected_nonpositive_sharpe": 0,
-    "rejected_drawdown_over_50pct": 0,
-    "rejected_nonpositive_copier_pnl": 8,
-    "rejected_insufficient_leverage_history": 3,
-    "rejected_majority_high_leverage": 3,
-    "eligible_candidates": 6
+    "rejected_drawdown_over_limit": 1,
+    "rejected_nonpositive_copier_pnl": 7,
+    "rejected_low_win_rate": 4,
+    "rejected_insufficient_leverage_history": 1,
+    "rejected_high_leverage_ratio": 0,
+    "rejected_low_copy_quality": 0,
+    "rejected_noncopyable_portfolio": 7,
+    "eligible_candidates": 0
   },
-  "poll_index": 1,
-  "last_polled_trader_id": "5277243204565124353",
+  "poll_index": 0,
+  "last_polled_trader_id": null,
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -1133,10 +1069,15 @@
         "observed_at": "2026-12-07T11:41:06.714800+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T12:46:23.845923+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T11:41:06.714800+00:00"
+    "updated_at": "2026-12-07T12:46:23.845923+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T11:41:06.714800+00:00"
+  "last_heartbeat_at": "2026-12-07T12:46:23.845923+00:00"
 }
