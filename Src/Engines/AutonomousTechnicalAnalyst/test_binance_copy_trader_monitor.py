@@ -1313,7 +1313,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(
             len([call for call in client.calls if call[0] == "performance"]), 3
         )
-        self.assertEqual(database["traders"]["A"]["performance_status"], "complete")
+        self.assertEqual(database["traders"]["A"]["performance_status"], "partial_or_no_data")
         self.assertEqual(database["traders"]["A"]["performance_last_attempt_date"], datetime.now(timezone.utc).date().isoformat())
 
     def test_first_run_baselines_without_false_open_alerts(self):
