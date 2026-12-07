@@ -1569,7 +1569,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                     paper_state["rejected_entries"] = paper_state["rejected_entries"][-200:]
                     messages.append(
                         _format_position_event(event_type, trader, position)
-                        + f"\\nPaper tracking skipped: {rejection}"
+                        + f"\nPaper tracking skipped: {rejection}"
                     )
                     continue
                 new_trade, rejection = create_paper_trade(
