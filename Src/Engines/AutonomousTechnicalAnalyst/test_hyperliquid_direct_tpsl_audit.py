@@ -36,7 +36,7 @@ class HyperliquidDirectAuditTests(unittest.TestCase):
 
     def test_does_not_match_opposite_or_ambiguous_positions(self):
         orders = [{
-            "coin": "ETH", "side": "B", "isTrigger": True,
+            "coin": "ETH", "side": "A", "isTrigger": True,
             "reduceOnly": True, "isPositionTpsl": True,
             "triggerPx": "3000", "orderType": "Take Profit Market",
         }]
