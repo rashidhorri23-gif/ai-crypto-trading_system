@@ -238,7 +238,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(diagnostics["rejected_nonpositive_copier_pnl"], 1)
         self.assertEqual(diagnostics["eligible_candidates"], 1)
 
-    def test_trader_leverage_profile_requires_20_closed_positions_and_majority_over_10x(self):
+    def test_trader_leverage_profile_requires_20_closed_positions_and_majority_over_20x(self):
         from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import trader_leverage_profile
 
         insufficient = trader_leverage_profile([
@@ -249,7 +249,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(insufficient["reason"], "insufficient_leverage_history")
 
         mostly_safe = [
-            {"status": "CLOSED", "leverage": 11 if index < 6 else 10, "closedAt": index}
+            {"status": "CLOSED", "leverage": 21 if index < 6 else 20, "closedAt": index}
             for index in range(20)
         ]
         safe_profile = trader_leverage_profile(mostly_safe)
@@ -257,7 +257,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(safe_profile["high_leverage_ratio"], 0.30)
 
         mostly_high = [
-            {"status": "CLOSED", "leverage": 11 if index < 7 else 10, "closedAt": index}
+            {"status": "CLOSED", "leverage": 21 if index < 7 else 20, "closedAt": index}
             for index in range(20)
         ]
         high_profile = trader_leverage_profile(mostly_high)
@@ -271,7 +271,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             for index in range(20)
         ]
         high = [
-            {"status": "CLOSED", "leverage": 20, "closedAt": index,
+            {"status": "CLOSED", "leverage": 21, "closedAt": index,
              "pnlCurrency": "USDT", "grossPnl": 2 if index < 16 else -1}
             for index in range(20)
         ]
@@ -493,6 +493,22 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         }
         self.assertIsNone(position_quality_rejection(position))
 
+    def test_twenty_x_position_is_allowed_but_above_twenty_x_is_rejected(self):
+        opened_at = int(datetime.now(timezone.utc).timestamp() * 1000)
+        allowed = {
+            "symbol": "BTCUSDT", "side": "LONG", "leverage": 20,
+            "pnlCurrency": "USDT", "openedAt": opened_at,
+        }
+        rejected = {
+            "symbol": "ETHUSDT", "side": "SHORT", "leverage": 20.1,
+            "pnlCurrency": "USDT", "openedAt": opened_at,
+        }
+        self.assertIsNone(position_quality_rejection(allowed))
+        self.assertEqual(
+            position_quality_rejection(rejected)["reason"],
+            "leverage_above_copy_limit",
+        )
+
 
     def test_position_quality_rejects_stale_or_missing_open_time(self):
         now = datetime.now(timezone.utc)
@@ -571,7 +587,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                         {
                             "positionId": "valid-20x", "symbol": "ETHUSDT",
                             "side": "SHORT", "size": 1, "entryPrice": 3000,
-                            "leverage": 10, "margin": 150, "pnlCurrency": "USDT",
+                            "leverage": 20, "margin": 150, "pnlCurrency": "USDT",
                             "openedAt": int(datetime.now(timezone.utc).timestamp() * 1000),
                         },
                     ],
@@ -639,7 +655,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         position = {
             "positionId": "too-high-leverage", "symbol": "BTCUSDT", "side": "LONG",
             "markPrice": 60000, "openedAt": int((now - timedelta(minutes=1)).timestamp() * 1000),
-            "leverage": 11, "pnlCurrency": "USDT",
+            "leverage": 21, "pnlCurrency": "USDT",
         }
         trade, reason = create_paper_trade(
             {"trader_id": "A", "name": "Alpha", "rank": 1}, position, now, paper_state
@@ -888,7 +904,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
     def test_untracked_high_leverage_position_is_not_detected_for_paper(self):
         position = {
             "positionId": "high-1", "symbol": "BTCUSDT", "side": "LONG",
-            "leverage": 20, "markPrice": 61000, "pnlCurrency": "USDT",
+            "leverage": 21, "markPrice": 61000, "pnlCurrency": "USDT",
         }
         events = add_untracked_detected_positions(
             [], {"high-1": position}, {}, "A"
