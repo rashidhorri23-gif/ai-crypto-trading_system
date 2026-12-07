@@ -19,7 +19,7 @@ on:
       max_requests:
         description: "Maximum Kopyon API requests for this run, including retries"
         required: true
-        default: "750"
+        default: "1100"
         type: string
 
 permissions:
@@ -67,7 +67,7 @@ jobs:
         env:
           KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
           KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '20' }}
-          KOPYON_AUDIT_MAX_REQUESTS: ${{ inputs.max_requests || '750' }}
+          KOPYON_AUDIT_MAX_REQUESTS: ${{ inputs.max_requests || '1100' }}
           PYTHONUNBUFFERED: "1"
         run: |
           python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit

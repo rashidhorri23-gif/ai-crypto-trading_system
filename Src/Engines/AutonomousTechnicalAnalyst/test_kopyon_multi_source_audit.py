@@ -589,5 +589,33 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(watchlist["summary"]["candidate_count"], 0)
 
 
+    def test_audit_covers_exactly_the_eight_requested_copy_trading_sources(self):
+        expected = {
+            "binance-copy-trading",
+            "bybit-copy-trading",
+            "okx-copy-trading",
+            "bitget-copy-trading",
+            "gate-copy-trading",
+            "bingx-copy-trading",
+            "mexc-copy-trading",
+            "kucoin-copy-trading",
+        }
+        self.assertEqual(set(SOURCE_CONFIGS), expected)
+        self.assertNotIn("hyperliquid", SOURCE_CONFIGS)
+
+    def test_mexc_and_kucoin_use_documented_30_day_pnl_leaderboards(self):
+        for source in ("mexc-copy-trading", "kucoin-copy-trading"):
+            with self.subTest(source=source):
+                config = SOURCE_CONFIGS[source]
+                self.assertEqual(config["leaderboard"]["period"], "30D")
+                self.assertEqual(config["leaderboard"]["sortBy"], "pnl")
+                self.assertEqual(config["leaderboard"]["rows"], 20)
+                self.assertFalse(config["has_order_history"])
+
+    def test_default_request_budget_covers_eight_exchange_sample(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import DEFAULT_MAX_API_REQUESTS
+        self.assertEqual(DEFAULT_MAX_API_REQUESTS, 1100)
+
+
 if __name__ == "__main__":
     unittest.main()
