@@ -18,6 +18,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     summarize_performance,
     update_analytics_database,
     performance_refresh_due,
+    selection_refresh_due,
     build_copy_trader_audit_report,
     select_history_backfill_traders,
     position_quality_rejection,
@@ -253,6 +254,25 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(stats["net_pnl"], -2.2)
         self.assertEqual(stats["net_trade_count"], 1)
         self.assertEqual(stats["net_coverage_ratio"], 0.5)
+
+    def test_manual_audit_forces_leaderboard_refresh(self):
+        now = datetime(2026, 12, 8, 0, 0, tzinfo=timezone.utc)
+        cached_state = {
+            "selection": [{"trader_id": "A"}],
+            "selection_updated_at": "2026-12-08T00:00:00+00:00",
+            "selection_policy_version": 3,
+        }
+        self.assertFalse(selection_refresh_due(cached_state, now))
+        self.assertTrue(selection_refresh_due(cached_state, now, force=True))
+
+    def test_leaderboard_refreshes_after_one_hour(self):
+        now = datetime(2026, 12, 8, 1, 0, tzinfo=timezone.utc)
+        cached_state = {
+            "selection": [{"trader_id": "A"}],
+            "selection_updated_at": "2026-12-08T00:00:00+00:00",
+            "selection_policy_version": 3,
+        }
+        self.assertTrue(selection_refresh_due(cached_state, now))
 
     def test_copy_trader_audit_report_joins_performance_and_history(self):
         report = build_copy_trader_audit_report(
