@@ -280,7 +280,100 @@
       },
       "reasoning": "تضاد ساختاری بین 4H نزولی و 5M صعودی وجود دارد. الگوهای نزولی 15M تایید نشده‌اند و قیمت در نزدیکی مقاومت 5M معامله را نامساعد می‌کند. به دلیل عدم تایید شکست ساختاری و تضاد سیگنال‌ها، WAIT انتخاب می‌شود.",
       "previous_signal_action": "NONE"
+    },
+    {
+      "analysis_id": "4248aefe-c783-4500-9283-c492b6ac0c85",
+      "analysis_parent_id": "c64fe482-b3ec-4324-8387-bf61108e7432",
+      "generated_at": "2026-12-07T01:56:31.302051+00:00",
+      "decision": "WAIT",
+      "market_bias": "NEUTRAL",
+      "confidence": 50,
+      "entry": {
+        "entry_type": "NONE",
+        "entry_price": null,
+        "entry_zone_low": null,
+        "entry_zone_high": null,
+        "entry_expires_at": null
+      },
+      "stop_loss": null,
+      "take_profit_1": null,
+      "take_profit_2": null,
+      "take_profit_3": null,
+      "forecast": {
+        "timeframes": {
+          "4H": {
+            "bullish": {
+              "target_zone_low": 47500.0,
+              "target_zone_high": 49500.0,
+              "invalidation_price": 45000.0,
+              "horizon_candles": 6,
+              "confidence": 45,
+              "trigger": "بسته شدن 4H بالای 47014.5",
+              "breakout_level": 55063.2
+            },
+            "bearish": {
+              "target_zone_low": 42000.0,
+              "target_zone_high": 44000.0,
+              "invalidation_price": 48000.0,
+              "horizon_candles": 6,
+              "confidence": 45,
+              "trigger": "شکست 40787.1 و تثبیت زیر آن",
+              "breakout_level": 40787.1
+            }
+          },
+          "15M": {
+            "bullish": {
+              "target_zone_low": 46800.0,
+              "target_zone_high": 47200.0,
+              "invalidation_price": 45500.0,
+              "horizon_candles": 8,
+              "confidence": 45,
+              "trigger": "بسته شدن 15M بالای 46698.4"
+            },
+            "bearish": {
+              "target_zone_low": 44500.0,
+              "target_zone_high": 45500.0,
+              "invalidation_price": 47000.0,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "شکست 45538.5 و تایید نزول"
+            }
+          },
+          "5M": {
+            "bullish": {
+              "target_zone_low": 46600.0,
+              "target_zone_high": 46900.0,
+              "invalidation_price": 46000.0,
+              "horizon_candles": 12,
+              "confidence": 40,
+              "trigger": "بسته شدن 5M بالای 46433.2"
+            },
+            "bearish": {
+              "target_zone_low": 45500.0,
+              "target_zone_high": 46000.0,
+              "invalidation_price": 46800.0,
+              "horizon_candles": 12,
+              "confidence": 45,
+              "trigger": "شکست 45876.5 و تایید نزول"
+            }
+          }
+        }
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 55063.2
+        },
+        "SHORT": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 40787.1
+        }
+      },
+      "reasoning": "تضاد ساختاری بین تایم‌فریم‌ها وجود دارد و هیچ شکست ساختاری تایید نشده است. الگوهای شناسایی شده همه در حالت در حال تشکیل هستند و تایید نشده‌اند. قدرت روند در تایم‌فریم‌های کوتاه ضعیف است و جهت معاملاتی مشخص نیست.",
+      "previous_signal_action": "NONE"
     }
   ],
-  "updated_at": "2026-12-07T00:21:06.787390+00:00"
+  "updated_at": "2026-12-07T01:56:34.868477+00:00"
 }
