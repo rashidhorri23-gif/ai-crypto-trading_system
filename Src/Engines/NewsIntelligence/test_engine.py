@@ -250,6 +250,7 @@ class NewsIntelligenceTests(unittest.TestCase):
                 "url": article_url,
                 "title": "New evidence",
                 "collected_at": article_time.isoformat(),
+                "published_at": article_time.isoformat(),
             }],
             "forecasts": [
                 {
@@ -293,6 +294,47 @@ class NewsIntelligenceTests(unittest.TestCase):
         prompt = ask.call_args.args[0]
         self.assertIn('"new-forecast"', prompt)
         self.assertNotIn('"old-forecast"', prompt)
+
+    def test_forecast_evidence_uses_publication_time_not_late_collection_time(self):
+        issued_at = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        deadline = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        late_collected_old_article = {
+            "published_at": "Mon, 30 Nov 2026 10:00:00 GMT",
+            "collected_at": "2026-12-03T10:00:00+00:00",
+        }
+        published_in_window = {
+            "published_at": "Tue, 08 Dec 2026 09:00:00 GMT",
+            "collected_at": "2026-12-09T10:00:00+00:00",
+        }
+        invalid_publication_date = {
+            "published_at": "not-a-date",
+            "collected_at": "2026-12-03T10:00:00+00:00",
+        }
+
+        self.assertFalse(
+            engine._article_published_between(
+                late_collected_old_article, issued_at, deadline
+            )
+        )
+        self.assertTrue(
+            engine._article_published_between(
+                published_in_window, issued_at, deadline
+            )
+        )
+        self.assertFalse(
+            engine._article_published_between(
+                invalid_publication_date, issued_at, deadline
+            )
+        )
+
+    def test_forecast_evidence_falls_back_to_collection_time_when_publication_date_missing(self):
+        issued_at = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        deadline = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        article = {"collected_at": "2026-12-03T10:00:00+00:00"}
+
+        self.assertTrue(
+            engine._article_published_between(article, issued_at, deadline)
+        )
 
     def test_telegram_failure_is_reported_without_raising(self):
         with patch.object(engine, "send_telegram_message", side_effect=RuntimeError("Telegram unavailable")):
