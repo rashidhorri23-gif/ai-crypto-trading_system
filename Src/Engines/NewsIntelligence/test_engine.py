@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from Src.Engines.NewsIntelligence import engine
+from Src.Engines.AutonomousTechnicalAnalyst import ai_providers
 
 
 class NewsIntelligenceTests(unittest.TestCase):
@@ -324,6 +325,37 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertEqual(report["executive_summary"], "Fallback summary")
         self.assertEqual(ask.call_count, 2)
         self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "google/gemma-4-31b-it:free")
+
+
+
+    def test_openrouter_provider_passes_json_response_format(self):
+        provider_response = {
+            "choices": [{
+                "message": {"content": "{\\"ok\\": true}"},
+                "finish_reason": "stop",
+            }],
+            "usage": {},
+        }
+        with patch.object(ai_providers.Config, "OPENROUTER_API_KEY", "test-key"):
+            with patch.object(
+                ai_providers,
+                "_request_with_retry",
+                return_value={
+                    "success": True,
+                    "data": provider_response,
+                    "attempts": 1,
+                },
+            ) as request:
+                result = ai_providers.ask_openrouter(
+                    "Return JSON",
+                    model_override="google/gemma-4-31b-it:free",
+                    reasoning_effort="none",
+                    max_tokens_override=100,
+                    response_format={"type": "json_object"},
+                )
+
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(request.call_args.args[2]["response_format"], {"type": "json_object"})
 
 
 
