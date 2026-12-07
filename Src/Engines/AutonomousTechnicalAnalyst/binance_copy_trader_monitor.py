@@ -1017,6 +1017,20 @@ def performance_refresh_due(database, today):
         return True
     return elapsed >= PERFORMANCE_REFRESH_DAYS
 
+def selection_refresh_due(state, now, force=False):
+    """Refresh leaderboard candidates hourly, or immediately for an explicit audit run."""
+    if force:
+        return True
+    cached_selection = state.get("selection") or []
+    selection_updated_at = state.get("selection_updated_at")
+    if not cached_selection or not selection_updated_at or state.get("selection_policy_version") != 3:
+        return True
+    try:
+        age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
+    except (TypeError, ValueError):
+        return True
+    return age_seconds >= RANKING_REFRESH_SECONDS
+
 
 def select_history_backfill_traders(selected, observed_date, max_traders=HISTORY_BACKFILL_TRADERS_PER_DAY):
     """Rotate a bounded number of selected traders through one extra history page per day."""
@@ -1480,16 +1494,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     strict_history = history_map if history_map else None
     cached_selection = state.get("selection") or []
     selection_updated_at = state.get("selection_updated_at")
-    refresh_selection = (
-        not cached_selection or not selection_updated_at
-        or state.get("selection_policy_version") != 3
+    force_selection_refresh = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
+    refresh_selection = selection_refresh_due(
+        state, now, force=force_selection_refresh
     )
-    if not refresh_selection:
-        try:
-            age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
-            refresh_selection = age_seconds >= RANKING_REFRESH_SECONDS
-        except (TypeError, ValueError):
-            refresh_selection = True
 
     if refresh_selection:
         ranking_30d = client.get_ranked_traders("30D")
@@ -1526,7 +1534,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     messages = []
     trader_reports = []
     today = now.date().isoformat()
-    force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
+    force_diagnostics = force_selection_refresh
     performance_results = {}
     history_results = {}
     performance_succeeded = True
