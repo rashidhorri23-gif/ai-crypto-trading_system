@@ -1375,7 +1375,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                     message += (
                         f"\nPaper trade: $100 USDT margin | {new_trade['leverage']:g}x"
                         f"\nPaper entry fill: {new_trade['entry_price']:.8g}"
-                        (f"\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
+                        + (f"\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
                          if new_trade["detection_delay_seconds"] is not None
                          else "\nDetection delay: unknown")
                     )
