@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "1ccd62e0-18e2-4110-b5a9-a38b995bc4ce",
-  "generated_at": "2026-12-07T23:01:47.050993+00:00",
+  "analysis_id": "85c07146-37f7-481b-813b-abb16b3babf9",
+  "generated_at": "2026-12-07T23:57:33.478815+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -10,7 +10,7 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 61,
+  "confidence": 60,
   "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
@@ -23,13 +23,13 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "ساختار 4H همچنان نزولی است اما مومنتوم و ساختار 15M/5M صعودی شده و تضاد تایم‌فریم‌ها ادامه دارد. شکست 15M معتبر به نظر می‌رسد ولی 5M پس از sweep سقف 47995 برگشت کرده و ورود با R/R دفاع‌پذیر را دشوار می‌کند. WAIT حفظ می‌شود تا تثبیت بالای 48272 یا شکست معتبر 47329 مشخص شود.",
+  "reasoning": "ساختار 4H همچنان نزولی است و تایید تغییر جهت وجود ندارد. الگوهای صعودی تاییدشده 15M با ADX ضعیف و sweep سقف متضاد هستند. تضاد تایم‌فریم‌ها و عدم ورود معتبر باعث تصمیم WAIT می‌شود.",
   "forecast": {
     "timeframes": {
       "4H": {
         "bullish": {
-          "target_zone_low": 48764.0,
-          "target_zone_high": 50000.0,
+          "target_zone_low": 48272.1,
+          "target_zone_high": 49500.0,
           "invalidation_price": 47161.5,
           "horizon_candles": 6,
           "confidence": 40,
@@ -48,16 +48,16 @@
       },
       "15M": {
         "bullish": {
-          "target_zone_low": 48272.1,
-          "target_zone_high": 48619.46,
-          "invalidation_price": 47633.5,
+          "target_zone_low": 48400.0,
+          "target_zone_high": 48700.0,
+          "invalidation_price": 47429.66,
           "horizon_candles": 8,
           "confidence": 55,
           "trigger": "تثبیت 15M بالای 47866 و بسته شدن بالای 48272"
         },
         "bearish": {
-          "target_zone_low": 47329.1,
-          "target_zone_high": 47500.0,
+          "target_zone_low": 47000.0,
+          "target_zone_high": 47300.0,
           "invalidation_price": 48272.1,
           "horizon_candles": 8,
           "confidence": 50,
@@ -66,17 +66,17 @@
       },
       "5M": {
         "bullish": {
-          "target_zone_low": 48017.1,
-          "target_zone_high": 48272.1,
-          "invalidation_price": 47633.2,
+          "target_zone_low": 47800.0,
+          "target_zone_high": 48100.0,
+          "invalidation_price": 47400.0,
           "horizon_candles": 12,
           "confidence": 50,
           "trigger": "بسته شدن 5M بالای 47995 با حجم و عدم برگشت از سقف"
         },
         "bearish": {
-          "target_zone_low": 47329.1,
-          "target_zone_high": 47500.0,
-          "invalidation_price": 47995.9,
+          "target_zone_low": 47000.0,
+          "target_zone_high": 47300.0,
+          "invalidation_price": 48086.0,
           "horizon_candles": 12,
           "confidence": 45,
           "trigger": "شکست 47783 و تثبیت زیر 47633"
@@ -85,14 +85,14 @@
     }
   },
   "main_risks": [
-    "برگشت از مقاومت 48272 و ریسک فیک‌بریک شکست 15M",
-    "تضاد ساختار نزولی 4H با مومنتوم صعودی تایم‌فریم‌های پایین‌تر",
-    "ADX ضعیف در 15M و 5M و نبود مومنتوم قوی تاییدکننده"
+    "برگشت از مقاومت 48272 و فیک بریک الگوهای 15M",
+    "ادامه ساختار نزولی 4H در برابر مومنتوم کوتاه‌مدت",
+    "ADX ضعیف و نوسانات دوطرفه در تایم‌فریم‌های پایین"
   ],
   "data_limitations": [
-    "سطوح شکست 4H منجمد در payload فعلی صریحاً ارائه نشده و از گزارش قبلی استفاده شد",
+    "سطح شکست 4H منجمد در payload ارائه نشده است",
     "داده عمق بازار یا دفتر سفارش موجود نیست",
-    "کندل 4H حدود 180 دقیقه قدمت دارد اما هنوز در بازه مجاز است"
+    "کندل 4H حدود 237 دقیقه قدمت دارد اما هنوز در بازه مجاز است"
   ],
   "previous_signal_action": "NONE",
   "open_trade_action": "NONE",
@@ -102,8 +102,8 @@
     "take_profit_2": null,
     "take_profit_3": null
   },
-  "model": "particle-ai/particle-1:free",
-  "analysis_parent_id": "7a89e537-b46e-49f8-b662-18d5c9edf7b8",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "analysis_parent_id": "1ccd62e0-18e2-4110-b5a9-a38b995bc4ce",
   "conditional_trade_plans": {
     "LONG": {
       "status": "UNAVAILABLE",

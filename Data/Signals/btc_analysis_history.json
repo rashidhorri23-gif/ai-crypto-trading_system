@@ -1480,7 +1480,100 @@
       },
       "reasoning": "ساختار 4H همچنان نزولی است اما مومنتوم و ساختار 15M/5M صعودی شده و تضاد تایم‌فریم‌ها ادامه دارد. شکست 15M معتبر به نظر می‌رسد ولی 5M پس از sweep سقف 47995 برگشت کرده و ورود با R/R دفاع‌پذیر را دشوار می‌کند. WAIT حفظ می‌شود تا تثبیت بالای 48272 یا شکست معتبر 47329 مشخص شود.",
       "previous_signal_action": "NONE"
+    },
+    {
+      "analysis_id": "85c07146-37f7-481b-813b-abb16b3babf9",
+      "analysis_parent_id": "1ccd62e0-18e2-4110-b5a9-a38b995bc4ce",
+      "generated_at": "2026-12-07T23:57:33.478815+00:00",
+      "decision": "WAIT",
+      "market_bias": "NEUTRAL",
+      "confidence": 60,
+      "entry": {
+        "entry_type": "NONE",
+        "entry_price": null,
+        "entry_zone_low": null,
+        "entry_zone_high": null,
+        "entry_expires_at": null
+      },
+      "stop_loss": null,
+      "take_profit_1": null,
+      "take_profit_2": null,
+      "take_profit_3": null,
+      "forecast": {
+        "timeframes": {
+          "4H": {
+            "bullish": {
+              "target_zone_low": 48272.1,
+              "target_zone_high": 49500.0,
+              "invalidation_price": 47161.5,
+              "horizon_candles": 6,
+              "confidence": 40,
+              "trigger": "بسته شدن 4H بالای 48272 با حجم و تثبیت بالای EMA20",
+              "breakout_level": 52750.5
+            },
+            "bearish": {
+              "target_zone_low": 46058.0,
+              "target_zone_high": 46500.0,
+              "invalidation_price": 48272.1,
+              "horizon_candles": 6,
+              "confidence": 45,
+              "trigger": "شکست و تثبیت 4H زیر 47161 با ادامه ضعف مومنتوم",
+              "breakout_level": 40787.1
+            }
+          },
+          "15M": {
+            "bullish": {
+              "target_zone_low": 48400.0,
+              "target_zone_high": 48700.0,
+              "invalidation_price": 47429.66,
+              "horizon_candles": 8,
+              "confidence": 55,
+              "trigger": "تثبیت 15M بالای 47866 و بسته شدن بالای 48272"
+            },
+            "bearish": {
+              "target_zone_low": 47000.0,
+              "target_zone_high": 47300.0,
+              "invalidation_price": 48272.1,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "بسته شدن 15M زیر 47633 با افزایش حجم"
+            }
+          },
+          "5M": {
+            "bullish": {
+              "target_zone_low": 47800.0,
+              "target_zone_high": 48100.0,
+              "invalidation_price": 47400.0,
+              "horizon_candles": 12,
+              "confidence": 50,
+              "trigger": "بسته شدن 5M بالای 47995 با حجم و عدم برگشت از سقف"
+            },
+            "bearish": {
+              "target_zone_low": 47000.0,
+              "target_zone_high": 47300.0,
+              "invalidation_price": 48086.0,
+              "horizon_candles": 12,
+              "confidence": 45,
+              "trigger": "شکست 47783 و تثبیت زیر 47633"
+            }
+          }
+        }
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 52750.5
+        },
+        "SHORT": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 40787.1
+        }
+      },
+      "reasoning": "ساختار 4H همچنان نزولی است و تایید تغییر جهت وجود ندارد. الگوهای صعودی تاییدشده 15M با ADX ضعیف و sweep سقف متضاد هستند. تضاد تایم‌فریم‌ها و عدم ورود معتبر باعث تصمیم WAIT می‌شود.",
+      "previous_signal_action": "NONE"
     }
   ],
-  "updated_at": "2026-12-07T23:01:50.689795+00:00"
+  "updated_at": "2026-12-07T23:57:36.861291+00:00"
 }
