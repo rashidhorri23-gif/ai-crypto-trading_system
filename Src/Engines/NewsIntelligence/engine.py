@@ -391,6 +391,10 @@ sufficient to judge;
 UNCLEAR = evidence is insufficient or ambiguous.
 Do not infer that an event did not happen merely because the feeds did not
 cover it. If coverage is insufficient, choose UNCLEAR.
+Each forecast is paired with its own news_evidence array. Never use
+evidence attached to another forecast. Return exactly one evaluation for
+every supplied forecast_id, with no duplicates or unknown IDs.
+For YES or NO, cite at least one URL from that forecast's own evidence.
 Return ONLY JSON:
 {
   "evaluations": [{
@@ -457,22 +461,34 @@ def evaluate_due_forecasts(state, model=None):
         state["forecast_scorecard"] = build_forecast_scorecard(state)
         return state, []
 
-    evidence = []
-    for article in state.get("articles", []):
-        try:
-            collected_at = _parse_utc(article.get("collected_at"))
-        except (TypeError, ValueError):
-            continue
-        if any(
-            _parse_utc(item["generated_at"]) <= collected_at
-            <= _parse_utc(item["forecast"]["evaluation_deadline_utc"])
-            for item in due
-        ):
-            evidence.append(article)
+    evidence_by_id = {}
+    for item in due:
+        issued_at = _parse_utc(item["generated_at"])
+        deadline = _parse_utc(item["forecast"]["evaluation_deadline_utc"])
+        evidence_by_id[item["id"]] = [
+            article for article in state.get("articles", [])
+            if _article_collected_between(article, issued_at, deadline)
+        ]
 
-    if not evidence:
+    eligible = []
+    applied = []
+    for item in due:
+        if not evidence_by_id[item["id"]]:
+            item["evaluation_status"] = "INCONCLUSIVE"
+            item["brier_score"] = None
+            item["evaluation"] = {
+                "outcome": "UNCLEAR",
+                "rationale": "No retained news evidence was collected between issuance and deadline.",
+                "evidence_urls": [],
+                "evaluated_at": _now(),
+            }
+            applied.append(item["id"])
+        else:
+            eligible.append(item)
+
+    if not eligible:
         state["forecast_scorecard"] = build_forecast_scorecard(state)
-        return state, []
+        return state, applied
 
     request_payload = {
         "current_utc_time": _now(),
@@ -482,14 +498,14 @@ def evaluate_due_forecasts(state, model=None):
                 "issued_at": item["generated_at"],
                 "deadline": item["forecast"]["evaluation_deadline_utc"],
                 "forecast": item["forecast"],
+                "news_evidence": evidence_by_id[item["id"]][:MAX_ARTICLES],
             }
-            for item in due
+            for item in eligible
         ],
-        "news_evidence": evidence[:MAX_ARTICLES],
     }
     prompt = (
         EVALUATION_RULES
-        + "\n\nEvaluate the forecasts using only this evidence:\n"
+        + "\\n\\nEvaluate each forecast using only the news_evidence attached to that forecast:\\n"
         + json.dumps(request_payload, ensure_ascii=False, indent=2)
     )
     result = ask_openrouter(prompt, model_override=model or Config.OPENROUTER_MODEL)
@@ -500,23 +516,37 @@ def evaluate_due_forecasts(state, model=None):
     if not isinstance(evaluations, list):
         raise ValueError("Forecast evaluator returned no evaluations list.")
 
-    due_by_id = {item["id"]: item for item in due}
-    allowed_urls = {article.get("url") for article in evidence}
-    applied = []
+    eligible_by_id = {item["id"]: item for item in eligible}
+    if len(evaluations) != len(eligible):
+        raise ValueError("Forecast evaluator must return exactly one result per eligible forecast.")
+    seen_ids = set()
+    allowed_urls_by_id = {
+        forecast_id: {article.get("url") for article in rows}
+        for forecast_id, rows in evidence_by_id.items()
+    }
     for evaluation in evaluations:
         forecast_id = evaluation.get("forecast_id")
-        if forecast_id not in due_by_id:
-            raise ValueError("Forecast evaluator returned an unknown forecast ID.")
-        if any(url not in allowed_urls for url in evaluation.get("evidence_urls", [])):
-            raise ValueError("Forecast evaluator cited an unprovided evidence URL.")
+        if forecast_id not in eligible_by_id:
+            raise ValueError("Forecast evaluator returned an unknown or ineligible forecast ID.")
+        if forecast_id in seen_ids:
+            raise ValueError("Forecast evaluator returned a duplicate forecast ID.")
+        seen_ids.add(forecast_id)
+        evidence_urls = evaluation.get("evidence_urls", [])
+        if not isinstance(evidence_urls, list) or any(
+            url not in allowed_urls_by_id[forecast_id] for url in evidence_urls
+        ):
+            raise ValueError("Forecast evaluator cited evidence not supplied for that forecast.")
         outcome = evaluation.get("outcome")
         if outcome not in ("YES", "NO", "UNCLEAR"):
             raise ValueError("Forecast evaluator returned an invalid outcome.")
-        item = due_by_id[forecast_id]
+        if outcome in ("YES", "NO") and not evidence_urls:
+            raise ValueError("Resolved forecast outcomes must cite supporting news evidence.")
+
+        item = eligible_by_id[forecast_id]
         item["evaluation"] = {
             "outcome": outcome,
             "rationale": evaluation.get("rationale", ""),
-            "evidence_urls": evaluation.get("evidence_urls", []),
+            "evidence_urls": evidence_urls,
             "evaluated_at": _now(),
         }
         if outcome == "UNCLEAR":
@@ -532,6 +562,14 @@ def evaluate_due_forecasts(state, model=None):
 
     state["forecast_scorecard"] = build_forecast_scorecard(state)
     return state, applied
+
+
+def _article_collected_between(article, issued_at, deadline):
+    try:
+        collected_at = _parse_utc(article.get("collected_at"))
+    except (TypeError, ValueError):
+        return False
+    return issued_at <= collected_at <= deadline
 
 
 def build_telegram_message(report, new_count, errors):
