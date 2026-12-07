@@ -1,0 +1,86 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from Src.Engines.NewsIntelligence import engine
+
+
+class NewsIntelligenceTests(unittest.TestCase):
+    def test_rss_parser_extracts_article(self):
+        xml = b"""<?xml version='1.0'?><rss><channel><item>
+        <title>Bitcoin ETF update</title>
+        <link>https://example.com/story</link>
+        <description>Institutional flows update</description>
+        <pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate>
+        </item></channel></rss>"""
+        with patch.object(engine.requests, "get") as get:
+            get.return_value.content = xml
+            get.return_value.raise_for_status.return_value = None
+            rows = engine.fetch_rss_source({
+                "name": "Example",
+                "url": "https://example.com/rss",
+                "type": "crypto_media",
+            })
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["title"], "Bitcoin ETF update")
+        self.assertEqual(rows[0]["url"], "https://example.com/story")
+
+    def test_ai_report_rejects_unprovided_source_url(self):
+        report = {
+            "executive_summary": "Summary",
+            "overall_news_bias": "MIXED",
+            "alert_level": "MEDIUM",
+            "future_news_forecasts": [{
+                "forecast": "A possible development",
+                "time_window": "7D",
+                "probability_pct": 55,
+                "direction": "MIXED",
+                "confidence": "LOW",
+                "rationale": "Limited evidence",
+                "supporting_source_urls": ["https://forged.example/story"],
+                "invalidation_conditions": [],
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "not supplied"):
+            engine._validate_report(report, {"https://source.example/story"})
+
+    def test_ai_report_rejects_invalid_probability(self):
+        report = {
+            "executive_summary": "Summary",
+            "overall_news_bias": "NEUTRAL",
+            "alert_level": "LOW",
+            "future_news_forecasts": [{
+                "forecast": "Possible",
+                "probability_pct": 140,
+                "supporting_source_urls": [],
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "between 0 and 100"):
+            engine._validate_report(report, set())
+
+    def test_merge_state_deduplicates_and_preserves_forecast_history(self):
+        article = {"id": "a1", "title": "Headline"}
+        state = {"version": 1, "articles": [article], "forecasts": []}
+        merged, added = engine.merge_state(state, [article, {"id": "a2"}], None)
+        self.assertEqual(len(added), 1)
+        self.assertEqual(added[0]["id"], "a2")
+        self.assertEqual({row["id"] for row in merged["articles"]}, {"a1", "a2"})
+
+    def test_calendar_parser_ignores_script_and_style_content(self):
+        parser = engine._PageTextParser()
+        parser.feed("<html><style>hidden css</style><script>hidden js</script><body>FOMC meeting December 9</body></html>")
+        self.assertIn("FOMC meeting December 9", " ".join(parser.parts))
+        self.assertNotIn("hidden css", " ".join(parser.parts))
+        self.assertNotIn("hidden js", " ".join(parser.parts))
+
+    def test_state_round_trip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            expected = {"version": 1, "articles": [], "forecasts": []}
+            engine.save_state(expected, path)
+            self.assertEqual(engine.load_state(path)["version"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
