@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T10:40:16.327299+00:00",
+  "updated_at": "2026-12-07T11:41:06.714800+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [
     {
@@ -21,8 +21,8 @@
       "name": "Foc极光",
       "sharpe_ratio": 14.78504073,
       "max_drawdown": 0.0001189206,
-      "win_rate": 0.833718,
-      "copier_pnl": 0.27606382,
+      "win_rate": 0.834101,
+      "copier_pnl": 0.25898252,
       "roi": 0.0791717703,
       "pnl": 93.60943776
     },
@@ -44,9 +44,9 @@
       "sharpe_ratio": 11.08976334,
       "max_drawdown": 0.033140235,
       "win_rate": 0.921053,
-      "copier_pnl": 1658.02076504,
-      "roi": 0.671408818,
-      "pnl": 671.40881806
+      "copier_pnl": 1692.35069062,
+      "roi": 0.6791557656,
+      "pnl": 679.15576561
     },
     {
       "rank": 5,
@@ -55,9 +55,9 @@
       "sharpe_ratio": 9.19044133,
       "max_drawdown": 0.12193009,
       "win_rate": 1,
-      "copier_pnl": 31754.49585073,
-      "roi": 3.4147418875,
-      "pnl": 3716.01157456
+      "copier_pnl": 33647.92401248,
+      "roi": 3.5526735506,
+      "pnl": 3866.11242366
     },
     {
       "rank": 6,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.20314534,
       "max_drawdown": 0.048415503,
       "win_rate": 0.5,
-      "copier_pnl": 1900.84656855,
-      "roi": 0.2619241472,
-      "pnl": 3768.14170276
+      "copier_pnl": 1932.2168771,
+      "roi": 0.2640060296,
+      "pnl": 3798.09246484
     }
   ],
-  "selection_updated_at": "2026-12-07T10:40:16.327299+00:00",
+  "selection_updated_at": "2026-12-07T11:41:06.714800+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 0,
-  "last_polled_trader_id": "5292643512784756737",
+  "poll_index": 1,
+  "last_polled_trader_id": "5277243204565124353",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -183,10 +183,10 @@
         "name": "华美世界的trytogo",
         "sharpe_ratio": 15.50312242,
         "max_drawdown": 0.01068845,
-        "win_rate": 0.938776,
-        "copier_pnl": 97.16242144,
-        "roi": 0.0976588683,
-        "pnl": 48.82980647
+        "win_rate": 0.94,
+        "copier_pnl": 97.02164547,
+        "roi": 0.0977633947,
+        "pnl": 48.88207008
       },
       "positions": {},
       "excluded_positions": [],
@@ -1128,10 +1128,15 @@
         "observed_at": "2026-12-07T10:40:16.327299+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T11:41:06.714800+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T10:40:16.327299+00:00"
+    "updated_at": "2026-12-07T11:41:06.714800+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T10:40:16.327299+00:00"
+  "last_heartbeat_at": "2026-12-07T11:41:06.714800+00:00"
 }
