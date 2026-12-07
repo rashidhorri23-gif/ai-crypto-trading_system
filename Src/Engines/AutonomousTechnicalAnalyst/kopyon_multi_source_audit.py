@@ -28,22 +28,22 @@ SOURCE_CONFIGS = {
     },
     "okx-copy-trading": {
         "label": "OKX Copy Trading",
-        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
+        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "bybit-copy-trading": {
         "label": "Bybit Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": False,
     },
     "bitget-copy-trading": {
         "label": "Bitget Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 50},
         "has_order_history": False,
     },
     "gate-copy-trading": {
         "label": "Gate Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "bingx-copy-trading": {
@@ -55,7 +55,7 @@ SOURCE_CONFIGS = {
         "label": "Hyperliquid",
         "leaderboard": {
             "period": PERIOD, "sortBy": "pnl", "order": "DESC",
-            "minAccountValue": "10000", "minVolume": "10000", "page": 1, "rows": 20,
+            "minAccountValue": "10000", "minVolume": "10000", "page": 1, "rows": 50,
         },
         "has_order_history": True,
     },
