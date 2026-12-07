@@ -10,6 +10,7 @@ import requests
 from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     KopyonClient,
     compare_positions,
+    add_untracked_detected_positions,
     run_monitor,
     select_top_traders,
     summarize_positions,
@@ -719,6 +720,31 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual([event[0] for event in events], ["INCREASED"])
         events = compare_positions(increased, {})
         self.assertEqual([event[0] for event in events], ["CLOSED"])
+
+    def test_untracked_eligible_open_position_is_detected_once(self):
+        position = {
+            "positionId": "existing-1", "symbol": "BTCUSDT", "side": "LONG",
+            "leverage": 5, "markPrice": 61000, "pnlCurrency": "USDT",
+        }
+        current = {"existing-1": position}
+        events = add_untracked_detected_positions([], current, {}, "A")
+        self.assertEqual([event[0] for event in events], ["DETECTED"])
+        self.assertEqual(events[0][1]["positionId"], "existing-1")
+
+        tracked = {"A:existing-1": {"status": "OPEN"}}
+        self.assertEqual(
+            add_untracked_detected_positions([], current, tracked, "A"), []
+        )
+
+    def test_untracked_high_leverage_position_is_not_detected_for_paper(self):
+        position = {
+            "positionId": "high-1", "symbol": "BTCUSDT", "side": "LONG",
+            "leverage": 20, "markPrice": 61000, "pnlCurrency": "USDT",
+        }
+        events = add_untracked_detected_positions(
+            [], {"high-1": position}, {}, "A"
+        )
+        self.assertEqual(events, [])
 
     def test_history_refresh_does_not_send_per_trade_telegram_alerts(self):
         client = FakeClient()
