@@ -30,6 +30,7 @@ class NewsIntelligenceTests(unittest.TestCase):
         report = {
             "executive_summary": "Summary",
             "overall_news_bias": "MIXED",
+            "alert_level": "MEDIUM",
             "future_news_forecasts": [{
                 "forecast": "A possible development",
                 "time_window": "7D",
@@ -48,6 +49,7 @@ class NewsIntelligenceTests(unittest.TestCase):
         report = {
             "executive_summary": "Summary",
             "overall_news_bias": "NEUTRAL",
+            "alert_level": "LOW",
             "future_news_forecasts": [{
                 "forecast": "Possible",
                 "probability_pct": 140,
