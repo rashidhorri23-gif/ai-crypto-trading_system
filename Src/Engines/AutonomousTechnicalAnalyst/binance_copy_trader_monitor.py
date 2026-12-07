@@ -235,11 +235,14 @@ def copy_quality_is_current_and_verified(trader, history_trades, history_fetched
 
 
 def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None, profile_by_trader=None):
-    """Blend leaderboard ranks and optionally require qualified leverage history."""
+    """Blend leaderboard ranks and preserve an audit trail without changing eligibility rules."""
     candidates = {}
     missing_trader_id = 0
 
-    for period_weight, traders in ((0.60, rankings_30d), (0.40, rankings_90d)):
+    for period, period_weight, traders in (
+        ("30D", 0.60, rankings_30d),
+        ("90D", 0.40, rankings_90d),
+    ):
         for rank, trader in enumerate(traders, start=1):
             trader_id = str(trader.get("traderId") or "").strip()
             if not trader_id:
@@ -247,10 +250,23 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
                 continue
             item = candidates.setdefault(
                 trader_id,
-                {"trader": trader, "weighted_rank": 0.0, "weight_seen": 0.0},
+                {"trader": trader, "weighted_rank": 0.0, "weight_seen": 0.0,
+                 "rankings": {}},
             )
             item["weighted_rank"] += rank * period_weight
             item["weight_seen"] += period_weight
+            item["rankings"][period] = {
+                "rank": rank,
+                "pnl": trader.get("pnl"),
+                "roi": trader.get("roi"),
+                "copier_pnl": trader.get("copierPnl"),
+                "sharpe_ratio": trader.get("sharpeRatio"),
+                "win_rate": trader.get("winRate"),
+                "max_drawdown": trader.get("maxDrawdown"),
+                "trades": trader.get("trades"),
+                "wins": trader.get("wins"),
+                "losses": trader.get("losses"),
+            }
             if _number(trader.get("maxDrawdown"), 0.0) > _number(
                 item["trader"].get("maxDrawdown"), 0.0
             ):
@@ -271,35 +287,39 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         "rejected_noncopyable_portfolio": 0,
     }
     eligible = []
+    audit_rows = []
+
     for trader_id, item in candidates.items():
         trader = item["trader"]
         sharpe = _number(trader.get("sharpeRatio"), 0.0)
         drawdown = _number(trader.get("maxDrawdown"), 0.0)
         copier_pnl = trader.get("copierPnl")
+        win_rate = trader.get("winRate")
+        profile = (profile_by_trader or {}).get(trader_id)
+        copy_quality = None
+        rejection_reason = None
+
         if sharpe <= 0:
             diagnostics["rejected_nonpositive_sharpe"] += 1
-            continue
-        if drawdown > TRADER_MAX_DRAWDOWN:
+            rejection_reason = "nonpositive_sharpe"
+        elif drawdown > TRADER_MAX_DRAWDOWN:
             diagnostics["rejected_drawdown_over_limit"] += 1
-            continue
-        win_rate = trader.get("winRate")
-        if win_rate is not None and _number(win_rate, 0.0) < TRADER_MIN_COPY_WIN_RATE:
+            rejection_reason = "drawdown_over_limit"
+        elif win_rate is not None and _number(win_rate, 0.0) < TRADER_MIN_COPY_WIN_RATE:
             diagnostics["rejected_low_win_rate"] += 1
-            continue
-        if copier_pnl is not None and _number(copier_pnl) <= 0:
+            rejection_reason = "low_win_rate"
+        elif copier_pnl is not None and _number(copier_pnl) <= 0:
             diagnostics["rejected_nonpositive_copier_pnl"] += 1
-            continue
-        profile = (profile_by_trader or {}).get(trader_id)
-        if isinstance(profile, dict) and profile.get("profile_status") == "ok":
+            rejection_reason = "nonpositive_copier_pnl"
+        elif isinstance(profile, dict) and profile.get("profile_status") == "ok":
             shared = profile.get("positions_shared")
             shared_is_false = shared is False or str(shared).strip().lower() in {"false", "0", "no"}
             portfolio_status = str(profile.get("portfolio_status") or "").upper()
             if shared_is_false or (portfolio_status and portfolio_status != "ACTIVE"):
                 diagnostics["rejected_noncopyable_portfolio"] += 1
-                continue
+                rejection_reason = "noncopyable_portfolio"
 
-        copy_quality = None
-        if history_trades_by_trader is not None:
+        if rejection_reason is None and history_trades_by_trader is not None:
             history = history_trades_by_trader.get(trader_id, {})
             copy_quality = trader_copy_quality_profile(
                 history.values() if isinstance(history, dict) else history
@@ -311,14 +331,36 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
                     diagnostics["rejected_high_leverage_ratio"] += 1
                 else:
                     diagnostics["rejected_low_copy_quality"] += 1
-                continue
+                rejection_reason = copy_quality["reason"]
+
         average_rank = item["weighted_rank"] / max(item["weight_seen"], 0.01)
-        eligible.append((average_rank, trader_id, trader, copy_quality))
+        audit_rows.append({
+            "trader_id": trader_id,
+            "name": trader.get("name") or f"Trader {trader_id[-6:]}",
+            "weighted_rank": average_rank,
+            "ranking_30d": item["rankings"].get("30D"),
+            "ranking_90d": item["rankings"].get("90D"),
+            "sharpe_ratio": trader.get("sharpeRatio"),
+            "max_drawdown": trader.get("maxDrawdown"),
+            "win_rate": trader.get("winRate"),
+            "pnl": trader.get("pnl"),
+            "copier_pnl": trader.get("copierPnl"),
+            "decision": "REJECTED" if rejection_reason else "ELIGIBLE",
+            "rejection_reason": rejection_reason,
+            "copy_quality": copy_quality,
+            "profile_status": profile.get("profile_status") if isinstance(profile, dict) else "not_checked",
+            "positions_shared": profile.get("positions_shared") if isinstance(profile, dict) else None,
+            "portfolio_status": profile.get("portfolio_status") if isinstance(profile, dict) else None,
+        })
+        if rejection_reason is None:
+            eligible.append((average_rank, trader_id, trader, copy_quality))
 
     diagnostics["eligible_candidates"] = len(eligible)
     eligible.sort(key=lambda row: (row[0], -_number(row[2].get("sharpeRatio"))))
     selected = []
+    selected_ids = set()
     for rank, (_, trader_id, trader, copy_quality) in enumerate(eligible[:limit], start=1):
+        selected_ids.add(trader_id)
         selected.append({
             "rank": rank,
             "trader_id": trader_id,
@@ -331,10 +373,22 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
             "pnl": trader.get("pnl"),
             "copy_quality": copy_quality,
         })
+
+    for row in audit_rows:
+        if row["decision"] == "ELIGIBLE":
+            row["decision"] = "SELECTED" if row["trader_id"] in selected_ids else "ELIGIBLE_NOT_SELECTED"
+            if row["trader_id"] in selected_ids:
+                row["selection_rank"] = next(
+                    item["rank"] for item in selected if item["trader_id"] == row["trader_id"]
+                )
+    audit_rows.sort(key=lambda row: (
+        row.get("weighted_rank") if row.get("weighted_rank") is not None else float("inf"),
+        row.get("name") or "",
+    ))
+    diagnostics["candidate_audit"] = audit_rows
     if return_diagnostics:
         return selected, diagnostics
     return selected
-
 
 def historical_median_margin(history_trades):
     """Return a trader's median historical margin when at least five samples exist."""
@@ -857,6 +911,98 @@ def save_analytics_database(database, path=ANALYTICS_PATH):
         handle.write("\n")
     temporary.replace(path)
 
+def build_copy_trader_audit_report(selection_diagnostics, analytics_database, selected, observed_at, state_traders=None, selection_updated_at=None):
+    """Join leaderboard, selection, profile, performance, and sampled trade-history evidence."""
+    analytics_traders = analytics_database.get("traders") or {}
+    state_traders = state_traders or {}
+    candidate_rows = selection_diagnostics.get("candidate_audit") or []
+    if not candidate_rows:
+        candidate_rows = [{
+            "trader_id": item.get("trader_id"),
+            "name": item.get("name"),
+            "decision": "SELECTED",
+            "selection_rank": item.get("rank"),
+            "sharpe_ratio": item.get("sharpe_ratio"),
+            "max_drawdown": item.get("max_drawdown"),
+            "win_rate": item.get("win_rate"),
+            "copier_pnl": item.get("copier_pnl"),
+            "pnl": item.get("pnl"),
+        } for item in selected]
+
+    rows = []
+    for candidate in candidate_rows:
+        trader_id = str(candidate.get("trader_id") or "")
+        analytics = analytics_traders.get(trader_id) or {}
+        state_entry = state_traders.get(trader_id) or {}
+        diagnostics = state_entry.get("diagnostics") or {}
+        profile = diagnostics.get("profile") or {}
+        history = analytics.get("trade_history_sample") or {}
+        snapshots = analytics.get("snapshots") or {}
+        performance = {
+            period: ((snapshots.get(period) or [])[-1] if snapshots.get(period) else None)
+            for period in PERFORMANCE_PERIODS
+        }
+        performance_dates = [
+            item.get("observed_at")
+            for item in performance.values()
+            if isinstance(item, dict) and item.get("observed_at")
+        ]
+        latest_performance_at = max(performance_dates) if performance_dates else None
+        age_days = None
+        if latest_performance_at:
+            try:
+                age_days = max(
+                    0.0,
+                    (datetime.fromisoformat(observed_at) - datetime.fromisoformat(latest_performance_at)).total_seconds() / 86400,
+                )
+            except (TypeError, ValueError):
+                age_days = None
+        rows.append({
+            **candidate,
+            "performance": performance,
+            "performance_freshness": {
+                "latest_observed_at": latest_performance_at,
+                "age_days": round(age_days, 2) if age_days is not None else None,
+                "status": analytics.get("performance_status") or (
+                    "STALE_OR_UNVERIFIED" if latest_performance_at else "UNAVAILABLE"
+                ),
+                "last_attempt_at": analytics.get("performance_last_attempt_at"),
+            },
+            "trade_history_sample": history,
+            "history_last_fetched_at": analytics.get("history_last_fetched_at"),
+            "profile": profile if isinstance(profile, dict) else {"status": "unavailable"},
+        })
+
+    return {
+        "report_version": 1,
+        "generated_at": observed_at,
+        "ranking_observed_at": selection_updated_at,
+        "ranking_source": "Kopyon leaderboard sorted by Sharpe Ratio; weighted rank uses 30D 60% and 90D 40%",
+        "selection_policy_changed": False,
+        "selection_diagnostics": {
+            key: value for key, value in selection_diagnostics.items()
+            if key != "candidate_audit"
+        },
+        "candidate_count": len(rows),
+        "selected_count": sum(1 for row in rows if row.get("decision") == "SELECTED"),
+        "candidates": rows,
+        "limitations": [
+            "Leaderboard and period-performance timestamps are shown separately; stale snapshots are not presented as current.",
+            "Trade-history coverage is partial and incremental, not a complete account history.",
+            "Net PnL is reported only when the provider supplies netPnl; missing net values are not estimated from gross PnL.",
+            "Missing metrics remain null and are not treated as zero.",
+        ],
+    }
+
+
+def save_copy_trader_audit_report(report, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    temporary.replace(path)
+
 
 def performance_refresh_due(database, today):
     # Use the last attempt to avoid exhausting the free API quota after failures.
@@ -887,6 +1033,7 @@ def select_history_backfill_traders(selected, observed_date, max_traders=HISTORY
 
 
 def _trade_window_stats(trades, cutoff_ms):
+    """Summarize gross and net realized PnL separately without estimating missing fees."""
     grouped = {}
     for trade in trades:
         closed_at = trade.get("closedAt")
@@ -895,36 +1042,61 @@ def _trade_window_stats(trades, cutoff_ms):
         if str(trade.get("status") or "").upper() != "CLOSED":
             continue
         currency = trade.get("pnlCurrency") or "UNKNOWN"
-        pnl = trade.get("grossPnl")
-        if pnl is None:
+        gross_pnl = trade.get("grossPnl")
+        net_pnl = trade.get("netPnl")
+        if gross_pnl is None and net_pnl is None:
             continue
-        bucket = grouped.setdefault(currency, {"pnls": [], "wins": [], "losses": []})
-        value = _number(pnl)
-        bucket["pnls"].append(value)
-        if value > 0:
-            bucket["wins"].append(value)
-        elif value < 0:
-            bucket["losses"].append(value)
+        bucket = grouped.setdefault(currency, {
+            "gross_pnls": [], "gross_wins": [], "gross_losses": [],
+            "net_pnls": [], "net_wins": [], "net_losses": [],
+        })
+        if gross_pnl is not None:
+            value = _number(gross_pnl)
+            bucket["gross_pnls"].append(value)
+            if value > 0:
+                bucket["gross_wins"].append(value)
+            elif value < 0:
+                bucket["gross_losses"].append(value)
+        if net_pnl is not None:
+            value = _number(net_pnl)
+            bucket["net_pnls"].append(value)
+            if value > 0:
+                bucket["net_wins"].append(value)
+            elif value < 0:
+                bucket["net_losses"].append(value)
 
     result = {}
     for currency, bucket in grouped.items():
-        pnls = bucket["pnls"]
-        wins = bucket["wins"]
-        losses = bucket["losses"]
-        gross_profit = sum(wins)
-        gross_loss = abs(sum(losses))
+        gross = bucket["gross_pnls"]
+        gross_wins = bucket["gross_wins"]
+        gross_losses = bucket["gross_losses"]
+        net = bucket["net_pnls"]
+        net_wins = bucket["net_wins"]
+        net_losses = bucket["net_losses"]
+        gross_profit = sum(gross_wins)
+        gross_loss = abs(sum(gross_losses))
         result[currency] = {
-            "closed_trades": len(pnls),
-            "wins": len(wins),
-            "losses": len(losses),
-            "win_rate": len(wins) / len(pnls) if pnls else None,
-            "gross_pnl": sum(pnls),
-            "average_win_gross": gross_profit / len(wins) if wins else None,
-            "average_loss_gross": sum(losses) / len(losses) if losses else None,
+            "closed_trades": max(len(gross), len(net)),
+            "gross_trade_count": len(gross),
+            "gross_pnl": sum(gross) if gross else None,
+            "average_trade_gross": sum(gross) / len(gross) if gross else None,
+            "wins_gross": len(gross_wins),
+            "losses_gross": len(gross_losses),
+            "win_rate_gross": len(gross_wins) / len(gross) if gross else None,
+            "average_win_gross": gross_profit / len(gross_wins) if gross_wins else None,
+            "average_loss_gross": sum(gross_losses) / len(gross_losses) if gross_losses else None,
             "profit_factor_gross": gross_profit / gross_loss if gross_loss > 0 else None,
+            "net_trade_count": len(net),
+            "net_coverage_ratio": len(net) / max(len(gross), len(net)) if max(len(gross), len(net)) else 0.0,
+            "net_pnl": sum(net) if net else None,
+            "average_trade_net": sum(net) / len(net) if net else None,
+            "wins_net": len(net_wins),
+            "losses_net": len(net_losses),
+            "win_rate_net": len(net_wins) / len(net) if net else None,
+            "average_win_net": sum(net_wins) / len(net_wins) if net_wins else None,
+            "average_loss_net": sum(net_losses) / len(net_losses) if net_losses else None,
         }
     return result
-
 
 def update_analytics_database(database, selected, performance_results, observed_at, history_results=None):
     """Persist period metrics and build a compact, auditable trader scorecard."""
@@ -1276,7 +1448,7 @@ def _deliver_telegram_outbox(state, state_path, send_func=None):
     return True, delivered
 
 
-def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=None):
+def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=None, audit_path=None):
     api_key = os.getenv("KOPYON_API_KEY", "").strip()
     if client is None:
         if not api_key:
@@ -1291,6 +1463,12 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     now = datetime.now(timezone.utc)
     if analytics_path is None:
         analytics_path = ANALYTICS_PATH if Path(state_path) == STATE_PATH else Path(state_path).with_name("binance_copy_trader_analytics.json")
+    if audit_path is None:
+        audit_path = (
+            Path("Data/Reports/CopyTrader/selection_audit.json")
+            if Path(state_path) == STATE_PATH
+            else Path(state_path).with_name("copy_trader_selection_audit.json")
+        )
     analytics_database = load_analytics_database(analytics_path)
     history_map = {
         trader_id: entry.get("history_trades") or {}
@@ -1346,9 +1524,6 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     trader_reports = []
     today = now.date().isoformat()
     force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
-    # Historical performance refresh is paused during the prospective forward test.
-    # This preserves the free API quota for frequent open-position monitoring.
-    run_performance = False
     performance_results = {}
     history_results = {}
     performance_succeeded = True
@@ -1356,6 +1531,14 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     next_traders = dict(previous_traders)
     poll_index = int(state.get("poll_index", 0)) % len(selected) if selected else 0
     traders_to_poll = [selected[poll_index]] if selected else []
+    polled_analytics = (
+        analytics_traders.get(traders_to_poll[0]["trader_id"]) or {}
+        if traders_to_poll else {}
+    )
+    run_performance = bool(traders_to_poll) and performance_refresh_due(
+        {"performance_attempt_date": polled_analytics.get("performance_last_attempt_date")},
+        today,
+    )
 
     # Refresh diagnostics once per selected trader per UTC day. The monitor polls
     # one trader per run, so a global daily flag would refresh only one trader.
@@ -1690,11 +1873,31 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         )
         if run_performance:
             analytics_database["performance_attempt_date"] = today
-            if performance_succeeded and selected:
+            analytics_database["performance_last_attempt_at"] = now.isoformat()
+            for trader_id, period_results in performance_results.items():
+                trader_entry = (analytics_database.get("traders") or {}).get(trader_id) or {}
+                trader_entry["performance_last_attempt_date"] = today
+                trader_entry["performance_last_attempt_at"] = now.isoformat()
+                trader_entry["performance_observed_at"] = now.isoformat()
+                trader_entry["performance_status"] = (
+                    "complete"
+                    if all(period_results.get(period) is not None for period in PERFORMANCE_PERIODS)
+                    else "partial_or_no_data"
+                )
+                analytics_database.setdefault("traders", {})[trader_id] = trader_entry
+            selected_performance_current = all(
+                (analytics_database.get("traders") or {}).get(item["trader_id"], {}).get("performance_status") == "complete"
+                and not performance_refresh_due(
+                    {"performance_attempt_date": (analytics_database.get("traders") or {}).get(item["trader_id"], {}).get("performance_last_attempt_date")},
+                    today,
+                )
+                for item in selected
+            )
+            analytics_database["performance_status"] = (
+                "complete" if selected_performance_current else "refreshing_selected_traders"
+            )
+            if selected_performance_current:
                 analytics_database["performance_date"] = today
-                analytics_database["performance_status"] = "complete"
-            else:
-                analytics_database["performance_status"] = "partial_or_no_data"
         save_analytics_database(analytics_database, analytics_path)
 
     selected_history_fresh = bool(selected) and all(
@@ -1749,6 +1952,15 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         next_state["last_heartbeat_at"] = timestamp
 
     _queue_telegram_alerts(next_state, messages, timestamp)
+    audit_report = build_copy_trader_audit_report(
+        selection_diagnostics,
+        analytics_database,
+        selected,
+        timestamp,
+        state_traders=next_traders,
+        selection_updated_at=selection_updated_at,
+    )
+    save_copy_trader_audit_report(audit_report, audit_path)
     save_state(next_state, state_path)
 
     telegram_delivery_success = None
@@ -1777,6 +1989,8 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "performance_refresh_date": analytics_database.get("performance_date"),
         "performance_success": performance_succeeded if run_performance else None,
         "analytics_database_path": str(analytics_path),
+        "selection_audit_report_path": str(audit_path),
+        "selection_audit_candidate_count": audit_report["candidate_count"],
         "analytics_scorecards": {
             item.get("trader_id"): (analytics_database.get("traders", {}).get(item.get("trader_id"), {}).get("scorecard"))
             for item in selected
