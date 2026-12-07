@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -112,6 +113,65 @@ class NewsIntelligenceTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "within the next seven days"):
             engine._validate_report(report, set())
+
+
+    def test_forecast_evaluation_isolates_evidence_and_closes_uncovered_forecasts(self):
+        now = datetime.now(timezone.utc)
+        old_issue = now - timedelta(days=5)
+        old_deadline = now - timedelta(days=4)
+        new_issue = now - timedelta(days=3)
+        new_deadline = now - timedelta(days=2)
+        article_time = now - timedelta(days=2, hours=12)
+        article_url = "https://example.com/new-evidence"
+        state = {
+            "articles": [{
+                "id": "article-1",
+                "url": article_url,
+                "title": "New evidence",
+                "collected_at": article_time.isoformat(),
+            }],
+            "forecasts": [
+                {
+                    "id": "old-forecast",
+                    "generated_at": old_issue.isoformat(),
+                    "forecast": {
+                        "evaluation_deadline_utc": old_deadline.isoformat(),
+                        "probability_pct": 60,
+                    },
+                    "evaluation_status": "PENDING",
+                },
+                {
+                    "id": "new-forecast",
+                    "generated_at": new_issue.isoformat(),
+                    "forecast": {
+                        "evaluation_deadline_utc": new_deadline.isoformat(),
+                        "probability_pct": 80,
+                    },
+                    "evaluation_status": "PENDING",
+                },
+            ],
+        }
+        model_response = {
+            "status": "success",
+            "response_text": json.dumps({
+                "evaluations": [{
+                    "forecast_id": "new-forecast",
+                    "outcome": "YES",
+                    "rationale": "The supplied article confirms the criteria.",
+                    "evidence_urls": [article_url],
+                }]
+            }),
+        }
+        with patch.object(engine, "ask_openrouter", return_value=model_response) as ask:
+            updated, applied = engine.evaluate_due_forecasts(state)
+
+        self.assertEqual(set(applied), {"old-forecast", "new-forecast"})
+        self.assertEqual(updated["forecasts"][0]["evaluation_status"], "INCONCLUSIVE")
+        self.assertEqual(updated["forecasts"][1]["evaluation_status"], "RESOLVED")
+        self.assertAlmostEqual(updated["forecasts"][1]["brier_score"], 0.04)
+        prompt = ask.call_args.args[0]
+        self.assertIn('"new-forecast"', prompt)
+        self.assertNotIn('"old-forecast"', prompt)
 
     def test_state_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
