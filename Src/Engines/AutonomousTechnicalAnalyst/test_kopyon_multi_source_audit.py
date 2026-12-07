@@ -109,10 +109,80 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
             observed_at=datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc),
         )
 
-        self.assertFalse(assessment["qualified"])
+        self.assertTrue(assessment["qualified"])
+        self.assertEqual(assessment["tier"], "B")
         self.assertEqual(assessment["high_leverage_count"], 8)
-        self.assertIn("high_leverage_ratio_above_30_percent", assessment["quality_rejection_reasons"])
+        self.assertIn("historical_high_leverage_ratio_above_30_percent", assessment["tier_a_reasons"])
         self.assertFalse(assessment["entry_ready"])
+
+    def test_ten_trade_candidate_is_tier_b_watchlist_only(self):
+        history_rows = []
+        for index in range(10):
+            history_rows.append({
+                "positionId": str(index),
+                "symbol": "BTCUSDT",
+                "side": "LONG",
+                "leverage": 3,
+                "closePrice": 101,
+                "closedVolume": 1,
+                "closedAt": 1796600000000 - index * 1000,
+                "pnlCurrency": "USDT",
+                "netPnl": 10 if index < 6 else -5,
+            })
+        trader = {
+            "leaderboard": {"winRate": 0.60, "maxDrawdown": 0.20},
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": []}},
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(
+            trader,
+            observed_at=datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc),
+        )
+
+        self.assertEqual(assessment["tier"], "B")
+        self.assertTrue(assessment["qualified"])
+        self.assertEqual(assessment["sample_size"], 10)
+        self.assertFalse(assessment["entry_ready"])
+        self.assertIn("tier_b_or_c_not_eligible_for_new_paper_trade", assessment["entry_rejection_reasons"])
+
+    def test_tokenized_equity_position_is_rejected_as_non_crypto(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        observed_ms = int(observed_at.timestamp() * 1000)
+        history_rows = [{
+            "status": "CLOSED",
+            "leverage": 3,
+            "closedAt": observed_ms - index * 1000,
+            "pnlCurrency": "USDT",
+            "netPnl": 10 if index < 15 else -5,
+        } for index in range(20)]
+        trader = {
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.10},
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {
+                "ok": True,
+                "data": {
+                    "hidden": False,
+                    "positions": [{
+                        "symbol": "NVDAUSDT",
+                        "side": "LONG",
+                        "size": 1,
+                        "leverage": 3,
+                        "pnlCurrency": "USDT",
+                        "openedAt": observed_ms - 5 * 60000,
+                        "roi": 0.05,
+                    }],
+                },
+            },
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertEqual(assessment["tier"], "A")
+        self.assertFalse(assessment["entry_ready"])
+        self.assertIn("non_crypto_or_unsupported_symbol", assessment["entry_rejection_reasons"])
 
     def test_exit_field_detection_finds_nested_tp_sl_and_trigger_fields(self):
         payload = {
