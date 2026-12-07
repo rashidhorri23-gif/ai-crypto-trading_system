@@ -405,6 +405,14 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
     high_leverage_ratio = (
         high_leverage_count / len(sample) if sample and leverage_data_complete else None
     )
+    known_leverages = [item[2] for item in sample if item[2] is not None]
+    average_historical_leverage = (
+        sum(known_leverages) / len(known_leverages) if known_leverages else None
+    )
+    at_or_below_10x_ratio = (
+        sum(1 for value in known_leverages if value <= 10) / len(known_leverages)
+        if known_leverages else None
+    )
     pnl_bases = {item[3] for item in sample}
     pnl_basis = next(iter(pnl_bases)) if len(pnl_bases) == 1 else "mixed" if pnl_bases else None
     net_pnl = sum(pnls) if pnls else None
@@ -569,6 +577,8 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "profit_factor": profit_factor,
         "high_leverage_count": high_leverage_count,
         "high_leverage_ratio": high_leverage_ratio,
+        "average_historical_leverage": average_historical_leverage,
+        "at_or_below_10x_ratio": at_or_below_10x_ratio,
         "leverage_data_complete": leverage_data_complete,
         "max_drawdown": max_drawdown,
         "portfolio_visible": portfolio_visible,
@@ -695,12 +705,37 @@ def summarize_source(source_result):
 
 
 
-def build_quality_watchlist(report):
-    """Export compact Tier A/B candidates for a future read-only monitor.
+def _candidate_quality_score(candidate):
+    """Rank candidates by proven quality and compatibility with the copy policy."""
+    tier_score = 100.0 if candidate.get("tier") == "A" else 50.0
+    win_rate = _as_number(candidate.get("win_rate")) or 0.0
+    profit_factor = _as_number(candidate.get("profit_factor")) or 0.0
+    drawdown = _as_number(candidate.get("max_drawdown"))
+    average_leverage = _as_number(candidate.get("average_historical_leverage"))
+    sample_size = _as_number(candidate.get("sample_size")) or 0.0
+    leverage_compatibility = _as_number(candidate.get("at_or_below_10x_ratio"))
+    if leverage_compatibility is None:
+        leverage_compatibility = 0.0
+    drawdown_score = max(0.0, 1.0 - drawdown) if drawdown is not None else 0.5
+    leverage_score = max(0.0, 1.0 - (average_leverage or 10.0) / 10.0)
+    entry_score = 10.0 if candidate.get("entry_ready") else 0.0
+    return round(
+        tier_score
+        + min(sample_size, 20.0) * 0.5
+        + win_rate * 20.0
+        + min(profit_factor, 3.0) * 5.0
+        + drawdown_score * 5.0
+        + leverage_compatibility * 10.0
+        + leverage_score * 5.0
+        + entry_score,
+        4,
+    )
 
-    Tier B is always watchlist-only. Tier A is entry-ready only when the
-    independently evaluated fresh-position gates all pass.
-    """
+
+def build_quality_watchlist(report, limit=10):
+    """Export at most ten best A/B traders; Tier B remains watchlist-only."""
+    if isinstance(limit, bool) or int(limit) < 1 or int(limit) > 10:
+        raise ValueError("watchlist limit must be between 1 and 10")
     candidates = []
     for source_result in report.get("sources", []):
         for trader in source_result.get("traders", []):
@@ -709,7 +744,7 @@ def build_quality_watchlist(report):
             if tier not in {"A", "B"}:
                 continue
             entry_ready = tier == "A" and bool(assessment.get("entry_ready"))
-            candidates.append({
+            candidate = {
                 "candidate_id": f"{source_result.get('source')}:{trader.get('trader_id')}",
                 "source": source_result.get("source"),
                 "source_label": source_result.get("label"),
@@ -728,6 +763,8 @@ def build_quality_watchlist(report):
                 "pnl_basis": assessment.get("pnl_basis"),
                 "profit_factor": assessment.get("profit_factor"),
                 "high_leverage_ratio": assessment.get("high_leverage_ratio"),
+                "average_historical_leverage": assessment.get("average_historical_leverage"),
+                "at_or_below_10x_ratio": assessment.get("at_or_below_10x_ratio"),
                 "leverage_data_complete": assessment.get("leverage_data_complete"),
                 "max_drawdown": assessment.get("max_drawdown"),
                 "portfolio_visible": assessment.get("portfolio_visible"),
@@ -739,26 +776,45 @@ def build_quality_watchlist(report):
                 "entry_policy": assessment.get("entry_policy") or {},
                 "quality_rejection_reasons": assessment.get("quality_rejection_reasons") or [],
                 "entry_rejection_reasons": assessment.get("entry_rejection_reasons") or [],
-            })
+            }
+            candidate["selection_score"] = _candidate_quality_score(candidate)
+            candidates.append(candidate)
     candidates.sort(key=lambda item: (
         0 if item["tier"] == "A" else 1,
-        0 if item["entry_ready"] else 1,
+        -item["selection_score"],
         item["source"] or "",
         item["trader_id"] or "",
     ))
+    selected = candidates[:int(limit)]
+    for rank, candidate in enumerate(selected, start=1):
+        candidate["rank"] = rank
     return {
-        "version": 1,
+        "version": 2,
         "generated_at": report.get("generated_at"),
         "source_count": report.get("source_count", len(report.get("sources", []))),
         "sample_size_per_source": report.get("sample_size"),
         "api_request_count": report.get("api_request_count"),
         "api_request_limit": report.get("api_request_limit"),
         "api_budget_exhausted": report.get("api_budget_exhausted", False),
+        "selection_policy": {
+            "maximum_traders": int(limit),
+            "tier_a_first": True,
+            "tier_b_watchlist_only": True,
+            "maximum_entry_leverage": 10,
+            "maximum_positive_roi_percent_exclusive": 20,
+            "position_age_limit_minutes": None,
+            "ranking_factors": [
+                "quality_tier", "win_rate", "profit_factor", "drawdown",
+                "historical_leverage_compatibility", "sample_size", "current_entry_readiness",
+            ],
+        },
         "summary": {
-            "tier_a": sum(1 for item in candidates if item["tier"] == "A"),
-            "tier_b_watchlist_only": sum(1 for item in candidates if item["tier"] == "B"),
-            "entry_ready": sum(1 for item in candidates if item["entry_ready"]),
-            "candidate_count": len(candidates),
+            "tier_a": sum(1 for item in selected if item["tier"] == "A"),
+            "tier_b_watchlist_only": sum(1 for item in selected if item["tier"] == "B"),
+            "entry_ready": sum(1 for item in selected if item["entry_ready"]),
+            "candidate_count": len(selected),
+            "qualified_candidates_before_limit": len(candidates),
+            "selected_limit": int(limit),
         },
         "safety": {
             "read_only": True,
@@ -767,7 +823,7 @@ def build_quality_watchlist(report):
             "paper_trading_state_modified": False,
             "real_exchange_orders_placed": False,
         },
-        "candidates": candidates,
+        "candidates": selected,
     }
 
 
