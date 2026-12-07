@@ -1,7 +1,7 @@
 # BTC AI Signal vs Top-Trader Alignment
 
-- Generated: 2026-12-07T19:50:47.333974+00:00
-- AI analyses: 13
+- Generated: 2026-12-07T21:20:50.680021+00:00
+- AI analyses: 14
 - Selected traders: 0
 - BTC trades observed: 0
 - Copyable-leverage BTC trades: 0
@@ -11,7 +11,7 @@
 ## Direction and timing
 
 - Actionable AI signals: 1
-- WAIT analyses: 12
+- WAIT analyses: 13
 - Matched directional trader entries: 0
 - Same direction: 0
 - Opposite direction: 0
@@ -35,6 +35,7 @@
 | 2026-12-07T16:39:58.029325+00:00 | WAIT | — | 0 | 0 | 0 | NO_TRADER_ENTRY_IN_SIGNAL_WINDOW |
 | 2026-12-07T17:47:17.245942+00:00 | WAIT | — | 0 | 0 | 0 | NO_TRADER_ENTRY_IN_SIGNAL_WINDOW |
 | 2026-12-07T19:08:39.568136+00:00 | WAIT | — | 0 | 0 | 0 | NO_TRADER_ENTRY_IN_SIGNAL_WINDOW |
+| 2026-12-07T20:44:57.134102+00:00 | WAIT | — | 0 | 0 | 0 | NO_TRADER_ENTRY_IN_SIGNAL_WINDOW |
 
 ## Interpretation limits
 
