@@ -46,7 +46,7 @@ or unstated external facts. Do not claim to know unpublished news.
 
 Separate verified facts, interpretations, and probabilistic forecast
 hypotheses. Forecast future news direction as probabilities, not certainties.
-Every forecast must include a time window, probability from 0 to 100,
+Every forecast must include a topic from MACRO, REGULATION, ETF_FLOWS, ADOPTION, TECHNOLOGY, SECURITY, EXCHANGE, or OTHER, plus a time window, probability from 0 to 100,
 supporting source URLs, rationale, and invalidation conditions. If evidence
 is weak, say so and use low confidence. Do not invent dates for scheduled
 events. Only list an upcoming scheduled event if a supplied official calendar
@@ -66,7 +66,7 @@ Return ONLY one valid JSON object with this schema:
   "key_facts": [{"fact":"string","source_urls":["https://..."]}],
   "asset_impacts": [{"asset":"BTC|ETH|SOL|XRP|MARKET|OTHER","bias":"POSITIVE|NEGATIVE|NEUTRAL|MIXED","horizon":"24H|7D","rationale":"string","source_urls":["https://..."]}],
   "future_news_forecasts": [{
-    "forecast":"string","evaluation_question":"A falsifiable yes/no question",
+    "forecast":"string","topic":"MACRO|REGULATION|ETF_FLOWS|ADOPTION|TECHNOLOGY|SECURITY|EXCHANGE|OTHER","evaluation_question":"A falsifiable yes/no question",
     "success_criteria":"Observable news evidence that makes the forecast true",
     "evaluation_deadline_utc":"ISO-8601 timestamp",
     "time_window":"string","probability_pct":0,
@@ -578,23 +578,86 @@ def _parse_utc(value):
 
 
 def build_forecast_scorecard(state):
+    forecasts = state.get("forecasts", [])
     resolved = [
-        item for item in state.get("forecasts", [])
+        item for item in forecasts
         if item.get("evaluation_status") == "RESOLVED"
         and item.get("brier_score") is not None
     ]
+
+    def summarize(rows):
+        if not rows:
+            return {
+                "resolved_forecasts": 0,
+                "mean_probability_pct": None,
+                "observed_yes_rate_pct": None,
+                "brier_score": None,
+            }
+        probabilities = [
+            float(item.get("forecast", {}).get("probability_pct", 0))
+            for item in rows
+        ]
+        outcomes = [int(item.get("actual_outcome", 0)) for item in rows]
+        return {
+            "resolved_forecasts": len(rows),
+            "mean_probability_pct": round(sum(probabilities) / len(probabilities), 2),
+            "observed_yes_rate_pct": round(100 * sum(outcomes) / len(outcomes), 2),
+            "brier_score": round(
+                sum(float(item["brier_score"]) for item in rows) / len(rows), 6
+            ),
+        }
+
+    topics = {}
+    probability_bands = {
+        "0-49": [],
+        "50-59": [],
+        "60-69": [],
+        "70-79": [],
+        "80-89": [],
+        "90-100": [],
+    }
+    allowed_topics = {
+        "MACRO", "REGULATION", "ETF_FLOWS", "ADOPTION",
+        "TECHNOLOGY", "SECURITY", "EXCHANGE", "OTHER",
+    }
+    for item in resolved:
+        forecast = item.get("forecast", {})
+        topic = str(forecast.get("topic", "")).upper()
+        if topic not in allowed_topics:
+            topic = "UNCLASSIFIED"
+        topics.setdefault(topic, []).append(item)
+
+        probability = float(forecast.get("probability_pct", 0))
+        if probability < 50:
+            band = "0-49"
+        elif probability < 60:
+            band = "50-59"
+        elif probability < 70:
+            band = "60-69"
+        elif probability < 80:
+            band = "70-79"
+        elif probability < 90:
+            band = "80-89"
+        else:
+            band = "90-100"
+        probability_bands[band].append(item)
+
+    topic_performance = {
+        topic: summarize(rows) for topic, rows in sorted(topics.items())
+    }
+    probability_calibration = {
+        band: summarize(rows) for band, rows in probability_bands.items()
+    }
     scores = [float(item["brier_score"]) for item in resolved]
     return {
         "generated_at": _now(),
-        "total_forecasts": len(state.get("forecasts", [])),
+        "total_forecasts": len(forecasts),
         "resolved_forecasts": len(resolved),
         "inconclusive_forecasts": sum(
-            item.get("evaluation_status") == "INCONCLUSIVE"
-            for item in state.get("forecasts", [])
+            item.get("evaluation_status") == "INCONCLUSIVE" for item in forecasts
         ),
         "pending_forecasts": sum(
-            item.get("evaluation_status") == "PENDING"
-            for item in state.get("forecasts", [])
+            item.get("evaluation_status") == "PENDING" for item in forecasts
         ),
         "brier_score": round(sum(scores) / len(scores), 6) if scores else None,
         "brier_interpretation": (
@@ -605,6 +668,12 @@ def build_forecast_scorecard(state):
             "yes": sum(item.get("actual_outcome") == 1 for item in resolved),
             "no": sum(item.get("actual_outcome") == 0 for item in resolved),
         },
+        "topic_performance": topic_performance,
+        "probability_calibration": probability_calibration,
+        "calibration_note": (
+            "Only resolved forecasts are included. Empty groups have null metrics. "
+            "Historical forecasts without an explicit topic are UNCLASSIFIED."
+        ),
     }
 
 
