@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -33,6 +34,9 @@ class NewsIntelligenceTests(unittest.TestCase):
             "alert_level": "MEDIUM",
             "future_news_forecasts": [{
                 "forecast": "A possible development",
+                "evaluation_question": "Will the regulator publish an official update?",
+                "success_criteria": "An official regulator release confirms an update.",
+                "evaluation_deadline_utc": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
                 "time_window": "7D",
                 "probability_pct": 55,
                 "direction": "MIXED",
@@ -52,6 +56,9 @@ class NewsIntelligenceTests(unittest.TestCase):
             "alert_level": "LOW",
             "future_news_forecasts": [{
                 "forecast": "Possible",
+                "evaluation_question": "Will an official update be published?",
+                "success_criteria": "A source confirms publication.",
+                "evaluation_deadline_utc": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
                 "probability_pct": 140,
                 "supporting_source_urls": [],
             }],
@@ -73,6 +80,38 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertIn("FOMC meeting December 9", " ".join(parser.parts))
         self.assertNotIn("hidden css", " ".join(parser.parts))
         self.assertNotIn("hidden js", " ".join(parser.parts))
+
+    def test_forecast_scorecard_uses_brier_score(self):
+        state = {
+            "forecasts": [
+                {"evaluation_status": "RESOLVED", "actual_outcome": 1, "brier_score": 0.04},
+                {"evaluation_status": "RESOLVED", "actual_outcome": 0, "brier_score": 0.09},
+                {"evaluation_status": "INCONCLUSIVE", "brier_score": None},
+                {"evaluation_status": "PENDING"},
+            ]
+        }
+        scorecard = engine.build_forecast_scorecard(state)
+        self.assertEqual(scorecard["resolved_forecasts"], 2)
+        self.assertEqual(scorecard["inconclusive_forecasts"], 1)
+        self.assertEqual(scorecard["pending_forecasts"], 1)
+        self.assertEqual(scorecard["brier_score"], 0.065)
+
+    def test_forecast_deadline_must_be_within_seven_days(self):
+        report = {
+            "executive_summary": "Summary",
+            "overall_news_bias": "NEUTRAL",
+            "alert_level": "LOW",
+            "future_news_forecasts": [{
+                "forecast": "Possible",
+                "evaluation_question": "Will a release be published?",
+                "success_criteria": "An official release appears.",
+                "evaluation_deadline_utc": (datetime.now(timezone.utc) + timedelta(days=10)).isoformat(),
+                "probability_pct": 50,
+                "supporting_source_urls": [],
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "within the next seven days"):
+            engine._validate_report(report, set())
 
     def test_state_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
