@@ -1,6 +1,10 @@
 name: Crypto News Intelligence
 
 on:
+  pull_request:
+    paths:
+      - "Src/Engines/NewsIntelligence/**"
+      - ".github/workflows/news_intelligence.yml"
   schedule:
     - cron: "13 */4 * * *"
     - cron: "0 7 * * 1"
@@ -55,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Data/NewsIntelligence/state.json Data/Reports/NewsIntelligence/latest_report.json
+          git add -A Data/NewsIntelligence Data/Reports/NewsIntelligence || true
           if ! git diff --cached --quiet; then
             git commit -m "Update crypto news intelligence state"
             git push
