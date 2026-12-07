@@ -237,7 +237,7 @@ def collect_event_calendars(sources=None):
                 response.raise_for_status()
                 parser = _PageTextParser()
                 parser.feed(response.text)
-                page_text = re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+                page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
                 if not page_text:
                     raise ValueError("Official calendar page contained no readable text.")
                 pages.append({
