@@ -288,6 +288,38 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(diagnostics["rejected_high_leverage_ratio"], 1)
 
 
+
+    def test_selection_rejects_known_hidden_portfolios_after_trade_quality(self):
+        rankings = [
+            {"traderId": "A", "name": "Hidden", "sharpeRatio": 5,
+             "maxDrawdown": 0.05, "winRate": 0.9, "copierPnl": 100},
+            {"traderId": "B", "name": "Visible", "sharpeRatio": 4,
+             "maxDrawdown": 0.05, "winRate": 0.9, "copierPnl": 90},
+        ]
+        history = {
+            trader_id: {
+                str(index): {
+                    "status": "CLOSED", "pnlCurrency": "USDT",
+                    "leverage": 3, "closedAt": index,
+                    "grossPnl": 2 if index < 16 else -1,
+                }
+                for index in range(20)
+            }
+            for trader_id in ("A", "B")
+        }
+        selected, diagnostics = select_top_traders(
+            rankings, rankings, limit=10, return_diagnostics=True,
+            history_trades_by_trader=history,
+            profile_by_trader={
+                "A": {"profile_status": "ok", "positions_shared": False,
+                      "portfolio_status": "ACTIVE"},
+                "B": {"profile_status": "ok", "positions_shared": True,
+                      "portfolio_status": "ACTIVE"},
+            },
+        )
+        self.assertEqual([item["trader_id"] for item in selected], ["B"])
+        self.assertEqual(diagnostics["rejected_noncopyable_portfolio"], 1)
+
     def test_copy_quality_requires_profitable_consistent_recent_history(self):
         from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import trader_copy_quality_profile
 
