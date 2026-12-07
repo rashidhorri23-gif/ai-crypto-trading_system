@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T11:38:01.359084+00:00",
+  "updated_at": "2026-12-07T00:02:02.075561+00:00",
   "performance_date": "2026-12-05",
   "traders": {
     "5292846940217951489": {
@@ -2329,14 +2329,14 @@
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 15,
-              "wins": 14,
+              "closed_trades": 13,
+              "wins": 12,
               "losses": 1,
-              "win_rate": 0.9333333333333333,
-              "gross_pnl": 14.277360719999999,
-              "average_win_gross": 1.7233352557142856,
+              "win_rate": 0.9230769230769231,
+              "gross_pnl": 12.91715351,
+              "average_win_gross": 1.8972071975,
               "average_loss_gross": -9.84933286,
-              "profit_factor_gross": 2.44957642542299
+              "profit_factor_gross": 2.311474969280305
             }
           },
           "30D": {
@@ -3327,12 +3327,12 @@
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 40,
-              "wins": 40,
+              "closed_trades": 38,
+              "wins": 38,
               "losses": 0,
               "win_rate": 1.0,
-              "gross_pnl": 79.82981101999998,
-              "average_win_gross": 1.9957452754999996,
+              "gross_pnl": 78.00443092999998,
+              "average_win_gross": 2.0527481823684206,
               "average_loss_gross": null,
               "profit_factor_gross": null
             }
@@ -5095,53 +5095,473 @@
           "sourceDetails": {
             "marketType": "UM"
           }
+        },
+        "1181822018286678016": {
+          "positionId": "1181822018286678016",
+          "symbol": "ETHUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": 0.0433468,
+          "entryPrice": 1386.42019097,
+          "closePrice": 1393.82,
+          "openedAt": 1796533126350,
+          "closedAt": 1796543101818,
+          "updatedAt": 1796543101817,
+          "closedVolume": 0.576,
+          "maxOpenInterest": 0.576,
+          "grossPnl": 3.46158083,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181663043457019904": {
+          "positionId": "1181663043457019904",
+          "symbol": "ETHUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": 0.14898215,
+          "entryPrice": 1330.31302222,
+          "closePrice": 1351.51,
+          "openedAt": 1796495223797,
+          "closedAt": 1796522336922,
+          "updatedAt": 1796522336921,
+          "closedVolume": 0.9,
+          "maxOpenInterest": 0.9,
+          "grossPnl": 17.83736082,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181663210545508352": {
+          "positionId": "1181663210545508352",
+          "symbol": "BTCUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 63,
+          "roi": -0.22893799,
+          "entryPrice": 43630.66666667,
+          "closePrice": 43517,
+          "openedAt": 1796495263634,
+          "closedAt": 1796522335141,
+          "updatedAt": 1796522335141,
+          "closedVolume": 0.027,
+          "maxOpenInterest": 0.027,
+          "grossPnl": -4.28087883,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1177056741774749696": {
+          "positionId": "1177056741774749696",
+          "symbol": "SNDKUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.0133911,
+          "entryPrice": 82.61851137,
+          "closePrice": 82.73997243,
+          "openedAt": 1795396995895,
+          "closedAt": 1795403586296,
+          "updatedAt": 1795403586296,
+          "closedVolume": 14.51,
+          "maxOpenInterest": 14.51,
+          "grossPnl": 0.80265935,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1176523756948320256": {
+          "positionId": "1176523756948320256",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": 0.09390615,
+          "entryPrice": 800.16,
+          "closePrice": 791.85,
+          "openedAt": 1795269922410,
+          "closedAt": 1795274580341,
+          "updatedAt": 1795274580341,
+          "closedVolume": 0.124,
+          "maxOpenInterest": 0.124,
+          "grossPnl": 0.9317354,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1176524468243558400": {
+          "positionId": "1176524468243558400",
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 63,
+          "roi": 0.20834125,
+          "entryPrice": 60420.2,
+          "closePrice": 60160.1,
+          "openedAt": 1795270091996,
+          "closedAt": 1795274576669,
+          "updatedAt": 1795274576668,
+          "closedVolume": 0.009,
+          "maxOpenInterest": 0.009,
+          "grossPnl": 1.79828865,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1176413525492789248": {
+          "positionId": "1176413525492789248",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": 0.07529547,
+          "entryPrice": 733.01132159,
+          "closePrice": 726.78286344,
+          "openedAt": 1795243641183,
+          "closedAt": 1795248480813,
+          "updatedAt": 1795248480813,
+          "closedVolume": 0.681,
+          "maxOpenInterest": 0.681,
+          "grossPnl": 3.75860487,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1176416619010093056": {
+          "positionId": "1176416619010093056",
+          "symbol": "ZECUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": -0.00352212,
+          "entryPrice": 736.44,
+          "closePrice": 736.79752852,
+          "openedAt": 1795244378735,
+          "closedAt": 1795244383358,
+          "updatedAt": 1795244383358,
+          "closedVolume": 0.526,
+          "maxOpenInterest": 0.526,
+          "grossPnl": -0.13643584,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175822339832967168": {
+          "positionId": "1175822339832967168",
+          "symbol": "BTCUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 63,
+          "roi": 0.23657821,
+          "entryPrice": 61903,
+          "closePrice": 62198.4,
+          "openedAt": 1795102691538,
+          "closedAt": 1795171074322,
+          "updatedAt": 1795171074322,
+          "closedVolume": 0.024,
+          "maxOpenInterest": 0.012,
+          "grossPnl": 5.57901005,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175679174987640832": {
+          "positionId": "1175679174987640832",
+          "symbol": "ETHUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": 0.01582256,
+          "entryPrice": 1806.44086519,
+          "closePrice": 1801.83871227,
+          "openedAt": 1795068558379,
+          "closedAt": 1795101137512,
+          "updatedAt": 1795101137512,
+          "closedVolume": 0.497,
+          "maxOpenInterest": 0.332,
+          "grossPnl": 1.42055207,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175459972422987776": {
+          "positionId": "1175459972422987776",
+          "symbol": "MUUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.01466363,
+          "entryPrice": 701.225,
+          "closePrice": 702.30053571,
+          "openedAt": 1795016296415,
+          "closedAt": 1795017332427,
+          "updatedAt": 1795017332426,
+          "closedVolume": 0.56,
+          "maxOpenInterest": 0.56,
+          "grossPnl": 0.2879103,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175307301904871424": {
+          "positionId": "1175307301904871424",
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 63,
+          "roi": 0.48473959,
+          "entryPrice": 64825.6,
+          "closePrice": 64264.3,
+          "openedAt": 1794979896927,
+          "closedAt": 1795010892466,
+          "updatedAt": 1795010892466,
+          "closedVolume": 0.008,
+          "maxOpenInterest": 0.008,
+          "grossPnl": 3.9902902,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175355005385207808": {
+          "positionId": "1175355005385207808",
+          "symbol": "NVDAUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.07461836,
+          "entryPrice": 160.78690027,
+          "closePrice": 160.05867925,
+          "openedAt": 1794991270323,
+          "closedAt": 1795010889612,
+          "updatedAt": 1795010889612,
+          "closedVolume": 3.71,
+          "maxOpenInterest": 3.71,
+          "grossPnl": 2.22556512,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175254393825947648": {
+          "positionId": "1175254393825947648",
+          "symbol": "BTCUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 63,
+          "roi": 0.35241793,
+          "entryPrice": 64254.2,
+          "closePrice": 64678.1,
+          "openedAt": 1794967282658,
+          "closedAt": 1794979241149,
+          "updatedAt": 1794979241149,
+          "closedVolume": 0.004,
+          "maxOpenInterest": 0.004,
+          "grossPnl": 1.4377354,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175254304873148416": {
+          "positionId": "1175254304873148416",
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 63,
+          "roi": -0.0611366,
+          "entryPrice": 64270,
+          "closePrice": 64268.1,
+          "openedAt": 1794967261450,
+          "closedAt": 1794967269325,
+          "updatedAt": 1794967269325,
+          "closedVolume": 0.004,
+          "maxOpenInterest": 0.004,
+          "grossPnl": -0.24947616,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1175093244299997184": {
+          "positionId": "1175093244299997184",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.14520896,
+          "entryPrice": 152.06380711,
+          "closePrice": 153.29,
+          "openedAt": 1794928861617,
+          "closedAt": 1794931121209,
+          "updatedAt": 1794931121208,
+          "closedVolume": 5.91,
+          "maxOpenInterest": 5.91,
+          "grossPnl": 6.52494359,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1174727443608924160": {
+          "positionId": "1174727443608924160",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.10965637,
+          "entryPrice": 156.84263434,
+          "closePrice": 157.87460026,
+          "openedAt": 1794841647936,
+          "closedAt": 1794922079692,
+          "updatedAt": 1794922079692,
+          "closedVolume": 7.63,
+          "maxOpenInterest": 3.84,
+          "grossPnl": 6.5613402,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1174693885343330304": {
+          "positionId": "1174693885343330304",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.23466707,
+          "entryPrice": 157.336,
+          "closePrice": 159.30873684,
+          "openedAt": 1794833647022,
+          "closedAt": 1794839843237,
+          "updatedAt": 1794839843236,
+          "closedVolume": 3.8,
+          "maxOpenInterest": 3.8,
+          "grossPnl": 7.0151,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1174591552198438912": {
+          "positionId": "1174591552198438912",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.25001049,
+          "entryPrice": 160.08,
+          "closePrice": 162.21,
+          "openedAt": 1794809248899,
+          "closedAt": 1794814577575,
+          "updatedAt": 1794814577575,
+          "closedVolume": 1.24,
+          "maxOpenInterest": 1.24,
+          "grossPnl": 2.48134417,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1174356143908483072": {
+          "positionId": "1174356143908483072",
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.4803703,
+          "entryPrice": 160.3,
+          "closePrice": 164.28,
+          "openedAt": 1794753123189,
+          "closedAt": 1794775862908,
+          "updatedAt": 1794775862908,
+          "closedVolume": 1.24,
+          "maxOpenInterest": 1.24,
+          "grossPnl": 4.77420832,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
         }
       },
-      "history_provider_total": 183,
+      "history_provider_total": 186,
       "history_has_more": true,
-      "history_last_fetched_at": "2026-12-06T01:33:01.734381+00:00",
+      "history_last_fetched_at": "2026-12-07T00:02:02.075561+00:00",
       "history_latest_page_rows": 40,
       "trade_history_sample": {
-        "unique_positions_stored": 40,
-        "provider_total_latest": 183,
+        "unique_positions_stored": 60,
+        "provider_total_latest": 186,
         "latest_page_rows": 40,
         "has_more_pages": true,
         "coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 26,
+              "closed_trades": 27,
               "wins": 25,
-              "losses": 1,
-              "win_rate": 0.9615384615384616,
-              "gross_pnl": 178.56956496,
-              "average_win_gross": 7.1815690568,
-              "average_loss_gross": -0.96966146,
-              "profit_factor_gross": 185.15660756487117
+              "losses": 2,
+              "win_rate": 0.9259259259259259,
+              "gross_pnl": 181.47464765,
+              "average_win_gross": 7.469007517600001,
+              "average_loss_gross": -2.625270145,
+              "profit_factor_gross": 35.56304258737533
             }
           },
           "30D": {
             "USDT": {
-              "closed_trades": 40,
-              "wins": 38,
-              "losses": 2,
-              "win_rate": 0.95,
-              "gross_pnl": 219.25389023000008,
-              "average_win_gross": 5.802693044210528,
-              "average_loss_gross": -0.624222725,
-              "profit_factor_gross": 176.62152213378653
+              "closed_trades": 60,
+              "wins": 55,
+              "losses": 5,
+              "win_rate": 0.9166666666666666,
+              "gross_pnl": 285.47532874000024,
+              "average_win_gross": 5.298010273090912,
+              "average_loss_gross": -1.183047256,
+              "profit_factor_gross": 49.26101870270517
             }
           },
           "90D": {
             "USDT": {
-              "closed_trades": 40,
-              "wins": 38,
-              "losses": 2,
-              "win_rate": 0.95,
-              "gross_pnl": 219.25389023000008,
-              "average_win_gross": 5.802693044210528,
-              "average_loss_gross": -0.624222725,
-              "profit_factor_gross": 176.62152213378653
+              "closed_trades": 60,
+              "wins": 55,
+              "losses": 5,
+              "win_rate": 0.9166666666666666,
+              "gross_pnl": 285.47532874000024,
+              "average_win_gross": 5.298010273090912,
+              "average_loss_gross": -1.183047256,
+              "profit_factor_gross": 49.26101870270517
             }
           }
         }
@@ -5196,9 +5616,9 @@
         "consistency_ratio": 1.0,
         "data_complete": true
       },
-      "history_backfill_cursor": "ZTY4Njk3NmZlZTMwMGU3Mi4z",
-      "history_backfill_pages_total": 2,
-      "history_backfill_last_fetched_at": "2026-12-06T01:33:01.734381+00:00"
+      "history_backfill_cursor": "ZTY4Njk3NmZlZTMwMGU3Mi40",
+      "history_backfill_pages_total": 4,
+      "history_backfill_last_fetched_at": "2026-12-07T00:02:02.075561+00:00"
     },
     "5235866035567427328": {
       "trader_id": "5235866035567427328",
@@ -11273,14 +11693,14 @@
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 12,
-              "wins": 5,
+              "closed_trades": 11,
+              "wins": 4,
               "losses": 7,
-              "win_rate": 0.4166666666666667,
-              "gross_pnl": 494.82131955000006,
-              "average_win_gross": 317.652193276,
+              "win_rate": 0.36363636363636365,
+              "gross_pnl": 7.958774930000061,
+              "average_win_gross": 275.34960544,
               "average_loss_gross": -156.20566383285717,
-              "profit_factor_gross": 1.4525364714774522
+              "profit_factor_gross": 1.0072786595520595
             }
           },
           "30D": {
