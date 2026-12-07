@@ -28,6 +28,7 @@ HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
 HEARTBEAT_INTERVAL_SECONDS = 3600
 MAX_COPY_LEVERAGE = 10.0
+MAX_COPY_ENTRY_AGE_SECONDS = 15 * 60
 TRADER_LEVERAGE_SAMPLE_SIZE = 20
 TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.30
 TRADER_MIN_COPY_WIN_RATE = 0.60
@@ -329,8 +330,8 @@ def historical_median_margin(history_trades):
     return statistics.median(margins)
 
 
-def position_quality_rejection(position, reference_median_margin=None):
-    """Reject missing leverage and any position above the 10x copy limit."""
+def position_quality_rejection(position, reference_median_margin=None, observed_at=None):
+    """Reject positions that cannot be copied promptly with a verifiable open time."""
     leverage = _number(position.get("leverage"), None)
     if leverage is None or leverage <= 0:
         return {"reason": "missing_or_invalid_leverage", "leverage": leverage,
@@ -338,16 +339,31 @@ def position_quality_rejection(position, reference_median_margin=None):
     if leverage > MAX_COPY_LEVERAGE:
         return {"reason": "leverage_above_copy_limit", "leverage": leverage,
                 "max_copy_leverage": MAX_COPY_LEVERAGE}
+
+    opened_at = _timestamp_from_milliseconds(position.get("openedAt"))
+    if opened_at is None:
+        return {"reason": "missing_or_invalid_source_open_time"}
+    observed = observed_at or datetime.now(timezone.utc)
+    age_seconds = (observed - opened_at).total_seconds()
+    if age_seconds < -60:
+        return {"reason": "source_open_time_in_future", "age_seconds": age_seconds}
+    if age_seconds > MAX_COPY_ENTRY_AGE_SECONDS:
+        return {
+            "reason": "source_position_too_old",
+            "age_seconds": age_seconds,
+            "max_entry_age_seconds": MAX_COPY_ENTRY_AGE_SECONDS,
+        }
     return None
 
 
-def filter_position_quality(positions, reference_median_margin=None):
+def filter_position_quality(positions, reference_median_margin=None, observed_at=None):
     """Separate eligible positions from suspicious positions kept for audit."""
     eligible = []
     excluded = []
     for position in positions or []:
         rejection = position_quality_rejection(
-            position, reference_median_margin=reference_median_margin
+            position, reference_median_margin=reference_median_margin,
+            observed_at=observed_at,
         )
         if rejection is None:
             eligible.append(position)
@@ -409,6 +425,13 @@ def _paper_fill_price(reference_price, side, is_entry):
 def create_paper_trade(trader, position, detected_at, paper_state):
     """Open a paper position at the current mark when an eligible position is detected."""
     source_opened_at = _timestamp_from_milliseconds(position.get("openedAt"))
+    if source_opened_at is None:
+        return None, "missing_or_invalid_source_open_time"
+    detection_age = (detected_at - source_opened_at).total_seconds()
+    if detection_age < -60:
+        return None, "source_open_time_in_future"
+    if detection_age > MAX_COPY_ENTRY_AGE_SECONDS:
+        return None, "source_position_too_old"
 
     ends_at = datetime.fromisoformat(paper_state["ends_at"])
     if detected_at > ends_at:
@@ -1331,7 +1354,8 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         historical_trades = analytics_trader.get("history_trades") or {}
         reference_median_margin = historical_median_margin(historical_trades.values())
         eligible_positions, excluded_positions = filter_position_quality(
-            raw_positions, reference_median_margin=reference_median_margin
+            raw_positions, reference_median_margin=reference_median_margin,
+            observed_at=now,
         )
         raw_current_index = _index_positions(raw_positions)
         current_index = _index_positions(eligible_positions)
