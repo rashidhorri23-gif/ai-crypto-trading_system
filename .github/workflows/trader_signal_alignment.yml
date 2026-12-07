@@ -1,0 +1,102 @@
+name: BTC Trader Signal Alignment Audit
+
+on:
+  pull_request:
+    paths:
+      - "Src/Engines/AutonomousTechnicalAnalyst/trader_signal_alignment.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_trader_signal_alignment.py"
+      - ".github/workflows/trader_signal_alignment.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "Data/Signals/btc_analysis_history.json"
+      - "Data/Signals/binance_copy_trader_analytics.json"
+      - "Data/Signals/binance_copy_trader_state.json"
+      - "Src/Engines/AutonomousTechnicalAnalyst/trader_signal_alignment.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_trader_signal_alignment.py"
+      - ".github/workflows/trader_signal_alignment.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-trader-signal-alignment
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Alignment Tests
+        run: |
+          python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_trader_signal_alignment -v
+          python -m py_compile Src/Engines/AutonomousTechnicalAnalyst/trader_signal_alignment.py
+
+  audit:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate Read-Only Alignment Report
+        run: |
+          python -m Src.Engines.AutonomousTechnicalAnalyst.trader_signal_alignment
+
+      - name: Save Alignment Report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data/Reports/TraderSignalAlignment/trader_signal_alignment.json Data/Reports/TraderSignalAlignment/trader_signal_alignment.md
+          if git diff --cached --quiet; then
+            echo "Alignment report has no changes."
+            exit 0
+          fi
+          git commit -m "Update BTC trader signal alignment report"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase failed."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Alignment report saved."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Unable to save alignment report."
+          exit 1
+
+      - name: Upload Alignment Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: btc-trader-signal-alignment
+          path: |
+            Data/Reports/TraderSignalAlignment/trader_signal_alignment.json
+            Data/Reports/TraderSignalAlignment/trader_signal_alignment.md
+          if-no-files-found: warn
+          retention-days: 14
