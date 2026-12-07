@@ -216,6 +216,24 @@ def trader_copy_quality_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMP
     }
 
 
+
+def copy_quality_is_current_and_verified(trader, history_trades, history_fetched_at, observed_at):
+    """Require a same-day, successful 20-trade quality sample before copying new entries."""
+    if not isinstance(trader.get("copy_quality"), dict):
+        return False
+    if not history_fetched_at:
+        return False
+    try:
+        fetched_at = datetime.fromisoformat(history_fetched_at)
+        if fetched_at.tzinfo is None:
+            fetched_at = fetched_at.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return False
+    if fetched_at.astimezone(timezone.utc).date() != observed_at.astimezone(timezone.utc).date():
+        return False
+    return trader_copy_quality_profile(history_trades).get("qualified", False)
+
+
 def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None, profile_by_trader=None):
     """Blend leaderboard ranks and optionally require qualified leverage history."""
     candidates = {}
@@ -1465,6 +1483,21 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
 
         profile_report = diagnostics.get("profile") or {"status": "not_checked"}
         history_report = diagnostics.get("history") or {"status": "not_checked"}
+        refreshed_history = history_results.get(trader_id) or {}
+        quality_history = (
+            refreshed_history.get("positions") or []
+            if trader_id in history_results
+            else list(historical_trades.values())
+        )
+        quality_history_fetched_at = (
+            now.isoformat()
+            if trader_id in history_results and not refreshed_history.get("hidden")
+            else analytics_trader.get("history_last_fetched_at")
+        )
+        copy_quality_verified = copy_quality_is_current_and_verified(
+            trader, quality_history, quality_history_fetched_at, now
+        )
+        profile_allows_copy = profile_report.get("positions_shared") is not False
         trader_reports.append({
             "trader": trader.get("name"),
             "trader_id": trader_id,
@@ -1517,6 +1550,27 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
 
             if event_type in {"OPENED", "DETECTED"}:
                 if position_key not in current_index:
+                    continue
+                if not copy_quality_verified or not profile_allows_copy:
+                    rejection = (
+                        "trader_history_quality_not_current_or_verified"
+                        if not copy_quality_verified
+                        else "trader_portfolio_not_shareable"
+                    )
+                    paper_state.setdefault("rejected_entries", []).append({
+                        "trader_id": trader_id,
+                        "trader_name": trader.get("name"),
+                        "position_id": position.get("positionId"),
+                        "symbol": position.get("symbol"),
+                        "side": position.get("side"),
+                        "detected_at": now.isoformat(),
+                        "reason": rejection,
+                    })
+                    paper_state["rejected_entries"] = paper_state["rejected_entries"][-200:]
+                    messages.append(
+                        _format_position_event(event_type, trader, position)
+                        + f"\\nPaper tracking skipped: {rejection}"
+                    )
                     continue
                 new_trade, rejection = create_paper_trade(
                     trader, position, now, paper_state
