@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: crypto-news-intelligence
+  group: crypto-news-intelligence-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
