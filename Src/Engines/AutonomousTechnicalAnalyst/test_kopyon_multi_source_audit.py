@@ -139,7 +139,7 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertFalse(assessment["entry_ready"])
         self.assertIn("roi_at_or_above_20_percent", assessment["entry_rejection_reasons"])
 
-    def test_leverage_above_three_is_not_entry_ready(self):
+    def test_leverage_ten_is_allowed_when_other_entry_gates_pass(self):
         observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
         observed_ms = int(observed_at.timestamp() * 1000)
         history_rows = [{
@@ -152,7 +152,31 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
             "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
             "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": [{
                 "symbol": "BTCUSDT", "side": "LONG", "size": 0.01,
-                "leverage": 5, "pnlCurrency": "USDT", "roi": 0.10,
+                "leverage": 10, "pnlCurrency": "USDT", "roi": 0.10,
+            }]}},
+            "position_history": {"hidden": False, "rows": history_rows},
+        }
+
+        assessment = assess_copy_quality(trader, observed_at=observed_at)
+
+        self.assertEqual(assessment["tier"], "A")
+        self.assertTrue(assessment["entry_ready"])
+        self.assertEqual(assessment["entry_ready_positions"][0]["leverage"], 10)
+
+    def test_leverage_above_ten_is_not_entry_ready(self):
+        observed_at = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        observed_ms = int(observed_at.timestamp() * 1000)
+        history_rows = [{
+            "status": "CLOSED", "leverage": 3,
+            "closedAt": observed_ms - index * 1000,
+            "pnlCurrency": "USDT", "netPnl": 10 if index < 15 else -5,
+        } for index in range(20)]
+        trader = {
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.10, "sharpeRatio": 2.0, "copierPnl": 20},
+            "profile": {"ok": True, "data": {"sourceDetails": {"positionsHidden": False}}},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": [{
+                "symbol": "BTCUSDT", "side": "LONG", "size": 0.01,
+                "leverage": 11, "pnlCurrency": "USDT", "roi": 0.10,
             }]}},
             "position_history": {"hidden": False, "rows": history_rows},
         }
@@ -160,7 +184,7 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         assessment = assess_copy_quality(trader, observed_at=observed_at)
 
         self.assertFalse(assessment["entry_ready"])
-        self.assertIn("leverage_above_3x", assessment["entry_rejection_reasons"])
+        self.assertIn("leverage_above_10x", assessment["entry_rejection_reasons"])
 
     def test_cross_exchange_quality_rejects_high_leverage_history(self):
         history_rows = []
