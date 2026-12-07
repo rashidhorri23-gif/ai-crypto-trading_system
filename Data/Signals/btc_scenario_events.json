@@ -1,6 +1,6 @@
 {
   "symbol": "BTC-USDT",
-  "updated_at": "2026-12-07T20:51:29.490572+00:00",
+  "updated_at": "2026-12-07T21:54:18.389445+00:00",
   "current_session": {
     "activation_logic_version": 2,
     "analysis_id": "7a89e537-b46e-49f8-b662-18d5c9edf7b8",
@@ -84,7 +84,7 @@
         "notification_sent": false
       }
     },
-    "last_checked_at": "2026-12-07T20:51:29.490572+00:00",
+    "last_checked_at": "2026-12-07T21:54:18.389445+00:00",
     "breakout_levels": {
       "LONG": 52750.5,
       "SHORT": 40787.1
@@ -94,18 +94,18 @@
         "status": "LOW_RR",
         "entry_type": "LIMIT",
         "entry_price": 52750.5,
-        "entry_zone_low": 52565.08392857,
-        "entry_zone_high": 52935.91607143,
-        "stop_loss": 52194.25178571,
+        "entry_zone_low": 52570.55714286,
+        "entry_zone_high": 52930.44285714,
+        "stop_loss": 52210.67142857,
         "take_profit_1": 53000.0,
         "take_profit_2": 53750.0,
         "take_profit_3": 54500.0,
         "risk_reward": {
-          "tp1": 0.45,
-          "tp2": 1.8,
-          "tp3": 3.15
+          "tp1": 0.46,
+          "tp2": 1.85,
+          "tp3": 3.24
         },
-        "atr_1h": 741.66428571,
+        "atr_1h": 719.77142857,
         "breakout_level": 52750.5,
         "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum."
       },
@@ -113,18 +113,18 @@
         "status": "LOW_RR",
         "entry_type": "LIMIT",
         "entry_price": 40787.1,
-        "entry_zone_low": 40601.68392857,
-        "entry_zone_high": 40972.51607143,
-        "stop_loss": 41343.34821429,
+        "entry_zone_low": 40607.15714286,
+        "entry_zone_high": 40967.04285714,
+        "stop_loss": 41326.92857143,
         "take_profit_1": 40500.0,
         "take_profit_2": 39750.0,
         "take_profit_3": 39000.0,
         "risk_reward": {
-          "tp1": 0.52,
-          "tp2": 1.86,
-          "tp3": 3.21
+          "tp1": 0.53,
+          "tp2": 1.92,
+          "tp3": 3.31
         },
-        "atr_1h": 741.66428571,
+        "atr_1h": 719.77142857,
         "breakout_level": 40787.1,
         "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum."
       }
@@ -143,29 +143,29 @@
             "known": true,
             "met": false,
             "level": 52750.5,
-            "tolerance": 185.41607142857134,
+            "tolerance": 179.94285714285692,
             "distance": null,
             "candle_low": null,
             "candle_high": null,
             "close": null,
             "candle_close_timestamp": null,
-            "latest_1h_close_timestamp": 1796673600,
+            "latest_1h_close_timestamp": 1796677200,
             "after_4h_breakout": false
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 47636.8,
+            "close": 47515.4,
             "ema_trend": "BULLISH",
-            "rsi": 52.27667222593462,
-            "macd_histogram": 0.3958707475773906,
-            "candle_close_timestamp": 1796676300,
+            "rsi": 49.05682491895167,
+            "macd_histogram": -21.92805847024303,
+            "candle_close_timestamp": 1796679900,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 47636.8,
-        "observed_timestamp": 1796676300
+        "observed_price": 47515.4,
+        "observed_timestamp": 1796679900
       },
       "SHORT": {
         "checks": {
@@ -180,29 +180,29 @@
             "known": true,
             "met": false,
             "level": 40787.1,
-            "tolerance": 185.41607142857134,
+            "tolerance": 179.94285714285692,
             "distance": null,
             "candle_low": null,
             "candle_high": null,
             "close": null,
             "candle_close_timestamp": null,
-            "latest_1h_close_timestamp": 1796673600,
+            "latest_1h_close_timestamp": 1796677200,
             "after_4h_breakout": false
           },
           "15M_MOMENTUM": {
             "met": false,
             "known": true,
-            "close": 47636.8,
+            "close": 47515.4,
             "ema_trend": "BULLISH",
-            "rsi": 52.27667222593462,
-            "macd_histogram": 0.3958707475773906,
-            "candle_close_timestamp": 1796676300,
+            "rsi": 49.05682491895167,
+            "macd_histogram": -21.92805847024303,
+            "candle_close_timestamp": 1796679900,
             "after_1h_retest": false
           }
         },
         "ready": false,
-        "observed_price": 47636.8,
-        "observed_timestamp": 1796676300
+        "observed_price": 47515.4,
+        "observed_timestamp": 1796679900
       }
     }
   },
