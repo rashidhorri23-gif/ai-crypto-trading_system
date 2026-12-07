@@ -62,7 +62,7 @@ SOURCE_CONFIGS = {
 }
 
 EXIT_FIELD_TOKENS = (
-    "takeprofit", "stoploss", "tptrigger", "sltrigger", "triggerpx",
+    "takeprofit", "stoploss", "tpordpx", "slordpx", "tptrigger", "sltrigger", "triggerpx",
     "triggerprice", "positiontpsl", "reduceonly", "algoorder",
     "conditionalorder", "stoporder",
 )
