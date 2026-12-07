@@ -15,7 +15,7 @@ It does not issue trading signals or price forecasts.
 5. Produce a structured news report with verified facts, asset-level narrative impact, upcoming scheduled events, and probabilistic forecasts of possible future news developments.
 6. Validate that cited URLs came from the supplied evidence and that forecast probabilities are between 0 and 100.
 7. Persist articles and forecast history separately from all trading ledgers.
-8. Send Telegram alerts only for HIGH or CRITICAL reports. A weekly report is sent even when its alert level is lower.
+8. Send Telegram alerts only for HIGH or CRITICAL reports. A weekly report is sent even when its alert level is lower. Telegram delivery failures are recorded in the report and do not block saving the collected evidence or forecast state.
 
 ## Forecasting rules
 

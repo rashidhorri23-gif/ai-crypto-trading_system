@@ -621,6 +621,15 @@ def send_telegram_message(message):
     return payload.get("result", {}).get("message_id")
 
 
+def deliver_telegram_report(report, new_count, errors):
+    try:
+        message_id = send_telegram_message(build_telegram_message(report, new_count, errors))
+        return {"status": "SENT", "message_id": message_id}
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        print(f"Telegram delivery failed; report persistence will continue: {error}")
+        return {"status": "FAILED", "error": error}
+
 def run(force_analysis=False, send_telegram=True):
     state = load_state()
     articles, errors = collect_articles()
@@ -643,15 +652,21 @@ def run(force_analysis=False, send_telegram=True):
             print("No news or calendar evidence available; skipping AI analysis.")
         else:
             report = analyze_news(articles[:MAX_ARTICLES], calendar_pages=calendar_pages)
-            REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-            REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             state, added = merge_state(state, articles, report)
             should_alert = report.get("alert_level") in ("HIGH", "CRITICAL") or force_analysis
+            notification = {"status": "SKIPPED"}
             if send_telegram and should_alert:
-                message_id = send_telegram_message(build_telegram_message(report, len(added), errors))
-                print(f"Telegram message sent: {message_id}")
+                notification = deliver_telegram_report(report, len(added), errors)
+                if notification["status"] == "FAILED":
+                    errors.append({
+                        "source": "telegram_notification",
+                        "error": notification["error"],
+                    })
             elif send_telegram:
                 print("Telegram alert skipped: report importance is below HIGH.")
+            report["telegram_notification"] = notification
+            REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+            REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:
         state, _ = merge_state(state, articles, None)
         print("No new articles; AI analysis skipped.")
