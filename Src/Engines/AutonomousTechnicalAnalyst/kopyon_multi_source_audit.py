@@ -21,7 +21,7 @@ MAX_ATTEMPTS = 3
 PERIOD = "30D"
 DEFAULT_SAMPLE_SIZE = 20
 DEFAULT_AUDIT_WORKERS = 4
-DEFAULT_MAX_API_REQUESTS = 750
+DEFAULT_MAX_API_REQUESTS = 1100
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
@@ -55,13 +55,15 @@ SOURCE_CONFIGS = {
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
         "has_order_history": True,
     },
-    "hyperliquid": {
-        "label": "Hyperliquid",
-        "leaderboard": {
-            "period": PERIOD, "sortBy": "pnl", "order": "DESC",
-            "minAccountValue": "10000", "minVolume": "10000", "page": 1, "rows": 50,
-        },
-        "has_order_history": True,
+    "mexc-copy-trading": {
+        "label": "MEXC Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "pnl", "page": 1, "rows": 20},
+        "has_order_history": False,
+    },
+    "kucoin-copy-trading": {
+        "label": "KuCoin Copy Trading",
+        "leaderboard": {"period": PERIOD, "sortBy": "pnl", "page": 1, "rows": 20},
+        "has_order_history": False,
     },
 }
 
