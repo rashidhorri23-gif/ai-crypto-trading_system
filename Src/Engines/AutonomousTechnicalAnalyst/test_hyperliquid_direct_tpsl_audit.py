@@ -22,7 +22,7 @@ class HyperliquidDirectAuditTests(unittest.TestCase):
         }))
 
     def test_matches_exit_order_to_position_coin_and_closing_side(self):
-        positions = [{"symbol": "BTCUSD", "side": "LONG"}]
+        positions = [{"symbol": "BTCUSDT", "side": "LONG"}]
         orders = [{
             "coin": "BTC", "side": "A", "isTrigger": True,
             "reduceOnly": True, "isPositionTpsl": True,
