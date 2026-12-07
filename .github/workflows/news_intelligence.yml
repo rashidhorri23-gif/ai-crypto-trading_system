@@ -13,9 +13,11 @@ on:
 permissions:
   contents: write
 
+# Scheduled and manually dispatched runs on main share one concurrency group.
+# This prevents two monitor runs from committing the same state files at once.
 concurrency:
-  group: crypto-news-intelligence-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: crypto-news-intelligence-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   tests:
@@ -62,7 +64,16 @@ jobs:
           git add -A Data/NewsIntelligence Data/Reports/NewsIntelligence || true
           if ! git diff --cached --quiet; then
             git commit -m "Update crypto news intelligence state"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt ${attempt} failed; retrying after fetching the latest main."
+            done
+            echo "Unable to persist News Intelligence state after 3 attempts."
+            exit 1
           fi
       - name: Upload News Intelligence Report
         uses: actions/upload-artifact@v4
