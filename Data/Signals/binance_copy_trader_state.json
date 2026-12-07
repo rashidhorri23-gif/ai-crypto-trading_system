@@ -1,25 +1,14 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T00:02:02.075561+00:00",
+  "updated_at": "2026-12-07T01:18:35.343484+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [
     {
       "rank": 1,
-      "trader_id": "5292846940217951489",
-      "name": "Foc极光",
-      "sharpe_ratio": 14.78251259,
-      "max_drawdown": 0.0001189206,
-      "win_rate": 0.836645,
-      "copier_pnl": 0.182581,
-      "roi": 0.0870585581,
-      "pnl": 102.18520334
-    },
-    {
-      "rank": 2,
       "trader_id": "5277243204565124353",
       "name": "华美世界的trytogo",
-      "sharpe_ratio": 14.5143275,
+      "sharpe_ratio": 15.50312242,
       "max_drawdown": 0.01068845,
       "win_rate": 0.938776,
       "copier_pnl": 97.16242144,
@@ -27,10 +16,21 @@
       "pnl": 48.82980647
     },
     {
+      "rank": 2,
+      "trader_id": "5292846940217951489",
+      "name": "Foc极光",
+      "sharpe_ratio": 14.78504073,
+      "max_drawdown": 0.0001189206,
+      "win_rate": 0.833333,
+      "copier_pnl": 0.182581,
+      "roi": 0.0870585581,
+      "pnl": 102.18520334
+    },
+    {
       "rank": 3,
       "trader_id": "5292753071441970944",
       "name": "algo kaptan",
-      "sharpe_ratio": 12.21593748,
+      "sharpe_ratio": 12.52387072,
       "max_drawdown": 0.022492333,
       "win_rate": 0.974684,
       "copier_pnl": 179.27025406,
@@ -52,7 +52,7 @@
       "rank": 5,
       "trader_id": "5298756035999092224",
       "name": "Tony梭哈小号",
-      "sharpe_ratio": 9.17728932,
+      "sharpe_ratio": 9.19044133,
       "max_drawdown": 0.12193009,
       "win_rate": 1,
       "copier_pnl": 30043.07233724,
@@ -63,15 +63,15 @@
       "rank": 6,
       "trader_id": "5292643512784756737",
       "name": "FaresKM",
-      "sharpe_ratio": 7.29333165,
+      "sharpe_ratio": 7.20314534,
       "max_drawdown": 0.048415503,
-      "win_rate": 0.52381,
-      "copier_pnl": 1924.45582167,
-      "roi": 0.2638476196,
-      "pnl": 3809.72630568
+      "win_rate": 0.511628,
+      "copier_pnl": 1937.03982478,
+      "roi": 0.2635439691,
+      "pnl": 3805.34186103
     }
   ],
-  "selection_updated_at": "2026-12-07T00:02:02.075561+00:00",
+  "selection_updated_at": "2026-12-07T01:18:35.343484+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 4,
-  "last_polled_trader_id": "5235865619880386816",
+  "poll_index": 5,
+  "last_polled_trader_id": "5298756035999092224",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -619,7 +619,7 @@
         "rank": 5,
         "trader_id": "5298756035999092224",
         "name": "Tony梭哈小号",
-        "sharpe_ratio": 9.17728932,
+        "sharpe_ratio": 9.19044133,
         "max_drawdown": 0.12193009,
         "win_rate": 1,
         "copier_pnl": 30043.07233724,
@@ -1059,9 +1059,15 @@
         "observed_at": "2026-12-07T00:02:02.075561+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T01:18:35.343484+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T00:02:02.075561+00:00"
+    "updated_at": "2026-12-07T01:18:35.343484+00:00"
   },
-  "telegram_outbox": []
+  "telegram_outbox": [],
+  "last_heartbeat_at": "2026-12-07T01:18:35.343484+00:00"
 }
