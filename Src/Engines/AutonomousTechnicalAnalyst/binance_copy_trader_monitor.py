@@ -340,17 +340,10 @@ def _paper_fill_price(reference_price, side, is_entry):
 
 
 def create_paper_trade(trader, position, detected_at, paper_state):
-    """Create a prospective $100-margin paper position at the detection-time mark."""
+    """Open a paper position at the current mark when an eligible position is detected."""
     source_opened_at = _timestamp_from_milliseconds(position.get("openedAt"))
-    if source_opened_at is None:
-        return None, "source_open_time_missing"
 
-    started_at = datetime.fromisoformat(paper_state["started_at"])
     ends_at = datetime.fromisoformat(paper_state["ends_at"])
-    if source_opened_at < started_at:
-        return None, "opened_before_paper_test"
-    if source_opened_at > detected_at:
-        return None, "source_open_time_after_detection"
     if detected_at > ends_at:
         return None, "paper_test_entry_window_ended"
 
@@ -377,7 +370,11 @@ def create_paper_trade(trader, position, detected_at, paper_state):
     notional = margin * leverage
     quantity = notional / entry_fill
     entry_fee = notional * _number(paper_state.get("fee_rate_per_side"), PAPER_FEE_RATE)
-    delay_seconds = (detected_at - source_opened_at).total_seconds()
+    delay_seconds = (
+        (detected_at - source_opened_at).total_seconds()
+        if source_opened_at is not None and source_opened_at <= detected_at
+        else None
+    )
 
     trade = {
         "trade_id": _paper_trade_key(trader.get("trader_id"), position),
@@ -408,7 +405,7 @@ def create_paper_trade(trader, position, detected_at, paper_state):
         "exit_fees_paid_usdt": 0.0,
         "realized_gross_pnl_usdt": 0.0,
         "unrealized_net_pnl_usdt": 0.0,
-        "opened_at_source": source_opened_at.isoformat(),
+        "opened_at_source": source_opened_at.isoformat() if source_opened_at else None,
         "opened_at_detected": detected_at.isoformat(),
         "detection_delay_seconds": delay_seconds,
         "last_mark_price": mark_price,
@@ -1378,7 +1375,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                     message += (
                         f"\nPaper trade: $100 USDT margin | {new_trade['leverage']:g}x"
                         f"\nPaper entry fill: {new_trade['entry_price']:.8g}"
-                        f"\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
+                        + (f"\nDetection delay: {new_trade['detection_delay_seconds']:.1f}s"
+                         if new_trade["detection_delay_seconds"] is not None
+                         else "\nDetection delay: unknown")
                     )
                     messages.append(message)
                 else:
