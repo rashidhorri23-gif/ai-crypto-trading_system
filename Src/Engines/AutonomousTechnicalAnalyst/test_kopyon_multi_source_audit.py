@@ -537,6 +537,7 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(watchlist["summary"], {
             "tier_a": 1, "tier_b_watchlist_only": 2,
             "entry_ready": 1, "candidate_count": 3,
+            "qualified_candidates_before_limit": 3, "selected_limit": 10,
         })
         self.assertTrue(by_id["A1"]["entry_ready"])
         self.assertFalse(by_id["B1"]["entry_ready"])
@@ -545,6 +546,38 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(by_id["H1"]["pnl_currency"], "USDC")
         self.assertNotIn("C1", by_id)
         self.assertFalse(watchlist["safety"]["tier_b_can_open_paper_trade"])
+
+    def test_quality_watchlist_selects_at_most_ten_and_ranks_tier_a_first(self):
+        traders = []
+        for index in range(15):
+            tier = "A" if index < 5 else "B"
+            traders.append({
+                "trader_id": f"T{index:02d}",
+                "name": f"Trader {index:02d}",
+                "copy_quality_assessment": {
+                    "tier": tier,
+                    "sample_size": 20,
+                    "win_rate": 0.60 + (index % 5) * 0.01,
+                    "profit_factor": 1.2 + (index % 4) * 0.1,
+                    "max_drawdown": 0.10,
+                    "average_historical_leverage": 3.0 + index % 4,
+                    "at_or_below_10x_ratio": 1.0,
+                    "entry_ready": False,
+                },
+            })
+        watchlist = build_quality_watchlist({
+            "sources": [{"source": "test", "label": "Test", "traders": traders}],
+        })
+        self.assertEqual(len(watchlist["candidates"]), 10)
+        self.assertEqual(watchlist["summary"]["tier_a"], 5)
+        self.assertEqual(watchlist["summary"]["tier_b_watchlist_only"], 5)
+        self.assertEqual([item["rank"] for item in watchlist["candidates"]], list(range(1, 11)))
+        self.assertTrue(all(item["tier"] == "A" for item in watchlist["candidates"][:5]))
+        self.assertTrue(all(item["tier"] == "B" for item in watchlist["candidates"][5:]))
+
+    def test_quality_watchlist_rejects_limit_above_ten(self):
+        with self.assertRaises(ValueError):
+            build_quality_watchlist({"sources": []}, limit=11)
 
     def test_quality_watchlist_is_empty_when_no_a_or_b_candidates(self):
         watchlist = build_quality_watchlist({
