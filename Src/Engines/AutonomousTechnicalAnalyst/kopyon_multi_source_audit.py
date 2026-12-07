@@ -195,7 +195,7 @@ def _order_summary(order):
     }
 
 
-def audit_trader(client, source, trader, config):
+def audit_trader(client, source, trader, config, observed_at=None):
     trader_id = str(trader.get("traderId") or "").strip()
     if not trader_id:
         return {"trader": trader, "error": "missing_trader_id"}
@@ -267,6 +267,8 @@ def audit_trader(client, source, trader, config):
             "rows": [],
         }
 
+    result["copy_quality_assessment"] = assess_copy_quality(result, observed_at=observed_at)
+
     open_tp_sl_count = sum(
         1 for position in result.get("open_positions", [])
         if position.get("exit_fields")
@@ -293,6 +295,202 @@ def _count_statuses(rows):
     return counts
 
 
+def _history_row_is_closed(row):
+    status = str(row.get("status") or "").upper()
+    if status in {"CLOSED", "CLOSE", "FINISHED", "COMPLETED"}:
+        return True
+    if status in {"OPEN", "ACTIVE", "NEW", "PENDING"}:
+        return False
+    return (
+        (_as_number(row.get("closedAt")) or 0) > 0
+        and (_as_number(row.get("closePrice")) or 0) > 0
+        and (_as_number(row.get("closedVolume")) or 0) > 0
+    )
+
+
+def _history_row_pnl(row):
+    value = _as_number(row.get("netPnl"))
+    if value is not None:
+        return value, "net"
+    source_details = row.get("sourceDetails") or {}
+    value = _as_number(source_details.get("netProfit"))
+    if value is not None:
+        return value, "net"
+    value = _as_number(row.get("grossPnl"))
+    if value is not None:
+        return value, "gross"
+    return None, None
+
+
+def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
+    """Apply strict copy-quality and live-entry gates to one Kopyon trader snapshot.
+
+    This is a read-only assessment. It does not create or alter Paper Trades.
+    """
+    observed_at = observed_at or datetime.now(timezone.utc)
+    if observed_at.tzinfo is None:
+        observed_at = observed_at.replace(tzinfo=timezone.utc)
+    observed_at = observed_at.astimezone(timezone.utc)
+
+    history = trader_result.get("position_history") or {}
+    history_rows = history.get("rows") or []
+    eligible_rows = []
+    for row in history_rows:
+        if not _history_row_is_closed(row):
+            continue
+        if str(row.get("pnlCurrency") or "").upper() != "USDT":
+            continue
+        leverage = _as_number(row.get("leverage"))
+        if leverage is None or leverage <= 0:
+            continue
+        pnl, pnl_basis = _history_row_pnl(row)
+        if pnl is None:
+            continue
+        closed_at = _as_number(row.get("closedAt")) or _as_number(row.get("updatedAt")) or 0
+        eligible_rows.append((closed_at, pnl, leverage, pnl_basis))
+
+    eligible_rows.sort(key=lambda item: item[0], reverse=True)
+    sample = eligible_rows[:sample_size]
+    pnls = [item[1] for item in sample]
+    wins = [value for value in pnls if value > 0]
+    losses = [value for value in pnls if value < 0]
+    gross_profit = sum(wins)
+    gross_loss = abs(sum(losses))
+    win_rate = len(wins) / len(pnls) if pnls else None
+    profit_factor = gross_profit / gross_loss if gross_loss > 0 else None
+    high_leverage_count = sum(1 for item in sample if item[2] > 10)
+    high_leverage_ratio = high_leverage_count / len(sample) if sample else None
+    pnl_bases = {item[3] for item in sample}
+    pnl_basis = next(iter(pnl_bases)) if len(pnl_bases) == 1 else "mixed" if pnl_bases else None
+
+    reasons = []
+    if history.get("hidden"):
+        reasons.append("history_hidden")
+    if len(sample) < sample_size:
+        reasons.append("insufficient_closed_usdt_history")
+    if win_rate is None or win_rate < 0.60:
+        reasons.append("win_rate_below_60_percent")
+    if pnls and sum(pnls) <= 0:
+        reasons.append("nonpositive_recent_pnl")
+    if gross_loss > 0 and profit_factor < 1.20:
+        reasons.append("profit_factor_below_1_20")
+    if high_leverage_ratio is not None and high_leverage_ratio > 0.30:
+        reasons.append("high_leverage_ratio_above_30_percent")
+
+    leaderboard = trader_result.get("leaderboard") or {}
+    performance = (trader_result.get("performance") or {}).get("data") or {}
+    max_drawdown = _as_number(leaderboard.get("maxDrawdown"))
+    if max_drawdown is None:
+        max_drawdown = _as_number(performance.get("maxDrawdown"))
+    if max_drawdown is not None and max_drawdown > 0.25:
+        reasons.append("max_drawdown_above_25_percent")
+
+    leaderboard_win_rate = _as_number(leaderboard.get("winRate"))
+    if leaderboard_win_rate is not None:
+        if leaderboard_win_rate > 1:
+            leaderboard_win_rate /= 100.0
+        if leaderboard_win_rate < 0.60:
+            reasons.append("leaderboard_win_rate_below_60_percent")
+
+    sharpe = _as_number(leaderboard.get("sharpeRatio"))
+    if sharpe is None:
+        sharpe = _as_number(performance.get("sharpeRatio"))
+    if sharpe is not None and sharpe <= 0:
+        reasons.append("nonpositive_sharpe_ratio")
+
+    copier_pnl = _as_number(leaderboard.get("copierPnl"))
+    if copier_pnl is None:
+        copier_pnl = _as_number(performance.get("copierPnl"))
+    copiers = _as_number(leaderboard.get("copiers"))
+    if copier_pnl is not None and copier_pnl <= 0 and (copiers is None or copiers > 0):
+        reasons.append("nonpositive_copier_pnl")
+
+    profile_data = (trader_result.get("profile") or {}).get("data") or {}
+    profile_details = profile_data.get("sourceDetails") or {}
+    profile_hidden = profile_data.get("positionsHidden")
+    if profile_hidden is None:
+        profile_hidden = profile_details.get("positionsHidden")
+    open_response = trader_result.get("open_positions_response") or {}
+    open_data = open_response.get("data") or {}
+    snapshot_hidden = open_data.get("hidden")
+    portfolio_visible = None
+    if profile_hidden is True or snapshot_hidden is True:
+        portfolio_visible = False
+    elif open_response.get("ok") and snapshot_hidden is False:
+        portfolio_visible = True
+    if portfolio_visible is False:
+        reasons.append("portfolio_not_shareable_or_hidden")
+
+    quality_reasons = list(reasons)
+    quality_qualified = not quality_reasons
+
+    entry_ready_positions = []
+    entry_rejections = []
+    if portfolio_visible is not True:
+        entry_rejections.append("portfolio_visibility_not_confirmed")
+    elif not open_response.get("ok"):
+        entry_rejections.append("open_position_snapshot_unavailable")
+    else:
+        raw_positions = open_data.get("positions") or []
+        if not raw_positions:
+            entry_rejections.append("no_open_positions")
+        for position in raw_positions:
+            position_reasons = []
+            leverage = _as_number(position.get("leverage"))
+            if leverage is None or leverage <= 0 or leverage > 10:
+                position_reasons.append("leverage_missing_or_above_10x")
+            if str(position.get("pnlCurrency") or "").upper() != "USDT":
+                position_reasons.append("pnl_currency_not_usdt")
+            opened_at = _as_number(position.get("openedAt"))
+            if opened_at is None or opened_at <= 0:
+                position_reasons.append("open_timestamp_missing")
+            else:
+                opened_seconds = opened_at / 1000.0 if opened_at > 100000000000 else opened_at
+                age_seconds = observed_at.timestamp() - opened_seconds
+                if age_seconds < -60:
+                    position_reasons.append("open_timestamp_in_future")
+                elif age_seconds > 15 * 60:
+                    position_reasons.append("source_position_older_than_15_minutes")
+            roi = _as_number(position.get("roi"))
+            if roi is None:
+                position_reasons.append("roi_missing")
+            elif roi > 0.20 or roi < -0.20:
+                position_reasons.append("roi_outside_copy_range")
+            size = _as_number(position.get("size"))
+            if size is not None and size <= 0:
+                position_reasons.append("position_size_not_positive")
+            if not position_reasons:
+                entry_ready_positions.append({
+                    "symbol": position.get("symbol"),
+                    "side": position.get("side"),
+                    "leverage": leverage,
+                    "roi_percent": roi * 100.0,
+                    "opened_at": position.get("openedAt"),
+                })
+            else:
+                entry_rejections.extend(position_reasons)
+
+    if not entry_ready_positions and not entry_rejections:
+        entry_rejections.append("no_eligible_open_position")
+    return {
+        "qualified": quality_qualified,
+        "sample_size": len(sample),
+        "required_sample_size": sample_size,
+        "win_rate": win_rate,
+        "pnl": sum(pnls) if pnls else None,
+        "pnl_basis": pnl_basis,
+        "profit_factor": profit_factor,
+        "high_leverage_count": high_leverage_count,
+        "high_leverage_ratio": high_leverage_ratio,
+        "max_drawdown": max_drawdown,
+        "portfolio_visible": portfolio_visible,
+        "quality_rejection_reasons": quality_reasons,
+        "entry_ready": quality_qualified and bool(entry_ready_positions),
+        "entry_ready_positions": entry_ready_positions,
+        "entry_rejection_reasons": sorted(set(entry_rejections)),
+    }
+
+
 def _tp_sl_interpretation(positions, order_history):
     open_fields = sum(1 for position in positions if position.get("exit_fields"))
     order_fields = sum(1 for order in order_history.get("rows", []) if order.get("exit_fields"))
@@ -307,7 +505,7 @@ def _tp_sl_interpretation(positions, order_history):
     return "No explicit TP/SL fields were exposed in the sampled open positions or order-history rows."
 
 
-def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE):
+def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE, observed_at=None):
     leaderboard = _safe_call(client, source, "traders", config["leaderboard"])
     source_result = {
         "source": source,
@@ -325,7 +523,7 @@ def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE):
     source_result["leaderboard_has_more"] = bool(leaderboard["data"].get("hasMore"))
     source_result["leaderboard_rows_received"] = len(rows)
     source_result["traders"] = [
-        audit_trader(client, source, trader, config)
+        audit_trader(client, source, trader, config, observed_at=observed_at)
         for trader in rows[:sample_size]
     ]
     source_result["status"] = "OK"
@@ -353,6 +551,14 @@ def summarize_source(source_result):
         trader.get("position_history", {}).get("rows_fetched", 0)
         for trader in traders
     )
+    quality_candidates = sum(
+        1 for trader in traders
+        if trader.get("copy_quality_assessment", {}).get("qualified")
+    )
+    entry_ready_traders = sum(
+        1 for trader in traders
+        if trader.get("copy_quality_assessment", {}).get("entry_ready")
+    )
     return {
         "sampled_traders": len(traders),
         "visible_open_positions": len(open_positions),
@@ -360,6 +566,8 @@ def summarize_source(source_result):
         "closed_history_rows": history_rows,
         "open_positions_with_tp_sl_fields": tp_sl_open,
         "order_rows_with_exit_related_fields": tp_sl_orders,
+        "quality_qualified_traders": quality_candidates,
+        "entry_ready_traders": entry_ready_traders,
     }
 
 
@@ -372,8 +580,8 @@ def build_markdown_report(report):
         f"- API requests attempted: {report['api_request_count']}",
         "- Mode: read-only diagnostic; no Paper Trading state changes and no exchange orders.",
         "",
-        "| Source | Status | Traders sampled | Visible open positions | Hidden portfolios | Closed-history rows | Open positions with TP/SL fields | Order rows with exit-related fields |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Source | Status | Traders sampled | Visible open positions | Hidden portfolios | Closed-history rows | Quality-qualified | Entry-ready now | Open positions with TP/SL fields | Order rows with exit-related fields |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for source in report["sources"]:
         summary = source.get("summary", {})
@@ -386,6 +594,27 @@ def build_markdown_report(report):
             f"{summary.get('open_positions_with_tp_sl_fields', 0)} | "
             f"{summary.get('order_rows_with_exit_related_fields', 0)} |"
         )
+    lines.extend(["", "## Copy-quality screening (read-only)", ""])
+    lines.append("A quality-qualified trader is not automatically copyable. A new entry also requires a visible portfolio and a fresh open position within the leverage and ROI limits.")
+    lines.append("")
+    for source_result in report["sources"]:
+        for trader in source_result.get("traders", []):
+            assessment = trader.get("copy_quality_assessment") or {}
+            if assessment.get("qualified") or assessment.get("entry_ready"):
+                lines.append(
+                    f"- **{trader.get('name') or trader.get('trader_id')}** "
+                    f"({source_result['label']}): "
+                    f"{assessment.get('sample_size', 0)}/{assessment.get('required_sample_size', 20)} trades, "
+                    f"win rate={assessment.get('win_rate'):.1%}, "
+                    f"PnL={assessment.get('pnl'):.4f} USDT ({assessment.get('pnl_basis')}), "
+                    f"PF={assessment.get('profit_factor')}, "
+                    f">10x={assessment.get('high_leverage_count')}, "
+                    f"entry_ready={assessment.get('entry_ready')}"
+                )
+                if assessment.get("quality_rejection_reasons"):
+                    lines.append("  - Quality rejections: " + ", ".join(assessment["quality_rejection_reasons"]))
+                if assessment.get("entry_rejection_reasons"):
+                    lines.append("  - Entry rejections: " + ", ".join(assessment["entry_rejection_reasons"]))
     lines.extend(["", "## Trader-level TP/SL findings", ""])
     for source in report["sources"]:
         lines.append(f"### {source['label']}")
@@ -423,13 +652,14 @@ def run_audit(api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR, c
         raise ValueError("sample_size must be between 1 and 10.")
 
     api_client = client or KopyonAuditClient(api_key)
+    observed_at = datetime.now(timezone.utc)
     sources = [
-        audit_source(api_client, source, config, sample_size)
+        audit_source(api_client, source, config, sample_size, observed_at=observed_at)
         for source, config in SOURCE_CONFIGS.items()
     ]
     report = {
-        "version": 1,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "version": 2,
+        "generated_at": observed_at.isoformat(),
         "sample_size": sample_size,
         "api_request_count": api_client.request_count,
         "source_count": len(sources),
