@@ -526,8 +526,8 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
             position_reasons = []
             if leverage is None or leverage <= 0:
                 position_reasons.append("leverage_missing_or_invalid")
-            elif leverage > 3:
-                position_reasons.append("leverage_above_3x")
+            elif leverage > 10:
+                position_reasons.append("leverage_above_10x")
             if str(position.get("pnlCurrency") or "").upper() != "USDT":
                 position_reasons.append("pnl_currency_not_usdt")
             if not _is_supported_crypto_usdt_symbol(position.get("symbol")):
@@ -579,7 +579,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "entry_ready_positions": entry_ready_positions,
         "open_position_alerts": open_position_alerts,
         "entry_policy": {
-            "maximum_leverage": 3,
+            "maximum_leverage": 10,
             "maximum_positive_roi_percent_exclusive": 20,
             "negative_roi_positions": "alert_only_no_new_paper_trade",
             "position_age_limit_minutes": None,
