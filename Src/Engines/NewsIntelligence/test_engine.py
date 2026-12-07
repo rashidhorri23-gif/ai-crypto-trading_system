@@ -297,7 +297,7 @@ class NewsIntelligenceTests(unittest.TestCase):
 
     def test_forecast_evidence_uses_publication_time_not_late_collection_time(self):
         issued_at = datetime(2026, 12, 1, tzinfo=timezone.utc)
-        deadline = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        deadline = datetime(2026, 12, 9, tzinfo=timezone.utc)
         late_collected_old_article = {
             "published_at": "Mon, 30 Nov 2026 10:00:00 GMT",
             "collected_at": "2026-12-03T10:00:00+00:00",
