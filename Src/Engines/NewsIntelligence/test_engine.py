@@ -173,6 +173,11 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertIn('"new-forecast"', prompt)
         self.assertNotIn('"old-forecast"', prompt)
 
+    def test_telegram_failure_is_reported_without_raising(self):
+        with patch.object(engine, "send_telegram_message", side_effect=RuntimeError("Telegram unavailable")):
+            result = engine.deliver_telegram_report({"alert_level": "HIGH"}, 2, [])
+        self.assertEqual(result["status"], "FAILED")
+        self.assertIn("Telegram unavailable", result["error"])
     def test_state_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
