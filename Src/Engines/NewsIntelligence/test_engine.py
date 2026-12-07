@@ -279,6 +279,7 @@ class NewsIntelligenceTests(unittest.TestCase):
                 "evaluations": [{
                     "forecast_id": "new-forecast",
                     "outcome": "YES",
+                    "evidence_basis": "DIRECT_CONFIRMATION",
                     "rationale": "The supplied article confirms the criteria.",
                     "evidence_urls": [article_url],
                 }]
@@ -294,6 +295,98 @@ class NewsIntelligenceTests(unittest.TestCase):
         prompt = ask.call_args.args[0]
         self.assertIn('"new-forecast"', prompt)
         self.assertNotIn('"old-forecast"', prompt)
+
+    def test_forecast_no_based_only_on_absence_is_inconclusive(self):
+        now = datetime.now(timezone.utc)
+        issue = now - timedelta(days=3)
+        deadline = now - timedelta(days=1)
+        article_url = "https://example.com/unrelated-coverage"
+        state = {
+            "articles": [{
+                "id": "article-absence",
+                "url": article_url,
+                "title": "Unrelated market coverage",
+                "summary": "The article does not mention the forecast event.",
+                "published_at": (now - timedelta(days=2)).isoformat(),
+                "collected_at": (now - timedelta(days=2)).isoformat(),
+            }],
+            "forecasts": [{
+                "id": "absence-forecast",
+                "generated_at": issue.isoformat(),
+                "forecast": {
+                    "evaluation_deadline_utc": deadline.isoformat(),
+                    "probability_pct": 70,
+                },
+                "evaluation_status": "PENDING",
+            }],
+        }
+        model_response = {
+            "status": "success",
+            "response_text": json.dumps({
+                "evaluations": [{
+                    "forecast_id": "absence-forecast",
+                    "outcome": "NO",
+                    "evidence_basis": "ABSENCE_ONLY",
+                    "rationale": "No confirming report appeared in the supplied feed.",
+                    "evidence_urls": [article_url],
+                }]
+            }),
+        }
+        with patch.object(engine, "ask_openrouter", return_value=model_response):
+            updated, applied = engine.evaluate_due_forecasts(state)
+
+        self.assertEqual(applied, ["absence-forecast"])
+        forecast = updated["forecasts"][0]
+        self.assertEqual(forecast["evaluation_status"], "INCONCLUSIVE")
+        self.assertEqual(forecast["evaluation"]["outcome"], "UNCLEAR")
+        self.assertEqual(forecast["evaluation"]["evidence_basis"], "ABSENCE_ONLY")
+        self.assertIsNone(forecast["brier_score"])
+
+    def test_forecast_no_with_direct_contradiction_is_resolved(self):
+        now = datetime.now(timezone.utc)
+        issue = now - timedelta(days=3)
+        deadline = now - timedelta(days=1)
+        article_url = "https://example.com/official-cancellation"
+        state = {
+            "articles": [{
+                "id": "article-contradiction",
+                "url": article_url,
+                "title": "Official cancellation notice",
+                "summary": "The regulator explicitly cancelled the scheduled release.",
+                "published_at": (now - timedelta(days=2)).isoformat(),
+                "collected_at": (now - timedelta(days=2)).isoformat(),
+            }],
+            "forecasts": [{
+                "id": "contradicted-forecast",
+                "generated_at": issue.isoformat(),
+                "forecast": {
+                    "evaluation_deadline_utc": deadline.isoformat(),
+                    "probability_pct": 70,
+                },
+                "evaluation_status": "PENDING",
+            }],
+        }
+        model_response = {
+            "status": "success",
+            "response_text": json.dumps({
+                "evaluations": [{
+                    "forecast_id": "contradicted-forecast",
+                    "outcome": "NO",
+                    "evidence_basis": "DIRECT_CONTRADICTION",
+                    "rationale": "The official notice explicitly cancels the event.",
+                    "evidence_urls": [article_url],
+                }]
+            }),
+        }
+        with patch.object(engine, "ask_openrouter", return_value=model_response):
+            updated, applied = engine.evaluate_due_forecasts(state)
+
+        self.assertEqual(applied, ["contradicted-forecast"])
+        forecast = updated["forecasts"][0]
+        self.assertEqual(forecast["evaluation_status"], "RESOLVED")
+        self.assertEqual(forecast["evaluation"]["outcome"], "NO")
+        self.assertEqual(forecast["evaluation"]["evidence_basis"], "DIRECT_CONTRADICTION")
+        self.assertAlmostEqual(forecast["brier_score"], 0.49)
 
     def test_forecast_evidence_uses_publication_time_not_late_collection_time(self):
         issued_at = datetime(2026, 12, 1, tzinfo=timezone.utc)

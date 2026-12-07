@@ -548,12 +548,21 @@ its evaluation deadline. Do not use market prices, charts, technical
 indicators, trader data, or outside knowledge.
 
 Decide whether the forecast's explicit success criteria were met:
-YES = supported by credible supplied news evidence;
-NO = contradicted or not met by the deadline, where the evidence set is
-sufficient to judge;
-UNCLEAR = evidence is insufficient or ambiguous.
-Do not infer that an event did not happen merely because the feeds did not
-cover it. If coverage is insufficient, choose UNCLEAR.
+YES = direct supplied news evidence confirms the success criteria.
+NO = direct supplied news evidence explicitly contradicts the success
+criteria or explicitly establishes that the required event did not occur.
+UNCLEAR = evidence is insufficient, ambiguous, or only fails to mention the
+predicted event.
+Never use absence of coverage or silence in the supplied feeds as evidence
+for NO. A forecast that merely lacks confirming articles must be UNCLEAR.
+For every evaluation, classify the evidence basis:
+DIRECT_CONFIRMATION = supplied article text directly supports success.
+DIRECT_CONTRADICTION = supplied article text directly contradicts success
+or explicitly reports the required event did not occur.
+ABSENCE_ONLY = no confirming report was found, without direct contradiction.
+AMBIGUOUS = evidence is inconclusive or indirect.
+A YES outcome is valid only with DIRECT_CONFIRMATION. A NO outcome is valid
+only with DIRECT_CONTRADICTION. Otherwise choose UNCLEAR.
 Each forecast is paired with its own news_evidence array. Never use
 evidence attached to another forecast. Return exactly one evaluation for
 every supplied forecast_id, with no duplicates or unknown IDs.
@@ -563,6 +572,7 @@ Return ONLY JSON:
   "evaluations": [{
     "forecast_id": "string",
     "outcome": "YES|NO|UNCLEAR",
+    "evidence_basis": "DIRECT_CONFIRMATION|DIRECT_CONTRADICTION|ABSENCE_ONLY|AMBIGUOUS",
     "rationale": "string",
     "evidence_urls": ["https://..."]
   }]
@@ -771,12 +781,25 @@ def evaluate_due_forecasts(state, model=None):
         outcome = evaluation.get("outcome")
         if outcome not in ("YES", "NO", "UNCLEAR"):
             raise ValueError("Forecast evaluator returned an invalid outcome.")
+        evidence_basis = evaluation.get("evidence_basis")
+        if evidence_basis not in (
+            "DIRECT_CONFIRMATION",
+            "DIRECT_CONTRADICTION",
+            "ABSENCE_ONLY",
+            "AMBIGUOUS",
+        ):
+            evidence_basis = "AMBIGUOUS"
+        if outcome == "YES" and evidence_basis != "DIRECT_CONFIRMATION":
+            outcome = "UNCLEAR"
+        elif outcome == "NO" and evidence_basis != "DIRECT_CONTRADICTION":
+            outcome = "UNCLEAR"
         if outcome in ("YES", "NO") and not evidence_urls:
             raise ValueError("Resolved forecast outcomes must cite supporting news evidence.")
 
         item = eligible_by_id[forecast_id]
         item["evaluation"] = {
             "outcome": outcome,
+            "evidence_basis": evidence_basis,
             "rationale": evaluation.get("rationale", ""),
             "evidence_urls": evidence_urls,
             "evaluated_at": _now(),
