@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "aa92c0a2-41d3-4167-aca4-26e6ab0ed1f4",
-  "generated_at": "2026-12-07T19:08:39.568136+00:00",
+  "analysis_id": "7a89e537-b46e-49f8-b662-18d5c9edf7b8",
+  "generated_at": "2026-12-07T20:44:57.134102+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -10,7 +10,7 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 55,
+  "confidence": 58,
   "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
@@ -23,76 +23,76 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "ساختار 4H نزولی است و تایید باساس ندارد برای لונג. تایم‌فریم‌های پایین الگوهای صعودی ناقص و در حال تشکیل دارند. تضاد ساختاری بین تایم‌فریم بالا و پایین ورود را دفاع‌پذیر نمی‌کند.",
+  "reasoning": "ساختار 4H همچنان نزولی است اما مومنتوم و ساختار 1H/15M/5M صعودی شده و تضاد تایم‌فریم‌ها ادامه دارد. قیمت زیر مقاومت‌های 47866 و 48272 است و گوه صعودی تاییدشده در 15M ریسک برگشت را بالا می‌برد. ورود با استاپ دفاع‌پذیر و R/R مناسب وجود ندارد؛ WAIT حفظ می‌شود.",
   "forecast": {
     "timeframes": {
       "4H": {
         "bullish": {
-          "target_zone_low": 48500.0,
-          "target_zone_high": 49500.0,
+          "target_zone_low": 53000.0,
+          "target_zone_high": 54500.0,
           "invalidation_price": 47000.0,
           "horizon_candles": 6,
-          "confidence": 40,
-          "trigger": "بسته شدن 4H بالای 48460 با حجم و تثبیت بالای EMA20",
+          "confidence": 35,
+          "trigger": "بسته شدن 4H بالای 52750 با حجم و تثبیت بالای EMA50",
           "breakout_level": 52750.5
         },
         "bearish": {
-          "target_zone_low": 45000.0,
-          "target_zone_high": 46000.0,
+          "target_zone_low": 39000.0,
+          "target_zone_high": 40500.0,
           "invalidation_price": 48764.0,
           "horizon_candles": 6,
-          "confidence": 45,
-          "trigger": "شکست و تثبیت زیر 47130 با ادامه ضعف مومنتوم",
+          "confidence": 40,
+          "trigger": "شکست و تثبیت زیر 40787 با ادامه ضعف مومنتوم",
           "breakout_level": 40787.1
         }
       },
       "15M": {
         "bullish": {
-          "target_zone_low": 47700.0,
-          "target_zone_high": 48100.0,
-          "invalidation_price": 47000.0,
+          "target_zone_low": 48000.0,
+          "target_zone_high": 48400.0,
+          "invalidation_price": 47400.0,
           "horizon_candles": 8,
-          "confidence": 40,
-          "trigger": "بازپس‌گیری 47737.9 و بسته شدن 15M بالای آن"
-        },
-        "bearish": {
-          "target_zone_low": 46500.0,
-          "target_zone_high": 47000.0,
-          "invalidation_price": 47848.2,
-          "horizon_candles": 8,
-          "confidence": 50,
-          "trigger": "شکست 47168.7 با حجم و تثبیت زیر 47000"
-        }
-      },
-      "5M": {
-        "bullish": {
-          "target_zone_low": 47600.0,
-          "target_zone_high": 47800.0,
-          "invalidation_price": 47200.0,
-          "horizon_candles": 12,
           "confidence": 45,
-          "trigger": "بسته شدن 5M بالای 47500.8 با افزایش حجم"
+          "trigger": "بسته شدن 15M بالای 47866 با حجم"
         },
         "bearish": {
           "target_zone_low": 47000.0,
           "target_zone_high": 47200.0,
-          "invalidation_price": 47600.0,
+          "invalidation_price": 47900.0,
+          "horizon_candles": 8,
+          "confidence": 50,
+          "trigger": "شکست 47445 با تثبیت زیر 47400"
+        }
+      },
+      "5M": {
+        "bullish": {
+          "target_zone_low": 47900.0,
+          "target_zone_high": 48200.0,
+          "invalidation_price": 47500.0,
           "horizon_candles": 12,
           "confidence": 50,
-          "trigger": "شکست 47131.2 و تثبیت زیر 47000"
+          "trigger": "بسته شدن 5M بالای 47866 با افزایش حجم"
+        },
+        "bearish": {
+          "target_zone_low": 47300.0,
+          "target_zone_high": 47500.0,
+          "invalidation_price": 47866.0,
+          "horizon_candles": 12,
+          "confidence": 45,
+          "trigger": "شکست 47501 و تثبیت زیر 47450"
         }
       }
     }
   },
   "main_risks": [
-    "تضاد ساختاری 4H نزولی با مومنتوم کوتاه‌مدت صعودی",
-    "الگوهای تایم‌فریم پایین تایید نشده و در حال توسعه هستند",
-    "ریسک فیک‌بریک نزدیکی به سطوح invalidate مثلث‌ها"
+    "تضاد ساختاری 4H نزولی با مومنتوم صعودی تایم‌فریم‌های پایین",
+    "ریسک فیک‌بریک نزدیک مقاومت 47866 و 48272",
+    "تایید ضعیف ADX در 15M و 5M و نبود مومنتوم قوی"
   ],
   "data_limitations": [
-    "سطح شکست 4H منجمد در payload فعلی مشخص نیست",
-    "داده-depth بازار یا دفتر سفارش موجود نیست",
-    "کندل 4H حدود ۱۸۸ دقیقه قدمت دارد"
+    "سطوح شکست 4H منجمد در payload فعلی ارائه نشده است",
+    "داده عمق بازار یا دفتر سفارش موجود نیست",
+    "کندل 4H حدود 44 دقیقه قدمت دارد"
   ],
   "previous_signal_action": "NONE",
   "open_trade_action": "NONE",
@@ -102,18 +102,46 @@
     "take_profit_2": null,
     "take_profit_3": null
   },
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "analysis_parent_id": "83410290-a9d2-427d-ba57-8a31e3787b78",
+  "model": "particle-ai/particle-1:free",
+  "analysis_parent_id": "aa92c0a2-41d3-4167-aca4-26e6ab0ed1f4",
   "conditional_trade_plans": {
     "LONG": {
-      "status": "UNAVAILABLE",
-      "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
-      "breakout_level": 52750.5
+      "status": "LOW_RR",
+      "entry_type": "LIMIT",
+      "entry_price": 52750.5,
+      "entry_zone_low": 52565.08392857,
+      "entry_zone_high": 52935.91607143,
+      "stop_loss": 52194.25178571,
+      "take_profit_1": 53000.0,
+      "take_profit_2": 53750.0,
+      "take_profit_3": 54500.0,
+      "risk_reward": {
+        "tp1": 0.45,
+        "tp2": 1.8,
+        "tp3": 3.15
+      },
+      "atr_1h": 741.66428571,
+      "breakout_level": 52750.5,
+      "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum."
     },
     "SHORT": {
-      "status": "UNAVAILABLE",
-      "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
-      "breakout_level": 40787.1
+      "status": "LOW_RR",
+      "entry_type": "LIMIT",
+      "entry_price": 40787.1,
+      "entry_zone_low": 40601.68392857,
+      "entry_zone_high": 40972.51607143,
+      "stop_loss": 41343.34821429,
+      "take_profit_1": 40500.0,
+      "take_profit_2": 39750.0,
+      "take_profit_3": 39000.0,
+      "risk_reward": {
+        "tp1": 0.52,
+        "tp2": 1.86,
+        "tp3": 3.21
+      },
+      "atr_1h": 741.66428571,
+      "breakout_level": 40787.1,
+      "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum."
     }
   }
 }

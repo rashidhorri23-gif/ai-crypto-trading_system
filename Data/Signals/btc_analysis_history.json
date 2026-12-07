@@ -1266,7 +1266,128 @@
       },
       "reasoning": "ساختار 4H نزولی است و تایید باساس ندارد برای لונג. تایم‌فریم‌های پایین الگوهای صعودی ناقص و در حال تشکیل دارند. تضاد ساختاری بین تایم‌فریم بالا و پایین ورود را دفاع‌پذیر نمی‌کند.",
       "previous_signal_action": "NONE"
+    },
+    {
+      "analysis_id": "7a89e537-b46e-49f8-b662-18d5c9edf7b8",
+      "analysis_parent_id": "aa92c0a2-41d3-4167-aca4-26e6ab0ed1f4",
+      "generated_at": "2026-12-07T20:44:57.134102+00:00",
+      "decision": "WAIT",
+      "market_bias": "NEUTRAL",
+      "confidence": 58,
+      "entry": {
+        "entry_type": "NONE",
+        "entry_price": null,
+        "entry_zone_low": null,
+        "entry_zone_high": null,
+        "entry_expires_at": null
+      },
+      "stop_loss": null,
+      "take_profit_1": null,
+      "take_profit_2": null,
+      "take_profit_3": null,
+      "forecast": {
+        "timeframes": {
+          "4H": {
+            "bullish": {
+              "target_zone_low": 53000.0,
+              "target_zone_high": 54500.0,
+              "invalidation_price": 47000.0,
+              "horizon_candles": 6,
+              "confidence": 35,
+              "trigger": "بسته شدن 4H بالای 52750 با حجم و تثبیت بالای EMA50",
+              "breakout_level": 52750.5
+            },
+            "bearish": {
+              "target_zone_low": 39000.0,
+              "target_zone_high": 40500.0,
+              "invalidation_price": 48764.0,
+              "horizon_candles": 6,
+              "confidence": 40,
+              "trigger": "شکست و تثبیت زیر 40787 با ادامه ضعف مومنتوم",
+              "breakout_level": 40787.1
+            }
+          },
+          "15M": {
+            "bullish": {
+              "target_zone_low": 48000.0,
+              "target_zone_high": 48400.0,
+              "invalidation_price": 47400.0,
+              "horizon_candles": 8,
+              "confidence": 45,
+              "trigger": "بسته شدن 15M بالای 47866 با حجم"
+            },
+            "bearish": {
+              "target_zone_low": 47000.0,
+              "target_zone_high": 47200.0,
+              "invalidation_price": 47900.0,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "شکست 47445 با تثبیت زیر 47400"
+            }
+          },
+          "5M": {
+            "bullish": {
+              "target_zone_low": 47900.0,
+              "target_zone_high": 48200.0,
+              "invalidation_price": 47500.0,
+              "horizon_candles": 12,
+              "confidence": 50,
+              "trigger": "بسته شدن 5M بالای 47866 با افزایش حجم"
+            },
+            "bearish": {
+              "target_zone_low": 47300.0,
+              "target_zone_high": 47500.0,
+              "invalidation_price": 47866.0,
+              "horizon_candles": 12,
+              "confidence": 45,
+              "trigger": "شکست 47501 و تثبیت زیر 47450"
+            }
+          }
+        }
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "LOW_RR",
+          "entry_type": "LIMIT",
+          "entry_price": 52750.5,
+          "entry_zone_low": 52565.08392857,
+          "entry_zone_high": 52935.91607143,
+          "stop_loss": 52194.25178571,
+          "take_profit_1": 53000.0,
+          "take_profit_2": 53750.0,
+          "take_profit_3": 54500.0,
+          "risk_reward": {
+            "tp1": 0.45,
+            "tp2": 1.8,
+            "tp3": 3.15
+          },
+          "atr_1h": 741.66428571,
+          "breakout_level": 52750.5,
+          "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum."
+        },
+        "SHORT": {
+          "status": "LOW_RR",
+          "entry_type": "LIMIT",
+          "entry_price": 40787.1,
+          "entry_zone_low": 40601.68392857,
+          "entry_zone_high": 40972.51607143,
+          "stop_loss": 41343.34821429,
+          "take_profit_1": 40500.0,
+          "take_profit_2": 39750.0,
+          "take_profit_3": 39000.0,
+          "risk_reward": {
+            "tp1": 0.52,
+            "tp2": 1.86,
+            "tp3": 3.21
+          },
+          "atr_1h": 741.66428571,
+          "breakout_level": 40787.1,
+          "note": "Conditional plan only; activation still requires 4H breakout, 1H retest and subsequent 15M momentum."
+        }
+      },
+      "reasoning": "ساختار 4H همچنان نزولی است اما مومنتوم و ساختار 1H/15M/5M صعودی شده و تضاد تایم‌فریم‌ها ادامه دارد. قیمت زیر مقاومت‌های 47866 و 48272 است و گوه صعودی تاییدشده در 15M ریسک برگشت را بالا می‌برد. ورود با استاپ دفاع‌پذیر و R/R مناسب وجود ندارد؛ WAIT حفظ می‌شود.",
+      "previous_signal_action": "NONE"
     }
   ],
-  "updated_at": "2026-12-07T19:08:42.310605+00:00"
+  "updated_at": "2026-12-07T20:45:00.467822+00:00"
 }
