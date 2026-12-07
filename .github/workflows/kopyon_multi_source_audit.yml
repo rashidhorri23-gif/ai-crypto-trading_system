@@ -72,5 +72,6 @@ jobs:
           path: |
             Data/Reports/KopyonMultiSourceAudit/kopyon_multi_source_audit.json
             Data/Reports/KopyonMultiSourceAudit/kopyon_multi_source_audit.md
+            Data/Reports/KopyonMultiSourceAudit/kopyon_quality_watchlist.json
           if-no-files-found: error
           retention-days: 30
