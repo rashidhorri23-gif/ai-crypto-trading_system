@@ -9,7 +9,7 @@ It does not issue trading signals or price forecasts.
 ## Current pipeline
 
 1. Collect RSS articles from CoinDesk, Cointelegraph, Bitcoin Magazine, the Federal Reserve, and SEC press releases.
-2. Collect official calendar-page text from the Federal Reserve FOMC calendar, the US Bureau of Labor Statistics release schedule, and the US Bureau of Economic Analysis release schedule.
+2. Collect official calendar-page text from the Federal Reserve FOMC calendar, the US Bureau of Labor Statistics release schedule, and the US Bureau of Economic Analysis release schedule. If the BLS iCalendar endpoint is blocked, fall back to the official BLS monthly schedule pages on blsmon1.bls.gov for the current month and, when the next seven-day window crosses a month boundary, the following month.
 3. Deduplicate articles by URL-derived identifier.
 4. Send the current evidence snapshot to the OpenRouter free-model router (`openrouter/free`) by default. Override it with the `NEWS_OPENROUTER_MODEL` environment variable when needed.
 5. Produce a structured news report with verified facts, asset-level narrative impact, upcoming scheduled events, and probabilistic forecasts of possible future news developments.
@@ -66,3 +66,14 @@ retries once (16,000-token default) before failing. Configure these values with
 `NEWS_OPENROUTER_MAX_TOKENS`, `NEWS_OPENROUTER_RETRY_MAX_TOKENS`, and
 `NEWS_OPENROUTER_RETRY_MODEL`. The default router and retry remain
 `openrouter/free`; no paid-model fallback is enabled.
+
+
+### BLS calendar access fallback
+
+The primary BLS iCalendar URL is https://www.bls.gov/schedule/news_release/bls.ics.
+If that endpoint returns an HTTP or parsing error, the collector tries the official
+monthly list pages on https://blsmon1.bls.gov/schedule/YYYY/MM_sched_list.htm.
+It fetches the current month and the next month only when the seven-day analysis
+window crosses into it. The report retains the exact URL that supplied the
+calendar evidence. If all official endpoints fail, the source is marked
+unavailable; event dates are never inferred or fabricated.
