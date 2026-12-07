@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T06:06:18.587531+00:00",
+  "updated_at": "2026-12-07T07:42:18.999513+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [
     {
@@ -23,8 +23,8 @@
       "max_drawdown": 0.0001189206,
       "win_rate": 0.833333,
       "copier_pnl": 0.182581,
-      "roi": 0.0870585581,
-      "pnl": 102.18520334
+      "roi": 0.0791459927,
+      "pnl": 93.57895934
     },
     {
       "rank": 3,
@@ -32,10 +32,10 @@
       "name": "algo kaptan",
       "sharpe_ratio": 12.52387072,
       "max_drawdown": 0.022492333,
-      "win_rate": 0.968553,
-      "copier_pnl": 178.17444265,
-      "roi": 0.4498425978,
-      "pnl": 229.37630849
+      "win_rate": 0.975,
+      "copier_pnl": 181.23629749,
+      "roi": 0.4523828931,
+      "pnl": 230.67161389
     },
     {
       "rank": 4,
@@ -43,10 +43,10 @@
       "name": "创造奇迹666",
       "sharpe_ratio": 11.08976334,
       "max_drawdown": 0.033140235,
-      "win_rate": 0.914439,
-      "copier_pnl": 1230.2796487,
-      "roi": 0.6580435846,
-      "pnl": 658.04358465
+      "win_rate": 0.909574,
+      "copier_pnl": 1326.49912344,
+      "roi": 0.653082716,
+      "pnl": 653.08271605
     },
     {
       "rank": 5,
@@ -54,10 +54,10 @@
       "name": "Tony梭哈小号",
       "sharpe_ratio": 9.19044133,
       "max_drawdown": 0.12193009,
-      "win_rate": 1,
-      "copier_pnl": 30043.07233724,
-      "roi": 3.4715820227,
-      "pnl": 3777.86649869
+      "win_rate": 0.958333,
+      "copier_pnl": 27804.49668982,
+      "roi": 3.3889949555,
+      "pnl": 3687.9930887
     },
     {
       "rank": 6,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.20314534,
       "max_drawdown": 0.048415503,
       "win_rate": 0.511628,
-      "copier_pnl": 1901.59964211,
-      "roi": 0.2578485356,
-      "pnl": 3723.10483696
+      "copier_pnl": 1895.00192225,
+      "roi": 0.261951607,
+      "pnl": 3768.53674976
     }
   ],
-  "selection_updated_at": "2026-12-07T06:06:18.587531+00:00",
+  "selection_updated_at": "2026-12-07T07:42:18.999513+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 3,
-  "last_polled_trader_id": "5292753071441970944",
+  "poll_index": 4,
+  "last_polled_trader_id": "5235865619880386816",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -446,10 +446,10 @@
         "name": "创造奇迹666",
         "sharpe_ratio": 11.08976334,
         "max_drawdown": 0.033140235,
-        "win_rate": 0.919355,
-        "copier_pnl": 1278.63890456,
-        "roi": 0.6598721177,
-        "pnl": 659.87211775
+        "win_rate": 0.909574,
+        "copier_pnl": 1326.49912344,
+        "roi": 0.653082716,
+        "pnl": 653.08271605
       },
       "positions": {},
       "excluded_positions": [],
@@ -1084,10 +1084,15 @@
         "observed_at": "2026-12-07T06:06:18.587531+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T07:42:18.999513+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T06:06:18.587531+00:00"
+    "updated_at": "2026-12-07T07:42:18.999513+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T06:06:18.587531+00:00"
+  "last_heartbeat_at": "2026-12-07T07:42:18.999513+00:00"
 }
