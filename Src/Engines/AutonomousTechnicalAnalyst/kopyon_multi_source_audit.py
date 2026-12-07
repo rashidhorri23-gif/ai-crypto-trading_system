@@ -203,6 +203,7 @@ def audit_trader(client, source, trader, config, observed_at=None):
         return {"trader": trader, "error": "missing_trader_id"}
 
     result = {
+        "source": source,
         "trader_id": trader_id,
         "name": trader.get("name"),
         "leaderboard": trader,
@@ -354,10 +355,11 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
     history = trader_result.get("position_history") or {}
     history_rows = history.get("rows") or []
     eligible_rows = []
+    expected_pnl_currency = "USDC" if trader_result.get("source") == "hyperliquid" else "USDT"
     for row in history_rows:
         if not _history_row_is_closed(row):
             continue
-        if str(row.get("pnlCurrency") or "").upper() != "USDT":
+        if str(row.get("pnlCurrency") or "").upper() != expected_pnl_currency:
             continue
         leverage = _as_number(row.get("leverage"))
         if leverage is None or leverage <= 0:
@@ -525,6 +527,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "win_rate": win_rate,
         "pnl": net_pnl,
         "pnl_basis": pnl_basis,
+        "pnl_currency": expected_pnl_currency,
         "profit_factor": profit_factor,
         "high_leverage_count": high_leverage_count,
         "high_leverage_ratio": high_leverage_ratio,
