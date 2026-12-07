@@ -11,6 +11,9 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_multi_source_audit.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_multi_source_audit.py"
       - ".github/workflows/kopyon_multi_source_audit.yml"
+      - "Src/Engines/AutonomousTechnicalAnalyst/trader_signal_alignment.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_trader_signal_alignment.py"
+      - ".github/workflows/trader_signal_alignment.yml"
   workflow_dispatch:
   schedule:
     - cron: "*/10 * * * *"
@@ -39,6 +42,7 @@ jobs:
         run: |
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_binance_copy_trader_monitor -v
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_multi_source_audit -v
+          python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_trader_signal_alignment -v
 
   monitor:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
