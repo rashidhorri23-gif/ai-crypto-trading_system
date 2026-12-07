@@ -237,6 +237,42 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertEqual(ask.call_args_list[1].kwargs["max_tokens_override"], 16000)
         self.assertIsNone(ask.call_args_list[1].kwargs["reasoning_effort"])
 
+    def test_bls_calendar_sources_cover_current_and_next_month(self):
+        now = datetime(2026, 12, 7, tzinfo=timezone.utc)
+        sources = engine.build_event_calendar_sources(now)
+        bls_sources = [item for item in sources if "Bureau of Labor Statistics" in item["name"]]
+        self.assertEqual(len(bls_sources), 2)
+        self.assertIn("2026-12", bls_sources[0]["name"])
+        self.assertIn("2027-01", bls_sources[1]["name"])
+        self.assertTrue(all(url.endswith("_sched_list.htm") for item in bls_sources for url in item["urls"]))
+
+    def test_bls_calendar_falls_back_to_official_mirror_after_403(self):
+        class FakeResponse:
+            text = "<html><head><style>hidden</style></head><body><h1>December 2026</h1><p>Thursday, December 10, 2026 08:30 AM Consumer Price Index</p></body></html>"
+
+            def raise_for_status(self):
+                return None
+
+        source = {
+            "name": "BLS December 2026",
+            "urls": [
+                "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+                "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+            ],
+        }
+        with patch.object(
+            engine.requests,
+            "get",
+            side_effect=[engine.requests.HTTPError("403 Forbidden"), FakeResponse()],
+        ) as get:
+            pages, errors = engine.collect_event_calendars([source])
+
+        self.assertEqual(errors, [])
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(pages[0]["url"], source["urls"][1])
+        self.assertIn("Consumer Price Index", pages[0]["content"])
+        self.assertEqual(get.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
