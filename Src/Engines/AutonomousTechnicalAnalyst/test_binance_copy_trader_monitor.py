@@ -234,7 +234,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(diagnostics["missing_trader_id_rows"], 1)
         self.assertEqual(diagnostics["unique_candidates"], 4)
         self.assertEqual(diagnostics["rejected_nonpositive_sharpe"], 1)
-        self.assertEqual(diagnostics["rejected_drawdown_over_50pct"], 1)
+        self.assertEqual(diagnostics["rejected_drawdown_over_limit"], 1)
         self.assertEqual(diagnostics["rejected_nonpositive_copier_pnl"], 1)
         self.assertEqual(diagnostics["eligible_candidates"], 1)
 
@@ -249,24 +249,32 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(insufficient["reason"], "insufficient_leverage_history")
 
         mostly_safe = [
-            {"status": "CLOSED", "leverage": 10 if index < 11 else 11, "closedAt": index}
+            {"status": "CLOSED", "leverage": 11 if index < 6 else 10, "closedAt": index}
             for index in range(20)
         ]
         safe_profile = trader_leverage_profile(mostly_safe)
         self.assertTrue(safe_profile["qualified"])
-        self.assertEqual(safe_profile["high_leverage_ratio"], 0.45)
+        self.assertEqual(safe_profile["high_leverage_ratio"], 0.30)
 
         mostly_high = [
-            {"status": "CLOSED", "leverage": 11 if index < 11 else 10, "closedAt": index}
+            {"status": "CLOSED", "leverage": 11 if index < 7 else 10, "closedAt": index}
             for index in range(20)
         ]
         high_profile = trader_leverage_profile(mostly_high)
         self.assertFalse(high_profile["qualified"])
-        self.assertEqual(high_profile["reason"], "majority_of_trades_above_10x")
+        self.assertEqual(high_profile["reason"], "high_leverage_ratio_above_limit")
 
     def test_selection_rejects_traders_without_qualified_leverage_history(self):
-        safe = [{"status": "CLOSED", "leverage": 5, "closedAt": index} for index in range(20)]
-        high = [{"status": "CLOSED", "leverage": 20, "closedAt": index} for index in range(20)]
+        safe = [
+            {"status": "CLOSED", "leverage": 5, "closedAt": index,
+             "pnlCurrency": "USDT", "grossPnl": 2 if index < 16 else -1}
+            for index in range(20)
+        ]
+        high = [
+            {"status": "CLOSED", "leverage": 20, "closedAt": index,
+             "pnlCurrency": "USDT", "grossPnl": 2 if index < 16 else -1}
+            for index in range(20)
+        ]
         selected, diagnostics = select_top_traders(
             [{"traderId": "SAFE", "sharpeRatio": 2, "maxDrawdown": 0.1}],
             [{"traderId": "HIGH", "sharpeRatio": 2, "maxDrawdown": 0.1}],
@@ -277,7 +285,43 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             },
         )
         self.assertEqual([item["trader_id"] for item in selected], ["SAFE"])
-        self.assertEqual(diagnostics["rejected_majority_high_leverage"], 1)
+        self.assertEqual(diagnostics["rejected_high_leverage_ratio"], 1)
+
+
+    def test_copy_quality_requires_profitable_consistent_recent_history(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import trader_copy_quality_profile
+
+        strong = [
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 5,
+             "closedAt": index, "grossPnl": 3 if index < 16 else -1}
+            for index in range(20)
+        ]
+        weak = [
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 5,
+             "closedAt": index, "grossPnl": 1 if index < 12 else -2}
+            for index in range(20)
+        ]
+        strong_profile = trader_copy_quality_profile(strong)
+        weak_profile = trader_copy_quality_profile(weak)
+
+        self.assertTrue(strong_profile["qualified"])
+        self.assertEqual(strong_profile["sample_size"], 20)
+        self.assertEqual(strong_profile["pnl_basis"], "gross_before_fees")
+        self.assertFalse(weak_profile["qualified"])
+        self.assertEqual(weak_profile["reason"], "nonpositive_recent_pnl")
+
+    def test_copy_quality_prefers_net_pnl_when_complete(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import trader_copy_quality_profile
+
+        trades = [
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 3,
+             "closedAt": index, "grossPnl": 5, "netPnl": 1}
+            for index in range(20)
+        ]
+        profile = trader_copy_quality_profile(trades)
+        self.assertTrue(profile["qualified"])
+        self.assertEqual(profile["pnl_basis"], "net")
+        self.assertEqual(profile["pnl"], 20.0)
 
     def test_kopyon_profile_and_history_endpoints_use_documented_parameters(self):
         session = FakeSession()
