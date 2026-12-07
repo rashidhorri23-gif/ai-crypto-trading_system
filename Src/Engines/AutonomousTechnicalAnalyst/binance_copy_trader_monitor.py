@@ -1020,7 +1020,8 @@ def save_state(state, path=STATE_PATH):
 
 def _format_position_event(event_type, trader, position):
     labels = {
-        "OPENED": "NEW POSITION",\n        "DETECTED": "POSITION DETECTED",
+        "OPENED": "NEW POSITION",
+        "DETECTED": "POSITION DETECTED",
         "INCREASED": "POSITION INCREASED",
         "REDUCED": "POSITION REDUCED",
         "CLOSED": "POSITION CLOSED",
