@@ -216,7 +216,7 @@ def trader_copy_quality_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMP
     }
 
 
-def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None):
+def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnostics=False, history_trades_by_trader=None, profile_by_trader=None):
     """Blend leaderboard ranks and optionally require qualified leverage history."""
     candidates = {}
     missing_trader_id = 0
@@ -250,6 +250,7 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         "rejected_insufficient_leverage_history": 0,
         "rejected_high_leverage_ratio": 0,
         "rejected_low_copy_quality": 0,
+        "rejected_noncopyable_portfolio": 0,
     }
     eligible = []
     for trader_id, item in candidates.items():
@@ -270,6 +271,15 @@ def select_top_traders(rankings_30d, rankings_90d, limit=TOP_N, return_diagnosti
         if copier_pnl is not None and _number(copier_pnl) <= 0:
             diagnostics["rejected_nonpositive_copier_pnl"] += 1
             continue
+        profile = (profile_by_trader or {}).get(trader_id)
+        if isinstance(profile, dict) and profile.get("profile_status") == "ok":
+            shared = profile.get("positions_shared")
+            shared_is_false = shared is False or str(shared).strip().lower() in {"false", "0", "no"}
+            portfolio_status = str(profile.get("portfolio_status") or "").upper()
+            if shared_is_false or (portfolio_status and portfolio_status != "ACTIVE"):
+                diagnostics["rejected_noncopyable_portfolio"] += 1
+                continue
+
         copy_quality = None
         if history_trades_by_trader is not None:
             history = history_trades_by_trader.get(trader_id, {})
@@ -1285,9 +1295,15 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     if refresh_selection:
         ranking_30d = client.get_ranked_traders("30D")
         ranking_90d = client.get_ranked_traders("90D")
+        profile_map = {
+            trader_id: (entry.get("diagnostics") or {}).get("profile")
+            for trader_id, entry in (state.get("traders") or {}).items()
+            if isinstance((entry.get("diagnostics") or {}).get("profile"), dict)
+        }
         selected, selection_diagnostics = select_top_traders(
             ranking_30d, ranking_90d, return_diagnostics=True,
             history_trades_by_trader=strict_history,
+            profile_by_trader=profile_map,
         )
         selection_updated_at = now.isoformat()
         state["selection_policy_version"] = 3
