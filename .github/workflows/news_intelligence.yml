@@ -71,6 +71,7 @@ jobs:
           name: crypto-news-intelligence-report
           path: |
             Data/Reports/NewsIntelligence/latest_report.json
+            Data/Reports/NewsIntelligence/forecast_scorecard.json
             Data/NewsIntelligence/state.json
           if-no-files-found: warn
           retention-days: 30
