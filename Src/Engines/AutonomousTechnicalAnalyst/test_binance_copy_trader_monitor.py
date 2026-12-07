@@ -587,7 +587,6 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 "selection": [{
                     "rank": 1, "trader_id": "A", "name": "Alpha",
                     "sharpe_ratio": 2.5, "max_drawdown": 0.1,
-                    "copy_quality": {"qualified": True},
                 }],
                 "selection_updated_at": datetime.now(timezone.utc).isoformat(),
                 "poll_index": 0,
@@ -812,6 +811,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 "selection": [{
                     "rank": 1, "trader_id": "A", "name": "Alpha",
                     "sharpe_ratio": 2.5, "max_drawdown": 0.1,
+                    "copy_quality": {"qualified": True},
                 }],
                 "selection_updated_at": now.isoformat(),
                 "selection_policy_version": 3,
