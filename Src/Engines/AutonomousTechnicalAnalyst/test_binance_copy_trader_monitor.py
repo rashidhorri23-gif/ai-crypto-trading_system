@@ -783,6 +783,60 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
 
         self.assertEqual(messages, [])
 
+    def test_daily_history_refresh_rotates_through_every_selected_trader(self):
+        client = FakeClient()
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            analytics_path = Path(directory) / "analytics.json"
+            now = datetime.now(timezone.utc)
+            today = now.date().isoformat()
+            yesterday = (now - timedelta(days=1)).date().isoformat()
+            analytics_path.write_text(json.dumps({
+                "version": 1,
+                "traders": {
+                    "A": {"name": "Alpha", "history_last_fetched_at": f"{today}T01:00:00+00:00", "history_trades": {}},
+                    "B": {"name": "Beta", "history_last_fetched_at": f"{yesterday}T23:00:00+00:00", "history_trades": {}},
+                },
+            }), encoding="utf-8")
+            save_state({
+                "version": 2,
+                "initialized": True,
+                "selection": [
+                    {"rank": 1, "trader_id": "A", "name": "Alpha"},
+                    {"rank": 2, "trader_id": "B", "name": "Beta"},
+                ],
+                "selection_updated_at": now.isoformat(),
+                "selection_policy_version": 2,
+                "poll_index": 0,
+                "traders": {
+                    "A": {"positions": {}, "hidden": True, "diagnostics": {}},
+                    "B": {"positions": {}, "hidden": True, "diagnostics": {}},
+                },
+                "telegram_outbox": [],
+            }, state_path)
+
+            first_state, _ = run_monitor(
+                client=client, state_path=state_path,
+                analytics_path=analytics_path, notify=False,
+            )
+            self.assertNotIn(("profile", "A"), client.calls)
+            self.assertFalse(any(call[0] == "history" and call[1] == "A" for call in client.calls))
+            self.assertEqual(first_state["poll_index"], 1)
+
+            second_state, _ = run_monitor(
+                client=client, state_path=state_path,
+                analytics_path=analytics_path, notify=False,
+            )
+            self.assertIn(("profile", "B"), client.calls)
+            self.assertTrue(any(call[0] == "history" and call[1] == "B" for call in client.calls))
+            self.assertEqual(second_state["diagnostics_date"], today)
+
+            with analytics_path.open("r", encoding="utf-8") as handle:
+                updated_analytics = json.load(handle)
+            self.assertTrue(
+                updated_analytics["traders"]["B"]["history_last_fetched_at"].startswith(today)
+            )
+
     def test_history_backfill_fetches_one_cursor_page_and_persists_next_cursor(self):
         class PagedClient(FakeClient):
             def get_position_history(self, trader_id, rows=20, sort_by="closed", cursor=None):
@@ -937,15 +991,19 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             self.assertEqual(retry_sent, [second])
             self.assertEqual(state["telegram_outbox"], [])
 
-    def test_profile_and_history_are_not_polled_again_same_utc_day(self):
+    def test_profile_and_history_refresh_each_selected_trader_once_per_utc_day(self):
         client = FakeClient()
         with tempfile.TemporaryDirectory() as directory:
             state_path = Path(directory) / "state.json"
             run_monitor(client=client, state_path=state_path, notify=False)
             run_monitor(client=client, state_path=state_path, notify=False)
 
-        self.assertEqual(len([call for call in client.calls if call[0] == "profile"]), 1)
-        self.assertEqual(len([call for call in client.calls if call[0] == "history"]), 1)
+        profile_calls = [call for call in client.calls if call[0] == "profile"]
+        history_calls = [call for call in client.calls if call[0] == "history"]
+        self.assertEqual(len(profile_calls), 2)
+        self.assertEqual({call[1] for call in profile_calls}, {"A", "B"})
+        self.assertEqual(len(history_calls), 2)
+        self.assertEqual({call[1] for call in history_calls}, {"A", "B"})
         self.assertEqual(len([call for call in client.calls if call[0] == "positions"]), 2)
 
     def test_performance_summary_and_analytics_database(self):

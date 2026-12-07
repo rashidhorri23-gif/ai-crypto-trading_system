@@ -1222,14 +1222,9 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     trader_reports = []
     today = now.date().isoformat()
     force_diagnostics = os.getenv("FORCE_TRADER_DIAGNOSTICS", "").lower() == "true"
-    run_diagnostics = force_diagnostics or state.get("diagnostics_date") != today
     # Historical performance refresh is paused during the prospective forward test.
     # This preserves the free API quota for frequent open-position monitoring.
     run_performance = False
-    history_backfill_ids = (
-        select_history_backfill_traders(selected, today)
-        if run_diagnostics else set()
-    )
     performance_results = {}
     history_results = {}
     performance_succeeded = True
@@ -1237,6 +1232,28 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     next_traders = dict(previous_traders)
     poll_index = int(state.get("poll_index", 0)) % len(selected) if selected else 0
     traders_to_poll = [selected[poll_index]] if selected else []
+
+    # Refresh diagnostics once per selected trader per UTC day. The monitor polls
+    # one trader per run, so a global daily flag would refresh only one trader.
+    analytics_traders = analytics_database.get("traders") or {}
+    diagnostics_due_ids = {
+        item["trader_id"]
+        for item in selected
+        if force_diagnostics
+        or str(
+            (analytics_traders.get(item["trader_id"]) or {}).get(
+                "history_last_fetched_at"
+            ) or ""
+        )[:10] != today
+    }
+    run_diagnostics = force_diagnostics or any(
+        item["trader_id"] in diagnostics_due_ids
+        for item in traders_to_poll
+    )
+    history_backfill_ids = (
+        select_history_backfill_traders(selected, today)
+        if run_diagnostics else set()
+    )
 
     for trader in traders_to_poll:
         trader_id = trader["trader_id"]
@@ -1519,10 +1536,18 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
                 analytics_database["performance_status"] = "partial_or_no_data"
         save_analytics_database(analytics_database, analytics_path)
 
-    if run_diagnostics:
-        diagnostics_date = today
-    else:
-        diagnostics_date = state.get("diagnostics_date")
+    selected_history_fresh = bool(selected) and all(
+        str(
+            (analytics_database.get("traders", {}).get(item["trader_id"]) or {}).get(
+                "history_last_fetched_at"
+            ) or ""
+        )[:10] == today
+        for item in selected
+    )
+    diagnostics_date = (
+        today if selected_history_fresh
+        else state.get("diagnostics_date")
+    )
 
     timestamp = now.isoformat()
     if now >= datetime.fromisoformat(paper_state["ends_at"]):
