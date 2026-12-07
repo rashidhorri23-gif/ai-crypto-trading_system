@@ -6,18 +6,17 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_multi_source_audit.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_multi_source_audit.py"
       - ".github/workflows/kopyon_multi_source_audit.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_multi_source_audit.py"
-      - ".github/workflows/kopyon_multi_source_audit.yml"
   workflow_dispatch:
     inputs:
       sample_size:
         description: "Number of top traders to inspect per source (1-50)"
         required: true
         default: "20"
+        type: string
+      max_requests:
+        description: "Maximum Kopyon API requests for this run, including retries"
+        required: true
+        default: "750"
         type: string
 
 permissions:
@@ -44,7 +43,7 @@ jobs:
         run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_multi_source_audit -v
 
   audit:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -61,6 +60,7 @@ jobs:
         env:
           KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
           KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '20' }}
+          KOPYON_AUDIT_MAX_REQUESTS: ${{ inputs.max_requests || '750' }}
           PYTHONUNBUFFERED: "1"
         run: |
           python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit
