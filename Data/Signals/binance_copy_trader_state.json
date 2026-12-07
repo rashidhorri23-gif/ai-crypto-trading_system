@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T09:14:02.265428+00:00",
+  "updated_at": "2026-12-07T10:40:16.327299+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [
     {
@@ -21,10 +21,10 @@
       "name": "Foc极光",
       "sharpe_ratio": 14.78504073,
       "max_drawdown": 0.0001189206,
-      "win_rate": 0.831409,
-      "copier_pnl": 0.182581,
-      "roi": 0.0791459927,
-      "pnl": 93.57895934
+      "win_rate": 0.833718,
+      "copier_pnl": 0.27606382,
+      "roi": 0.0791717703,
+      "pnl": 93.60943776
     },
     {
       "rank": 3,
@@ -43,10 +43,10 @@
       "name": "创造奇迹666",
       "sharpe_ratio": 11.08976334,
       "max_drawdown": 0.033140235,
-      "win_rate": 0.910526,
-      "copier_pnl": 1142.15092952,
-      "roi": 0.6629280169,
-      "pnl": 662.9280169
+      "win_rate": 0.921053,
+      "copier_pnl": 1658.02076504,
+      "roi": 0.671408818,
+      "pnl": 671.40881806
     },
     {
       "rank": 5,
@@ -54,10 +54,10 @@
       "name": "Tony梭哈小号",
       "sharpe_ratio": 9.19044133,
       "max_drawdown": 0.12193009,
-      "win_rate": 0.958333,
-      "copier_pnl": 12158.47428828,
-      "roi": 3.3297469868,
-      "pnl": 3623.51789716
+      "win_rate": 1,
+      "copier_pnl": 31754.49585073,
+      "roi": 3.4147418875,
+      "pnl": 3716.01157456
     },
     {
       "rank": 6,
@@ -65,13 +65,13 @@
       "name": "FaresKM",
       "sharpe_ratio": 7.20314534,
       "max_drawdown": 0.048415503,
-      "win_rate": 0.511628,
-      "copier_pnl": 1886.1626961,
-      "roi": 0.2610117972,
-      "pnl": 3755.01628356
+      "win_rate": 0.5,
+      "copier_pnl": 1900.84656855,
+      "roi": 0.2619241472,
+      "pnl": 3768.14170276
     }
   ],
-  "selection_updated_at": "2026-12-07T09:14:02.265428+00:00",
+  "selection_updated_at": "2026-12-07T10:40:16.327299+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 5,
-  "last_polled_trader_id": "5298756035999092224",
+  "poll_index": 0,
+  "last_polled_trader_id": "5292643512784756737",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -882,10 +882,10 @@
         "name": "FaresKM",
         "sharpe_ratio": 7.20314534,
         "max_drawdown": 0.048415503,
-        "win_rate": 0.511628,
-        "copier_pnl": 1890.23162597,
-        "roi": 0.25887545,
-        "pnl": 3737.93257338
+        "win_rate": 0.5,
+        "copier_pnl": 1900.84656855,
+        "roi": 0.2619241472,
+        "pnl": 3768.14170276
       },
       "positions": {
         "PUMPUSDT:SHORT": {
@@ -893,18 +893,37 @@
           "side": "SHORT",
           "size": 845710,
           "entryPrice": 0.002523,
-          "markPrice": 0.002396,
+          "markPrice": 0.00235915,
           "leverage": 4,
           "marginMode": "ISOLATED",
-          "unrealizedPnl": 107.40517,
+          "unrealizedPnl": 138.5695835,
           "pnlCurrency": "USDT",
-          "margin": 506.58029,
-          "roi": 0.2120200334,
+          "margin": 498.789186625,
+          "roi": 0.2778119238,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2026.32116,
+            "notional": -1995.1567465,
             "realizedPnl": 46.089719,
             "breakEvenPrice": 0.0025224954
+          }
+        },
+        "ASTERUSDT:SHORT": {
+          "symbol": "ASTERUSDT",
+          "side": "SHORT",
+          "size": 8521,
+          "entryPrice": 0.3836,
+          "markPrice": 0.38307928,
+          "leverage": 6,
+          "marginMode": "ISOLATED",
+          "unrealizedPnl": 4.43705512,
+          "pnlCurrency": "USDT",
+          "margin": 544.0364241467,
+          "roi": 0.0081558052,
+          "sourceDetails": {
+            "marketType": "UM",
+            "notional": -3264.21854488,
+            "realizedPnl": 0,
+            "breakEvenPrice": 0.38352328
           }
         }
       },
@@ -973,7 +992,17 @@
     "fee_rate_per_side": 0.0005,
     "slippage_rate_per_side": 0.0002,
     "trades": {},
-    "rejected_entries": [],
+    "rejected_entries": [
+      {
+        "trader_id": "5292643512784756737",
+        "trader_name": "FaresKM",
+        "position_id": null,
+        "symbol": "ASTERUSDT",
+        "side": "SHORT",
+        "detected_at": "2026-12-07T10:40:16.327299+00:00",
+        "reason": "source_open_time_missing"
+      }
+    ],
     "close_history_calls_date": "2026-12-06",
     "close_history_calls": 0,
     "equity_peak_usdt": 10000.0,
@@ -1094,10 +1123,15 @@
         "observed_at": "2026-12-07T09:14:02.265428+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T10:40:16.327299+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T09:14:02.265428+00:00"
+    "updated_at": "2026-12-07T10:40:16.327299+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T09:14:02.265428+00:00"
+  "last_heartbeat_at": "2026-12-07T10:40:16.327299+00:00"
 }
