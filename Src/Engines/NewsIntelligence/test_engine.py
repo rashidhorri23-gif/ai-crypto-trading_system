@@ -51,6 +51,74 @@ class NewsIntelligenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not supplied"):
             engine._validate_report(report, {"https://source.example/story"})
 
+    def test_report_sanitizer_removes_out_of_window_forecasts_and_untrusted_urls(self):
+        allowed_url = "https://source.example/story"
+        report = {
+            "executive_summary": "Summary",
+            "overall_news_bias": "MIXED",
+            "alert_level": "MEDIUM",
+            "future_news_forecasts": [
+                {
+                    "forecast": "Valid forecast",
+                    "evaluation_question": "Will an official update be published?",
+                    "success_criteria": "An official release confirms the update.",
+                    "evaluation_deadline_utc": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
+                    "probability_pct": 55,
+                    "supporting_source_urls": [allowed_url, "https://forged.example/story"],
+                },
+                {
+                    "forecast": "Out of window forecast",
+                    "evaluation_question": "Will an update be published?",
+                    "success_criteria": "An official release appears.",
+                    "evaluation_deadline_utc": (datetime.now(timezone.utc) + timedelta(days=10)).isoformat(),
+                    "probability_pct": 50,
+                    "supporting_source_urls": [allowed_url],
+                },
+            ],
+            "key_facts": [
+                {"fact": "Verified fact", "source_urls": [allowed_url, "https://forged.example/fact"]}
+            ],
+            "limitations": [],
+        }
+
+        sanitized = engine._sanitize_report_evidence(report, {allowed_url})
+        validated = engine._validate_report(sanitized, {allowed_url})
+
+        self.assertEqual(len(validated["future_news_forecasts"]), 1)
+        self.assertEqual(
+            validated["future_news_forecasts"][0]["supporting_source_urls"],
+            [allowed_url],
+        )
+        self.assertEqual(validated["key_facts"][0]["source_urls"], [allowed_url])
+        self.assertTrue(any("forecast(s) were omitted" in item for item in validated["limitations"]))
+        self.assertTrue(any("unsupported source URL" in item for item in validated["limitations"]))
+
+    def test_report_sanitizer_removes_forecasts_with_missing_or_naive_deadlines(self):
+        report = {
+            "executive_summary": "Summary",
+            "overall_news_bias": "NEUTRAL",
+            "alert_level": "LOW",
+            "future_news_forecasts": [
+                {
+                    "forecast": "Missing deadline",
+                    "evaluation_question": "Will it happen?",
+                    "success_criteria": "An official source confirms it.",
+                    "probability_pct": 50,
+                },
+                {
+                    "forecast": "Naive deadline",
+                    "evaluation_question": "Will it happen?",
+                    "success_criteria": "An official source confirms it.",
+                    "evaluation_deadline_utc": (datetime.now() + timedelta(days=2)).isoformat(),
+                    "probability_pct": 50,
+                },
+            ],
+        }
+        sanitized = engine._sanitize_report_evidence(report, set())
+        validated = engine._validate_report(sanitized, set())
+        self.assertEqual(validated["future_news_forecasts"], [])
+        self.assertTrue(any("forecast(s) were omitted" in item for item in validated["limitations"]))
+
     def test_ai_report_rejects_invalid_probability(self):
         report = {
             "executive_summary": "Summary",
