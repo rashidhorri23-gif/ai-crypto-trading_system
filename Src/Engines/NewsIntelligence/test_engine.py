@@ -341,6 +341,62 @@ class NewsIntelligenceTests(unittest.TestCase):
             result = engine.deliver_telegram_report({"alert_level": "HIGH"}, 2, [])
         self.assertEqual(result["status"], "FAILED")
         self.assertIn("Telegram unavailable", result["error"])
+    def test_forecast_scorecard_groups_resolved_forecasts_by_topic_and_probability(self):
+        state = {
+            "forecasts": [
+                {
+                    "evaluation_status": "RESOLVED",
+                    "actual_outcome": 1,
+                    "brier_score": 0.04,
+                    "forecast": {"topic": "ETF_FLOWS", "probability_pct": 80},
+                },
+                {
+                    "evaluation_status": "RESOLVED",
+                    "actual_outcome": 0,
+                    "brier_score": 0.36,
+                    "forecast": {"topic": "ETF_FLOWS", "probability_pct": 60},
+                },
+                {
+                    "evaluation_status": "RESOLVED",
+                    "actual_outcome": 1,
+                    "brier_score": 0.01,
+                    "forecast": {"probability_pct": 90},
+                },
+                {
+                    "evaluation_status": "PENDING",
+                    "forecast": {"topic": "MACRO", "probability_pct": 70},
+                },
+            ]
+        }
+
+        scorecard = engine.build_forecast_scorecard(state)
+
+        self.assertEqual(scorecard["topic_performance"]["ETF_FLOWS"]["resolved_forecasts"], 2)
+        self.assertEqual(scorecard["topic_performance"]["ETF_FLOWS"]["observed_yes_rate_pct"], 50.0)
+        self.assertEqual(scorecard["topic_performance"]["UNCLASSIFIED"]["resolved_forecasts"], 1)
+        self.assertEqual(scorecard["probability_calibration"]["80-89"]["resolved_forecasts"], 1)
+        self.assertEqual(scorecard["probability_calibration"]["90-100"]["resolved_forecasts"], 1)
+        self.assertEqual(scorecard["probability_calibration"]["70-79"]["resolved_forecasts"], 0)
+        self.assertIsNone(scorecard["probability_calibration"]["70-79"]["brier_score"])
+
+    def test_forecast_scorecard_excludes_pending_and_inconclusive_from_calibration(self):
+        state = {
+            "forecasts": [
+                {"evaluation_status": "PENDING", "forecast": {"topic": "MACRO", "probability_pct": 75}},
+                {"evaluation_status": "INCONCLUSIVE", "forecast": {"topic": "MACRO", "probability_pct": 65}},
+            ]
+        }
+
+        scorecard = engine.build_forecast_scorecard(state)
+
+        self.assertEqual(scorecard["topic_performance"], {})
+        self.assertEqual(scorecard["resolved_forecasts"], 0)
+        self.assertIsNone(scorecard["brier_score"])
+        self.assertEqual(
+            scorecard["calibration_note"],
+            "Only resolved forecasts are included. Empty groups have null metrics. Historical forecasts without an explicit topic are UNCLASSIFIED.",
+        )
+
     def test_state_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
