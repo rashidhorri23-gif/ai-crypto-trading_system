@@ -1292,8 +1292,8 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
     def test_failed_performance_refresh_is_recorded_without_marking_success(self):
         class PartiallyFailingClient(FakeClient):
             def get_performance(self, trader_id, period):
-                self.calls.append(("performance", trader_id, period))
                 if trader_id == "A" and period == "30D":
+                    self.calls.append(("performance", trader_id, period))
                     raise RuntimeError("temporary provider failure")
                 return super().get_performance(trader_id, period)
 
