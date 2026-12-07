@@ -8,6 +8,7 @@ import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,27 +19,28 @@ REQUEST_TIMEOUT = 30
 MAX_ATTEMPTS = 3
 PERIOD = "30D"
 DEFAULT_SAMPLE_SIZE = 20
+DEFAULT_AUDIT_WORKERS = 4
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
     "binance-copy-trading": {
         "label": "Binance Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "okx-copy-trading": {
         "label": "OKX Copy Trading",
-        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 50},
+        "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "bybit-copy-trading": {
         "label": "Bybit Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "bitget-copy-trading": {
         "label": "Bitget Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "gate-copy-trading": {
@@ -48,7 +50,7 @@ SOURCE_CONFIGS = {
     },
     "bingx-copy-trading": {
         "label": "BingX Copy Trading",
-        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
+        "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
         "has_order_history": True,
     },
     "hyperliquid": {
@@ -201,6 +203,7 @@ def audit_trader(client, source, trader, config, observed_at=None):
         return {"trader": trader, "error": "missing_trader_id"}
 
     result = {
+        "source": source,
         "trader_id": trader_id,
         "name": trader.get("name"),
         "leaderboard": trader,
@@ -352,10 +355,11 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
     history = trader_result.get("position_history") or {}
     history_rows = history.get("rows") or []
     eligible_rows = []
+    expected_pnl_currency = "USDC" if trader_result.get("source") == "hyperliquid" else "USDT"
     for row in history_rows:
         if not _history_row_is_closed(row):
             continue
-        if str(row.get("pnlCurrency") or "").upper() != "USDT":
+        if str(row.get("pnlCurrency") or "").upper() != expected_pnl_currency:
             continue
         leverage = _as_number(row.get("leverage"))
         if leverage is None or leverage <= 0:
@@ -523,6 +527,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "win_rate": win_rate,
         "pnl": net_pnl,
         "pnl_basis": pnl_basis,
+        "pnl_currency": expected_pnl_currency,
         "profit_factor": profit_factor,
         "high_leverage_count": high_leverage_count,
         "high_leverage_ratio": high_leverage_ratio,
@@ -563,14 +568,34 @@ def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE, observ
         source_result["error"] = leaderboard["error"]
         return source_result
 
-    rows = leaderboard["data"].get("traders") or []
-    source_result["leaderboard_total"] = leaderboard["data"].get("total")
-    source_result["leaderboard_has_more"] = bool(leaderboard["data"].get("hasMore"))
+    leaderboard_data = leaderboard["data"]
+    rows = list(leaderboard_data.get("traders") or [])
+    source_result["leaderboard_total"] = leaderboard_data.get("total")
+    source_result["leaderboard_has_more"] = bool(leaderboard_data.get("hasMore"))
+    source_result["leaderboard_pagination_errors"] = []
+    page = int(config["leaderboard"].get("page", 1))
+    while len(rows) < sample_size and leaderboard_data.get("hasMore"):
+        page += 1
+        page_params = dict(config["leaderboard"])
+        page_params["page"] = page
+        next_page = _safe_call(client, source, "traders", page_params)
+        if not next_page["ok"]:
+            source_result["leaderboard_pagination_errors"].append(next_page["error"])
+            break
+        leaderboard_data = next_page["data"]
+        next_rows = leaderboard_data.get("traders") or []
+        if not next_rows:
+            break
+        rows.extend(next_rows)
     source_result["leaderboard_rows_received"] = len(rows)
-    source_result["traders"] = [
-        audit_trader(client, source, trader, config, observed_at=observed_at)
-        for trader in rows[:sample_size]
-    ]
+    worker_count = int(os.getenv("KOPYON_AUDIT_WORKERS", str(DEFAULT_AUDIT_WORKERS)))
+    if worker_count < 1 or worker_count > 8:
+        raise ValueError("KOPYON_AUDIT_WORKERS must be between 1 and 8.")
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        source_result["traders"] = list(executor.map(
+            lambda trader: audit_trader(client, source, trader, config, observed_at=observed_at),
+            rows[:sample_size],
+        ))
     source_result["status"] = "OK"
     source_result["summary"] = summarize_source(source_result)
     return source_result
