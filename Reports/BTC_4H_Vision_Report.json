@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "analysis_id": "83cd4d10-0e09-4b12-8007-2562ef0acc5b",
-  "generated_at": "2026-12-07T10:23:50.951922+00:00",
+  "analysis_id": "8f4df280-2859-4a2b-afcd-becc2195efda",
+  "generated_at": "2026-12-07T11:39:45.533390+00:00",
   "symbol": "BTC-USDT",
   "timeframes": [
     "4H",
@@ -10,7 +10,7 @@
     "5M"
   ],
   "decision": "WAIT",
-  "confidence": 38,
+  "confidence": 42,
   "market_bias": "NEUTRAL",
   "entry": {
     "entry_type": "NONE",
@@ -23,7 +23,7 @@
   "take_profit_1": null,
   "take_profit_2": null,
   "take_profit_3": null,
-  "reasoning": "سیگنال قبلی LONG با ورود محدود 47800 منقضی و پر نشد؛ اکنون 1H صعودی اما 15M و 5M مومنتوم نزولی و 4H همچنان نزولی است. قیمت نزدیک حمایت 47737.9 است و ورود نه LONG نه SHORT بازده ریسک دفاع‌پذیر ندارد. تا شکست 47737.9 یا بازپس‌گیری 48280-48460، WAIT مناسب است.",
+  "reasoning": "ساختار 4H همچنان نزولی است و 15M/5M پس از BOS نزولی مومنتوم ضعیف دارند، اما 1H BOS صعودی و نزدیکی قیمت به حمایت 47737.9 تضاد ایجاد کرده است. ورود در این ناحیه نه استاپ دفاع‌پذیر و نه نسبت ریسک/بازده مطلوبی دارد. تصمیم WAIT با حفظ سناریوهای شرطی قبلی و به‌روزرسانی سطوح است.",
   "forecast": {
     "timeframes": {
       "4H": {
@@ -42,17 +42,17 @@
           "invalidation_price": 48764.0,
           "horizon_candles": 6,
           "confidence": 45,
-          "trigger": "شکست و تثبیت زیر 47130 و ادامه ضعف مومنتوم",
+          "trigger": "شکست و تثبیت زیر 47130 با ادامه ضعف مومنتوم",
           "breakout_level": 40787.1
         }
       },
       "15M": {
         "bullish": {
-          "target_zone_low": 48764.0,
-          "target_zone_high": 49372.0,
-          "invalidation_price": 47737.9,
+          "target_zone_low": 48460.9,
+          "target_zone_high": 48764.0,
+          "invalidation_price": 47429.1,
           "horizon_candles": 8,
-          "confidence": 45,
+          "confidence": 40,
           "trigger": "بازپس‌گیری 48135 و بسته شدن 15M بالای 48280"
         },
         "bearish": {
@@ -66,35 +66,35 @@
       },
       "5M": {
         "bullish": {
-          "target_zone_low": 48434.0,
-          "target_zone_high": 49071.0,
-          "invalidation_price": 47737.9,
+          "target_zone_low": 47903.9,
+          "target_zone_high": 48135.2,
+          "invalidation_price": 47429.1,
           "horizon_candles": 12,
           "confidence": 45,
-          "trigger": "بسته شدن 5M بالای 48135 با افزایش حجم"
+          "trigger": "بسته شدن 5M بالای 47834 با افزایش حجم"
         },
         "bearish": {
-          "target_zone_low": 47508.0,
-          "target_zone_high": 47700.0,
-          "invalidation_price": 48135.2,
+          "target_zone_low": 47184.5,
+          "target_zone_high": 47429.1,
+          "invalidation_price": 47834.0,
           "horizon_candles": 12,
-          "confidence": 55,
-          "trigger": "شکست 47918.3 و تثبیت زیر 47840"
+          "confidence": 50,
+          "trigger": "شکست 47429.1 و تثبیت زیر 47580"
         }
       }
     }
   },
   "main_risks": [
     "تضاد ساختار نزولی 4H با BOS صعودی 1H",
-    "الگوی کنج صعودی/دابل تاپ نزولی 15M در برابر دابل باتم 5M",
-    "نزدیکی به حمایت و حجم کم؛ ریسک فیک‌بریک"
+    "نزدیکی به حمایت و ریسک فیک‌بریک",
+    "الگوهای نزولی 15M در برابر کنج نزولی صعودی 5M"
   ],
   "data_limitations": [
     "سطح شکست 4H در payload فعلی ارائه نشده است",
     "داده عمق بازار/دفتر سفارش موجود نیست",
-    "کندل 4H حدود ۱۴۲ دقیقه قدمت دارد"
+    "کندل 4H حدود ۲۱۸ دقیقه قدمت دارد"
   ],
-  "previous_signal_action": "CANCEL",
+  "previous_signal_action": "NONE",
   "open_trade_action": "NONE",
   "open_trade_updated_levels": {
     "stop_loss": null,
@@ -103,7 +103,7 @@
     "take_profit_3": null
   },
   "model": "particle-ai/particle-1:free",
-  "analysis_parent_id": "fbc1567c-c208-446b-b153-b2d5e405021e",
+  "analysis_parent_id": "83cd4d10-0e09-4b12-8007-2562ef0acc5b",
   "conditional_trade_plans": {
     "LONG": {
       "status": "UNAVAILABLE",
