@@ -13,6 +13,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import (
     audit_source,
     summarize_source,
     build_markdown_report,
+    build_quality_watchlist,
 )
 
 
@@ -373,6 +374,87 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
     def test_api_client_rejects_nonpositive_request_budget(self):
         with self.assertRaises(ValueError):
             KopyonAuditClient("test-key", max_requests=0)
+
+
+
+    def test_quality_watchlist_exports_a_and_b_but_never_allows_b_entry(self):
+        report = {
+            "generated_at": "2026-12-07T13:00:00+00:00",
+            "source_count": 2,
+            "sample_size": 20,
+            "api_request_count": 120,
+            "api_request_limit": 750,
+            "sources": [
+                {
+                    "source": "binance-copy-trading",
+                    "label": "Binance Copy Trading",
+                    "traders": [
+                        {
+                            "trader_id": "A1",
+                            "name": "Tier A Trader",
+                            "copy_quality_assessment": {
+                                "tier": "A", "sample_size": 20, "win_rate": 0.7,
+                                "pnl": 25, "pnl_currency": "USDT", "pnl_basis": "net",
+                                "entry_ready": True,
+                                "entry_ready_positions": [{"symbol": "BTCUSDT", "side": "LONG"}],
+                            },
+                        },
+                        {
+                            "trader_id": "B1",
+                            "name": "Tier B Trader",
+                            "copy_quality_assessment": {
+                                "tier": "B", "sample_size": 12, "win_rate": 0.6,
+                                "pnl": 3, "pnl_currency": "USDT", "pnl_basis": "net",
+                                "entry_ready": True,
+                                "entry_ready_positions": [{"symbol": "ETHUSDT", "side": "SHORT"}],
+                            },
+                        },
+                        {
+                            "trader_id": "C1",
+                            "name": "Tier C Trader",
+                            "copy_quality_assessment": {"tier": "C"},
+                        },
+                    ],
+                },
+                {
+                    "source": "hyperliquid",
+                    "label": "Hyperliquid",
+                    "traders": [{
+                        "trader_id": "H1",
+                        "name": "USDC Trader",
+                        "copy_quality_assessment": {
+                            "tier": "B", "sample_size": 20, "win_rate": 0.55,
+                            "pnl": 10, "pnl_currency": "USDC", "pnl_basis": "net",
+                            "leverage_data_complete": False,
+                        },
+                    }],
+                },
+            ],
+        }
+
+        watchlist = build_quality_watchlist(report)
+        by_id = {item["trader_id"]: item for item in watchlist["candidates"]}
+
+        self.assertEqual(watchlist["summary"], {
+            "tier_a": 1, "tier_b_watchlist_only": 2,
+            "entry_ready": 1, "candidate_count": 3,
+        })
+        self.assertTrue(by_id["A1"]["entry_ready"])
+        self.assertFalse(by_id["B1"]["entry_ready"])
+        self.assertEqual(by_id["B1"]["entry_ready_positions"], [])
+        self.assertEqual(by_id["B1"]["watchlist_status"], "WATCHLIST_ONLY")
+        self.assertEqual(by_id["H1"]["pnl_currency"], "USDC")
+        self.assertNotIn("C1", by_id)
+        self.assertFalse(watchlist["safety"]["tier_b_can_open_paper_trade"])
+
+    def test_quality_watchlist_is_empty_when_no_a_or_b_candidates(self):
+        watchlist = build_quality_watchlist({
+            "sources": [{"source": "test", "traders": [
+                {"trader_id": "C1", "copy_quality_assessment": {"tier": "C"}}
+            ]}],
+        })
+        self.assertEqual(watchlist["candidates"], [])
+        self.assertEqual(watchlist["summary"]["candidate_count"], 0)
 
 
 if __name__ == "__main__":
