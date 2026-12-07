@@ -56,3 +56,13 @@ These files are independent from Kopyon Paper Trading, Binance monitoring, and A
 - Forecast evaluation runs as part of the regular engine cycle after each forecast deadline. A forecast can only be evaluated if it remains in the retained forecast history and its relevant article evidence remains in the retained article history.
 - Probability estimates are model-generated judgments, not statistically calibrated probabilities until sufficient forecast outcomes have been collected and scored.
 - RSS collection is limited to the configured feeds and their most recent entries; it is not exhaustive news coverage.
+
+### OpenRouter response recovery
+
+News analysis omits an explicit reasoning budget and uses a 12,000-token output
+budget by default so reasoning tokens are less likely to consume the entire
+response. If OpenRouter returns an unusable or truncated response, the engine
+retries once (16,000-token default) before failing. Configure these values with
+`NEWS_OPENROUTER_MAX_TOKENS`, `NEWS_OPENROUTER_RETRY_MAX_TOKENS`, and
+`NEWS_OPENROUTER_RETRY_MODEL`. The default router and retry remain
+`openrouter/free`; no paid-model fallback is enabled.
