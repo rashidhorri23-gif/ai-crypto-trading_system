@@ -362,7 +362,9 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         if str(row.get("pnlCurrency") or "").upper() != expected_pnl_currency:
             continue
         leverage = _as_number(row.get("leverage"))
-        if leverage is None or leverage <= 0:
+        if leverage is None and trader_result.get("source") != "hyperliquid":
+            continue
+        if leverage is not None and leverage <= 0:
             continue
         pnl, pnl_basis = _history_row_pnl(row)
         if pnl is None:
@@ -379,8 +381,13 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
     gross_loss = abs(sum(losses))
     win_rate = len(wins) / len(pnls) if pnls else None
     profit_factor = gross_profit / gross_loss if gross_loss > 0 else None
-    high_leverage_count = sum(1 for item in sample if item[2] > 10)
-    high_leverage_ratio = high_leverage_count / len(sample) if sample else None
+    high_leverage_count = sum(
+        1 for item in sample if item[2] is not None and item[2] > 10
+    )
+    leverage_data_complete = bool(sample) and all(item[2] is not None for item in sample)
+    high_leverage_ratio = (
+        high_leverage_count / len(sample) if sample and leverage_data_complete else None
+    )
     pnl_bases = {item[3] for item in sample}
     pnl_basis = next(iter(pnl_bases)) if len(pnl_bases) == 1 else "mixed" if pnl_bases else None
     net_pnl = sum(pnls) if pnls else None
@@ -412,7 +419,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
     if history.get("hidden"):
         common_reasons.append("history_hidden")
     if len(sample) < 10:
-        common_reasons.append("fewer_than_10_valid_closed_usdt_trades")
+        common_reasons.append("fewer_than_10_valid_closed_trades_in_native_currency")
     if win_rate is None or win_rate < 0.52:
         common_reasons.append("win_rate_below_52_percent")
     if net_pnl is None or net_pnl < near_breakeven_floor:
@@ -430,7 +437,9 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
 
     tier_a_reasons = []
     if len(sample) < 20:
-        tier_a_reasons.append("fewer_than_20_valid_closed_usdt_trades")
+        tier_a_reasons.append("fewer_than_20_valid_closed_trades_in_native_currency")
+    if sample and not leverage_data_complete:
+        tier_a_reasons.append("historical_leverage_data_incomplete")
     if win_rate is None or win_rate < 0.55:
         tier_a_reasons.append("win_rate_below_55_percent")
     if net_pnl is None or net_pnl <= 0:
@@ -531,6 +540,7 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "profit_factor": profit_factor,
         "high_leverage_count": high_leverage_count,
         "high_leverage_ratio": high_leverage_ratio,
+        "leverage_data_complete": leverage_data_complete,
         "max_drawdown": max_drawdown,
         "portfolio_visible": portfolio_visible,
         "quality_rejection_reasons": quality_reasons,
