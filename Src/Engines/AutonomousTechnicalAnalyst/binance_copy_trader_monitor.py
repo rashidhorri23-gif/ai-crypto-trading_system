@@ -27,7 +27,7 @@ RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
 REQUEST_TIMEOUT = 30
 HEARTBEAT_INTERVAL_SECONDS = 3600
-MAX_COPY_LEVERAGE = 10.0
+MAX_COPY_LEVERAGE = 20.0
 MAX_COPY_ENTRY_AGE_SECONDS = 15 * 60
 TRADER_LEVERAGE_SAMPLE_SIZE = 20
 TRADER_HIGH_LEVERAGE_MAX_RATIO = 0.30
@@ -138,7 +138,7 @@ def _number(value, default=0.0):
 
 
 def trader_leverage_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_SIZE):
-    """Assess recent closed positions against the 10x copy limit and 30% tolerance."""
+    """Assess recent closed positions against the 20x copy limit and 30% tolerance."""
     closed = [
         trade for trade in (history_trades or [])
         if str(trade.get("status") or "").upper() == "CLOSED"
