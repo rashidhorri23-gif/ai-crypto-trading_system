@@ -1077,6 +1077,9 @@ def _trade_window_stats(trades, cutoff_ms):
         gross_loss = abs(sum(gross_losses))
         result[currency] = {
             "closed_trades": max(len(gross), len(net)),
+            "wins": len(gross_wins),
+            "losses": len(gross_losses),
+            "win_rate": len(gross_wins) / len(gross) if gross else None,
             "gross_trade_count": len(gross),
             "gross_pnl": sum(gross) if gross else None,
             "average_trade_gross": sum(gross) / len(gross) if gross else None,
