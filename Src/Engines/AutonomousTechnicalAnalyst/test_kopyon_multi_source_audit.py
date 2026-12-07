@@ -5,6 +5,8 @@ from pathlib import Path
 
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import (
     SOURCE_CONFIGS,
+    KopyonAuditClient,
+    KopyonAuditBudgetExceeded,
     _find_exit_fields,
     _position_summary,
     assess_copy_quality,
@@ -335,6 +337,42 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertIn("Test Exchange", markdown)
         self.assertIn("TP/SL fields found", markdown)
         self.assertIn("no Paper Trading state changes", markdown)
+
+
+
+    def test_api_client_enforces_per_run_request_budget(self):
+        class FakeResponse:
+            status_code = 200
+            headers = {}
+
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"data": {"ok": True}}
+
+        class FakeSession:
+            def __init__(self):
+                self.calls = 0
+
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return FakeResponse()
+
+        session = FakeSession()
+        client = KopyonAuditClient("test-key", session=session, max_requests=1)
+
+        self.assertEqual(client.get("binance-copy-trading", "traders"), {"ok": True})
+        with self.assertRaises(KopyonAuditBudgetExceeded):
+            client.get("binance-copy-trading", "performance")
+
+        self.assertEqual(session.calls, 1)
+        self.assertEqual(client.request_count, 1)
+        self.assertTrue(client.budget_exhausted)
+
+    def test_api_client_rejects_nonpositive_request_budget(self):
+        with self.assertRaises(ValueError):
+            KopyonAuditClient("test-key", max_requests=0)
 
 
 if __name__ == "__main__":

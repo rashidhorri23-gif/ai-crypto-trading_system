@@ -8,6 +8,7 @@ import json
 import os
 import re
 import time
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +21,7 @@ MAX_ATTEMPTS = 3
 PERIOD = "30D"
 DEFAULT_SAMPLE_SIZE = 20
 DEFAULT_AUDIT_WORKERS = 4
+DEFAULT_MAX_API_REQUESTS = 750
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
@@ -74,17 +76,32 @@ class KopyonAPIError(RuntimeError):
     pass
 
 
+class KopyonAuditBudgetExceeded(KopyonAPIError):
+    pass
+
+
 class KopyonAuditClient:
-    def __init__(self, api_key, session=None):
+    def __init__(self, api_key, session=None, max_requests=DEFAULT_MAX_API_REQUESTS):
+        if isinstance(max_requests, bool) or int(max_requests) < 1:
+            raise ValueError("max_requests must be a positive integer.")
         self.api_key = api_key
         self.session = session or requests.Session()
+        self.max_requests = int(max_requests)
         self.request_count = 0
+        self.budget_exhausted = False
+        self._request_lock = threading.Lock()
 
     def get(self, source, endpoint, params=None):
         url = f"{API_ROOT}/{source}/{endpoint}"
         last_error = None
         for attempt in range(MAX_ATTEMPTS):
-            self.request_count += 1
+            with self._request_lock:
+                if self.request_count >= self.max_requests:
+                    self.budget_exhausted = True
+                    raise KopyonAuditBudgetExceeded(
+                        f"Kopyon API request budget exhausted ({self.max_requests})."
+                    )
+                self.request_count += 1
             try:
                 response = self.session.get(
                     url,
@@ -606,7 +623,8 @@ def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE, observ
             lambda trader: audit_trader(client, source, trader, config, observed_at=observed_at),
             rows[:sample_size],
         ))
-    source_result["status"] = "OK"
+    source_result["budget_exhausted"] = bool(getattr(client, "budget_exhausted", False))
+    source_result["status"] = "PARTIAL_BUDGET" if source_result["budget_exhausted"] else "OK"
     source_result["summary"] = summarize_source(source_result)
     return source_result
 
@@ -664,6 +682,8 @@ def build_markdown_report(report):
         f"- Generated at: {report['generated_at']}",
         f"- Sample size per source: {report['sample_size']}",
         f"- API requests attempted: {report['api_request_count']}",
+        f"- Per-run API request cap: {report.get('api_request_limit', 'not configured')}",
+        f"- API request budget exhausted: {report.get('api_budget_exhausted', False)}",
         "- Mode: read-only diagnostic; no Paper Trading state changes and no exchange orders.",
         "",
         "| Source | Status | Traders sampled | Visible open positions | Hidden portfolios | Closed-history rows | Tier A | Tier B watchlist | Entry-ready now | Open positions with TP/SL fields | Order rows with exit-related fields |",
@@ -741,23 +761,38 @@ def build_markdown_report(report):
     return "\n".join(lines) + "\n"
 
 
-def run_audit(api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR, client=None):
+def run_audit(
+    api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR,
+    client=None, max_requests=DEFAULT_MAX_API_REQUESTS,
+):
     if not api_key:
         raise ValueError("KOPYON_API_KEY is required. Add it as a GitHub Actions secret.")
     if sample_size < 1 or sample_size > 50:
         raise ValueError("sample_size must be between 1 and 50.")
 
-    api_client = client or KopyonAuditClient(api_key)
+    api_client = client or KopyonAuditClient(api_key, max_requests=max_requests)
     observed_at = datetime.now(timezone.utc)
-    sources = [
-        audit_source(api_client, source, config, sample_size, observed_at=observed_at)
-        for source, config in SOURCE_CONFIGS.items()
-    ]
+    sources = []
+    for source, config in SOURCE_CONFIGS.items():
+        if getattr(api_client, "budget_exhausted", False):
+            sources.append({
+                "source": source,
+                "label": config["label"],
+                "status": "SKIPPED_BUDGET",
+                "error": "Per-run Kopyon API request budget was exhausted before this source started.",
+                "traders": [],
+            })
+            continue
+        sources.append(audit_source(
+            api_client, source, config, sample_size, observed_at=observed_at
+        ))
     report = {
         "version": 2,
         "generated_at": observed_at.isoformat(),
         "sample_size": sample_size,
         "api_request_count": api_client.request_count,
+        "api_request_limit": getattr(api_client, "max_requests", None),
+        "api_budget_exhausted": bool(getattr(api_client, "budget_exhausted", False)),
         "source_count": len(sources),
         "sources": sources,
         "safety": {
@@ -782,7 +817,8 @@ def run_audit(api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR, c
 def main():
     api_key = os.getenv("KOPYON_API_KEY")
     sample_size = int(os.getenv("KOPYON_AUDIT_SAMPLE_SIZE", str(DEFAULT_SAMPLE_SIZE)))
-    run_audit(api_key, sample_size=sample_size)
+    max_requests = int(os.getenv("KOPYON_AUDIT_MAX_REQUESTS", str(DEFAULT_MAX_API_REQUESTS)))
+    run_audit(api_key, sample_size=sample_size, max_requests=max_requests)
 
 
 if __name__ == "__main__":
