@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T20:12:07.942512+00:00",
+  "updated_at": "2026-12-07T22:10:39.273177+00:00",
   "performance_date": "2026-12-05",
   "traders": {
     "5292846940217951489": {
@@ -12581,7 +12581,7 @@
       }
     }
   },
-  "selected_trader_count": 1,
+  "selected_trader_count": 0,
   "performance_attempt_date": "2026-12-05",
   "performance_status": "complete"
 }
