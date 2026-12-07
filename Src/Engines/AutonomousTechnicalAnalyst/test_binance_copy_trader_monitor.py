@@ -716,7 +716,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                     "sharpe_ratio": 2.5, "max_drawdown": 0.1,
                 }],
                 "selection_updated_at": now.isoformat(),
-                "selection_policy_version": 2,
+                "selection_policy_version": 3,
                 "poll_index": 0,
                 "traders": {"A": {"positions": {}, "hidden": False, "diagnostics": {}}},
                 "telegram_outbox": [],
@@ -850,7 +850,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                     {"rank": 2, "trader_id": "B", "name": "Beta"},
                 ],
                 "selection_updated_at": now.isoformat(),
-                "selection_policy_version": 2,
+                "selection_policy_version": 3,
                 "poll_index": 0,
                 "traders": {
                     "A": {"positions": {}, "hidden": True, "diagnostics": {}},
