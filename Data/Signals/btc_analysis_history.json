@@ -494,7 +494,100 @@
       },
       "reasoning": "ساختار 4H هنوز نزولی است و قیمت زیر EMAهای بلندمدت قرار دارد، اما 15M و 5M شکست صعودی و مومنتوم مثبت نشان می‌دهند. قیمت به مقاومت 47144-47395 نزدیک شده و شکست تاییدشده 4H دیده نمی‌شود. بنابراین ورود جدید ریسک/بازده کافی ندارد و WAIT حفظ می‌شود.",
       "previous_signal_action": "NONE"
+    },
+    {
+      "analysis_id": "5fa8bd5f-c91e-4627-aa28-864d12d67220",
+      "analysis_parent_id": "6018ad1d-5f40-42a4-8041-1179a9c2ac50",
+      "generated_at": "2026-12-07T04:15:58.924691+00:00",
+      "decision": "WAIT",
+      "market_bias": "NEUTRAL",
+      "confidence": 58,
+      "entry": {
+        "entry_type": "NONE",
+        "entry_price": null,
+        "entry_zone_low": null,
+        "entry_zone_high": null,
+        "entry_expires_at": null
+      },
+      "stop_loss": null,
+      "take_profit_1": null,
+      "take_profit_2": null,
+      "take_profit_3": null,
+      "forecast": {
+        "timeframes": {
+          "4H": {
+            "bullish": {
+              "target_zone_low": 49000.0,
+              "target_zone_high": 50500.0,
+              "invalidation_price": 45000.0,
+              "horizon_candles": 6,
+              "confidence": 40,
+              "trigger": "بسته شدن 4H بالای 47571 و تثبیت بالای EMA20",
+              "breakout_level": 55063.2
+            },
+            "bearish": {
+              "target_zone_low": 44000.0,
+              "target_zone_high": 45000.0,
+              "invalidation_price": 48500.0,
+              "horizon_candles": 6,
+              "confidence": 45,
+              "trigger": "شکست و تثبیت زیر 45876",
+              "breakout_level": 40787.1
+            }
+          },
+          "15M": {
+            "bullish": {
+              "target_zone_low": 47500.0,
+              "target_zone_high": 48000.0,
+              "invalidation_price": 46600.0,
+              "horizon_candles": 8,
+              "confidence": 55,
+              "trigger": "بسته شدن 15M بالای 47571 با حجم"
+            },
+            "bearish": {
+              "target_zone_low": 46500.0,
+              "target_zone_high": 46800.0,
+              "invalidation_price": 47500.0,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "شکست 46600 و تثبیت زیر آن"
+            }
+          },
+          "5M": {
+            "bullish": {
+              "target_zone_low": 47500.0,
+              "target_zone_high": 47800.0,
+              "invalidation_price": 46900.0,
+              "horizon_candles": 12,
+              "confidence": 55,
+              "trigger": "بسته شدن 5M بالای 47571"
+            },
+            "bearish": {
+              "target_zone_low": 46800.0,
+              "target_zone_high": 47000.0,
+              "invalidation_price": 47500.0,
+              "horizon_candles": 12,
+              "confidence": 50,
+              "trigger": "شکست 46900 و تثبیت زیر آن"
+            }
+          }
+        }
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 55063.2
+        },
+        "SHORT": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 40787.1
+        }
+      },
+      "reasoning": "ساختار 4H همچنان نزولی و قیمت زیر EMAهای بلندمدت است، اما 1H و 15M شکست صعودی و مومنتوم مثبت دارند. قیمت به مقاومت 47571 نزدیک است و ورود فعلی ریسک/بازده کافی ندارد. WAIT حفظ می‌شود تا شکست یا پولبک تاییدشده.",
+      "previous_signal_action": "NONE"
     }
   ],
-  "updated_at": "2026-12-07T03:00:13.758533+00:00"
+  "updated_at": "2026-12-07T04:16:01.647228+00:00"
 }
