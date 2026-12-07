@@ -331,7 +331,7 @@ class NewsIntelligenceTests(unittest.TestCase):
     def test_openrouter_provider_passes_json_response_format(self):
         provider_response = {
             "choices": [{
-                "message": {"content": "{\\"ok\\": true}"},
+                "message": {"content": '{"ok": true}'},
                 "finish_reason": "stop",
             }],
             "usage": {},
