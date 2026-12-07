@@ -587,6 +587,7 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 "selection": [{
                     "rank": 1, "trader_id": "A", "name": "Alpha",
                     "sharpe_ratio": 2.5, "max_drawdown": 0.1,
+                    "copy_quality": {"qualified": True},
                 }],
                 "selection_updated_at": datetime.now(timezone.utc).isoformat(),
                 "poll_index": 0,
@@ -785,7 +786,25 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         client = PaperClient()
         with tempfile.TemporaryDirectory() as directory:
             state_path = Path(directory) / "state.json"
+            analytics_path = Path(directory) / "analytics.json"
             now = datetime.now(timezone.utc)
+            quality_history = {
+                str(index): {
+                    "status": "CLOSED", "pnlCurrency": "USDT",
+                    "leverage": 5, "closedAt": index,
+                    "grossPnl": 2 if index < 16 else -1,
+                }
+                for index in range(20)
+            }
+            analytics_path.write_text(json.dumps({
+                "version": 1,
+                "traders": {
+                    "A": {
+                        "history_last_fetched_at": now.isoformat(),
+                        "history_trades": quality_history,
+                    }
+                },
+            }), encoding="utf-8")
             initial_state = {
                 "version": 2,
                 "initialized": True,
@@ -807,13 +826,15 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
                 return_value=62000,
             ):
                 opened_state, open_messages = run_monitor(
-                    client=client, state_path=state_path, notify=False
+                    client=client, state_path=state_path,
+                    analytics_path=analytics_path, notify=False
                 )
                 self.assertEqual(len(open_messages), 1)
                 self.assertEqual(opened_state["paper_trading"]["trades"]["A:paper-live-1"]["status"], "OPEN")
                 client.open_positions = False
                 closed_state, close_messages = run_monitor(
-                    client=client, state_path=state_path, notify=False
+                    client=client, state_path=state_path,
+                    analytics_path=analytics_path, notify=False
                 )
 
         trade = closed_state["paper_trading"]["trades"]["A:paper-live-1"]
