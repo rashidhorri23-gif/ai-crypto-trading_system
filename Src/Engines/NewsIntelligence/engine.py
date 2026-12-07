@@ -12,6 +12,7 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -629,7 +630,7 @@ def evaluate_due_forecasts(state, model=None):
         deadline = _parse_utc(item["forecast"]["evaluation_deadline_utc"])
         evidence_by_id[item["id"]] = [
             article for article in state.get("articles", [])
-            if _article_collected_between(article, issued_at, deadline)
+            if _article_published_between(article, issued_at, deadline)
         ]
 
     eligible = []
@@ -726,12 +727,25 @@ def evaluate_due_forecasts(state, model=None):
     return state, applied
 
 
-def _article_collected_between(article, issued_at, deadline):
-    try:
-        collected_at = _parse_utc(article.get("collected_at"))
-    except (TypeError, ValueError):
-        return False
-    return issued_at <= collected_at <= deadline
+def _article_published_between(article, issued_at, deadline):
+    published_text = str(article.get("published_at") or "").strip()
+    if published_text:
+        try:
+            published_at = parsedate_to_datetime(published_text)
+        except (TypeError, ValueError, OverflowError):
+            try:
+                published_at = datetime.fromisoformat(published_text.replace("Z", "+00:00"))
+            except (TypeError, ValueError, OverflowError):
+                return False
+        if published_at.tzinfo is None:
+            return False
+        published_at = published_at.astimezone(timezone.utc)
+    else:
+        try:
+            published_at = _parse_utc(article.get("collected_at"))
+        except (TypeError, ValueError):
+            return False
+    return issued_at <= published_at <= deadline
 
 
 def build_telegram_message(report, new_count, errors):
