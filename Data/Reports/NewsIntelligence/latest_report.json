@@ -1,179 +1,157 @@
 {
-  "executive_summary": "December 7, 2026 sees mixed crypto market sentiment with Bitcoin recovering from weekend lows after AI encryption threat fears eased, while quantum-safe developments and regulatory updates provide structural context. Notable activity includes ICE accepting USDC for crypto futures, Coinbase moving European accounts to Luxembourg following regulatory fines, and continued discussion around quantum resistance in Bitcoin. The day's dominant narrative centers on easing immediate encryption panic while longer-term structural developments unfold.",
-  "overall_news_bias": "MIXED",
+  "executive_summary": "The crypto market is experiencing a volatile week with significant liquidations and AI-driven security concerns influencing sentiment. Regulatory developments, including CFTC rulemakings and upcoming Fed decisions, shape the near-term outlook.",
+  "overall_news_bias": "NEGATIVE",
   "alert_level": "MEDIUM",
-  "bias_horizon": "24H",
+  "bias_horizon": "7D",
   "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Bitcoin rebounded 3.2% from two-year low near $40,800 after AI firms played down encryption threat, with markets breathing easy on quantum resistance.",
+      "fact": "The CFTC's new regulations are deemed to negate the need for Supreme Court intervention on prediction markets, according to Kalshi.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat"
+        "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings"
       ]
     },
     {
-      "fact": "ICE (NYSE owner) began accepting USDC as collateral for crypto futures, effective Dec 21, enabling near-real-time margin calls outside traditional banking hours.",
+      "fact": "Crypto M&A activity in 2027 is expected to intensify as Wall Street enters the space, focusing on payments, custody, and tokenization.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours"
+        "https://www.coindesk.com/business/2026/11/24/crypto-m-and-a-in-2027-will-be-a-race-for-scale-as-wall-street-joins-the-hunt"
       ]
     },
     {
-      "fact": "Coinbase announced it will move European cash accounts to Luxembourg, uniting fiat and crypto arms, following a 3.25 million euro fine by Irish regulators over customer fund safeguarding failures in 2024.",
-      "source_urls": [
-        "https://www.coindesk.com/business/2026/12/07/coinbase-to-move-european-cash-accounts-to-luxembourg-uniting-fiat-and-crypto-arms"
-      ]
-    },
-    {
-      "fact": "UK regulators (BoE and FCA) set mid-2028 target for tokenized securities rules, with digital gilts nearing launch and broader tokenization framework development underway.",
-      "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears"
-      ]
-    },
-    {
-      "fact": "Chainalysis acquired AI-agent crypto payments startup Gen Labs for $100 million, expanding reach into autonomous AI payments on blockchain.",
-      "source_urls": [
-        "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal"
-      ]
-    },
-    {
-      "fact": "Quantum-safe bitcoin payments cost about $1, down from $200, as cryptographers at Espresso Systems tested hash-based signatures on live network.",
+      "fact": "Quantum-safe Bitcoin payment costs have dropped to approximately $1 from as high as $200.",
       "source_urls": [
         "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200"
       ]
     },
     {
-      "fact": "XRP Ledger tested quantum-safe security without restarting its network, changing security keys without interrupting payments.",
+      "fact": "NYSE owner ICE is using USDC as collateral for crypto futures, enabling extended trading hours.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
+        "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours"
+      ]
+    },
+    {
+      "fact": "Bitcoin experienced $5.6 billion in futures liquidations over the weekend, marking the biggest since 2021.",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records"
+      ]
+    },
+    {
+      "fact": "Lloyds Bank joined the FCA's crypto asset register on December 4, 2026.",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register"
       ]
     }
   ],
   "asset_impacts": [
     {
       "asset": "BTC",
-      "bias": "NEUTRAL",
-      "horizon": "24H",
-      "rationale": "Bitcoin rebounded from two-year low after AI encryption threat de-escalation, but quantum-exposed supply metrics and large exchange movements maintain downside pressure. Net bias neutral as recovery offsets structural concerns.",
+      "bias": "NEGATIVE",
+      "horizon": "7D",
+      "rationale": "The market faced a steep weekly decline of 22% followed by a rebound, with significant liquidations and quantum security fears impacting sentiment.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat",
-        "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records"
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse",
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat"
       ]
     },
     {
       "asset": "ETH",
       "bias": "NEUTRAL",
-      "horizon": "24H",
-      "rationale": "No specific ETH-focused news in today's feed. General market sentiment and quantum-safe tech developments affect ETH similarly to BTC but without dedicated catalysts today.",
+      "horizon": "7D",
+      "rationale": "No specific developments affecting Ethereum were reported, but broader market movements likely impact its price.",
       "source_urls": []
     },
     {
-      "asset": "MARKET",
-      "bias": "POSITIVE",
-      "horizon": "24H",
-      "rationale": "ICE accepting USDC for crypto futures and Circle integration with longer hours signal Wall Street infrastructure expansion, improving market accessibility and institutional on-ramp.",
-      "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours"
-      ]
+      "asset": "SOL",
+      "bias": "NEUTRAL",
+      "horizon": "7D",
+      "rationale": "No direct news or impacts on Solana were identified in the provided articles.",
+      "source_urls": []
     },
     {
       "asset": "XRP",
       "bias": "NEUTRAL",
-      "horizon": "24H",
-      "rationale": "XRP Ledger quantum-safe test is a positive technical development but isolated to one protocol; no direct price or adoption catalyst beyond the technical demo.",
+      "horizon": "7D",
+      "rationale": "The XRP Ledger tested quantum-safe security without network disruption, indicating ongoing development but no immediate price impact.",
       "source_urls": [
         "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
       ]
     },
     {
-      "asset": "OTHER",
-      "bias": "POSITIVE",
+      "asset": "MARKET",
+      "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "UK tokenized securities framework roadmap to mid-2028 provides regulatory clarity path for institutional adoption of blockchain-based securities. Chainalysis Gen Labs acquisition signals growing infrastructure for AI-agent payments.",
+      "rationale": "The overall market experienced significant volatility with large liquidations and ETF outflows driven by quantum and AI concerns.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears",
-        "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal"
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse"
+      ]
+    },
+    {
+      "asset": "OTHER",
+      "bias": "MIXED",
+      "horizon": "7D",
+      "rationale": "Regulatory clarity from CFTC and quantum-safe advancements provide positive signals, while liquidations and security fears create headwinds.",
+      "source_urls": [
+        "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings",
+        "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
+        "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records"
       ]
     }
   ],
-  "future_news_forecasts": [],
+  "future_news_forecasts": [
+    {
+      "forecast": "The Fed will hold rates steady at the December 8-9 FOMC meeting, but market volatility may increase ahead of the decision.",
+      "topic": "MACRO",
+      "evaluation_question": "Will the Federal Reserve maintain its current rate stance during the December 8-9 FOMC meeting?",
+      "success_criteria": "Official FOMC statement indicating no rate change, alongside stable or rising volatility in crypto markets before the meeting.",
+      "evaluation_deadline_utc": "2026-12-09T23:59:59Z",
+      "time_window": "December 8-9, 2026",
+      "probability_pct": 65,
+      "direction": "NEUTRAL",
+      "confidence": "MEDIUM",
+      "rationale": "Historical patterns show the Fed often pauses before major economic data releases, and crypto markets are sensitive to rate expectations.",
+      "supporting_source_urls": [
+        "https://www.coindesk.com/markets/2026/12/07/fed-and-bank-of-canada-rate-decisions-u-s-inflation-data-crypto-week-ahead",
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ],
+      "invalidation_conditions": [
+        "FOMC announces a rate hike or cut during the December 8-9 meeting",
+        "Significant macroeconomic data (e.g., CPI) forces an unexpected policy shift"
+      ]
+    }
+  ],
   "upcoming_events": [
     {
-      "event": "FOMC Meeting: December 8-9, 2026",
-      "scheduled_at": "2026-12-08T14:00:00+00:00",
+      "event": "Federal Reserve FOMC Meeting",
+      "scheduled_at": "2026-12-08T14:00:00Z",
       "importance": "HIGH",
-      "what_to_watch": "Federal Reserve interest rate decision and monetary policy outlook; implications for risk assets including crypto.",
+      "what_to_watch": "Fed's policy decision and statement regarding interest rates, along with market reaction to inflation data and economic projections.",
       "source_urls": [
         "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
       ]
     },
     {
-      "event": "BLS Employment Situation for November 2026",
-      "scheduled_at": "2026-12-04T13:30:00+00:00",
+      "event": "U.S. Consumer Price Index Release (November 2026)",
+      "scheduled_at": "2026-12-10T13:30:00Z",
       "importance": "MEDIUM",
-      "what_to_watch": "Nonfarm payrolls, unemployment rate, wage growth; macro backdrop for crypto risk sentiment.",
+      "what_to_watch": "CPI data trends and market expectations for inflation, which may influence Fed policy decisions.",
       "source_urls": [
         "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
-      ]
-    },
-    {
-      "event": "BLS Productivity and Costs (R) for Q3 2026",
-      "scheduled_at": "2026-12-08T13:30:00+00:00",
-      "importance": "MEDIUM",
-      "what_to_watch": "Productivity trends and labor cost inflation; Fed input for policy decisions.",
-      "source_urls": [
-        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
-      ]
-    },
-    {
-      "event": "BLS Consumer Price Index for November 2026",
-      "scheduled_at": "2026-12-10T13:30:00+00:00",
-      "importance": "HIGH",
-      "what_to_watch": "CPI inflation data; primary macro indicator affecting Fed policy and risk asset valuations.",
-      "source_urls": [
-        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
-      ]
-    },
-    {
-      "event": "BEA Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
-      "scheduled_at": "2026-12-10T13:30:00+00:00",
-      "importance": "LOW",
-      "what_to_watch": "State-level economic data; indirect relevance to crypto adoption trends.",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
-      ]
-    },
-    {
-      "event": "BEA U.S. International Trade in Goods and Services, October 2026",
-      "scheduled_at": "2026-12-08T13:30:00+00:00",
-      "importance": "LOW",
-      "what_to_watch": "Trade balance data; macro context for global risk appetite.",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
-      ]
-    },
-    {
-      "event": "BEA U.S. International Transactions and Investment Position, Q3 2026",
-      "scheduled_at": "2026-12-18T13:30:00+00:00",
-      "importance": "LOW",
-      "what_to_watch": "International investment flows; potentially relevant to crypto cross-border activity.",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
       ]
     }
   ],
   "limitations": [
-    "All source material is from CoinDesk, Cointelegraph and official government calendars published on 2026-12-07; no real-time price data or trader order flow included.",
-    "Quantum-resistant developments are technically significant but lack immediate market price impact evidence; sentiment is mixed between fear easing and structural concern persistence.",
-    "Forecast probabilities are derived from article narratives and calendar scheduling, not from predictive models or consensus data.",
-    "Upcoming events limited to next 7 days from current UTC timestamp (2026-12-07T21:00:30.196989+00:00); events beyond that window are not included per instructions.",
-    "No verified scheduled events for specific crypto protocol upgrades, token sales, or exchange listings were explicitly established in supplied calendar pages for the 7-day window beyond the FOMC and data releases listed.",
-    "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-    "2 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+    "No official calendar events beyond the Fed meeting and CPI release were explicitly scheduled in the next seven days based on verified sources.",
+    "Quantum security developments are rapidly evolving, making long-term forecasts probabilistic and subject to rapid change.",
+    "Crypto market sentiment is heavily influenced by macroeconomic factors and regulatory updates not fully captured in the provided articles.",
+    "2 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+    "1 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
   ],
-  "generated_at": "2026-12-07T21:00:59.353249+00:00",
+  "generated_at": "2026-12-07T21:12:48.292579+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 29.155,
+  "ai_latency_seconds": 87.288,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
