@@ -191,6 +191,7 @@ class NewsIntelligenceTests(unittest.TestCase):
         valid_report = {
             "executive_summary": "News summary",
             "overall_news_bias": "NEUTRAL",
+            "alert_level": "LOW",
             "future_news_forecasts": [],
         }
         model_result = {
@@ -199,9 +200,7 @@ class NewsIntelligenceTests(unittest.TestCase):
             "provider": "openrouter",
             "model": "openrouter/free",
         }
-        with patch.dict("os.environ", {}, clear=False):
-            import os
-            os.environ.pop("NEWS_OPENROUTER_MODEL", None)
+        with patch.dict("os.environ", {}, clear=True):
             with patch.object(engine, "ask_openrouter", return_value=model_result) as ask:
                 engine.analyze_news([article])
         self.assertEqual(ask.call_args.kwargs["model_override"], "openrouter/free")
