@@ -286,8 +286,15 @@ def build_alignment_report(signal_history, analytics, trader_state, generated_at
                 "negative_roi_count": sum(1 for item in closed_rows if item["roi"] is not None and item["roi"] < 0),
             }
 
+    trade_matches_by_signal = {}
+    for trade in copyable_trades:
+        matched_signal = _match_trade_to_signal(trade, signals)
+        if matched_signal is not None:
+            trade_matches_by_signal.setdefault(
+                matched_signal.get("analysis_id"), []
+            ).append(trade)
+
     signal_comparisons = []
-    assigned_trade_ids = set()
     for signal in signals:
         decision = str(signal.get("decision") or "").upper()
         created = signal["_generated_at"]
@@ -298,10 +305,7 @@ def build_alignment_report(signal_history, analytics, trader_state, generated_at
                 trade["closed_at"] is None or trade["closed_at"] >= created
             ):
                 active_at_signal.append(trade)
-            match = _match_trade_to_signal(trade, [signal])
-            if match is not None:
-                matched.append(trade)
-                assigned_trade_ids.add((trade["trader_id"], trade["position_id"]))
+        matched = trade_matches_by_signal.get(signal.get("analysis_id"), [])
 
         aligned = [item for item in matched if decision in {"LONG", "SHORT"} and item["side"] == decision]
         contradicted = [item for item in matched if decision in {"LONG", "SHORT"} and item["side"] != decision]
@@ -365,9 +369,10 @@ def build_alignment_report(signal_history, analytics, trader_state, generated_at
     aligned_entries = sum(row["same_direction_entries"] for row in matched_directional)
     contradicted_entries = sum(row["opposite_direction_entries"] for row in matched_directional)
     wait_matched = [
-        trade for trade in copyable_trades
-        if _match_trade_to_signal(trade, signals) is not None
-        and str(_match_trade_to_signal(trade, signals).get("decision") or "").upper() == "WAIT"
+        trade
+        for signal in signals
+        if str(signal.get("decision") or "").upper() == "WAIT"
+        for trade in trade_matches_by_signal.get(signal.get("analysis_id"), [])
     ]
     explicit_tpsl_count = sum(1 for item in trades if item["explicit_tpsl_available"])
     closed_copyable = [item for item in copyable_trades if item["status"] == "CLOSED"]
