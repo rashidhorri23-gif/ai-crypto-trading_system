@@ -1534,6 +1534,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     next_traders = dict(previous_traders)
     poll_index = int(state.get("poll_index", 0)) % len(selected) if selected else 0
     traders_to_poll = [selected[poll_index]] if selected else []
+    analytics_traders = analytics_database.get("traders") or {}
     polled_analytics = (
         analytics_traders.get(traders_to_poll[0]["trader_id"]) or {}
         if traders_to_poll else {}
