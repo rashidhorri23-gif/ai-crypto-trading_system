@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T01:18:35.343484+00:00",
+  "updated_at": "2026-12-07T02:31:46.709410+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [
     {
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.20314534,
       "max_drawdown": 0.048415503,
       "win_rate": 0.511628,
-      "copier_pnl": 1937.03982478,
-      "roi": 0.2635439691,
-      "pnl": 3805.34186103
+      "copier_pnl": 1890.23162597,
+      "roi": 0.25887545,
+      "pnl": 3737.93257338
     }
   ],
-  "selection_updated_at": "2026-12-07T01:18:35.343484+00:00",
+  "selection_updated_at": "2026-12-07T02:31:46.709410+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 5,
-  "last_polled_trader_id": "5298756035999092224",
+  "poll_index": 0,
+  "last_polled_trader_id": "5292643512784756737",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -880,12 +880,12 @@
         "rank": 6,
         "trader_id": "5292643512784756737",
         "name": "FaresKM",
-        "sharpe_ratio": 7.29333165,
+        "sharpe_ratio": 7.20314534,
         "max_drawdown": 0.048415503,
-        "win_rate": 0.52381,
-        "copier_pnl": 1927.38494387,
-        "roi": 0.2631444211,
-        "pnl": 3799.57274058
+        "win_rate": 0.511628,
+        "copier_pnl": 1890.23162597,
+        "roi": 0.25887545,
+        "pnl": 3737.93257338
       },
       "positions": {
         "PUMPUSDT:SHORT": {
@@ -893,16 +893,16 @@
           "side": "SHORT",
           "size": 845710,
           "entryPrice": 0.002523,
-          "markPrice": 0.00237056,
+          "markPrice": 0.002396,
           "leverage": 4,
           "marginMode": "ISOLATED",
-          "unrealizedPnl": 128.9200324,
+          "unrealizedPnl": 107.40517,
           "pnlCurrency": "USDT",
-          "margin": 501.2015744,
-          "roi": 0.2572219222,
+          "margin": 506.58029,
+          "roi": 0.2120200334,
           "sourceDetails": {
             "marketType": "UM",
-            "notional": -2004.8062976,
+            "notional": -2026.32116,
             "realizedPnl": 46.089719,
             "breakEvenPrice": 0.0025224954
           }
@@ -1064,10 +1064,15 @@
         "observed_at": "2026-12-07T01:18:35.343484+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T02:31:46.709410+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T01:18:35.343484+00:00"
+    "updated_at": "2026-12-07T02:31:46.709410+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T01:18:35.343484+00:00"
+  "last_heartbeat_at": "2026-12-07T02:31:46.709410+00:00"
 }
