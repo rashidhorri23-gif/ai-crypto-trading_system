@@ -373,39 +373,61 @@ def analyze_news(articles, calendar_pages=None, model=None):
         + "All source URLs are the only permitted evidence references.\n"
         + json.dumps(evidence, ensure_ascii=False, indent=2)
     )
-    news_model = model or os.getenv("NEWS_OPENROUTER_MODEL", "openrouter/free")
-    primary_max_tokens = int(os.getenv("NEWS_OPENROUTER_MAX_TOKENS", "12000"))
-    result = ask_openrouter(
-        prompt,
-        model_override=news_model,
-        reasoning_effort=None,
-        max_tokens_override=primary_max_tokens,
+
+    primary_model = model or os.getenv(
+        "NEWS_OPENROUTER_MODEL",
+        "baidu/ernie-5.5-flash-preview:free",
     )
+    retry_model = os.getenv(
+        "NEWS_OPENROUTER_RETRY_MODEL",
+        "google/gemma-4-31b-it:free",
+    )
+    if retry_model == primary_model:
+        retry_model = "google/gemma-4-26b-a4b-it:free"
 
-    error_text = str(result.get("error", ""))
-    if result.get("status") != "success" and "Response validation failed" in error_text:
-        retry_model = os.getenv("NEWS_OPENROUTER_RETRY_MODEL", news_model)
-        retry_max_tokens = int(os.getenv("NEWS_OPENROUTER_RETRY_MAX_TOKENS", "16000"))
-        print(f"Retrying news analysis after an unusable model response: {retry_model}")
-        result = ask_openrouter(
-            prompt,
-            model_override=retry_model,
-            reasoning_effort=None,
-            max_tokens_override=retry_max_tokens,
-        )
-
-    if result.get("status") != "success":
-        raise RuntimeError("OpenRouter analysis failed: " + str(result.get("error")))
+    attempts = [
+        (primary_model, int(os.getenv("NEWS_OPENROUTER_MAX_TOKENS", "12000"))),
+        (retry_model, int(os.getenv("NEWS_OPENROUTER_RETRY_MAX_TOKENS", "16000"))),
+    ]
     allowed_urls = {item["url"] for item in articles}
     allowed_urls.update(page["url"] for page in calendar_pages)
-    report = _validate_report(_extract_json(result.get("response_text", "")), allowed_urls)
-    report["ai_provider"] = result.get("provider")
-    report["ai_model"] = result.get("model")
-    report["ai_latency_seconds"] = result.get("latency_seconds")
-    report["source_article_count"] = len(articles)
-    report["calendar_source_count"] = len(calendar_pages)
-    report["source_urls"] = sorted(allowed_urls)
-    return report
+    errors = []
+
+    for attempt_number, (selected_model, max_tokens) in enumerate(attempts, start=1):
+        if attempt_number > 1:
+            print(f"Retrying news analysis with fallback model: {selected_model}")
+        result = ask_openrouter(
+            prompt,
+            model_override=selected_model,
+            reasoning_effort="none",
+            max_tokens_override=max_tokens,
+            response_format={"type": "json_object"},
+        )
+        if result.get("status") != "success":
+            errors.append(f"{selected_model}: {result.get('error', 'unknown provider error')}")
+            continue
+
+        try:
+            report = _validate_report(
+                _extract_json(result.get("response_text", "")),
+                allowed_urls,
+            )
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"{selected_model}: invalid report: {exc}")
+            continue
+
+        report["ai_provider"] = result.get("provider")
+        report["ai_model"] = result.get("model") or selected_model
+        report["ai_latency_seconds"] = result.get("latency_seconds")
+        report["source_article_count"] = len(articles)
+        report["calendar_source_count"] = len(calendar_pages)
+        report["source_urls"] = sorted(allowed_urls)
+        return report
+
+    raise RuntimeError(
+        "News analysis failed after primary and fallback model attempts: "
+        + " | ".join(errors)
+    )
 
 
 def merge_state(state, new_articles, report=None):

@@ -14,8 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: crypto-news-intelligence
-  cancel-in-progress: false
+  group: crypto-news-intelligence-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:
@@ -34,7 +34,7 @@ jobs:
         run: python -m unittest Src.Engines.NewsIntelligence.test_engine -v
 
   monitor:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 15

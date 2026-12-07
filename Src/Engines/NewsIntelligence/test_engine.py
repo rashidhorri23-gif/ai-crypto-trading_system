@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from Src.Engines.NewsIntelligence import engine
+from Src.Engines.AutonomousTechnicalAnalyst import ai_providers
 
 
 class NewsIntelligenceTests(unittest.TestCase):
@@ -238,7 +239,7 @@ class NewsIntelligenceTests(unittest.TestCase):
             self.assertEqual(engine.load_state(path)["version"], 1)
 
 
-    def test_news_analysis_uses_openrouter_free_router_by_default(self):
+    def test_news_analysis_uses_configured_nonreasoning_free_model_by_default(self):
         article = {"url": "https://example.com/story", "title": "Example"}
         valid_report = {
             "executive_summary": "News summary",
@@ -250,16 +251,17 @@ class NewsIntelligenceTests(unittest.TestCase):
             "status": "success",
             "response_text": json.dumps(valid_report),
             "provider": "openrouter",
-            "model": "openrouter/free",
+            "model": "baidu/ernie-5.5-flash-preview:free",
         }
         with patch.dict("os.environ", {}, clear=True):
             with patch.object(engine, "ask_openrouter", return_value=model_result) as ask:
                 engine.analyze_news([article])
-        self.assertEqual(ask.call_args.kwargs["model_override"], "openrouter/free")
-        self.assertIsNone(ask.call_args.kwargs["reasoning_effort"])
+        self.assertEqual(ask.call_args.kwargs["model_override"], "baidu/ernie-5.5-flash-preview:free")
+        self.assertEqual(ask.call_args.kwargs["reasoning_effort"], "none")
         self.assertEqual(ask.call_args.kwargs["max_tokens_override"], 12000)
+        self.assertEqual(ask.call_args.kwargs["response_format"], {"type": "json_object"})
 
-    def test_news_analysis_retries_after_unusable_router_response(self):
+    def test_news_analysis_retries_with_distinct_nonreasoning_free_model(self):
         article = {"url": "https://example.com/story", "title": "Example"}
         model_result = {
             "status": "success",
@@ -270,7 +272,7 @@ class NewsIntelligenceTests(unittest.TestCase):
                 "future_news_forecasts": [],
             }),
             "provider": "openrouter",
-            "model": "openrouter/free",
+            "model": "google/gemma-4-31b-it:free",
         }
         failed_result = {
             "status": "error",
@@ -286,8 +288,75 @@ class NewsIntelligenceTests(unittest.TestCase):
 
         self.assertEqual(report["overall_news_bias"], "NEUTRAL")
         self.assertEqual(ask.call_count, 2)
+        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "google/gemma-4-31b-it:free")
         self.assertEqual(ask.call_args_list[1].kwargs["max_tokens_override"], 16000)
-        self.assertIsNone(ask.call_args_list[1].kwargs["reasoning_effort"])
+        self.assertEqual(ask.call_args_list[1].kwargs["reasoning_effort"], "none")
+        self.assertEqual(ask.call_args_list[1].kwargs["response_format"], {"type": "json_object"})
+
+
+    def test_news_analysis_retries_when_primary_returns_invalid_json(self):
+        article = {"url": "https://example.com/story", "title": "Example"}
+        valid_report = {
+            "executive_summary": "Fallback summary",
+            "overall_news_bias": "NEUTRAL",
+            "alert_level": "LOW",
+            "future_news_forecasts": [],
+        }
+        primary_result = {
+            "status": "success",
+            "response_text": "This is not JSON",
+            "provider": "openrouter",
+            "model": "baidu/ernie-5.5-flash-preview:free",
+        }
+        fallback_result = {
+            "status": "success",
+            "response_text": json.dumps(valid_report),
+            "provider": "openrouter",
+            "model": "google/gemma-4-31b-it:free",
+        }
+        with patch.dict("os.environ", {}, clear=True):
+            with patch.object(
+                engine,
+                "ask_openrouter",
+                side_effect=[primary_result, fallback_result],
+            ) as ask:
+                report = engine.analyze_news([article])
+
+        self.assertEqual(report["executive_summary"], "Fallback summary")
+        self.assertEqual(ask.call_count, 2)
+        self.assertEqual(ask.call_args_list[1].kwargs["model_override"], "google/gemma-4-31b-it:free")
+
+
+
+    def test_openrouter_provider_passes_json_response_format(self):
+        provider_response = {
+            "choices": [{
+                "message": {"content": '{"ok": true}'},
+                "finish_reason": "stop",
+            }],
+            "usage": {},
+        }
+        with patch.object(ai_providers.Config, "OPENROUTER_API_KEY", "test-key"):
+            with patch.object(
+                ai_providers,
+                "_request_with_retry",
+                return_value={
+                    "success": True,
+                    "data": provider_response,
+                    "attempts": 1,
+                },
+            ) as request:
+                result = ai_providers.ask_openrouter(
+                    "Return JSON",
+                    model_override="google/gemma-4-31b-it:free",
+                    reasoning_effort="none",
+                    max_tokens_override=100,
+                    response_format={"type": "json_object"},
+                )
+
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(request.call_args.args[2]["response_format"], {"type": "json_object"})
+
 
 
 if __name__ == "__main__":

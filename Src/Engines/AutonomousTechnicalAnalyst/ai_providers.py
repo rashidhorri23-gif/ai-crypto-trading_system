@@ -273,6 +273,7 @@ def ask_openrouter(
     model_override=None,
     reasoning_effort="low",
     max_tokens_override=None,
+    response_format=None,
 ):
     started_at = time.time()
 
@@ -304,6 +305,14 @@ def ask_openrouter(
             model_override or "",
             started_at,
             error="max_tokens_override must be a positive integer.",
+        )
+
+    if response_format is not None and not isinstance(response_format, dict):
+        return _make_result(
+            "openrouter",
+            model_override or "",
+            started_at,
+            error="response_format must be a dictionary when provided.",
         )
 
     if reasoning_effort is not None and reasoning_effort not in (
@@ -371,6 +380,8 @@ def ask_openrouter(
 
         if reasoning_effort is not None:
             payload["reasoning"] = {"effort": reasoning_effort}
+        if response_format is not None:
+            payload["response_format"] = response_format
 
         result = _request_with_retry(
             url,
