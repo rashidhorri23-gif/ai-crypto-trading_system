@@ -335,7 +335,8 @@ def analyze_news(articles, calendar_pages=None, model=None):
         + "All source URLs are the only permitted evidence references.\n"
         + json.dumps(evidence, ensure_ascii=False, indent=2)
     )
-    result = ask_openrouter(prompt, model_override=model or Config.OPENROUTER_MODEL)
+    news_model = model or os.getenv("NEWS_OPENROUTER_MODEL", "openrouter/free")
+    result = ask_openrouter(prompt, model_override=news_model)
     if result.get("status") != "success":
         raise RuntimeError("OpenRouter analysis failed: " + str(result.get("error")))
     allowed_urls = {item["url"] for item in articles}
