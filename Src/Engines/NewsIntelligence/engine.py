@@ -11,7 +11,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -301,7 +301,7 @@ def _validate_report(report, allowed_urls):
             raise ValueError("Forecast evaluation deadline must be an ISO-8601 timestamp.")
         if deadline.tzinfo is None:
             raise ValueError("Forecast evaluation deadline must include a timezone.")
-        if deadline <= generated_at or deadline > generated_at.replace(microsecond=0) + __import__("datetime").timedelta(days=7):
+        if deadline <= generated_at or deadline > generated_at + timedelta(days=7):
             raise ValueError("Forecast evaluation deadline must be within the next seven days.")
     for section, rows, url_key in (
         ("key_facts", report.get("key_facts", []), "source_urls"),
