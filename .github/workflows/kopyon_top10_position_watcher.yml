@@ -1,0 +1,65 @@
+name: Kopyon Top-10 Position Watcher
+
+on:
+  pull_request:
+    paths:
+      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
+      - ".github/workflows/kopyon_top10_position_watcher.yml"
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kopyon-top10-position-watcher
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Dependencies
+        run: python -m pip install requests
+      - name: Run Watcher Tests
+        run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher -v
+
+  watch:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Dependencies
+        run: python -m pip install requests
+      - name: Run Read-Only Top-10 Watch
+        env:
+          KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
+          KOPYON_TOP10_WATCHLIST_PATH: Data/Signals/KopyonMultiSourceWatchlist.json
+          KOPYON_WATCHER_MAX_REQUESTS: "10"
+          PYTHONUNBUFFERED: "1"
+        run: python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_top10_position_watcher
+      - name: Upload Position Watch Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: kopyon-top10-position-watch
+          path: |
+            Data/Reports/KopyonTop10Watcher/kopyon_top10_position_watch.json
+            Data/Reports/KopyonTop10Watcher/kopyon_top10_position_watch.md
+          if-no-files-found: error
+          retention-days: 7
