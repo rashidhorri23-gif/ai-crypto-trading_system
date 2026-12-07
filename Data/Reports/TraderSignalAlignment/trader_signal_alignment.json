@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-07T15:30:44.680030+00:00",
+  "generated_at": "2026-12-07T17:24:06.194798+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -15,11 +15,11 @@
     "read_only": true
   },
   "source_coverage": {
-    "ai_analyses_available": 10,
+    "ai_analyses_available": 11,
     "ai_signal_counts": {
       "LONG": 1,
       "SHORT": 0,
-      "WAIT": 9
+      "WAIT": 10
     },
     "selected_traders_available": 0,
     "selected_traders_with_analytics": 0,
@@ -83,7 +83,7 @@
   },
   "ai_signal_comparison": {
     "actionable_signal_count": 1,
-    "wait_signal_count": 9,
+    "wait_signal_count": 10,
     "signals_with_copyable_trader_activity": 0,
     "matched_directional_trader_entries": 0,
     "same_direction_entries": 0,
@@ -258,6 +258,24 @@
         "generated_at": "2026-12-07T12:46:09.182238+00:00",
         "decision": "WAIT",
         "confidence": 58.0,
+        "entry_type": "NONE",
+        "ai_entry_price": null,
+        "ai_entry_expires_at": null,
+        "ai_stop_loss": null,
+        "ai_take_profit_1": null,
+        "copyable_trader_entries_in_signal_window": 0,
+        "same_direction_entries": 0,
+        "opposite_direction_entries": 0,
+        "trader_entries_while_ai_waited": 0,
+        "copyable_trader_positions_already_open_at_signal_time": 0,
+        "matched_trades": [],
+        "status": "NO_TRADER_ENTRY_IN_SIGNAL_WINDOW"
+      },
+      {
+        "analysis_id": "301659a2-e1f3-4de7-b558-4ebfcdb917e0",
+        "generated_at": "2026-12-07T16:39:58.029325+00:00",
+        "decision": "WAIT",
+        "confidence": 55.0,
         "entry_type": "NONE",
         "ai_entry_price": null,
         "ai_entry_expires_at": null,
