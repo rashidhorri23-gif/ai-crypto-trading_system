@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-07T04:56:24.390998+00:00",
+  "updated_at": "2026-12-07T06:06:18.587531+00:00",
   "diagnostics_date": "2026-12-07",
   "selection": [
     {
@@ -10,10 +10,10 @@
       "name": "华美世界的trytogo",
       "sharpe_ratio": 15.50312242,
       "max_drawdown": 0.01068845,
-      "win_rate": 0.938776,
-      "copier_pnl": 97.16242144,
-      "roi": 0.0976588683,
-      "pnl": 48.82980647
+      "win_rate": 0.94,
+      "copier_pnl": 97.02164547,
+      "roi": 0.0977633947,
+      "pnl": 48.88207008
     },
     {
       "rank": 2,
@@ -32,10 +32,10 @@
       "name": "algo kaptan",
       "sharpe_ratio": 12.52387072,
       "max_drawdown": 0.022492333,
-      "win_rate": 0.974684,
-      "copier_pnl": 179.27025406,
-      "roi": 0.4511166791,
-      "pnl": 230.02596698
+      "win_rate": 0.968553,
+      "copier_pnl": 178.17444265,
+      "roi": 0.4498425978,
+      "pnl": 229.37630849
     },
     {
       "rank": 4,
@@ -44,9 +44,9 @@
       "sharpe_ratio": 11.08976334,
       "max_drawdown": 0.033140235,
       "win_rate": 0.914439,
-      "copier_pnl": 1232.76005939,
-      "roi": 0.6598721177,
-      "pnl": 659.87211775
+      "copier_pnl": 1230.2796487,
+      "roi": 0.6580435846,
+      "pnl": 658.04358465
     },
     {
       "rank": 5,
@@ -66,12 +66,12 @@
       "sharpe_ratio": 7.20314534,
       "max_drawdown": 0.048415503,
       "win_rate": 0.511628,
-      "copier_pnl": 1887.26029532,
-      "roi": 0.2571183272,
-      "pnl": 3712.56127338
+      "copier_pnl": 1901.59964211,
+      "roi": 0.2578485356,
+      "pnl": 3723.10483696
     }
   ],
-  "selection_updated_at": "2026-12-07T04:56:24.390998+00:00",
+  "selection_updated_at": "2026-12-07T06:06:18.587531+00:00",
   "selection_policy_version": 2,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -85,8 +85,8 @@
     "rejected_majority_high_leverage": 3,
     "eligible_candidates": 6
   },
-  "poll_index": 2,
-  "last_polled_trader_id": "5292846940217951489",
+  "poll_index": 3,
+  "last_polled_trader_id": "5292753071441970944",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -269,12 +269,12 @@
         "rank": 3,
         "trader_id": "5292753071441970944",
         "name": "algo kaptan",
-        "sharpe_ratio": 12.21593748,
+        "sharpe_ratio": 12.52387072,
         "max_drawdown": 0.022492333,
-        "win_rate": 0.968354,
-        "copier_pnl": 169.72426489,
-        "roi": 0.4483897908,
-        "pnl": 228.63551715
+        "win_rate": 0.968553,
+        "copier_pnl": 178.17444265,
+        "roi": 0.4498425978,
+        "pnl": 229.37630849
       },
       "positions": {},
       "excluded_positions": [],
@@ -1079,10 +1079,15 @@
         "observed_at": "2026-12-07T04:56:24.390998+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-07T06:06:18.587531+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-07T04:56:24.390998+00:00"
+    "updated_at": "2026-12-07T06:06:18.587531+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-07T04:56:24.390998+00:00"
+  "last_heartbeat_at": "2026-12-07T06:06:18.587531+00:00"
 }
