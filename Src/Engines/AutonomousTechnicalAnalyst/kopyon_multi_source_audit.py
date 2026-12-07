@@ -675,6 +675,81 @@ def summarize_source(source_result):
     }
 
 
+
+def build_quality_watchlist(report):
+    """Export compact Tier A/B candidates for a future read-only monitor.
+
+    Tier B is always watchlist-only. Tier A is entry-ready only when the
+    independently evaluated fresh-position gates all pass.
+    """
+    candidates = []
+    for source_result in report.get("sources", []):
+        for trader in source_result.get("traders", []):
+            assessment = trader.get("copy_quality_assessment") or {}
+            tier = assessment.get("tier")
+            if tier not in {"A", "B"}:
+                continue
+            entry_ready = tier == "A" and bool(assessment.get("entry_ready"))
+            candidates.append({
+                "candidate_id": f"{source_result.get('source')}:{trader.get('trader_id')}",
+                "source": source_result.get("source"),
+                "source_label": source_result.get("label"),
+                "trader_id": trader.get("trader_id"),
+                "name": trader.get("name"),
+                "tier": tier,
+                "watchlist_status": (
+                    "ENTRY_READY" if entry_ready
+                    else "QUALIFIED_WAITING_FOR_POSITION" if tier == "A"
+                    else "WATCHLIST_ONLY"
+                ),
+                "sample_size": assessment.get("sample_size"),
+                "win_rate": assessment.get("win_rate"),
+                "pnl": assessment.get("pnl"),
+                "pnl_currency": assessment.get("pnl_currency"),
+                "pnl_basis": assessment.get("pnl_basis"),
+                "profit_factor": assessment.get("profit_factor"),
+                "high_leverage_ratio": assessment.get("high_leverage_ratio"),
+                "leverage_data_complete": assessment.get("leverage_data_complete"),
+                "max_drawdown": assessment.get("max_drawdown"),
+                "portfolio_visible": assessment.get("portfolio_visible"),
+                "entry_ready": entry_ready,
+                "entry_ready_positions": (
+                    assessment.get("entry_ready_positions") or [] if entry_ready else []
+                ),
+                "quality_rejection_reasons": assessment.get("quality_rejection_reasons") or [],
+                "entry_rejection_reasons": assessment.get("entry_rejection_reasons") or [],
+            })
+    candidates.sort(key=lambda item: (
+        0 if item["tier"] == "A" else 1,
+        0 if item["entry_ready"] else 1,
+        item["source"] or "",
+        item["trader_id"] or "",
+    ))
+    return {
+        "version": 1,
+        "generated_at": report.get("generated_at"),
+        "source_count": report.get("source_count", len(report.get("sources", []))),
+        "sample_size_per_source": report.get("sample_size"),
+        "api_request_count": report.get("api_request_count"),
+        "api_request_limit": report.get("api_request_limit"),
+        "api_budget_exhausted": report.get("api_budget_exhausted", False),
+        "summary": {
+            "tier_a": sum(1 for item in candidates if item["tier"] == "A"),
+            "tier_b_watchlist_only": sum(1 for item in candidates if item["tier"] == "B"),
+            "entry_ready": sum(1 for item in candidates if item["entry_ready"]),
+            "candidate_count": len(candidates),
+        },
+        "safety": {
+            "read_only": True,
+            "tier_b_can_open_paper_trade": False,
+            "tier_c_included": False,
+            "paper_trading_state_modified": False,
+            "real_exchange_orders_placed": False,
+        },
+        "candidates": candidates,
+    }
+
+
 def build_markdown_report(report):
     lines = [
         "# Kopyon Multi-Source Data Audit",
@@ -721,7 +796,7 @@ def build_markdown_report(report):
                     f"({source_result['label']}): "
                     f"{assessment.get('sample_size', 0)} valid trades, "
                     f"win rate={win_rate_text}, "
-                    f"PnL={pnl_text} USDT ({assessment.get('pnl_basis')}), "
+                    f"PnL={pnl_text} {assessment.get('pnl_currency') or 'unknown'} ({assessment.get('pnl_basis')}), "
                     f"PF={assessment.get('profit_factor')}, "
                     f">10x={assessment.get('high_leverage_count')}, "
                     f"portfolio_visible={assessment.get('portfolio_visible')}, "
@@ -806,11 +881,15 @@ def run_audit(
     output_path.mkdir(parents=True, exist_ok=True)
     json_path = output_path / "kopyon_multi_source_audit.json"
     markdown_path = output_path / "kopyon_multi_source_audit.md"
+    watchlist_path = output_path / "kopyon_quality_watchlist.json"
+    watchlist = build_quality_watchlist(report)
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     markdown_path.write_text(build_markdown_report(report), encoding="utf-8")
+    watchlist_path.write_text(json.dumps(watchlist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Audit complete. Sources: {len(sources)}. API requests attempted: {api_client.request_count}.")
     print(f"JSON report: {json_path}")
     print(f"Markdown report: {markdown_path}")
+    print(f"Quality watchlist: {watchlist_path}")
     return report
 
 
