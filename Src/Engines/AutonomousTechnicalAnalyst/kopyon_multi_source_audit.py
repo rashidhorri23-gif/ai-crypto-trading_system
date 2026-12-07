@@ -565,9 +565,25 @@ def audit_source(client, source, config, sample_size=DEFAULT_SAMPLE_SIZE, observ
         source_result["error"] = leaderboard["error"]
         return source_result
 
-    rows = leaderboard["data"].get("traders") or []
-    source_result["leaderboard_total"] = leaderboard["data"].get("total")
-    source_result["leaderboard_has_more"] = bool(leaderboard["data"].get("hasMore"))
+    leaderboard_data = leaderboard["data"]
+    rows = list(leaderboard_data.get("traders") or [])
+    source_result["leaderboard_total"] = leaderboard_data.get("total")
+    source_result["leaderboard_has_more"] = bool(leaderboard_data.get("hasMore"))
+    source_result["leaderboard_pagination_errors"] = []
+    page = int(config["leaderboard"].get("page", 1))
+    while len(rows) < sample_size and leaderboard_data.get("hasMore"):
+        page += 1
+        page_params = dict(config["leaderboard"])
+        page_params["page"] = page
+        next_page = _safe_call(client, source, "traders", page_params)
+        if not next_page["ok"]:
+            source_result["leaderboard_pagination_errors"].append(next_page["error"])
+            break
+        leaderboard_data = next_page["data"]
+        next_rows = leaderboard_data.get("traders") or []
+        if not next_rows:
+            break
+        rows.extend(next_rows)
     source_result["leaderboard_rows_received"] = len(rows)
     worker_count = int(os.getenv("KOPYON_AUDIT_WORKERS", str(DEFAULT_AUDIT_WORKERS)))
     if worker_count < 1 or worker_count > 8:
