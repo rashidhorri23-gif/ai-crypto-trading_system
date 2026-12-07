@@ -137,7 +137,7 @@ def _number(value, default=0.0):
 
 
 def trader_leverage_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_SIZE):
-    """Assess the most recent 20 closed positions against the 10x copy limit."""
+    """Assess recent closed positions against the 10x copy limit and 30% tolerance."""
     closed = [
         trade for trade in (history_trades or [])
         if str(trade.get("status") or "").upper() == "CLOSED"
@@ -157,7 +157,7 @@ def trader_leverage_profile(history_trades, sample_size=TRADER_LEVERAGE_SAMPLE_S
         "qualified": len(sample) >= sample_size and ratio <= TRADER_HIGH_LEVERAGE_MAX_RATIO,
         "reason": (
             "insufficient_leverage_history" if len(sample) < sample_size
-            else "majority_of_trades_above_10x" if ratio > TRADER_HIGH_LEVERAGE_MAX_RATIO
+            else "high_leverage_ratio_above_limit" if ratio > TRADER_HIGH_LEVERAGE_MAX_RATIO
             else None
         ),
     }
