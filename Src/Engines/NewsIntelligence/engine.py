@@ -202,37 +202,75 @@ EVENT_CALENDAR_SOURCES = [
 ]
 
 
+def _bls_schedule_fallback_urls(now=None):
+    current = now or datetime.now(timezone.utc)
+    last_day = current + timedelta(days=7)
+    month_cursor = datetime(current.year, current.month, 1, tzinfo=timezone.utc)
+    urls = []
+    while month_cursor <= last_day:
+        urls.append(
+            f"https://blsmon1.bls.gov/schedule/{month_cursor.year}/"
+            f"{month_cursor.month:02d}_sched_list.htm"
+        )
+        if month_cursor.month == 12:
+            month_cursor = datetime(month_cursor.year + 1, 1, 1, tzinfo=timezone.utc)
+        else:
+            month_cursor = datetime(month_cursor.year, month_cursor.month + 1, 1, tzinfo=timezone.utc)
+    return urls
+
+
 def collect_event_calendars(sources=None):
     pages = []
     errors = []
     for source in sources or EVENT_CALENDAR_SOURCES:
-        try:
-            response = requests.get(
-                source["url"],
-                headers={"User-Agent": USER_AGENT},
-                timeout=REQUEST_TIMEOUT,
-            )
-            response.raise_for_status()
-            parser = _PageTextParser()
-            parser.feed(response.text)
-            page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
-            if not page_text:
-                raise ValueError("Official calendar page contained no readable text.")
-            pages.append({
-                "source": source["name"],
-                "url": source["url"],
-                "retrieved_at": _now(),
-                "content": page_text[:14000],
-            })
-            print(f"Calendar {source['name']}: retrieved {len(page_text)} characters")
-        except Exception as exc:
+        candidate_urls = [source["url"]]
+        if source["name"] == "US Bureau of Labor Statistics Release Schedule":
+            candidate_urls.extend(_bls_schedule_fallback_urls())
+
+        last_error = None
+        retrieved = False
+        for candidate_url in candidate_urls:
+            try:
+                response = requests.get(
+                    candidate_url,
+                    headers={"User-Agent": USER_AGENT},
+                    timeout=REQUEST_TIMEOUT,
+                )
+                response.raise_for_status()
+                parser = _PageTextParser()
+                parser.feed(response.text)
+                page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+                if not page_text:
+                    raise ValueError("Official calendar page contained no readable text.")
+                pages.append({
+                    "source": source["name"],
+                    "url": candidate_url,
+                    "retrieved_at": _now(),
+                    "content": page_text[:14000],
+                })
+                print(
+                    f"Calendar {source['name']}: retrieved "
+                    f"{len(page_text)} characters from {candidate_url}"
+                )
+                retrieved = True
+            except Exception as exc:
+                last_error = exc
+                print(
+                    f"Calendar {source['name']} endpoint failed: "
+                    f"{candidate_url} ({type(exc).__name__}: {exc})"
+                )
+                continue
+
+            if retrieved and candidate_url == source["url"]:
+                break
+
+        if not retrieved:
             errors.append({
                 "source": source["name"],
-                "error": f"{type(exc).__name__}: {exc}",
+                "error": f"{type(last_error).__name__}: {last_error}",
             })
             print(f"Calendar {source['name']} failed: {errors[-1]['error']}")
     return pages, errors
-
 
 def load_state(path=STATE_PATH):
     path = Path(path)
