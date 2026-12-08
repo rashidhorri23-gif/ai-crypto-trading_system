@@ -39,7 +39,7 @@ def _analysis(decision="WAIT"):
         "take_profit_2": None,
         "take_profit_3": None,
         "risk_reward_ratio": None,
-        "source_references": ["investing_technical"],
+        "source_references": ["investing_technical", "tradingview_ideas"],
         "data_limitations": [],
     }
 
