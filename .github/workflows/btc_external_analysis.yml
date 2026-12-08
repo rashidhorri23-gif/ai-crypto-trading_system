@@ -51,6 +51,7 @@ jobs:
           pip install pillow
 
       - name: Install Chromium
+        if: github.event_name != 'pull_request'
         run: python -m playwright install --with-deps chromium
 
       - name: Validate Engine and Run Tests
