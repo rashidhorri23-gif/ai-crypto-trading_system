@@ -253,7 +253,7 @@ def _normalized_numbers(value):
     text = text.replace("٬", ",").replace("٫", ".")
     return {
         token.replace(",", "")
-        for token in re.findall(r"(?<![A-Za-z])\\d[\\d,]*(?:\\.\\d+)?", text)
+        for token in re.findall(r"(?<![A-Za-z])\d[\d,]*(?:\.\d+)?", text)
     }
 
 
@@ -303,10 +303,10 @@ def filter_unverified_source_levels(analysis, collection):
             "entry_price", "stop_loss", "take_profit_1",
             "take_profit_2", "take_profit_3",
         )
-        trade_numbers = {
+        trade_numbers = [
             _normalized_numbers(analysis.get(field))
             for field in trade_fields
-        }
+        ]
         unsupported_trade_level = any(
             not values or not values.issubset(cited_numbers)
             for values in trade_numbers
