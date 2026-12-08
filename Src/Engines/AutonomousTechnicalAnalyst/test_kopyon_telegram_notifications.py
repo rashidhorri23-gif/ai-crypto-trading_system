@@ -92,6 +92,7 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         self.assertIn("نقطه ورود تریدر: 92000", notifications[0][1])
         self.assertIn("قیمت فعلی (Mark): 94500", notifications[0][1])
         self.assertEqual(len(alert_keys), 1)
+        self.assertTrue(alert_keys[0].endswith(":prices-v2"))
 
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
