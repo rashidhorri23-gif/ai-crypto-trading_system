@@ -93,6 +93,8 @@ class KopyonClient:
                 return payload.get("data") or {}
 
             except requests.exceptions.RequestException as error:
+                if getattr(response, "status_code", None) == 429:
+                    raise
                 if attempt >= max_attempts - 1:
                     raise
                 delay = 2 ** (attempt + 1)
