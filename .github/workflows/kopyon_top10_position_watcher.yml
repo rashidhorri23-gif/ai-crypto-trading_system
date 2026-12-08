@@ -5,6 +5,8 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_daily_performance_report.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_daily_performance_report.py"
       - ".github/workflows/kopyon_top10_position_watcher.yml"
   schedule:
     - cron: "17 * * * *"
@@ -31,7 +33,7 @@ jobs:
       - name: Install Dependencies
         run: python -m pip install requests
       - name: Run Watcher Tests
-        run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher -v
+        run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_daily_performance_report -v
 
   watch:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -66,13 +68,17 @@ jobs:
             git commit -m "Update independent Kopyon Paper Trading ledger"
             git push
           fi
-      - name: Upload Position Watch Report
+      - name: Build Daily Performance Report
+        run: python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_daily_performance_report
+      - name: Upload Position Watch and Daily Performance Reports
         uses: actions/upload-artifact@v4
         with:
           name: kopyon-top10-paper-trading-watch
           path: |
             Data/Reports/KopyonTop10Watcher/kopyon_top10_position_watch.json
             Data/Reports/KopyonTop10Watcher/kopyon_top10_position_watch.md
+            Data/Reports/KopyonTop10Watcher/kopyon_daily_performance.json
+            Data/Reports/KopyonTop10Watcher/kopyon_daily_performance.md
             Data/Signals/KopyonPaperTradingLedger.json
           if-no-files-found: error
           retention-days: 30
