@@ -1,40 +1,14 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T08:30:46.968295+00:00
-- Status: success
-- Decision: WAIT
-- Market bias: BEARISH
+- Captured: 2026-12-08T09:18:45.224717+00:00
+- Status: analysis_failed
+- Decision: UNAVAILABLE
+- Market bias: UNKNOWN
 
-## Synthesis
-سطوح حمایت و مقاومت روشن است، اما هیچ منبعی ورود، حد ضرر و سه هدف هم‌راستا ارائه ن ندارد
-
-## Source consensus
-اکثریت تحلیل‌ها تمایل نزولی یا خنثی دارند؛ بازگشت موقت و مقاومت بالاتر مانع ورود قطعی است
-
-## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی خنثی تا بسته شدن بعدی
-  - Levels: حمایت ۴۶۲۸۵, مقاومت ۴۸۷۹۰, قیمت ۴۷۴۲۸
-  - Freshness: تازه؛ گزارش ۸ دسامبر ۲۰۲۶
-- **vexoda_bitcoin_analysis** — BEARISH: فروش در مقاومت و بازگشت به پیوت
-  - Levels: پیوت ۴۷۳۲۰٫۹۱, R1 ۴۸۸۰۴٫۶۰, حمایت ۴۵۹۱۳٫۸۸, آستانه ۵۰۲۱۱٫۶۳
-  - Freshness: تازه؛ جلسه ۸ دسامبر ۲۰۲۶
-- **delta_exchange_research** — BEARISH: تثبیت پس از جهش، ساختار زیر میانگین‌ها نزولی
-  - Levels: مقاومت ۴۸۰۰۰–۵۰۰۰۰
-  - Freshness: تازه؛ ۸ دسامبر ۲۰۲۶
-
-## Scenarios
-- Bullish trigger: بسته شدن بالای ۵۰۲۱۱٫۶۳
-- Bearish trigger: شکست زیر ۴۵۹۱۳٫۸۸
-
-## Trade levels
-- Entry: None
-- Stop: None
-- Targets: None, None, None
-
-## Limitations
-- بدون زمان انتشار دقیق؛ سطوح ورود و اهداف صریح نیست
-- تایم‌فریم‌ها و روش‌های منابع متفاوت است
-- 1 سطح عددی تأییدنشده از مقایسه منابع حذف شد
+Analysis unavailable: RuntimeError: Model openrouter/free: output was truncated at the model token limit; incomplete output rejected.
+Model particle-ai/particle-1:free: output was truncated at the model token limit; incomplete output rejected.
+Model google/gemma-4-26b-a4b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
+Model google/gemma-4-31b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
