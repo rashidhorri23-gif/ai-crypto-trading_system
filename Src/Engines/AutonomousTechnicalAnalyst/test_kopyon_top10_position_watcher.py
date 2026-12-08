@@ -33,7 +33,7 @@ class KopyonPaperTradingTests(unittest.TestCase):
         self.position = {
             "positionId": "p-1", "symbol": "BTCUSDT", "side": "LONG",
             "size": 0.1, "leverage": 3, "roi": 0.05,
-            "pnlCurrency": "USDT", "markPrice": 90000,
+            "pnlCurrency": "USDT", "entryPrice": 91000, "markPrice": 90000,
         }
         self.watchlist = {"candidates": [{
             "candidate_id": "test:T1", "source": "test-source",
@@ -78,6 +78,9 @@ class KopyonPaperTradingTests(unittest.TestCase):
         }, "A")
         self.assertFalse(result["entry_candidate"])
         self.assertEqual(result["alert"]["status"], "OPEN_POSITION_IN_LOSS")
+        self.assertEqual(result["alert"]["entry_price"], 91000)
+        self.assertEqual(result["alert"]["mark_price"], 90000)
+        self.assertEqual(result["entry_price"], 91000)
 
     def test_twenty_percent_and_eleven_x_are_rejected(self):
         at_twenty = evaluate_open_position({
