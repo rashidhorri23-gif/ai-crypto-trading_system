@@ -75,7 +75,12 @@ class KopyonTraderActivityHistoryTests(unittest.TestCase):
         ledger = _new_ledger()
         empty = FakeClient({})
         _, ledger = collect_trader_activity(empty, self.watchlist, ledger, self.now)
-        later_row = dict(self.row, positionId="position-2")
+        later_row = dict(
+            self.row,
+            positionId="position-2",
+            openedAt=1796733000,
+            closedAt=1796733600,
+        )
         client = FakeClient({("binance-copy-trading", "trader-1"): {
             "hidden": False, "positions": [later_row],
         }})
