@@ -23,53 +23,46 @@ DEFAULT_SAMPLE_SIZE = 20
 DEFAULT_AUDIT_WORKERS = 4
 DEFAULT_MAX_API_REQUESTS = 1100
 DEFAULT_DEEP_HISTORY_ROWS = 100
+DEFAULT_HISTORY_PAGE_ROWS = 20
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
     "binance-copy-trading": {
-        "history_page_rows": 20,
         "label": "Binance Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "okx-copy-trading": {
-        "history_page_rows": 100,
         "label": "OKX Copy Trading",
         "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "bybit-copy-trading": {
-        "history_page_rows": 50,
         "label": "Bybit Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "bitget-copy-trading": {
-        "history_page_rows": 20,
         "label": "Bitget Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "gate-copy-trading": {
-        "history_page_rows": 50,
         "label": "Gate Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "bingx-copy-trading": {
-        "history_page_rows": 50,
         "label": "BingX Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
         "has_order_history": True,
     },
     "mexc-copy-trading": {
-        "history_page_rows": 50,
         "label": "MEXC Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "pnl", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "kucoin-copy-trading": {
-        "history_page_rows": 50,
         "label": "KuCoin Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "pnl", "page": 1, "rows": 20},
         "has_order_history": False,
@@ -259,7 +252,7 @@ def audit_trader(client, source, trader, config, observed_at=None):
         result["hidden_position_count"] = None
 
     history = _safe_call(
-        client, source, "positionHistory", {"traderId": trader_id, "rows": 20}
+        client, source, "positionHistory", {"traderId": trader_id, "rows": DEFAULT_HISTORY_PAGE_ROWS}
     )
     result["position_history_response"] = history
     if history["ok"]:
@@ -277,7 +270,7 @@ def audit_trader(client, source, trader, config, observed_at=None):
 
     if config.get("has_order_history"):
         orders = _safe_call(
-            client, source, "orderHistory", {"traderId": trader_id, "rows": 20}
+            client, source, "orderHistory", {"traderId": trader_id, "rows": DEFAULT_HISTORY_PAGE_ROWS}
         )
         result["order_history_response"] = orders
         if orders["ok"]:
@@ -673,7 +666,7 @@ def deep_validate_tier_a_candidates(client, sources, max_trades=DEFAULT_DEEP_HIS
     observed_at = observed_at or datetime.now(timezone.utc)
     for source_result in sources:
         source = source_result.get("source")
-        page_size = int(SOURCE_CONFIGS.get(source, {}).get("history_page_rows", 20))
+        page_size = DEFAULT_HISTORY_PAGE_ROWS
         for trader in source_result.get("traders", []):
             if (trader.get("copy_quality_assessment") or {}).get("tier") != "A":
                 continue
