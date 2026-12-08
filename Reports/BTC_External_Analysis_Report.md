@@ -1,30 +1,30 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T07:06:02.350632+00:00
+- Captured: 2026-12-08T07:11:45.446573+00:00
 - Status: success
 - Decision: WAIT
 - Market bias: BEARISH
 
 ## Synthesis
-تحلیل‌ها سوگیری نزولی/خنثی دارند اما ورود، حد ضرر و سه هدف صریح ندارند.
+تحلیل‌ها سطوح ورود، حد ضرر و سه هدف هماهنگ نمی‌دهند؛ بنابراین معامله قابل دفاع نیست.
 
 ## Source consensus
-اکثر منابع ساختار نزولی یا رِنج را تأیید می‌کنند؛ هیچ‌کدام ستاپ کامل معاملاتی نمی‌دهند.
+اکثر منابع کمی، بایاس نزولی یا خنثی دارند و مقاومت ۴۸٬۰۰۰ تا ۵۰٬۲۱۱ دلار را کلیدی می‌دانند.
 
 ## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی نزدیک: حرکت جانبی
-  - Levels: مقاومت۱ ۴۸,۷۹۰, مرجع ۴۷,۴۲۸, حمایت۱ ۴۶,۲۸۵
-  - Freshness: گزارش روزانه ۸ دسامبر ۲۰۲۶
-- **vexoda_bitcoin_analysis** — BEARISH: زیر میانگین ۲۰۰ و RSI اشباع فروش
-  - Levels: پیوت ۴۷,۳۲۰.۹۱, R1 ۴۸,۸۰۴.۶۰, حمایت ۴۵,۹۱۳.۸۸
-  - Freshness: جلسه ۸ دسامبر ۲۰۲۶
-- **delta_exchange_research** — BEARISH: تثبیت پس از رشد؛ ساختار زیر میانگین‌ها نزولی
-  - Levels: مقاومت ۴۸,۰۰۰-۵۰,۰۰۰, حمایت ۴۵,۰۰۰-۴۱,۰۰۰
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی قبل از بسته شدن بعدی: روند خنثی
+  - Levels: حمایت ۴۶٬۲۸۵, مقاومت ۴۸٬۷۹۰, مرجع ۴۷٬۴۲۸
+  - Freshness: گزارش ۸ دسامبر ۲۰۲۶
+- **vexoda_bitcoin_analysis** — BEARISH: زیر میانگین ۲۰۰ دوره و RSI اشباع فروش
+  - Levels: پیوت ۴۷٬۳۲۰٫۹۱, R1 ۴۸٬۸۰۴٫۶۰, S1 ۴۵٬۹۱۳٫۸۸, لغو زیر ۵۰٬۲۱۱٫۶۳
+  - Freshness: جلسه ۸ دسامبر ۲۰۲۶ بر پایه ۷ دسامبر
+- **delta_exchange_research** — BEARISH: تثبیت پس از رشد، اما بایاس فنی نزولی
+  - Levels: مقاومت ۴۸٬۰۰۰ تا ۵۰٬۰۰۰
   - Freshness: ۸ دسامبر ۲۰۲۶
 
 ## Scenarios
-- Bullish trigger: بسته‌شدن بالای ۴۸,۷۹۰ و تثبیت بالای ۵۰,۲۱۱.۶۳
-- Bearish trigger: شکست حمایت ۴۶,۲۸۵ و سپس ۴۵,۹۱۳.۸۸
+- Bullish trigger: بسته شدن پایدار بالای ۵۰٬۲۱۱٫۶۳ دلار
+- Bearish trigger: شکست حمایت ۴۶٬۲۸۵ دلار
 
 ## Trade levels
 - Entry: None
@@ -32,8 +32,9 @@
 - Targets: None, None, None
 
 ## Limitations
-- TradingView فاقد ایده قابل‌استفاده است
-- سطوح و پیش‌بینی‌ها کامل و هم‌راستا نیستند
+- منبع TradingView فاقد ایده تاریخ‌دار است
+- سطوح ورود و حد ضرر صریح ارائه نشده
+- 1 سطح عددی تأییدنشده از مقایسه منابع حذف شد
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
