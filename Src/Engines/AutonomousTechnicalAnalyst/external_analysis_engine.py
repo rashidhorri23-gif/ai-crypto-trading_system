@@ -21,26 +21,23 @@ def build_evidence_board(collection, output_path):
     for source in collection["sources"]:
         if source["status"] != "success":
             continue
-        image_paths = source.get("screenshot_paths") or [
-            source.get("screenshot_path")
-        ]
-        for image_index, image_path in enumerate(image_paths, start=1):
-            if not image_path:
-                continue
-            path = Path(image_path)
-            if not path.is_file():
-                continue
-            with Image.open(path) as image:
-                image = image.convert("RGB")
-                image.thumbnail((IMAGE_WIDTH - 40, IMAGE_HEIGHT - 90))
-                card = Image.new("RGB", (IMAGE_WIDTH, IMAGE_HEIGHT), "white")
-                draw = ImageDraw.Draw(card)
-                label = source["name"]
-                if image_index > 1:
-                    label += f" - chart or analysis {image_index - 1}"
-                draw.text((20, 18), label, fill="black")
-                card.paste(image, (20, 55))
-                cards.append(card)
+        # Use one source-page screenshot per publisher. Individual community
+        # chart screenshots can contain stale historical prices and overwhelm
+        # the vision model when several ideas are attached.
+        image_path = source.get("screenshot_path")
+        if not image_path:
+            continue
+        path = Path(image_path)
+        if not path.is_file():
+            continue
+        with Image.open(path) as image:
+            image = image.convert("RGB")
+            image.thumbnail((IMAGE_WIDTH - 40, IMAGE_HEIGHT - 90))
+            card = Image.new("RGB", (IMAGE_WIDTH, IMAGE_HEIGHT), "white")
+            draw = ImageDraw.Draw(card)
+            draw.text((20, 18), source["name"], fill="black")
+            card.paste(image, (20, 55))
+            cards.append(card)
 
     if not cards:
         raise ValueError("No source screenshots are available for AI review.")
@@ -74,16 +71,16 @@ def build_analysis_prompt(collection):
             "page_title": source["page_title"],
             "published_at_utc": source["published_at_utc"],
             "captured_at_utc": source["captured_at_utc"],
-            "page_text": source["page_text"][:4000],
+            "page_text": source["page_text"][:1800],
             "public_ideas": [
                 {
                     "title": idea.get("title"),
                     "url": idea.get("url"),
-                    "text": (idea.get("text") or "")[:900],
-                    "detail_text": (idea.get("detail_text") or "")[:3000],
+                    "text": (idea.get("text") or "")[:600],
+                    "detail_text": (idea.get("detail_text") or "")[:1000],
                     "published_at_utc": idea.get("published_at_utc"),
                 }
-                for idea in source["ideas"][:5]
+                for idea in source["ideas"][:2]
             ],
         })
 
@@ -98,9 +95,9 @@ You are an independent senior BTC technical analyst reviewing evidence
 published by multiple external analysts and technical-analysis websites.
 
 This is a source-comparison task, not a request to invent a chart analysis.
-Review the attached source screenshots AND the extracted source evidence below.
-The screenshots may contain charts, drawings, levels, indicators, analyst
-ideas, and source context.
+Review the attached source-page screenshots AND the extracted source evidence below.
+Use the page screenshots for current context; community idea text may describe
+older market conditions.
 
 SOURCE EVIDENCE:
 {evidence_json}
@@ -114,6 +111,17 @@ MANDATORY RULES:
   professional calls. Do not count several ideas from one author as independent.
 - FXStreet editorial analysis must retain its publication time when available.
 - Ignore comments, advertisements, unrelated news, and stale material.
+- Treat the capture timestamp as the time the page was collected, NOT its publication time.
+- Never treat an old community post as a current market view. A specific idea is
+  eligible for current levels only when its publication/update time is within
+  the last 48 hours and its quoted BTC price is consistent with the live quote
+  on the source page. If time is missing or its quoted price differs from the
+  live quote by more than 3%, mark it stale/uncertain and do not use its levels
+  for entry, stop, targets, or current support/resistance.
+- Older posts may be mentioned only as historical context, clearly labelled.
+- Prefer current quantitative source pages with visible capture-date context.
+- Keep the final JSON concise: compare at most four independent sources, use
+  no more than three key levels per source, and keep each explanation brief.
 - Never invent a chart pattern, price level, entry, stop, target, timeframe,
   publication time, author, or source.
 - If a value cannot be read from the source, return null and explain why.
