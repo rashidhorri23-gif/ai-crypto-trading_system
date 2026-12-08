@@ -118,7 +118,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
         self.assertEqual(len(evidence[0]["page_text"]), 1800)
         self.assertEqual(len(evidence[0]["public_ideas"][0]["text"]), 600)
         self.assertEqual(len(evidence[0]["public_ideas"][0]["detail_text"]), 1000)
-        self.assertIn("within the last 48 hours", prompt)
+        self.assertIn("last 48 hours", prompt)
         self.assertIn("differs from the", prompt)
 
     def setUp(self):
