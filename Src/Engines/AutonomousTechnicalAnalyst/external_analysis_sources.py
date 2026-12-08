@@ -28,6 +28,12 @@ SOURCES = [
         "url": "https://www.fxstreet.com/cryptocurrencies/bitcoin",
         "kind": "editorial_technical_analysis",
     },
+    {
+        "id": "coindesk_bitcoin_analysis",
+        "name": "CoinDesk Bitcoin Analysis",
+        "url": "https://www.coindesk.com/tag/bitcoin/",
+        "kind": "editorial_technical_analysis",
+    },
 ]
 
 MAX_TEXT_CHARS = 10000
@@ -154,9 +160,9 @@ def collect_public_sources(output_dir):
                 result["screenshot_path"] = str(screenshot)
                 result["screenshot_paths"] = [str(screenshot)]
 
-                detail_limit = 3 if source["id"] == "tradingview_ideas" else (
-                    2 if source["id"] == "fxstreet_analysis" else 0
-                )
+                detail_limit = 3 if source["id"] in {
+                    "tradingview_ideas", "coindesk_bitcoin_analysis"
+                } else (2 if source["id"] == "fxstreet_analysis" else 0)
                 for idea_index, idea in enumerate(result["ideas"][:detail_limit], start=1):
                     detail_page = context.new_page()
                     try:

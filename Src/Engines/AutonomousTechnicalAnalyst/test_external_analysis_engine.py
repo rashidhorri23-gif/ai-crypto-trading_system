@@ -2,7 +2,7 @@
 
 import unittest
 
-from .external_analysis_engine import validate_analysis
+from .external_analysis_engine import render_markdown, validate_analysis
 
 
 def _analysis(decision="WAIT"):
@@ -52,6 +52,37 @@ def _analysis(decision="WAIT"):
 
 
 class ExternalAnalysisValidationTests(unittest.TestCase):
+    def test_markdown_renders_when_analysis_is_none(self):
+        report = {
+            "captured_at_utc": "2026-12-08T06:00:00Z",
+            "status": "insufficient_sources",
+            "analysis": None,
+            "error": "Fewer than two public sources were collected successfully.",
+            "sources": [],
+        }
+        markdown = render_markdown(report)
+        self.assertIn("Decision: UNAVAILABLE", markdown)
+        self.assertIn("Analysis unavailable:", markdown)
+        self.assertIn("insufficient_sources", markdown)
+
+    def test_markdown_handles_missing_scenario_objects(self):
+        report = {
+            "captured_at_utc": "2026-12-08T06:00:00Z",
+            "status": "success",
+            "analysis": {
+                "decision": "WAIT",
+                "market_bias": "NEUTRAL",
+                "bullish_scenario": None,
+                "bearish_scenario": None,
+                "analyst_comparison": [],
+                "data_limitations": [],
+            },
+            "sources": [],
+        }
+        markdown = render_markdown(report)
+        self.assertIn("Bullish trigger: UNAVAILABLE", markdown)
+        self.assertIn("Bearish trigger: UNAVAILABLE", markdown)
+
     def setUp(self):
         self.sources = {
             "tradingview_ideas",
