@@ -642,7 +642,7 @@ def ask_openrouter_vision(
                         "status": "error",
                         "model": None,
                         "content": None,
-                        "error": "\\n".join(model_errors),
+                        "error": "\n".join(model_errors),
                     }
 
                 if error.code == 429 and not rate_limit_retried:
