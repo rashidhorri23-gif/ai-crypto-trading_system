@@ -115,6 +115,27 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
         return_value=EMPTY_STATE,
     )
+    def test_api_errors_generate_deduplicated_telegram_diagnostic(self, _):
+        activity = {
+            "generated_at": "2026-12-08T16:00:00+00:00",
+            "summary": {"api_errors": 10},
+            "traders": [],
+        }
+        watch = {
+            "generated_at": "2026-12-08T16:00:00+00:00",
+            "summary": {"api_errors": 10},
+            "traders": [],
+        }
+        notifications, _, _, _, _, _ = build_notifications(activity, watch)
+        diagnostic = [item for item in notifications if item[0].startswith("api-scan-error:")]
+        self.assertEqual(len(diagnostic), 1)
+        self.assertIn("HTTP 429", diagnostic[0][1])
+        self.assertIn("اسکن ناقص است", diagnostic[0][1])
+
+    @patch(
+        "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
+        return_value=EMPTY_STATE,
+    )
     def test_eligible_entry_candidate_generates_copy_trader_signal(self, _):
         watch = {
             "generated_at": "2026-12-08T10:00:00+00:00",
