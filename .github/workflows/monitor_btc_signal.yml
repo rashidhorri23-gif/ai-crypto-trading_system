@@ -2,8 +2,6 @@ name: BTC 5M Signal Monitor
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write

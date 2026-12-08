@@ -1,0 +1,138 @@
+"""Tests for external BTC technical-analysis synthesis."""
+
+import unittest
+
+from .external_analysis_engine import validate_analysis
+
+
+def _analysis(decision="WAIT"):
+    return {
+        "decision": decision,
+        "market_bias": "NEUTRAL",
+        "confidence": 60,
+        "reasoning": "تحلیل آزمایشی",
+        "source_consensus": "توافق محدود",
+        "analyst_comparison": [
+            {
+                "source_id": "investing_technical",
+                "published_view": "NEUTRAL",
+                "key_levels": [],
+                "summary": "خنثی",
+                "freshness": "UNKNOWN",
+            },
+            {
+                "source_id": "tradingview_ideas",
+                "published_view": "UNCLEAR",
+                "key_levels": [],
+                "summary": "تحلیل دوم",
+                "freshness": "UNKNOWN",
+            }
+        ],
+        "bullish_scenario": {
+            "trigger": "عبور از مقاومت",
+            "supporting_evidence": [],
+            "target_zone": [None, None],
+            "invalidation": None,
+        },
+        "bearish_scenario": {
+            "trigger": "شکست حمایت",
+            "supporting_evidence": [],
+            "target_zone": [None, None],
+            "invalidation": None,
+        },
+        "entry_price": None,
+        "stop_loss": None,
+        "take_profit_1": None,
+        "take_profit_2": None,
+        "take_profit_3": None,
+        "risk_reward_ratio": None,
+        "source_references": ["investing_technical", "tradingview_ideas"],
+        "data_limitations": [],
+    }
+
+
+class ExternalAnalysisValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.sources = {
+            "tradingview_ideas",
+            "investing_technical",
+            "fxstreet_analysis",
+        }
+
+    def test_wait_without_trade_levels_is_valid(self):
+        validate_analysis(_analysis("WAIT"), self.sources)
+
+    def test_long_requires_ordered_levels(self):
+        data = _analysis("LONG")
+        data.update({
+            "market_bias": "BULLISH",
+            "entry_price": 100,
+            "stop_loss": 95,
+            "take_profit_1": 105,
+            "take_profit_2": 110,
+            "take_profit_3": 120,
+            "risk_reward_ratio": 1,
+        })
+        validate_analysis(data, self.sources)
+
+    def test_short_requires_ordered_levels(self):
+        data = _analysis("SHORT")
+        data.update({
+            "market_bias": "BEARISH",
+            "entry_price": 100,
+            "stop_loss": 105,
+            "take_profit_1": 95,
+            "take_profit_2": 90,
+            "take_profit_3": 80,
+            "risk_reward_ratio": 1,
+        })
+        validate_analysis(data, self.sources)
+
+    def test_wait_rejects_trade_levels(self):
+        data = _analysis("WAIT")
+        data["entry_price"] = 100
+        with self.assertRaisesRegex(ValueError, "WAIT analysis"):
+            validate_analysis(data, self.sources)
+
+    def test_invalid_long_geometry_is_rejected(self):
+        data = _analysis("LONG")
+        data.update({
+            "entry_price": 100,
+            "stop_loss": 101,
+            "take_profit_1": 105,
+            "take_profit_2": 110,
+            "take_profit_3": 120,
+            "risk_reward_ratio": 1,
+        })
+        with self.assertRaisesRegex(ValueError, "geometry"):
+            validate_analysis(data, self.sources)
+
+    def test_unknown_source_reference_is_rejected(self):
+        data = _analysis()
+        data["source_references"] = ["invented_source", "tradingview_ideas"]
+        with self.assertRaisesRegex(ValueError, "not collected"):
+            validate_analysis(data, self.sources)
+
+    def test_inconsistent_risk_reward_ratio_is_rejected(self):
+        data = _analysis("LONG")
+        data.update({
+            "market_bias": "BULLISH",
+            "entry_price": 100,
+            "stop_loss": 95,
+            "take_profit_1": 105,
+            "take_profit_2": 110,
+            "take_profit_3": 120,
+            "risk_reward_ratio": 2,
+        })
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            validate_analysis(data, self.sources)
+
+    def test_confidence_out_of_range_is_rejected(self):
+        data = _analysis()
+        data["confidence"] = 101
+        with self.assertRaisesRegex(ValueError, "between 0 and 100"):
+            validate_analysis(data, self.sources)
+
+
+if __name__ == "__main__":
+    unittest.main()
