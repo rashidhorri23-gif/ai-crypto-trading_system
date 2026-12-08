@@ -1009,6 +1009,28 @@ def build_markdown_report(report):
                     lines.append("  - Quality rejections: " + ", ".join(assessment["quality_rejection_reasons"]))
                 if assessment.get("entry_rejection_reasons"):
                     lines.append("  - Entry rejections: " + ", ".join(assessment["entry_rejection_reasons"]))
+    lines.extend(["", "## Tier A deep validation", ""])
+    lines.append("Deep validation uses paginated closed-trade history. Realized drawdown is reported in PnL currency (not percent) and excludes unrealized exposure.")
+    for source_result in report["sources"]:
+        for trader in source_result.get("traders", []):
+            deep = trader.get("deep_validation")
+            if not deep:
+                continue
+            metrics = deep.get("metrics", {})
+            win_rate_value = metrics.get("win_rate")
+            win_rate_text = f"{win_rate_value:.1%}" if win_rate_value is not None else "n/a"
+            lines.append(
+                f"- **{trader.get('name') or trader.get('trader_id')}** ({source_result['label']}): "
+                f"{metrics.get('valid_closed_trades', 0)}/{deep.get('requested_trades')} valid trades, "
+                f"WR={win_rate_text}, PF={metrics.get('profit_factor')}, "
+                f"PnL={metrics.get('pnl')} {metrics.get('pnl_basis')}, "
+                f"avg win={metrics.get('average_win')}, avg loss={metrics.get('average_loss')}, "
+                f"realized DD={metrics.get('realized_peak_to_trough_drawdown')}, "
+                f"max loss streak={metrics.get('max_consecutive_losses')}, "
+                f"reassessed tier={deep.get('reassessed_tier')}, complete={deep.get('complete')}"
+            )
+            if deep.get("fetch_error"):
+                lines.append("  - Deep-history fetch error: " + deep["fetch_error"])
     lines.extend(["", "## Trader-level TP/SL findings", ""])
     for source in report["sources"]:
         lines.append(f"### {source['label']}")
