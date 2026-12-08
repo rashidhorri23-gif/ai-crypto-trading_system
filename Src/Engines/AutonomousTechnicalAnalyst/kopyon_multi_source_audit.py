@@ -713,6 +713,7 @@ def deep_validate_tier_a_candidates(client, sources, max_trades=DEFAULT_DEEP_HIS
                 "metrics": metrics,
                 "reassessed_tier": reassessment.get("tier"),
                 "reassessment_reasons": reassessment.get("quality_rejection_reasons") or [],
+                "reassessed_assessment": reassessment,
             }
     return sources
 
@@ -858,7 +859,12 @@ def build_quality_watchlist(report, limit=10):
     candidates = []
     for source_result in report.get("sources", []):
         for trader in source_result.get("traders", []):
-            assessment = trader.get("copy_quality_assessment") or {}
+            deep_validation = trader.get("deep_validation") or {}
+            assessment = (
+                deep_validation.get("reassessed_assessment")
+                if deep_validation.get("reassessed_assessment") is not None
+                else trader.get("copy_quality_assessment")
+            ) or {}
             tier = assessment.get("tier")
             if tier not in {"A", "B"}:
                 continue
