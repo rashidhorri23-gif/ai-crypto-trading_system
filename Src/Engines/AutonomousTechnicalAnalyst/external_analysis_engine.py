@@ -65,11 +65,26 @@ def build_analysis_prompt(collection):
         is_community = source.get("kind") == "community_chart_ideas"
         usable_ideas = []
         if is_community:
-            # Do not expose undated community calls as current analyst opinions.
-            usable_ideas = [
-                idea for idea in source.get("ideas", [])
-                if idea.get("published_at_utc")
-            ][:1]
+            # Only expose community calls with a verifiable timestamp within 48 hours.
+            for idea in source.get("ideas", []):
+                published_at = idea.get("published_at_utc")
+                if not published_at:
+                    continue
+                try:
+                    published_dt = datetime.fromisoformat(
+                        str(published_at).replace("Z", "+00:00")
+                    )
+                    if published_dt.tzinfo is None:
+                        published_dt = published_dt.replace(tzinfo=timezone.utc)
+                except (TypeError, ValueError):
+                    continue
+                age_seconds = (
+                    datetime.now(timezone.utc) - published_dt
+                ).total_seconds()
+                if 0 <= age_seconds <= 48 * 60 * 60:
+                    usable_ideas.append(idea)
+                if usable_ideas:
+                    break
         evidence.append({
             "source_id": source["id"],
             "source_name": source["name"],
@@ -290,7 +305,7 @@ def render_markdown(report):
         )
         if source.get("error"):
             lines.append(f"  - {source['error']}")
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 def run_external_btc_analysis():
     root = Path(__file__).resolve().parents[3]
