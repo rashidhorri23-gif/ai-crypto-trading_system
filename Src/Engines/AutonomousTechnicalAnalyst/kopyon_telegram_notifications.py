@@ -32,32 +32,39 @@ def _event_message(event, changed=False):
 
 
 def build_notifications(activity, watch):
-    state = _load(STATE_PATH, {"sent_event_keys": [], "sent_alert_keys": []})
+    state = _load(STATE_PATH, {
+        "sent_event_keys": [], "sent_alert_keys": [], "sent_paper_keys": []
+    })
     sent_events = set(state.get("sent_event_keys", []))
     sent_alerts = set(state.get("sent_alert_keys", []))
     sent_paper = set(state.get("sent_paper_keys", []))
     notifications = []
     new_event_keys = []
     new_alert_keys = []
+    new_paper_keys = []
 
+    activity_generated_at = activity.get("generated_at")
     for trader in activity.get("traders", []):
         for event in trader.get("events", []):
             key = event.get("event_key")
             if not key or key in sent_events:
                 continue
             is_new = bool(event.get("new_since_tracking_started"))
-            changed = bool(event.get("updated_at"))
-            if not (is_new or changed):
+            changed_this_poll = bool(
+                event.get("updated_at")
+                and event.get("updated_at") == activity_generated_at
+            )
+            if not (is_new or changed_this_poll):
                 continue
             notifications.append((key, _event_message(event, changed=not is_new)))
             new_event_keys.append(key)
 
     for trader in watch.get("traders", []):
         for alert in trader.get("alerts", []):
-            key = "|".join(str(alert.get(field, "")) for field in (
-                "symbol", "side"
-            ))
-            key = f"{trader.get('source')}:{trader.get('trader_id')}:{key}"
+            position_identity = alert.get("position_id") or (
+                f"{alert.get('symbol', '')}|{alert.get('side', '')}|{alert.get('opened_at', '')}"
+            )
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{position_identity}"
             if key in sent_alerts:
                 continue
             message = (
@@ -72,20 +79,18 @@ def build_notifications(activity, watch):
             new_alert_keys.append(key)
 
     summary = watch.get("summary", {})
-    paper_open_key = f"paper-open:{watch.get('generated_at')}"
-    if summary.get("paper_trades_opened_this_run", 0) and paper_open_key not in sent_paper:
-        notifications.append((
-            paper_open_key,
-            f"🧪 Paper Trading: {summary['paper_trades_opened_this_run']} معامله شبیه‌سازی‌شده جدید باز شد."
-        ))
-    paper_close_key = f"paper-close:{watch.get('generated_at')}"
-    if summary.get("paper_trades_closed_this_run", 0) and paper_close_key not in sent_paper:
-        notifications.append((
-            paper_close_key,
-            f"🧪 Paper Trading: {summary['paper_trades_closed_this_run']} معامله شبیه‌سازی‌شده بسته شد."
-        ))
+    paper_counts = (
+        ("paper-open", "paper_trades_opened_this_run", "معامله شبیه‌سازی‌شده جدید باز شد"),
+        ("paper-close", "paper_trades_closed_this_run", "معامله شبیه‌سازی‌شده بسته شد"),
+    )
+    for prefix, field, description in paper_counts:
+        count = int(summary.get(field) or 0)
+        key = f"{prefix}:{watch.get('generated_at')}:{count}"
+        if count > 0 and key not in sent_paper:
+            notifications.append((key, f"🧪 Paper Trading: {count} {description}."))
+            new_paper_keys.append(key)
 
-    return notifications, state, new_event_keys, new_alert_keys
+    return notifications, state, new_event_keys, new_alert_keys, new_paper_keys
 
 
 def send_message(token, chat_id, message):
@@ -105,20 +110,21 @@ def main():
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         raise RuntimeError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets are required.")
+
     activity = _load(ACTIVITY_REPORT, {})
     watch = _load(WATCH_REPORT, {})
-    notifications, state, event_keys, alert_keys = build_notifications(activity, watch)
+    notifications, state, event_keys, alert_keys, paper_keys = build_notifications(activity, watch)
 
     delivered = 0
     for key, message in notifications:
         send_message(token, chat_id, message)
         delivered += 1
-        if key.startswith("paper-"):
-            state.setdefault("sent_paper_keys", []).append(key)
-        elif key in event_keys:
+        if key in event_keys:
             state.setdefault("sent_event_keys", []).append(key)
         elif key in alert_keys:
             state.setdefault("sent_alert_keys", []).append(key)
+        elif key in paper_keys:
+            state.setdefault("sent_paper_keys", []).append(key)
 
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
