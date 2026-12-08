@@ -109,8 +109,22 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
 
     def test_unknown_source_reference_is_rejected(self):
         data = _analysis()
-        data["source_references"] = ["invented_source"]
+        data["source_references"] = ["invented_source", "tradingview_ideas"]
         with self.assertRaisesRegex(ValueError, "not collected"):
+            validate_analysis(data, self.sources)
+
+    def test_inconsistent_risk_reward_ratio_is_rejected(self):
+        data = _analysis("LONG")
+        data.update({
+            "market_bias": "BULLISH",
+            "entry_price": 100,
+            "stop_loss": 95,
+            "take_profit_1": 105,
+            "take_profit_2": 110,
+            "take_profit_3": 120,
+            "risk_reward_ratio": 2,
+        })
+        with self.assertRaisesRegex(ValueError, "does not match"):
             validate_analysis(data, self.sources)
 
     def test_confidence_out_of_range_is_rejected(self):
