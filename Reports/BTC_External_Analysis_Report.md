@@ -1,6 +1,6 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T06:26:42.889803+00:00
+- Captured: 2026-12-08T06:41:28.071763+00:00
 - Status: analysis_failed
 - Decision: UNAVAILABLE
 - Market bias: UNKNOWN
@@ -12,8 +12,7 @@ Model google/gemma-4-31b-it:free: HTTP 429: {"error":{"message":"Provider return
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
-- Investing.com Technical Analysis: error — https://www.investing.com/crypto/bitcoin/technical
-  - RuntimeError: Source returned HTTP 403.
+- Investing.com Technical Analysis: success — https://www.investing.com/crypto/bitcoin/technical
 - FXStreet Bitcoin Analysis: error — https://www.fxstreet.com/cryptocurrencies/bitcoin
   - RuntimeError: Source returned HTTP 403.
 - CoinDesk Bitcoin Analysis: error — https://www.coindesk.com/tag/bitcoin/
