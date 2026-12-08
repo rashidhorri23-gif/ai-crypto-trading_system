@@ -241,7 +241,11 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
 
     def test_unknown_source_reference_is_rejected(self):
         data = _analysis()
-        data["source_references"] = ["invented_source", "tradingview_ideas"]
+        data["source_references"] = [
+            "invented_source",
+            "investember_btc_technical",
+            "finora_btc_analysis",
+        ]
         with self.assertRaisesRegex(ValueError, "not collected"):
             validate_analysis(data, self.sources)
 
