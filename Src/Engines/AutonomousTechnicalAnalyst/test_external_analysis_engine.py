@@ -33,18 +33,8 @@ def _analysis(decision="WAIT"):
                 "freshness": "UNKNOWN",
             }
         ],
-        "bullish_scenario": {
-            "trigger": "عبور از مقاومت",
-            "supporting_evidence": [],
-            "target_zone": [None, None],
-            "invalidation": None,
-        },
-        "bearish_scenario": {
-            "trigger": "شکست حمایت",
-            "supporting_evidence": [],
-            "target_zone": [None, None],
-            "invalidation": None,
-        },
+        "bullish_trigger": "عبور از مقاومت",
+        "bearish_trigger": "شکست حمایت",
         "entry_price": None,
         "stop_loss": None,
         "take_profit_1": None,
@@ -114,12 +104,10 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "\n\nMANDATORY RULES:", 1
         )[0]
         evidence = json.loads(evidence_text)
-        self.assertEqual(len(evidence[0]["public_ideas"]), 1)
-        self.assertEqual(len(evidence[0]["page_text"]), 900)
-        self.assertEqual(len(evidence[0]["public_ideas"][0]["text"]), 350)
-        self.assertNotIn("detail_text", evidence[0]["public_ideas"][0])
-        self.assertIn("last 48 hours", prompt)
-        self.assertIn("differs from the", prompt)
+        self.assertEqual(len(evidence[0]["public_ideas"]), 0)
+        self.assertEqual(len(evidence[0]["page_text"]), 320)
+        self.assertIn("Ignore undated community ideas", prompt)
+        self.assertIn("max 20 words", prompt)
 
     def setUp(self):
         self.sources = {
