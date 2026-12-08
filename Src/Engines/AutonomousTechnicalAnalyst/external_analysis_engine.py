@@ -12,8 +12,8 @@ from .vision_provider import ask_openrouter_vision
 
 
 MINIMUM_SUCCESSFUL_SOURCES = 2
-IMAGE_WIDTH = 1100
-IMAGE_HEIGHT = 760
+IMAGE_WIDTH = 760
+IMAGE_HEIGHT = 520
 
 
 def build_evidence_board(collection, output_path):
@@ -32,11 +32,11 @@ def build_evidence_board(collection, output_path):
             continue
         with Image.open(path) as image:
             image = image.convert("RGB")
-            image.thumbnail((IMAGE_WIDTH - 40, IMAGE_HEIGHT - 90))
+            image.thumbnail((IMAGE_WIDTH - 40, IMAGE_HEIGHT - 70))
             card = Image.new("RGB", (IMAGE_WIDTH, IMAGE_HEIGHT), "white")
             draw = ImageDraw.Draw(card)
             draw.text((20, 18), source["name"], fill="black")
-            card.paste(image, (20, 55))
+            card.paste(image, (20, 45))
             cards.append(card)
 
     if not cards:
@@ -52,7 +52,7 @@ def build_evidence_board(collection, output_path):
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    board.save(output_path, format="JPEG", quality=78, optimize=True)
+    board.save(output_path, format="JPEG", quality=70, optimize=True)
     return output_path
 
 
@@ -71,16 +71,15 @@ def build_analysis_prompt(collection):
             "page_title": source["page_title"],
             "published_at_utc": source["published_at_utc"],
             "captured_at_utc": source["captured_at_utc"],
-            "page_text": source["page_text"][:1800],
+            "page_text": source["page_text"][:900],
             "public_ideas": [
                 {
                     "title": idea.get("title"),
                     "url": idea.get("url"),
-                    "text": (idea.get("text") or "")[:600],
-                    "detail_text": (idea.get("detail_text") or "")[:1000],
+                    "text": (idea.get("text") or "")[:350],
                     "published_at_utc": idea.get("published_at_utc"),
                 }
-                for idea in source["ideas"][:2]
+                for idea in source["ideas"][:1]
             ],
         })
 
@@ -120,8 +119,8 @@ MANDATORY RULES:
   for entry, stop, targets, or current support/resistance.
 - Older posts may be mentioned only as historical context, clearly labelled.
 - Prefer current quantitative source pages with visible capture-date context.
-- Keep the final JSON concise: compare at most four independent sources, use
-  no more than three key levels per source, and keep each explanation brief.
+- Keep the final JSON very concise: compare at most three independent sources,
+  use no more than two key levels per source, and keep each summary to one sentence.
 - Never invent a chart pattern, price level, entry, stop, target, timeframe,
   publication time, author, or source.
 - If a value cannot be read from the source, return null and explain why.
@@ -146,7 +145,7 @@ Return exactly one valid JSON object with this schema:
       "source_id": "one supplied source id",
       "published_view": "BULLISH | BEARISH | NEUTRAL | UNCLEAR",
       "key_levels": ["only source-supported levels"],
-      "summary": "Persian concise summary",
+      "summary": "Persian summary in one short sentence",
       "freshness": "publication time or UNKNOWN"
     }}
   ],
