@@ -5,5 +5,8 @@
     "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:POWERUSDT|LONG|"
   ],
   "sent_signal_keys": [],
-  "sent_paper_keys": []
+  "sent_paper_keys": [],
+  "sent_diagnostic_keys": [
+    "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0"
+  ]
 }
