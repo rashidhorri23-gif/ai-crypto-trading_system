@@ -74,7 +74,7 @@ class KopyonPaperTradingTests(unittest.TestCase):
     def test_negative_roi_is_alert_only(self):
         result = evaluate_open_position({
             "symbol": "ETHUSDT", "side": "SHORT", "size": 1,
-            "leverage": 3, "roi": -0.05, "pnlCurrency": "USDT", "markPrice": 3000,
+            "leverage": 3, "roi": -0.05, "pnlCurrency": "USDT", "entryPrice": 91000, "markPrice": 90000,
         }, "A")
         self.assertFalse(result["entry_candidate"])
         self.assertEqual(result["alert"]["status"], "OPEN_POSITION_IN_LOSS")
