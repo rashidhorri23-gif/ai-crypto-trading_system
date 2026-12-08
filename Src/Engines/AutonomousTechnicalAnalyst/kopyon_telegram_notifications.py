@@ -99,7 +99,9 @@ def build_notifications(activity, watch):
                 f"صرافی: {trader.get('source')}\n"
                 f"{alert.get('symbol')} {alert.get('side')} | "
                 f"ROI: {alert.get('roi_percent')}% | "
-                f"اهرم: {alert.get('leverage')}x"
+                f"اهرم: {alert.get('leverage')}x\\n"
+                f"نقطه ورود تریدر: {alert.get('entry_price') if alert.get('entry_price') is not None else 'ناموجود'}\\n"
+                f"قیمت فعلی (Mark): {alert.get('mark_price') if alert.get('mark_price') is not None else 'ناموجود'}"
             )
             notifications.append((key, message))
             new_alert_keys.append(key)
