@@ -33,14 +33,16 @@ def _event_message(event, changed=False):
 
 def build_notifications(activity, watch):
     state = _load(STATE_PATH, {
-        "sent_event_keys": [], "sent_alert_keys": [], "sent_paper_keys": []
+        "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": []
     })
     sent_events = set(state.get("sent_event_keys", []))
     sent_alerts = set(state.get("sent_alert_keys", []))
+    sent_signals = set(state.get("sent_signal_keys", []))
     sent_paper = set(state.get("sent_paper_keys", []))
     notifications = []
     new_event_keys = []
     new_alert_keys = []
+    new_signal_keys = []
     new_paper_keys = []
 
     activity_generated_at = activity.get("generated_at")
@@ -58,6 +60,30 @@ def build_notifications(activity, watch):
                 continue
             notifications.append((key, _event_message(event, changed=not is_new)))
             new_event_keys.append(key)
+
+    for trader in watch.get("traders", []):
+        for position in trader.get("positions", []):
+            if not position.get("entry_candidate"):
+                continue
+            identity = position.get("position_id") or (
+                f"{position.get('symbol', '')}|{position.get('side', '')}|{position.get('opened_at', '')}"
+            )
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{identity}"
+            if key in sent_signals:
+                continue
+            action = position.get("paper_trade_action") or "CANDIDATE"
+            message = (
+                "📌 سیگنال کپی‌تریدینگ واجد شرایط ورود\n"
+                f"تریدر: {trader.get('name') or trader.get('trader_id')}\n"
+                f"صرافی: {trader.get('source')}\n"
+                f"{position.get('symbol')} {position.get('side')} | "
+                f"ROI تریدر: {position.get('roi_percent')}% | "
+                f"اهرم: {position.get('leverage')}x\n"
+                f"وضعیت Paper Trading: {action}\n"
+                f"قیمت مرجع OKX: {position.get('paper_trade_entry_price') or position.get('mark_price')}"
+            )
+            notifications.append((key, message))
+            new_signal_keys.append(key)
 
     for trader in watch.get("traders", []):
         for alert in trader.get("alerts", []):
@@ -90,7 +116,7 @@ def build_notifications(activity, watch):
             notifications.append((key, f"🧪 Paper Trading: {count} {description}."))
             new_paper_keys.append(key)
 
-    return notifications, state, new_event_keys, new_alert_keys, new_paper_keys
+    return notifications, state, new_event_keys, new_alert_keys, new_signal_keys, new_paper_keys
 
 
 def send_message(token, chat_id, message):
@@ -113,7 +139,7 @@ def main():
 
     activity = _load(ACTIVITY_REPORT, {})
     watch = _load(WATCH_REPORT, {})
-    notifications, state, event_keys, alert_keys, paper_keys = build_notifications(activity, watch)
+    notifications, state, event_keys, alert_keys, signal_keys, paper_keys = build_notifications(activity, watch)
 
     delivered = 0
     for key, message in notifications:
@@ -123,6 +149,8 @@ def main():
             state.setdefault("sent_event_keys", []).append(key)
         elif key in alert_keys:
             state.setdefault("sent_alert_keys", []).append(key)
+        elif key in signal_keys:
+            state.setdefault("sent_signal_keys", []).append(key)
         elif key in paper_keys:
             state.setdefault("sent_paper_keys", []).append(key)
 
