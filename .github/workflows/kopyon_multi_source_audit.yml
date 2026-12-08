@@ -5,6 +5,8 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_multi_source_audit.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_multi_source_audit.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_tier_a_risk_audit.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_tier_a_risk_audit.py"
       - ".github/workflows/kopyon_multi_source_audit.yml"
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
@@ -50,6 +52,7 @@ jobs:
       - name: Run Audit and Watcher Tests
         run: |
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_multi_source_audit -v
+          python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_tier_a_risk_audit -v
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher -v
 
   audit:
@@ -71,13 +74,15 @@ jobs:
       - name: Run Read-Only Kopyon Audit
         env:
           KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
-          KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '20' }}
-          KOPYON_AUDIT_MAX_REQUESTS: ${{ inputs.max_requests || '1100' }}
+          KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '50' }}
+          KOPYON_AUDIT_MAX_REQUESTS: ${{ inputs.max_requests || '2500' }}
           KOPYON_AUDIT_DEEP_HISTORY_ROWS: ${{ inputs.deep_history_rows || '100' }}
           PYTHONUNBUFFERED: "1"
         run: |
           python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit
+          python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_tier_a_risk_audit
           cat Data/Reports/KopyonMultiSourceAudit/kopyon_multi_source_audit.md
+          cat Data/Reports/KopyonMultiSourceAudit/kopyon_tier_a_risk_audit.md
       - name: Persist Selected Top-10 Watchlist
         run: |
           mkdir -p Data/Signals
@@ -107,5 +112,7 @@ jobs:
             Data/Reports/KopyonMultiSourceAudit/kopyon_multi_source_audit.json
             Data/Reports/KopyonMultiSourceAudit/kopyon_multi_source_audit.md
             Data/Reports/KopyonMultiSourceAudit/kopyon_quality_watchlist.json
+            Data/Reports/KopyonMultiSourceAudit/kopyon_tier_a_risk_audit.json
+            Data/Reports/KopyonMultiSourceAudit/kopyon_tier_a_risk_audit.md
           if-no-files-found: warn
           retention-days: 30
