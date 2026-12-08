@@ -123,6 +123,8 @@ def evaluate_open_position(position, tier):
             "side": position.get("side"),
             "leverage": leverage,
             "roi_percent": roi * 100.0,
+            "entry_price": _as_number(position.get("entryPrice")),
+            "mark_price": mark_price,
             "unrealized_pnl": position.get("unrealizedPnl"),
             "pnl_currency": position.get("pnlCurrency"),
         }
@@ -158,6 +160,7 @@ def evaluate_open_position(position, tier):
         "side": str(position.get("side") or "").upper(),
         "leverage": leverage,
         "roi_percent": roi * 100.0 if roi is not None else None,
+        "entry_price": _as_number(position.get("entryPrice")),
         "unrealized_pnl": position.get("unrealizedPnl"),
         "pnl_currency": position.get("pnlCurrency"),
         "mark_price": mark_price,
