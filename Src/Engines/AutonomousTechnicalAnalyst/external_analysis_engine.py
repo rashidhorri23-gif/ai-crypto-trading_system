@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -243,6 +244,88 @@ def validate_analysis(data, available_source_ids):
         if not isinstance(item, dict) or item.get("source_id") not in available_source_ids:
             raise ValueError("Analyst comparison contains an unknown source.")
 
+
+def _normalized_numbers(value):
+    text = str(value or "").translate(str.maketrans(
+        "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
+        "01234567890123456789",
+    ))
+    text = text.replace("٬", ",").replace("٫", ".")
+    return {
+        token.replace(",", "")
+        for token in re.findall(r"(?<![A-Za-z])\\d[\\d,]*(?:\\.\\d+)?", text)
+    }
+
+
+def filter_unverified_source_levels(analysis, collection):
+    """Remove numerical levels that cannot be found in their cited source text."""
+    source_numbers = {}
+    for source in collection.get("sources", []):
+        if source.get("status") != "success":
+            continue
+        source_id = source.get("id")
+        source_numbers[source_id] = _normalized_numbers(
+            source.get("page_text", "")
+        )
+
+    cited_ids = analysis.get("source_references", [])
+    cited_numbers = set()
+    for source_id in cited_ids:
+        cited_numbers.update(source_numbers.get(source_id, set()))
+
+    limitations = analysis.setdefault("data_limitations", [])
+    removed_levels = 0
+
+    for item in analysis.get("analyst_comparison", []):
+        if not isinstance(item, dict):
+            continue
+        source_id = item.get("source_id")
+        available_numbers = source_numbers.get(source_id, set())
+        verified_levels = []
+        for level in item.get("key_levels", []):
+            level_numbers = _normalized_numbers(level)
+            if not level_numbers or level_numbers.issubset(available_numbers):
+                verified_levels.append(level)
+            else:
+                removed_levels += 1
+        item["key_levels"] = verified_levels
+
+    for field in ("bullish_trigger", "bearish_trigger"):
+        trigger_numbers = _normalized_numbers(analysis.get(field))
+        if trigger_numbers and not trigger_numbers.issubset(cited_numbers):
+            analysis[field] = None
+            limitations.append(
+                "شرط سناریو به‌دلیل نداشتن تطبیق عددی با منابع حذف شد"
+            )
+
+    if analysis.get("decision") in {"LONG", "SHORT"}:
+        trade_fields = (
+            "entry_price", "stop_loss", "take_profit_1",
+            "take_profit_2", "take_profit_3",
+        )
+        trade_numbers = {
+            _normalized_numbers(analysis.get(field))
+            for field in trade_fields
+        }
+        unsupported_trade_level = any(
+            not values or not values.issubset(cited_numbers)
+            for values in trade_numbers
+        )
+        if unsupported_trade_level:
+            analysis["decision"] = "WAIT"
+            for field in (*trade_fields, "risk_reward_ratio"):
+                analysis[field] = None
+            limitations.append(
+                "ستاپ معاملاتی به‌دلیل سطوح عددی تأییدنشده به WAIT تنزل یافت"
+            )
+
+    if removed_levels:
+        limitations.append(
+            f"{removed_levels} سطح عددی تأییدنشده از مقایسه منابع حذف شد"
+        )
+    return analysis
+
+
 def render_markdown(report):
     analysis = report.get("analysis")
     if not isinstance(analysis, dict):
@@ -378,6 +461,8 @@ def run_external_btc_analysis():
             if result["status"] != "success":
                 raise RuntimeError(result["error"] or "Vision analysis failed.")
             analysis = json.loads(result["content"])
+            analysis = filter_unverified_source_levels(analysis, collection)
+            validate_analysis(analysis, source_ids)
             report["analysis"] = analysis
             report["model"] = result["model"]
             report["status"] = "success"
