@@ -181,8 +181,8 @@ def validate_analysis(data, available_source_ids):
         raise ValueError("AI confidence must be between 0 and 100.")
 
     references = data["source_references"]
-    if not isinstance(references, list) or not references:
-        raise ValueError("AI must cite at least one source.")
+    if not isinstance(references, list) or len(set(references)) < 2:
+        raise ValueError("AI must cite at least two independent collected sources.")
     if not set(references).issubset(available_source_ids):
         raise ValueError("AI cited a source that was not collected.")
 
@@ -213,6 +213,9 @@ def validate_analysis(data, available_source_ids):
             valid = stop > entry > tp1 > tp2 > tp3
         if not valid:
             raise ValueError("Trade levels have invalid LONG/SHORT geometry.")
+        reward_ratio = data["risk_reward_ratio"]
+        if reward_ratio is None or reward_ratio <= 0:
+            raise ValueError("Trade setup requires a positive risk/reward ratio.")
 
     if not isinstance(data["analyst_comparison"], list):
         raise ValueError("analyst_comparison must be a list.")
