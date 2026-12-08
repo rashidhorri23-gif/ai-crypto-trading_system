@@ -1,0 +1,118 @@
+name: BTC External Technical Analysis
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
+      - ".github/workflows/btc_external_analysis.yml"
+  schedule:
+    - cron: "17 */4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-external-technical-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pillow
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Validate Engine and Run Tests
+        run: |
+          python -m compileall -q Src/Engines/AutonomousTechnicalAnalyst
+          python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_external_analysis_engine -v
+
+      - name: Run BTC External Analysis
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m Src.Engines.AutonomousTechnicalAnalyst.external_analysis_engine
+
+      - name: Upload BTC External Analysis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BTC-External-Technical-Analysis
+          path: |
+            Reports/BTC_External_Analysis_Report.json
+            Reports/BTC_External_Analysis_Report.md
+            Reports/BTC_External_Analysis/
+            Data/Signals/btc_external_analysis_latest.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Persist Analysis Report
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          files=()
+          for path in \
+            Reports/BTC_External_Analysis_Report.json \
+            Reports/BTC_External_Analysis_Report.md \
+            Data/Signals/btc_external_analysis_latest.json; do
+            if [ -s "$path" ]; then
+              files+=("$path")
+            fi
+          done
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No external analysis report was generated."
+            exit 0
+          fi
+
+          git add "${files[@]}"
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish BTC external technical analysis"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase failed."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "External BTC analysis report published."
+              exit 0
+            fi
+            sleep 3
+          done
+
+          echo "Unable to publish external BTC analysis report."
+          exit 1
