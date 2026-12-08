@@ -74,8 +74,17 @@ def build_analysis_prompt(collection):
             "page_title": source["page_title"],
             "published_at_utc": source["published_at_utc"],
             "captured_at_utc": source["captured_at_utc"],
-            "page_text": source["page_text"][:7500],
-            "public_ideas": source["ideas"][:8],
+            "page_text": source["page_text"][:4000],
+            "public_ideas": [
+                {
+                    "title": idea.get("title"),
+                    "url": idea.get("url"),
+                    "text": (idea.get("text") or "")[:900],
+                    "detail_text": (idea.get("detail_text") or "")[:3000],
+                    "published_at_utc": idea.get("published_at_utc"),
+                }
+                for idea in source["ideas"][:5]
+            ],
         })
 
     evidence_json = json.dumps(
