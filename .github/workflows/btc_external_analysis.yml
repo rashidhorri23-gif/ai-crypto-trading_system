@@ -2,6 +2,12 @@ name: BTC External Technical Analysis
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
+      - ".github/workflows/btc_external_analysis.yml"
   push:
     branches:
       - main
@@ -53,6 +59,7 @@ jobs:
           python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_external_analysis_engine -v
 
       - name: Run BTC External Analysis
+        if: github.event_name != 'pull_request'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PYTHONUNBUFFERED: "1"
