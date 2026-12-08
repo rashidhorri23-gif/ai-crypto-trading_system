@@ -129,6 +129,8 @@ def collect_public_sources(output_dir):
                 )
                 page.wait_for_timeout(4500)
                 result["http_status"] = response.status if response else None
+                if response and response.status >= 400:
+                    raise RuntimeError(f"Source returned HTTP {response.status}.")
                 result["page_title"] = page.title()
                 result["page_text"] = _clean_text(
                     page.locator("body").inner_text(timeout=12000)
@@ -150,6 +152,46 @@ def collect_public_sources(output_dir):
                     animations="disabled",
                 )
                 result["screenshot_path"] = str(screenshot)
+                result["screenshot_paths"] = [str(screenshot)]
+
+                detail_limit = 3 if source["id"] == "tradingview_ideas" else (
+                    2 if source["id"] == "fxstreet_analysis" else 0
+                )
+                for idea_index, idea in enumerate(result["ideas"][:detail_limit], start=1):
+                    detail_page = context.new_page()
+                    try:
+                        detail_response = detail_page.goto(
+                            idea["url"],
+                            wait_until="domcontentloaded",
+                            timeout=35000,
+                        )
+                        detail_page.wait_for_timeout(3000)
+                        if detail_response and detail_response.status < 400:
+                            idea["detail_text"] = _clean_text(
+                                detail_page.locator("body").inner_text(timeout=10000)
+                            )[:4500]
+                            detail_image = output_dir / (
+                                f'{source["id"]}_idea_{idea_index}.png'
+                            )
+                            detail_page.screenshot(
+                                path=str(detail_image),
+                                full_page=False,
+                                animations="disabled",
+                            )
+                            idea["screenshot_path"] = str(detail_image)
+                            result["screenshot_paths"].append(str(detail_image))
+                        else:
+                            idea["detail_error"] = (
+                                f"HTTP {detail_response.status}"
+                                if detail_response else "No HTTP response"
+                            )
+                    except Exception as detail_error:
+                        idea["detail_error"] = (
+                            f"{type(detail_error).__name__}: {detail_error}"
+                        )
+                    finally:
+                        detail_page.close()
+
                 if result["page_text"]:
                     result["status"] = "success"
                 else:
