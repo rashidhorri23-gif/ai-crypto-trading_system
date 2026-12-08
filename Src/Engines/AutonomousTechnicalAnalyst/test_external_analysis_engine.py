@@ -1,8 +1,13 @@
 """Tests for external BTC technical-analysis synthesis."""
 
+import json
 import unittest
 
-from .external_analysis_engine import render_markdown, validate_analysis
+from .external_analysis_engine import (
+    build_analysis_prompt,
+    render_markdown,
+    validate_analysis,
+)
 
 
 def _analysis(decision="WAIT"):
@@ -82,6 +87,39 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
         markdown = render_markdown(report)
         self.assertIn("Bullish trigger: UNAVAILABLE", markdown)
         self.assertIn("Bearish trigger: UNAVAILABLE", markdown)
+
+    def test_analysis_prompt_limits_evidence_and_flags_stale_ideas(self):
+        collection = {
+            "sources": [{
+                "id": "tradingview_ideas",
+                "name": "TradingView",
+                "kind": "community_chart_ideas",
+                "url": "https://example.com",
+                "page_title": "BTC",
+                "published_at_utc": None,
+                "captured_at_utc": "2026-12-08T06:00:00Z",
+                "page_text": "P" * 2500,
+                "ideas": [{
+                    "title": f"Idea {index}",
+                    "url": f"https://example.com/{index}",
+                    "text": "T" * 900,
+                    "detail_text": "D" * 1500,
+                    "published_at_utc": None,
+                } for index in range(4)],
+                "status": "success",
+            }]
+        }
+        prompt = build_analysis_prompt(collection)
+        evidence_text = prompt.split("SOURCE EVIDENCE:\n", 1)[1].split(
+            "\n\nMANDATORY RULES:", 1
+        )[0]
+        evidence = json.loads(evidence_text)
+        self.assertEqual(len(evidence[0]["public_ideas"]), 2)
+        self.assertEqual(len(evidence[0]["page_text"]), 1800)
+        self.assertEqual(len(evidence[0]["public_ideas"][0]["text"]), 600)
+        self.assertEqual(len(evidence[0]["public_ideas"][0]["detail_text"]), 1000)
+        self.assertIn("last 48 hours", prompt)
+        self.assertIn("differs from the", prompt)
 
     def setUp(self):
         self.sources = {
