@@ -101,7 +101,7 @@ class KopyonTierARiskAuditTests(unittest.TestCase):
         self.assertEqual(audit["summary"]["sample_below_50"], 1)
         self.assertEqual(audit["summary"]["gross_or_mixed_pnl_basis"], 1)
         self.assertEqual(audit["summary"]["undefined_profit_factor"], 1)
-        self.assertEqual(by_id["A1"]["risk_flag_count"], 4)
+        self.assertEqual(by_id["A1"]["risk_flag_count"], 5)
         self.assertIn("average_leverage_over_10x", by_id["A1"]["risk_flags"])
         self.assertIn("over_10pct_trades_above_10x", by_id["A1"]["risk_flags"])
         self.assertEqual(by_id["B1"]["risk_flag_count"], 0)
