@@ -33,7 +33,7 @@ def _event_message(event, changed=False):
 
 def build_notifications(activity, watch):
     state = _load(STATE_PATH, {
-        "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": []
+        "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": [], "sent_diagnostic_keys": []
     })
     sent_events = set(state.get("sent_event_keys", []))
     sent_alerts = set(state.get("sent_alert_keys", []))
@@ -107,6 +107,22 @@ def build_notifications(activity, watch):
             new_alert_keys.append(key)
 
     summary = watch.get("summary", {})
+    activity_summary = activity.get("summary", {})
+    watch_api_errors = int(summary.get("api_errors") or 0)
+    activity_api_errors = int(activity_summary.get("api_errors") or 0)
+    if watch_api_errors or activity_api_errors:
+        generated_at = watch.get("generated_at") or activity.get("generated_at") or "unknown"
+        diagnostic_key = f"api-scan-error:{generated_at}:{watch_api_errors}:{activity_api_errors}"
+        if diagnostic_key not in set(state.get("sent_diagnostic_keys", [])):
+            notifications.append((
+                diagnostic_key,
+                "🚨 هشدار اتصال Kopyon | اسکن ناقص است\n"
+                f"خطای API در بررسی پوزیشن‌ها: {watch_api_errors} تریدر\n"
+                f"خطای API در تاریخچه معاملات: {activity_api_errors} تریدر\n"
+                "هیچ سیگنال جدیدی قابل تأیید نیست. این وضعیت به معنی نبود فرصت معاملاتی نیست؛ داده از Kopyon دریافت نشده است.\n"
+                "علت ثبت‌شده در اجرای اخیر: HTTP 429 (محدودیت درخواست سرویس)."
+            ))
+
     paper_counts = (
         ("paper-open", "paper_trades_opened_this_run", "معامله شبیه‌سازی‌شده جدید باز شد"),
         ("paper-close", "paper_trades_closed_this_run", "معامله شبیه‌سازی‌شده بسته شد"),
@@ -155,6 +171,8 @@ def main():
             state.setdefault("sent_signal_keys", []).append(key)
         elif key in paper_keys:
             state.setdefault("sent_paper_keys", []).append(key)
+        elif key.startswith("api-scan-error:"):
+            state.setdefault("sent_diagnostic_keys", []).append(key)
 
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
