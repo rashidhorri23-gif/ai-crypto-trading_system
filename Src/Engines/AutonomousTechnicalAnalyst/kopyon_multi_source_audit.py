@@ -93,6 +93,7 @@ class KopyonAuditClient:
         self.max_requests = int(max_requests)
         self.request_count = 0
         self.budget_exhausted = False
+        self.rate_limited_until = 0.0
         self._request_lock = threading.Lock()
 
     def get(self, source, endpoint, params=None):
@@ -100,6 +101,12 @@ class KopyonAuditClient:
         last_error = None
         for attempt in range(MAX_ATTEMPTS):
             with self._request_lock:
+                if time.monotonic() < self.rate_limited_until:
+                    remaining = max(1, int(self.rate_limited_until - time.monotonic()))
+                    raise KopyonAPIError(
+                        f"Kopyon API rate-limit circuit is open for {remaining}s; "
+                        f"skipping {source}/{endpoint} without another request."
+                    )
                 if self.request_count >= self.max_requests:
                     self.budget_exhausted = True
                     raise KopyonAuditBudgetExceeded(
@@ -114,13 +121,23 @@ class KopyonAuditClient:
                     timeout=REQUEST_TIMEOUT,
                 )
                 status = getattr(response, "status_code", 200)
-                if status in {429, 500, 502, 503, 504} and attempt < MAX_ATTEMPTS - 1:
+                if status == 429:
                     retry_after = getattr(response, "headers", {}).get("Retry-After")
                     try:
-                        delay = min(max(float(retry_after), 1.0), 15.0)
+                        delay = min(max(float(retry_after), 1.0), 30.0)
                     except (TypeError, ValueError):
-                        delay = 2 ** (attempt + 1)
-                    time.sleep(delay)
+                        delay = 10.0
+                    if attempt == 0:
+                        time.sleep(delay)
+                        continue
+                    with self._request_lock:
+                        self.rate_limited_until = time.monotonic() + 60.0
+                    raise KopyonAPIError(
+                        f"Kopyon API returned HTTP 429 for {source}/{endpoint}; "
+                        "rate-limit circuit opened for 60 seconds."
+                    )
+                if status in {500, 502, 503, 504} and attempt < MAX_ATTEMPTS - 1:
+                    time.sleep(2 ** (attempt + 1))
                     continue
                 response.raise_for_status()
                 payload = response.json()

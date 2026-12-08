@@ -1,5 +1,7 @@
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
+import requests
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -798,6 +800,27 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(by_id["RETAINED_A"]["tier"], "A")
         self.assertTrue(by_id["RETAINED_A"]["entry_ready"])
         self.assertEqual(by_id["RETAINED_A"]["entry_ready_positions"][0]["symbol"], "SOLUSDT")
+
+
+    @patch("Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit.time.sleep")
+    def test_repeated_429_opens_circuit_and_stops_burning_request_budget(self, _):
+        session = Mock()
+        response = Mock()
+        response.status_code = 429
+        response.headers = {"Retry-After": "1"}
+        response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests")
+        session.get.return_value = response
+        client = KopyonAuditClient("test-key", session=session, max_requests=10)
+
+        with self.assertRaisesRegex(Exception, "rate-limit circuit opened"):
+            client.get("okx-copy-trading", "openPositions", {"traderId": "1"})
+
+        self.assertEqual(client.request_count, 2)
+        with self.assertRaisesRegex(Exception, "rate-limit circuit is open"):
+            client.get("binance-copy-trading", "openPositions", {"traderId": "2"})
+        self.assertEqual(client.request_count, 2)
+        self.assertEqual(session.get.call_count, 2)
+
 
 
 if __name__ == "__main__":
