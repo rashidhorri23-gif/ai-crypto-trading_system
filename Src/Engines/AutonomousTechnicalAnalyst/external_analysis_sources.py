@@ -17,24 +17,6 @@ SOURCES = [
         "kind": "community_chart_ideas",
     },
     {
-        "id": "investing_technical",
-        "name": "Investing.com Technical Analysis",
-        "url": "https://www.investing.com/crypto/bitcoin/technical",
-        "kind": "technical_indicator_summary",
-    },
-    {
-        "id": "fxstreet_analysis",
-        "name": "FXStreet Bitcoin Analysis",
-        "url": "https://www.fxstreet.com/cryptocurrencies/bitcoin",
-        "kind": "editorial_technical_analysis",
-    },
-    {
-        "id": "coindesk_bitcoin_analysis",
-        "name": "CoinDesk Bitcoin Analysis",
-        "url": "https://www.coindesk.com/tag/bitcoin/",
-        "kind": "editorial_technical_analysis",
-    },
-    {
         "id": "btctiming_daily_analysis",
         "name": "BTCtiming Daily Bitcoin Analysis",
         "url": "https://btctiming.com/en/analysis/BTC/",
@@ -51,6 +33,24 @@ SOURCES = [
         "name": "Delta Exchange Daily Crypto Research",
         "url": "https://www.delta.exchange/blog/daily-crypto-price-analysis",
         "kind": "editorial_market_analysis",
+    },
+    {
+        "id": "coinlore_btc_technical",
+        "name": "CoinLore Bitcoin Technical Analysis",
+        "url": "https://www.coinlore.com/coin/bitcoin/technical-analysis",
+        "kind": "quantitative_technical_analysis",
+    },
+    {
+        "id": "investember_btc_technical",
+        "name": "Investember BTC/USD Technical Analysis",
+        "url": "https://investember.com/technical-analysis/btc-usd",
+        "kind": "quantitative_technical_analysis",
+    },
+    {
+        "id": "finora_btc_analysis",
+        "name": "Finora Bitcoin Technical Analysis",
+        "url": "https://finorabot.com/analysis/btc/",
+        "kind": "quantitative_technical_analysis",
     },
 ]
 
