@@ -5,6 +5,7 @@ import unittest
 
 from .external_analysis_engine import (
     build_analysis_prompt,
+    filter_unverified_source_levels,
     render_markdown,
     validate_analysis,
 )
@@ -108,6 +109,70 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
         self.assertEqual(len(evidence[0]["page_text"]), 320)
         self.assertIn("Ignore undated community ideas", prompt)
         self.assertIn("max 20 words", prompt)
+
+    def test_unverified_source_levels_are_removed(self):
+        collection = {
+            "sources": [{
+                "id": "delta_exchange_research",
+                "status": "success",
+                "page_text": (
+                    "BTC resistance 48,000-50,000 USD; "
+                    "critical support 40,000-41,000 USD."
+                ),
+            }]
+        }
+        analysis = {
+            "decision": "WAIT",
+            "source_references": ["delta_exchange_research"],
+            "analyst_comparison": [{
+                "source_id": "delta_exchange_research",
+                "key_levels": [
+                    "Support 45,000-41,000",
+                    "Resistance 48,000-50,000",
+                ],
+            }],
+            "bullish_trigger": "Break above 49,000",
+            "bearish_trigger": "Break below 40,000",
+            "data_limitations": [],
+        }
+        filter_unverified_source_levels(analysis, collection)
+        self.assertEqual(
+            analysis["analyst_comparison"][0]["key_levels"],
+            ["Resistance 48,000-50,000"],
+        )
+        self.assertIsNone(analysis["bullish_trigger"])
+        self.assertEqual(analysis["bearish_trigger"], "Break below 40,000")
+        self.assertTrue(analysis["data_limitations"])
+
+    def test_unverified_trade_levels_downgrade_to_wait(self):
+        analysis = _analysis("SHORT")
+        analysis.update({
+            "market_bias": "BEARISH",
+            "entry_price": 100,
+            "stop_loss": 105,
+            "take_profit_1": 95,
+            "take_profit_2": 90,
+            "take_profit_3": 80,
+            "risk_reward_ratio": 1,
+        })
+        collection = {
+            "sources": [
+                {
+                    "id": "investing_technical",
+                    "status": "success",
+                    "page_text": "BTC levels entry 100 stop 105 targets 95 and 90.",
+                },
+                {
+                    "id": "tradingview_ideas",
+                    "status": "success",
+                    "page_text": "BTC level 80 is not present in the other cited source.",
+                },
+            ]
+        }
+        filter_unverified_source_levels(analysis, collection)
+        self.assertEqual(analysis["decision"], "WAIT")
+        self.assertIsNone(analysis["entry_price"])
+        self.assertIsNone(analysis["risk_reward_ratio"])
 
     def setUp(self):
         self.sources = {
