@@ -22,45 +22,54 @@ PERIOD = "30D"
 DEFAULT_SAMPLE_SIZE = 20
 DEFAULT_AUDIT_WORKERS = 4
 DEFAULT_MAX_API_REQUESTS = 1100
+DEFAULT_DEEP_HISTORY_ROWS = 100
 OUTPUT_DIR = Path(os.getenv("KOPYON_AUDIT_OUTPUT_DIR", "Data/Reports/KopyonMultiSourceAudit"))
 
 SOURCE_CONFIGS = {
     "binance-copy-trading": {
+        "history_page_rows": 20,
         "label": "Binance Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "order": "DESC", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "okx-copy-trading": {
+        "history_page_rows": 100,
         "label": "OKX Copy Trading",
         "leaderboard": {"sortBy": "overview", "page": 1, "rows": 20},
         "has_order_history": True,
     },
     "bybit-copy-trading": {
+        "history_page_rows": 50,
         "label": "Bybit Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "bitget-copy-trading": {
+        "history_page_rows": 20,
         "label": "Bitget Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "copierPnl", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "gate-copy-trading": {
+        "history_page_rows": 50,
         "label": "Gate Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 50},
         "has_order_history": True,
     },
     "bingx-copy-trading": {
+        "history_page_rows": 50,
         "label": "BingX Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "sharpeRatio", "page": 1, "rows": 12},
         "has_order_history": True,
     },
     "mexc-copy-trading": {
+        "history_page_rows": 50,
         "label": "MEXC Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "pnl", "page": 1, "rows": 20},
         "has_order_history": False,
     },
     "kucoin-copy-trading": {
+        "history_page_rows": 50,
         "label": "KuCoin Copy Trading",
         "leaderboard": {"period": PERIOD, "sortBy": "pnl", "page": 1, "rows": 20},
         "has_order_history": False,
@@ -599,6 +608,121 @@ def assess_copy_quality(trader_result, observed_at=None, sample_size=20):
         "entry_rejection_reasons": sorted(set(entry_rejections)),
     }
 
+def _deep_history_metrics(rows, source, limit=DEFAULT_DEEP_HISTORY_ROWS):
+    expected_currency = "USDC" if source == "hyperliquid" else "USDT"
+    eligible = []
+    for row in rows:
+        if not _history_row_is_closed(row):
+            continue
+        if str(row.get("pnlCurrency") or "").upper() != expected_currency:
+            continue
+        leverage = _as_number(row.get("leverage"))
+        if leverage is None or leverage <= 0:
+            continue
+        pnl, basis = _history_row_pnl(row)
+        if pnl is None:
+            continue
+        closed_at = _as_number(row.get("closedAt")) or _as_number(row.get("updatedAt")) or 0
+        eligible.append((closed_at, pnl, leverage, basis))
+    eligible.sort(key=lambda item: item[0])
+    sample = eligible[-limit:]
+    pnls = [item[1] for item in sample]
+    wins = [value for value in pnls if value > 0]
+    losses = [value for value in pnls if value < 0]
+    total_profit = sum(wins)
+    total_loss = abs(sum(losses))
+    equity = 0.0
+    peak = 0.0
+    realized_drawdown = 0.0
+    losing_streak = 0
+    max_losing_streak = 0
+    for pnl in pnls:
+        equity += pnl
+        peak = max(peak, equity)
+        realized_drawdown = max(realized_drawdown, peak - equity)
+        if pnl < 0:
+            losing_streak += 1
+            max_losing_streak = max(max_losing_streak, losing_streak)
+        else:
+            losing_streak = 0
+    bases = {item[3] for item in sample}
+    leverages = [item[2] for item in sample]
+    return {
+        "valid_closed_trades": len(sample),
+        "requested_trades": limit,
+        "win_rate": len(wins) / len(sample) if sample else None,
+        "pnl": sum(pnls) if pnls else None,
+        "pnl_basis": next(iter(bases)) if len(bases) == 1 else "mixed" if bases else None,
+        "profit_factor": total_profit / total_loss if total_loss > 0 else None,
+        "average_win": sum(wins) / len(wins) if wins else None,
+        "average_loss": sum(losses) / len(losses) if losses else None,
+        "expectancy_per_trade": sum(pnls) / len(pnls) if pnls else None,
+        "realized_peak_to_trough_drawdown": realized_drawdown if sample else None,
+        "max_consecutive_losses": max_losing_streak if sample else None,
+        "average_leverage": sum(leverages) / len(leverages) if leverages else None,
+        "trades_above_10x": sum(1 for value in leverages if value > 10),
+        "above_10x_ratio": sum(1 for value in leverages if value > 10) / len(leverages) if leverages else None,
+    }
+
+
+def deep_validate_tier_a_candidates(client, sources, max_trades=DEFAULT_DEEP_HISTORY_ROWS, observed_at=None):
+    """Fetch paginated history for initial Tier A candidates only; never changes live state."""
+    if isinstance(max_trades, bool) or int(max_trades) < 20 or int(max_trades) > 500:
+        raise ValueError("deep history rows must be between 20 and 500")
+    max_trades = int(max_trades)
+    observed_at = observed_at or datetime.now(timezone.utc)
+    for source_result in sources:
+        source = source_result.get("source")
+        page_size = int(SOURCE_CONFIGS.get(source, {}).get("history_page_rows", 20))
+        for trader in source_result.get("traders", []):
+            if (trader.get("copy_quality_assessment") or {}).get("tier") != "A":
+                continue
+            history = trader.get("position_history") or {}
+            rows = list(history.get("rows") or [])
+            response_data = ((trader.get("position_history_response") or {}).get("data") or {})
+            cursor = response_data.get("nextCursor")
+            seen_cursors = set()
+            seen_ids = {str(row.get("positionId")) for row in rows if row.get("positionId") is not None}
+            pages_fetched = 0
+            fetch_error = None
+            while len(rows) < max_trades and cursor and cursor not in seen_cursors and pages_fetched < 20:
+                seen_cursors.add(cursor)
+                params = {"traderId": trader.get("trader_id"), "rows": page_size, "cursor": cursor}
+                try:
+                    page = client.get(source, "positionHistory", params)
+                except Exception as error:
+                    fetch_error = type(error).__name__ + ": " + str(error)
+                    break
+                pages_fetched += 1
+                page_rows = page.get("positions") or []
+                for row in page_rows:
+                    position_id = row.get("positionId")
+                    if position_id is None or str(position_id) not in seen_ids:
+                        rows.append(row)
+                        if position_id is not None:
+                            seen_ids.add(str(position_id))
+                cursor = page.get("nextCursor")
+                if not page_rows:
+                    break
+            history["rows"] = rows
+            trader["position_history"] = history
+            metrics = _deep_history_metrics(rows, source, max_trades)
+            reassessment_input = dict(trader)
+            reassessment_input["position_history"] = {"hidden": history.get("hidden", False), "rows": rows}
+            reassessment = assess_copy_quality(reassessment_input, observed_at=observed_at, sample_size=max_trades)
+            trader["deep_validation"] = {
+                "requested_trades": max_trades,
+                "raw_history_rows": len(rows),
+                "additional_pages_fetched": pages_fetched,
+                "next_cursor_available": bool(cursor),
+                "complete": metrics["valid_closed_trades"] >= max_trades or not cursor,
+                "fetch_error": fetch_error,
+                "metrics": metrics,
+                "reassessed_tier": reassessment.get("tier"),
+                "reassessment_reasons": reassessment.get("quality_rejection_reasons") or [],
+            }
+    return sources
+
 def _tp_sl_interpretation(positions, order_history):
     open_fields = sum(1 for position in positions if position.get("exit_fields"))
     order_fields = sum(1 for order in order_history.get("rows", []) if order.get("exit_fields"))
@@ -918,6 +1042,7 @@ def build_markdown_report(report):
 def run_audit(
     api_key, sample_size=DEFAULT_SAMPLE_SIZE, output_dir=OUTPUT_DIR,
     client=None, max_requests=DEFAULT_MAX_API_REQUESTS,
+    deep_history_rows=DEFAULT_DEEP_HISTORY_ROWS,
 ):
     if not api_key:
         raise ValueError("KOPYON_API_KEY is required. Add it as a GitHub Actions secret.")
@@ -940,6 +1065,7 @@ def run_audit(
         sources.append(audit_source(
             api_client, source, config, sample_size, observed_at=observed_at
         ))
+    deep_validate_tier_a_candidates(api_client, sources, max_trades=deep_history_rows, observed_at=observed_at)
     report = {
         "version": 2,
         "generated_at": observed_at.isoformat(),
@@ -976,7 +1102,8 @@ def main():
     api_key = os.getenv("KOPYON_API_KEY")
     sample_size = int(os.getenv("KOPYON_AUDIT_SAMPLE_SIZE", str(DEFAULT_SAMPLE_SIZE)))
     max_requests = int(os.getenv("KOPYON_AUDIT_MAX_REQUESTS", str(DEFAULT_MAX_API_REQUESTS)))
-    run_audit(api_key, sample_size=sample_size, max_requests=max_requests)
+    deep_history_rows = int(os.getenv("KOPYON_AUDIT_DEEP_HISTORY_ROWS", str(DEFAULT_DEEP_HISTORY_ROWS)))
+    run_audit(api_key, sample_size=sample_size, max_requests=max_requests, deep_history_rows=deep_history_rows)
 
 
 if __name__ == "__main__":
