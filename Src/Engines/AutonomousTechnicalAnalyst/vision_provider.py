@@ -2,6 +2,7 @@ import base64
 import json
 import mimetypes
 import os
+import socket
 import time
 import urllib.error
 import urllib.parse
@@ -186,8 +187,8 @@ def discover_free_vision_models(limit=None):
                 max_completion_tokens is not None
                 and max_completion_tokens < getattr(
                     Config,
-                    "MAX_VISION_OUTPUT_TOKENS",
-                    Config.MAX_OUTPUT_TOKENS,
+                    "MIN_VISION_COMPLETION_TOKENS",
+                    1200,
                 )
             ):
                 continue
@@ -512,6 +513,16 @@ def ask_openrouter_vision(
             model_info.get("supported_parameters", [])
         )
 
+        configured_token_budget = getattr(
+            Config,
+            "MAX_VISION_OUTPUT_TOKENS",
+            Config.MAX_OUTPUT_TOKENS,
+        )
+        provider_token_limit = model_info.get("max_completion_tokens")
+        token_budget = configured_token_budget
+        if provider_token_limit:
+            token_budget = min(token_budget, int(provider_token_limit))
+
         payload = {
             "model": model_id,
             "messages": [
@@ -531,11 +542,7 @@ def ask_openrouter_vision(
                     ],
                 }
             ],
-            "max_tokens": getattr(
-                Config,
-                "MAX_VISION_OUTPUT_TOKENS",
-                Config.MAX_OUTPUT_TOKENS,
-            ),
+            "max_tokens": token_budget,
             "temperature": 0.1,
         }
 
@@ -556,6 +563,8 @@ def ask_openrouter_vision(
             payload["reasoning_effort"] = "low"
 
         rate_limit_retried = False
+        transient_retries = 0
+        max_transient_retries = getattr(Config, "MAX_RETRIES", 2)
 
         while True:
             try:
@@ -667,6 +676,26 @@ def ask_openrouter_vision(
 
                 model_errors.append(
                     f"Model {model_id}: HTTP {error.code}: {error_body}"
+                )
+                break
+
+            except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
+                if transient_retries < max_transient_retries:
+                    delay = min(
+                        Config.RETRY_BASE_SECONDS * (2 ** transient_retries),
+                        8,
+                    )
+                    transient_retries += 1
+                    print(
+                        f"WARNING: Model {model_id} network failure; "
+                        f"retry {transient_retries}/{max_transient_retries} "
+                        f"after {delay} seconds."
+                    )
+                    time.sleep(delay)
+                    continue
+                model_errors.append(
+                    f"Model {model_id}: network failure after "
+                    f"{transient_retries + 1} attempts: {error}"
                 )
                 break
 
