@@ -169,7 +169,14 @@ def collect_public_sources(output_dir):
                         if detail_response and detail_response.status < 400:
                             idea["detail_text"] = _clean_text(
                                 detail_page.locator("body").inner_text(timeout=10000)
-                            )[:4500]
+                            )[:3000]
+                            detail_meta = detail_page.locator(
+                                'meta[property="article:published_time"]'
+                            )
+                            if detail_meta.count():
+                                idea["published_at_utc"] = detail_meta.first.get_attribute(
+                                    "content", timeout=1500
+                                )
                             detail_image = output_dir / (
                                 f'{source["id"]}_idea_{idea_index}.png'
                             )
