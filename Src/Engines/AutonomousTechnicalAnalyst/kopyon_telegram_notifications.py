@@ -90,7 +90,7 @@ def build_notifications(activity, watch):
             position_identity = alert.get("position_id") or (
                 f"{alert.get('symbol', '')}|{alert.get('side', '')}|{alert.get('opened_at', '')}"
             )
-            key = f"{trader.get('source')}:{trader.get('trader_id')}:{position_identity}"
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{position_identity}:prices-v2"
             if key in sent_alerts:
                 continue
             message = (
@@ -99,7 +99,9 @@ def build_notifications(activity, watch):
                 f"صرافی: {trader.get('source')}\n"
                 f"{alert.get('symbol')} {alert.get('side')} | "
                 f"ROI: {alert.get('roi_percent')}% | "
-                f"اهرم: {alert.get('leverage')}x"
+                f"اهرم: {alert.get('leverage')}x\n"
+                f"نقطه ورود تریدر: {alert.get('entry_price') if alert.get('entry_price') is not None else 'ناموجود'}\n"
+                f"قیمت فعلی (Mark): {alert.get('mark_price') if alert.get('mark_price') is not None else 'ناموجود'}"
             )
             notifications.append((key, message))
             new_alert_keys.append(key)
