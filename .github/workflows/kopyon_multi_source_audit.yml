@@ -21,6 +21,11 @@ on:
         required: true
         default: "1100"
         type: string
+      deep_history_rows:
+        description: "Target valid closed trades for each initial Tier A candidate (20-500)"
+        required: true
+        default: "100"
+        type: string
 
 permissions:
   contents: read
@@ -68,6 +73,7 @@ jobs:
           KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
           KOPYON_AUDIT_SAMPLE_SIZE: ${{ inputs.sample_size || '20' }}
           KOPYON_AUDIT_MAX_REQUESTS: ${{ inputs.max_requests || '1100' }}
+          KOPYON_AUDIT_DEEP_HISTORY_ROWS: ${{ inputs.deep_history_rows || '100' }}
           PYTHONUNBUFFERED: "1"
         run: |
           python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit
