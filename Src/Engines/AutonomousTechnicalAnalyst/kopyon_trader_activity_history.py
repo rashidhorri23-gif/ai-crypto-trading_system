@@ -240,6 +240,15 @@ def build_markdown_report(report):
     return "\n".join(lines) + "\n"
 
 
+def history_poll_due(last_poll_at, now=None, interval_hours=24):
+    """Limit history polling frequency so it does not duplicate the hourly position poll."""
+    now = _now_utc(now)
+    previous = _timestamp_seconds(last_poll_at)
+    if previous is None:
+        return True
+    return (now.timestamp() - previous) >= float(interval_hours) * 3600.0
+
+
 def main():
     api_key = os.getenv("KOPYON_API_KEY")
     if not api_key:
@@ -247,12 +256,24 @@ def main():
     max_requests = int(os.getenv("KOPYON_ACTIVITY_MAX_REQUESTS", str(DEFAULT_MAX_REQUESTS)))
     if max_requests < 1 or max_requests > 10:
         raise ValueError("Activity request cap must be between 1 and 10")
+    interval_hours = float(os.getenv("KOPYON_ACTIVITY_POLL_INTERVAL_HOURS", "24"))
+    if interval_hours < 1:
+        raise ValueError("Activity poll interval must be at least one hour")
     if not WATCHLIST_PATH.exists():
         raise FileNotFoundError(f"Top-ten watchlist not found: {WATCHLIST_PATH}")
     watchlist = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
     ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else _new_ledger()
+    observed_at = _now_utc()
+    if not history_poll_due(ledger.get("last_poll_at"), observed_at, interval_hours):
+        print(
+            "Kopyon history poll skipped: last poll is still within the "
+            f"{interval_hours:g}-hour polling interval. No API request was sent."
+        )
+        return
     client = KopyonAuditClient(api_key, max_requests=max_requests)
-    report, ledger = collect_trader_activity(client, watchlist, ledger=ledger)
+    report, ledger = collect_trader_activity(
+        client, watchlist, ledger=ledger, observed_at=observed_at
+    )
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
     LEDGER_PATH.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

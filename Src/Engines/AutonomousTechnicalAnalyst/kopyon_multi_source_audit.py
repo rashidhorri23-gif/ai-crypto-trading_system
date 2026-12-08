@@ -124,17 +124,16 @@ class KopyonAuditClient:
                 if status == 429:
                     retry_after = getattr(response, "headers", {}).get("Retry-After")
                     try:
-                        delay = min(max(float(retry_after), 1.0), 30.0)
+                        delay = max(float(retry_after), 1.0)
                     except (TypeError, ValueError):
-                        delay = 10.0
-                    if attempt == 0:
-                        time.sleep(delay)
-                        continue
+                        # A missing Retry-After can indicate a quota-level limit,
+                        # not a short burst limit. Do not immediately retry it.
+                        delay = 3600.0
                     with self._request_lock:
-                        self.rate_limited_until = time.monotonic() + 60.0
+                        self.rate_limited_until = time.monotonic() + delay
                     raise KopyonAPIError(
                         f"Kopyon API returned HTTP 429 for {source}/{endpoint}; "
-                        "rate-limit circuit opened for 60 seconds."
+                        f"retry suppressed and circuit opened for {int(delay)} seconds."
                     )
                 if status in {500, 502, 503, 504} and attempt < MAX_ATTEMPTS - 1:
                     time.sleep(2 ** (attempt + 1))

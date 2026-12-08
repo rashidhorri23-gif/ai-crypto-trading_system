@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_trader_activity_history import (
     _new_ledger,
     collect_trader_activity,
+    history_poll_due,
 )
 
 
@@ -44,6 +45,14 @@ class KopyonTraderActivityHistoryTests(unittest.TestCase):
             "netPnl": 12.5,
             "pnlCurrency": "USDT",
         }
+
+    def test_history_poll_interval_limits_requests_to_once_per_day(self):
+        first = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
+        after_23h = datetime(2026, 12, 9, 11, 0, tzinfo=timezone.utc)
+        after_24h = datetime(2026, 12, 9, 12, 0, tzinfo=timezone.utc)
+        self.assertTrue(history_poll_due(None, first, 24))
+        self.assertFalse(history_poll_due(first.isoformat(), after_23h, 24))
+        self.assertTrue(history_poll_due(first.isoformat(), after_24h, 24))
 
     def test_first_poll_seeds_history_without_false_new_trade_alerts(self):
         client = FakeClient({("binance-copy-trading", "trader-1"): {
