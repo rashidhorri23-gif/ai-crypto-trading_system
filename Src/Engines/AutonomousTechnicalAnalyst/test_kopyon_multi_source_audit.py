@@ -666,6 +666,77 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(client.calls[0][2]["rows"], 20)
         self.assertEqual(candidate["deep_validation"]["metrics"]["valid_closed_trades"], 40)
         self.assertEqual(len(non_candidate["position_history"]["rows"]), 20)
+    def test_deep_validation_reuses_first_page_size_for_all_exchange_cursors(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import (
+            DEFAULT_HISTORY_PAGE_ROWS,
+            deep_validate_tier_a_candidates,
+        )
+
+        self.assertEqual(DEFAULT_HISTORY_PAGE_ROWS, 20)
+        affected_sources = (
+            "okx-copy-trading",
+            "bybit-copy-trading",
+            "gate-copy-trading",
+            "bingx-copy-trading",
+        )
+        first_rows = [{
+            "positionId": str(index),
+            "status": "CLOSED",
+            "pnlCurrency": "USDT",
+            "leverage": 3,
+            "closedAt": 20000 - index,
+            "netPnl": 2 if index < 15 else -1,
+        } for index in range(20)]
+        next_rows = [{
+            "positionId": str(index),
+            "status": "CLOSED",
+            "pnlCurrency": "USDT",
+            "leverage": 3,
+            "closedAt": 10000 - index,
+            "netPnl": 1,
+        } for index in range(20, 40)]
+
+        for source in affected_sources:
+            with self.subTest(source=source):
+                class PagingClient:
+                    def __init__(self):
+                        self.calls = []
+
+                    def get(self, requested_source, endpoint, params=None):
+                        self.calls.append((requested_source, endpoint, params))
+                        return {"positions": next_rows, "nextCursor": None}
+
+                client = PagingClient()
+                candidate = {
+                    "source": source,
+                    "trader_id": "tier-a-1",
+                    "position_history": {"hidden": False, "rows": list(first_rows)},
+                    "position_history_response": {"data": {"nextCursor": "cursor-1"}},
+                    "copy_quality_assessment": {"tier": "A"},
+                    "leaderboard": {
+                        "winRate": 0.75,
+                        "maxDrawdown": 0.1,
+                        "sharpeRatio": 2,
+                        "copierPnl": 5,
+                        "copiers": 2,
+                    },
+                    "open_positions_response": {
+                        "ok": True,
+                        "data": {"hidden": False, "positions": []},
+                    },
+                }
+                deep_validate_tier_a_candidates(
+                    client,
+                    [{"source": source, "traders": [candidate]}],
+                    max_trades=40,
+                )
+
+                self.assertEqual(len(client.calls), 1)
+                self.assertEqual(client.calls[0][1], "positionHistory")
+                self.assertEqual(client.calls[0][2]["rows"], DEFAULT_HISTORY_PAGE_ROWS)
+                self.assertEqual(candidate["deep_validation"]["metrics"]["valid_closed_trades"], 40)
+                self.assertTrue(candidate["deep_validation"]["complete"])
+
     def test_default_request_budget_covers_eight_exchange_sample(self):
         from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import DEFAULT_MAX_API_REQUESTS
         self.assertEqual(DEFAULT_MAX_API_REQUESTS, 1100)
