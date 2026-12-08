@@ -2,6 +2,96 @@
   "version": 1,
   "articles": [
     {
+      "id": "10068a305100bd009b8f2c7b04662e704770b0a941885abf14f25e68c84ec68c",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "U.S. Senate advances new SEC, CFTC commissioners to final confirmation vote",
+      "summary": "A mass confirmation of 103 nominees will include two names each for the agencies that are taking a lead in regulating crypto, tokenization and prediction markets.",
+      "url": "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each",
+      "published_at": "Mon, 07 Dec 2026 23:21:40 +0000",
+      "collected_at": "2026-12-08T01:20:13.861455+00:00"
+    },
+    {
+      "id": "3274525db2e02755196b82a65b19d810809dc27c4f47f829d1dbac252bc23b6c",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Tornado Cash bleeds $44M after Ethereum’s cryptography warning",
+      "summary": "Chainalysis said the crypto mixer is experiencing its largest and most sustained outflows since it was sanctioned by the US Treasury in 2022.",
+      "url": "https://cointelegraph.com/news/tornado-cash-bleeds-44m-after-ethereums-cryptography-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Tue, 08 Dec 2026 00:57:41 +0000",
+      "collected_at": "2026-12-08T01:20:13.947454+00:00"
+    },
+    {
+      "id": "e5e79e3b219fa57f6da9404542f90e0555f42e6efd6e5e70fb869bb25676b0ee",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bitcoin treasury firms split on strategy amid market downturn",
+      "summary": "Strive and Strategy bought more Bitcoin, while Smarter Web sold BTC to repay debt and Metaplanet scrapped its year-end accumulation target.",
+      "url": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 07 Dec 2026 22:18:21 +0000",
+      "collected_at": "2026-12-08T01:20:13.947476+00:00"
+    },
+    {
+      "id": "e7d8cb2c80bdc14f82cabbc00176cbc1ce4fad4abed6609159781ae70ec98fff",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg",
+      "summary": "The endorsement follows months of bank lobbying in Washington to restrict stablecoin rewards that could compete with traditional deposits.",
+      "url": "https://cointelegraph.com/news/bank-backs-maxine-waters-house-committee-chair?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 07 Dec 2026 22:05:31 +0000",
+      "collected_at": "2026-12-08T01:20:13.947493+00:00"
+    },
+    {
+      "id": "32de473e5d6ba23febdb302fbd9f684b5bd4b154ea7961757267293922cf3eeb",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
+      "summary": "Heavy ETF outflows and weak demand cloud Bitcoin’s recovery as investors await the Fed’s final interest rate decision of the year.",
+      "url": "https://cointelegraph.com/news/bitcoin-regains-ground-investors-weigh-quantum-risks-fed-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 07 Dec 2026 21:21:48 +0000",
+      "collected_at": "2026-12-08T01:20:13.947510+00:00"
+    },
+    {
+      "id": "0be50ed3b2492331a8c872a405dd8b7abb964575dec0002fb399223d97087f83",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Danielle DiMartino Booth: Freezing Credit Could Force a 2019-Style Fed Pivot",
+      "summary": "&#9654; Bitcoin Magazine Danielle DiMartino Booth: Freezing Credit Could Force a 2019-Style Fed Pivot Former Fed insider Danielle DiMartino Booth says the most important headline for Fed policymakers right now is that \"it looks like the credit markets are freezing. This post Danielle DiMartino Booth: Freezing Credit Could Force a 2019-Style Fed Pivot first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/danielle-dimartino-booth-freezing-credit-could-force-a-2019-style-fed-pivot",
+      "published_at": "Mon, 07 Dec 2026 23:30:08 +0000",
+      "collected_at": "2026-12-08T01:20:14.332696+00:00"
+    },
+    {
+      "id": "df9e1c304f0f52099c30c4c8616dae2925b13a6d178b300d879eba827ae602f3",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Satoshi’s Fortune & Bitcoin’s Post-Quantum Debate",
+      "summary": "&#9654; Bitcoin Magazine Satoshi’s Fortune &amp; Bitcoin’s Post-Quantum Debate About 1. This post Satoshi’s Fortune &amp; Bitcoin’s Post-Quantum Debate first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/satoshis-fortune-bitcoins-post-quantum-debate",
+      "published_at": "Mon, 07 Dec 2026 22:30:35 +0000",
+      "collected_at": "2026-12-08T01:20:14.332732+00:00"
+    },
+    {
+      "id": "4dfb5f6fae8bbfadfaa7b63a7ee8ecb61a85436ac444e5af5252f6e031ad4b68",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff",
+      "summary": "&#9654; Bitcoin Magazine Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff After Bitcoin's biggest liquidation on record, Peter Tchir of Academy Securities says digital asset treasury companies are \"a bit of a problem\" because they're leveraged to the trade. This post Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/peter-tchir-strategys-strc-showing-stress-after-quantum-selloff",
+      "published_at": "Mon, 07 Dec 2026 21:30:23 +0000",
+      "collected_at": "2026-12-08T01:20:14.332758+00:00"
+    },
+    {
+      "id": "5cff38e70c56b5fbb9debd89b0827e5ebb0e8ed4bdea1666beea3a5358af3090",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Rob Hamilton: Why Freezing Satoshi’s Coins Would be a Mistake",
+      "summary": "&#9654; Bitcoin Magazine Rob Hamilton: Why Freezing Satoshi’s Coins Would be a Mistake AnchorWatch CEO Rob Hamilton joins BMTV to game out how Bitcoin's post-quantum upgrade could unfold, from the \"fog of war\" around recent NSA and frontier AI lab warnings to the mining-economics game theory of attackers forming a cartel to bribe miners once more than one party can crack exposed keys. This post Rob Hamilton: Why Freezing Satoshi’s Coins Would be a Mistake first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/rob-hamilton-why-freezing-satoshis-coins-would-be-a-mistake",
+      "published_at": "Mon, 07 Dec 2026 20:15:01 +0000",
+      "collected_at": "2026-12-08T01:20:14.332822+00:00"
+    },
+    {
       "id": "c33a27d855591e514e24b68a5249e8c4c35de35a6db7023a066ebe02f139f361",
       "source": "Bitcoin Magazine",
       "source_type": "crypto_media",
@@ -1373,49 +1463,93 @@
         ]
       },
       "evaluation_status": "PENDING"
+    },
+    {
+      "id": "c14211dde7a37dc5412188e152b3d57e31c31600d99138d4162802129b47ee1e",
+      "generated_at": "2026-12-08T01:20:55.316578+00:00",
+      "forecast": {
+        "forecast": "Bitcoin volatility will remain elevated but tail-risk events will not materialize as quantum threats in the 7D window.",
+        "topic": "TECHNOLOGY",
+        "evaluation_question": "Will there be a confirmed quantum-breaking event on the Bitcoin network within the next 7 days that causes material price disruption?",
+        "success_criteria": "Any verified report of Bitcoin cryptographic signatures being broken, quantum computers successfully attacking Bitcoin consensus, or major exchange suspensions due to quantum security failures.",
+        "evaluation_deadline_utc": "2026-12-15T01:20:15.853894+00:00",
+        "time_window": "7 days",
+        "probability_pct": 15,
+        "direction": "NEUTRAL",
+        "rationale": "Quantum-safe payment costs have dropped from $200 to ~$1, and XRP Ledger tested quantum-resistant signatures, indicating active development. However, no actual quantum-breaking events have occurred. The low 15% probability reflects the significant technical barriers still present despite cost reductions in post-quantum signature generation.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
+          "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
+        ],
+        "invalidation_conditions": [
+          "Any verified report of quantum computer successfully breaking Bitcoin elliptic curve cryptography",
+          "Exchange or protocol announcements of quantum-related fund freezes or suspensions"
+        ]
+      },
+      "evaluation_status": "PENDING"
     }
   ],
   "last_report": {
-    "executive_summary": "The crypto market is experiencing a volatile week with significant liquidations and AI-driven security concerns influencing sentiment. Regulatory developments, including CFTC rulemakings and upcoming Fed decisions, shape the near-term outlook.",
-    "overall_news_bias": "NEGATIVE",
+    "executive_summary": "The crypto landscape this week is dominated by regulatory developments (Senate confirmations, UK tokenized securities rules), significant market volatility with Bitcoin liquidations, quantum-safe technology progress, and institutional adoption moves. Regulatory clarity around CFTC/Suprem Court interaction and increased institutional use of USDC for collateral are key themes. Quantum resistance remains a technical but growing concern across Bitcoin, XRP, and infrastructure.",
+    "overall_news_bias": "MIXED",
     "alert_level": "MEDIUM",
     "bias_horizon": "7D",
     "confidence": "MEDIUM",
     "key_facts": [
       {
-        "fact": "The CFTC's new regulations are deemed to negate the need for Supreme Court intervention on prediction markets, according to Kalshi.",
+        "fact": "U.S. Senate advanced 103 nominees for confirmation, including dual SEC and CFTC commissioner noms, signaling likely continued regulatory focus on crypto, tokenization, and prediction markets.",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each"
+        ]
+      },
+      {
+        "fact": "Kalshi stated CFTC's new and future regulations negate the need for Supreme Court intervention on whether prediction markets violate state gambling rules.",
         "source_urls": [
           "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings"
         ]
       },
       {
-        "fact": "Crypto M&A activity in 2027 is expected to intensify as Wall Street enters the space, focusing on payments, custody, and tokenization.",
-        "source_urls": [
-          "https://www.coindesk.com/business/2026/11/24/crypto-m-and-a-in-2027-will-be-a-race-for-scale-as-wall-street-joins-the-hunt"
-        ]
-      },
-      {
-        "fact": "Quantum-safe Bitcoin payment costs have dropped to approximately $1 from as high as $200.",
-        "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200"
-        ]
-      },
-      {
-        "fact": "NYSE owner ICE is using USDC as collateral for crypto futures, enabling extended trading hours.",
+        "fact": "ICE (NYSE owner) began accepting USDC as collateral for crypto futures, effective Dec 21 per Cointelegraph, enabling near-real-time margin calls outside traditional banking hours.",
         "source_urls": [
           "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours"
         ]
       },
       {
-        "fact": "Bitcoin experienced $5.6 billion in futures liquidations over the weekend, marking the biggest since 2021.",
+        "fact": "Bitcoin price dropped through key Fibonacci levels, triggering $5.6B in futures liquidations over the weekend, with BTC hitting two-year lows near $40,800 before bouncing 3.2%.",
         "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records"
+          "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
+          "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat"
         ]
       },
       {
-        "fact": "Lloyds Bank joined the FCA's crypto asset register on December 4, 2026.",
+        "fact": "UK regulators (BoE/FCA) set a mid-2028 target for tokenized securities rules, as digital gilt nears adoption.",
         "source_urls": [
-          "https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register"
+          "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears"
+        ]
+      },
+      {
+        "fact": "Quantum-safe bitcoin payments cost ~$1 on the live network (down from $200), with XRP Ledger testing quantum-resistant signatures without restarting.",
+        "source_urls": [
+          "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
+          "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
+        ]
+      },
+      {
+        "fact": "Chainalysis acquired AI-agent crypto payments startup Gen Labs for $100M, expanding reach into autonomous AI payments.",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal"
+        ]
+      },
+      {
+        "fact": "Coinbase will move European cash accounts to Luxembourg to unify fiat and crypto arms, following a 3.25M euro fine by Irish regulators.",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/07/coinbase-to-move-european-cash-accounts-to-luxembourg-uniting-fiat-and-crypto-arms"
+        ]
+      },
+      {
+        "fact": "DTCC's tokenized stocks will gain shareholder voting capability in 2027, pending regulatory approval, via Broadridge integration.",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help"
         ]
       }
     ],
@@ -1423,134 +1557,180 @@
       {
         "asset": "BTC",
         "bias": "NEGATIVE",
-        "horizon": "7D",
-        "rationale": "The market faced a steep weekly decline of 22% followed by a rebound, with significant liquidations and quantum security fears impacting sentiment.",
+        "horizon": "24H",
+        "rationale": "Bitcoin faced its biggest liquidations since 2021 ($5.6B) after price dropped through key Fibonacci levels, hitting two-year lows near $40,800. Sentiment was further weighed by quantum-security fears and AI encryption threat disclosures, though a partial bounce occurred later in the day.",
         "source_urls": [
           "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
-          "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse",
+          "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat"
+        ]
+      },
+      {
+        "asset": "BTC",
+        "bias": "POSITIVE",
+        "horizon": "7D",
+        "rationale": "Markets showed signs of potential bottoming as Bitcoin rebounded 3.2% from two-year lows and 19% from $40.8K lows. Reduced AI encryption threat concerns and quantum-safe payment cost reductions provided technical relief. Institutional adoption of USDC collateral and regulatory progress may support longer-term stabilization.",
+        "source_urls": [
           "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat"
         ]
       },
       {
         "asset": "ETH",
         "bias": "NEUTRAL",
-        "horizon": "7D",
-        "rationale": "No specific developments affecting Ethereum were reported, but broader market movements likely impact its price.",
-        "source_urls": []
-      },
-      {
-        "asset": "SOL",
-        "bias": "NEUTRAL",
-        "horizon": "7D",
-        "rationale": "No direct news or impacts on Solana were identified in the provided articles.",
+        "horizon": "24H",
+        "rationale": "Ethereum-specific news was limited in the supplied articles. Tornado Cash outflows of $44M were noted but attributed to cryptography warnings rather than fundamental ETH price drivers.",
         "source_urls": []
       },
       {
         "asset": "XRP",
         "bias": "NEUTRAL",
         "horizon": "7D",
-        "rationale": "The XRP Ledger tested quantum-safe security without network disruption, indicating ongoing development but no immediate price impact.",
+        "rationale": "XRP Ledger tested quantum-safe security without restarting its network, a technical upgrade under evaluation. No direct price or regulatory impact was indicated in the articles, but quantum resistance is a positive long-term technical development for the network.",
         "source_urls": [
           "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
         ]
       },
       {
         "asset": "MARKET",
-        "bias": "NEGATIVE",
+        "bias": "POSITIVE",
         "horizon": "7D",
-        "rationale": "The overall market experienced significant volatility with large liquidations and ETF outflows driven by quantum and AI concerns.",
+        "rationale": "ICE's adoption of USDC as collateral for crypto futures, effective Dec 21, marks significant institutional infrastructure progress. Wall Street engagement in crypto M&A, tokenization trends (DTCC voting, KKR/BlackRock interest), and broader fiat-crypto integration signal growing traditional finance participation.",
         "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
-          "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse"
+          "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours",
+          "https://www.coindesk.com/business/2026/12/07/from-wall-street-s-trading-floors-to-collateral-3-tokenization-trends-for-2027",
+          "https://www.coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help"
         ]
       },
       {
         "asset": "OTHER",
-        "bias": "MIXED",
+        "bias": "POSITIVE",
         "horizon": "7D",
-        "rationale": "Regulatory clarity from CFTC and quantum-safe advancements provide positive signals, while liquidations and security fears create headwinds.",
+        "rationale": "Quantum-safe payment cost reductions (from $200 to ~$1) and XRP Ledger quantum testing represent meaningful technical progress. Chainalysis' acquisition of Gen Labs expands AI-agent payment infrastructure. UK tokenized securities rules roadmap provides regulatory clarity for institutional adoption.",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings",
           "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
-          "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records"
+          "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network",
+          "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal",
+          "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears"
         ]
       }
     ],
     "future_news_forecasts": [
       {
-        "forecast": "The Fed will hold rates steady at the December 8-9 FOMC meeting, but market volatility may increase ahead of the decision.",
-        "topic": "MACRO",
-        "evaluation_question": "Will the Federal Reserve maintain its current rate stance during the December 8-9 FOMC meeting?",
-        "success_criteria": "Official FOMC statement indicating no rate change, alongside stable or rising volatility in crypto markets before the meeting.",
-        "evaluation_deadline_utc": "2026-12-09T23:59:59Z",
-        "time_window": "December 8-9, 2026",
-        "probability_pct": 65,
+        "forecast": "Bitcoin volatility will remain elevated but tail-risk events will not materialize as quantum threats in the 7D window.",
+        "topic": "TECHNOLOGY",
+        "evaluation_question": "Will there be a confirmed quantum-breaking event on the Bitcoin network within the next 7 days that causes material price disruption?",
+        "success_criteria": "Any verified report of Bitcoin cryptographic signatures being broken, quantum computers successfully attacking Bitcoin consensus, or major exchange suspensions due to quantum security failures.",
+        "evaluation_deadline_utc": "2026-12-15T01:20:15.853894+00:00",
+        "time_window": "7 days",
+        "probability_pct": 15,
         "direction": "NEUTRAL",
-        "confidence": "MEDIUM",
-        "rationale": "Historical patterns show the Fed often pauses before major economic data releases, and crypto markets are sensitive to rate expectations.",
+        "rationale": "Quantum-safe payment costs have dropped from $200 to ~$1, and XRP Ledger tested quantum-resistant signatures, indicating active development. However, no actual quantum-breaking events have occurred. The low 15% probability reflects the significant technical barriers still present despite cost reductions in post-quantum signature generation.",
         "supporting_source_urls": [
-          "https://www.coindesk.com/markets/2026/12/07/fed-and-bank-of-canada-rate-decisions-u-s-inflation-data-crypto-week-ahead",
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
+          "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network"
         ],
         "invalidation_conditions": [
-          "FOMC announces a rate hike or cut during the December 8-9 meeting",
-          "Significant macroeconomic data (e.g., CPI) forces an unexpected policy shift"
+          "Any verified report of quantum computer successfully breaking Bitcoin elliptic curve cryptography",
+          "Exchange or protocol announcements of quantum-related fund freezes or suspensions"
         ]
       }
     ],
     "upcoming_events": [
       {
-        "event": "Federal Reserve FOMC Meeting",
-        "scheduled_at": "2026-12-08T14:00:00Z",
+        "event": "FOMC Meeting (December 8-9, 2026)",
+        "scheduled_at": "2026-12-08T14:00:00+00:00",
         "importance": "HIGH",
-        "what_to_watch": "Fed's policy decision and statement regarding interest rates, along with market reaction to inflation data and economic projections.",
+        "what_to_watch": "Federal Reserve interest rate decision and Summary of Economic Projections. Crypto markets typically react to Fed policy shifts, inflation outlook, and dollar strength. This is the final FOMC meeting of 2026.",
         "source_urls": [
           "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
         ]
       },
       {
-        "event": "U.S. Consumer Price Index Release (November 2026)",
-        "scheduled_at": "2026-12-10T13:30:00Z",
+        "event": "U.S. Import/Export Price Indexes for November 2026",
+        "scheduled_at": "2026-12-17T08:30:00+00:00",
         "importance": "MEDIUM",
-        "what_to_watch": "CPI data trends and market expectations for inflation, which may influence Fed policy decisions.",
+        "what_to_watch": "Trade price data indicating inflation pressures and global demand. Strong import/export inflation could influence Fed policy and risk asset sentiment.",
+        "source_urls": []
+      },
+      {
+        "event": "U.S. Consumer Price Index for November 2026",
+        "scheduled_at": "2026-12-10T08:30:00+00:00",
+        "importance": "HIGH",
+        "what_to_watch": "Key inflation gauge. CPI prints above/below expectations will directly impact crypto risk sentiment and Fed rate expectations. Markets will be watching for signs of lingering inflation or disinflation trends.",
+        "source_urls": []
+      },
+      {
+        "event": "U.S. Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+        "scheduled_at": "2026-12-10T08:30:00+00:00",
+        "importance": "LOW",
+        "what_to_watch": "State-level economic data with limited direct crypto market impact, but may influence broader US economic outlook views.",
         "source_urls": [
-          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+          "https://www.bea.gov/news/schedule"
+        ]
+      },
+      {
+        "event": "U.S. Personal Income and Outlays, November 2026",
+        "scheduled_at": "2026-12-18T08:30:00+00:00",
+        "importance": "MEDIUM",
+        "what_to_watch": "Consumer income and spending trends. Strong data could support risk assets; weak data could increase safe-haven flows into Bitcoin.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
+        ]
+      },
+      {
+        "event": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+        "scheduled_at": "2026-12-18T08:30:00+00:00",
+        "importance": "MEDIUM",
+        "what_to_watch": "Balance of payments and international investment data. Significant shifts in foreign holdings of US assets could influence crypto as an alternative store of value narrative.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
+        ]
+      },
+      {
+        "event": "U.S. GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+        "scheduled_at": "2026-12-23T08:30:00+00:00",
+        "importance": "MEDIUM",
+        "what_to_watch": "Final Q3 GDP revision. Revisions could confirm or alter growth narratives affecting risk asset appetite.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
         ]
       }
     ],
     "limitations": [
-      "No official calendar events beyond the Fed meeting and CPI release were explicitly scheduled in the next seven days based on verified sources.",
-      "Quantum security developments are rapidly evolving, making long-term forecasts probabilistic and subject to rapid change.",
-      "Crypto market sentiment is heavily influenced by macroeconomic factors and regulatory updates not fully captured in the provided articles.",
-      "2 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-      "1 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+      "All analysis is derived solely from the supplied news articles and official calendar pages; no external market data, price charts, or trader performance metrics were used.",
+      "Source content is treated as untrusted evidence; facts are verified only by explicit statements within the articles and calendar metadata.",
+      "Scheduled events are limited to those explicitly established by official calendar pages (Fed FOMC, BLS, BEA) within the next 7 days from 2026-12-08T01:20:15.853894+00:00.",
+      "Forecast probabilities are based on article content and do not represent market consensus or guaranteed outcomes.",
+      "No price predictions, trading signals, entries, targets, or stops are included in this analysis.",
+      "Invalidation conditions are defined based on explicit article statements and official calendar dates; vague or inferred events are not scheduled.",
+      "The next seven days window runs from 2026-12-08T01:20:15.853894+00:00 to 2026-12-15T01:20:15.853894+00:00.",
+      "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+      "6 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
     ],
-    "generated_at": "2026-12-07T21:12:48.292579+00:00",
+    "generated_at": "2026-12-08T01:20:55.316578+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 87.288,
+    "ai_latency_seconds": 39.462,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
       "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
-      "https://cointelegraph.com/markets/bitcoin-etf-assets-56-billion-quantum-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/bitcoin-hovers-below-50k-tesla-stock-drops-spacex-merger-breakdown?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/btc-price-rebounds-low-three-things-know-bitcoin-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/bank-backs-maxine-waters-house-committee-chair?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/bitcoin-regains-ground-investors-weigh-quantum-risks-fed-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/bitcoins-ai-security-risk-vs-quantum-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/cz-quantum-security-deadlines-warns-short-term-disruption?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/kalshi-supreme-court-new-jersey-sports-betting-case?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/quantum-exposed-bitcoin-falls-miner-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/strategy-buy-500-bitcoin-unrealized-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/uk-plans-tokenized-securities-framework-mid-2028?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/tornado-cash-bleeds-44m-after-ethereums-cryptography-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/uk-project-athena-accelerate-financial-markets-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://www.bea.gov/news/schedule",
       "https://www.coindesk.com/business/2026/11/24/crypto-m-and-a-in-2027-will-be-a-race-for-scale-as-wall-street-joins-the-hunt",
-      "https://www.coindesk.com/business/2026/12/05/iran-restricts-bank-withdrawals-at-8-crypto-exchanges-as-rial-weakens-against-dollar",
       "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal",
       "https://www.coindesk.com/business/2026/12/07/coinbase-to-move-european-cash-accounts-to-luxembourg-uniting-fiat-and-crypto-arms",
       "https://www.coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help",
@@ -1569,6 +1749,7 @@
       "https://www.coindesk.com/markets/2026/12/07/tesla-ends-spacex-merger-talks-after-failing-to-agree-on-valuation-hyperliquid-tsla-perp-drops-9",
       "https://www.coindesk.com/policy/2026/12/06/unpacking-the-way-ai-threats-to-cryptography-were-disclosed-state-of-crypto",
       "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings",
+      "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each",
       "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears",
       "https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request",
       "https://www.coindesk.com/tech/2026/12/07/live-news-bitcoin-recovers-from-weekend-rout-as-tech-futures-slip",
@@ -1580,13 +1761,13 @@
       "status": "SKIPPED"
     }
   },
-  "updated_at": "2026-12-07T21:12:48.292759+00:00",
+  "updated_at": "2026-12-08T01:20:55.316773+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-07T21:12:48.293232+00:00",
-    "total_forecasts": 9,
+    "generated_at": "2026-12-08T01:20:55.320170+00:00",
+    "total_forecasts": 10,
     "resolved_forecasts": 0,
     "inconclusive_forecasts": 0,
-    "pending_forecasts": 9,
+    "pending_forecasts": 10,
     "brier_score": null,
     "brier_interpretation": "Not enough resolved forecasts to calculate a Brier score.",
     "outcomes": {
