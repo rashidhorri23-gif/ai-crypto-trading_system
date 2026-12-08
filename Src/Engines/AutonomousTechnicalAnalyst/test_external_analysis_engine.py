@@ -165,7 +165,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
                 {
                     "id": "tradingview_ideas",
                     "status": "success",
-                    "page_text": "BTC level 80 is not present in the other cited source.",
+                    "page_text": "BTC market data without a third target.",
                 },
             ]
         }
