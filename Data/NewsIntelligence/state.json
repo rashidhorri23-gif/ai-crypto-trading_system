@@ -2,6 +2,66 @@
   "version": 1,
   "articles": [
     {
+      "id": "a3d1fcf32930a381c46a46c5d223b96939c3eb3030079a2cb41bdf60edc9059a",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Crypto’s Wild West lending era is ending as Wall Street-style risk managers take over in 2027",
+      "summary": "Yields have settled near the Fed's rate and restaking has shrunk by more than half since September, but curated vaults now sit behind the earn products at Coinbase, Robinhood and Uniswap.",
+      "url": "https://www.coindesk.com/business/2026/12/08/crypto-s-wild-west-lending-era-is-ending-as-wall-street-style-risk-managers-take-over-in-2027",
+      "published_at": "Tue, 08 Dec 2026 18:29:00 +0000",
+      "collected_at": "2026-12-08T20:59:21.054187+00:00"
+    },
+    {
+      "id": "8e0c7489114c4c233204d4f1c1ceb7777ac9a7abb2fcfaa0b18a4289e1d3265a",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
+      "summary": "Ethena will launch a USDT lending business in early 2027 and expand its use of Tether’s gold-backed token in strategies supporting USDe.",
+      "url": "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Tue, 08 Dec 2026 19:36:24 +0000",
+      "collected_at": "2026-12-08T20:59:21.180028+00:00"
+    },
+    {
+      "id": "ec71a1e6b41730a9b855f9396efb6cfb2ecb5e8a1f85614e63fe8428d4745fc6",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Crypto in 401(k)s gets new ground rules from US Labor Department",
+      "summary": "The rule outlines how retirement plan fiduciaries should evaluate alternative investments, including digital assets, without requiring employers to offer them.",
+      "url": "https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Tue, 08 Dec 2026 18:14:25 +0000",
+      "collected_at": "2026-12-08T20:59:21.180062+00:00"
+    },
+    {
+      "id": "9578340e9b6bab757a5f2b51c5ddd5d57b7ec741d71fa71b8bc5beaaebbb74c2",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Jordi Visser: Bitcoin Isn’t Going to Zero, but Quantum Fear Will Hit Banks",
+      "summary": "Bitcoin Magazine Jordi Visser: Bitcoin Isn&#8217;t Going to Zero, but Quantum Fear Will Hit Banks Visser-Labs founder Jordi Visser told Bitcoin Magazine TV that the Bitcoin community's response to the quantum threat has been \"shocking to me in terms of a good outcome,\" and that banks will have a much harder time adapting than bitcoin. This post Jordi Visser: Bitcoin Isn&#8217;t Going to Zero, but Quantum Fear Will Hit Banks first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/jordi-visser-bitcoin-isnt-going-to-zero",
+      "published_at": "Tue, 08 Dec 2026 20:46:31 +0000",
+      "collected_at": "2026-12-08T20:59:21.458414+00:00"
+    },
+    {
+      "id": "7b331e8a02f18e2e70abb1633fdbd1f1837ed1513c7c0b859364c9b1f366401b",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Anthropic Bans Claude From Breaking Cryptography, Including Bitcoin’s Post-Quantum Replacements",
+      "summary": "Bitcoin Magazine Anthropic Bans Claude From Breaking Cryptography, Including Bitcoin&#8217;s Post-Quantum Replacements Anthropic has restricted Claude’s cryptographic attack research amid growing AI-driven cybersecurity and post-quantum encryption concerns. This post Anthropic Bans Claude From Breaking Cryptography, Including Bitcoin&#8217;s Post-Quantum Replacements first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/anthropic-bans-claude-from-cryptography",
+      "published_at": "Tue, 08 Dec 2026 19:25:16 +0000",
+      "collected_at": "2026-12-08T20:59:21.458457+00:00"
+    },
+    {
+      "id": "59dc124132a14dd12a8b663d35cb93ce810e0a763372883768ef2b56277224c5",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Jordi Visser: Bitcoin & Crypto Are the Quantum High Ground",
+      "summary": "&#9654; Bitcoin Magazine Jordi Visser: Bitcoin &amp; Crypto Are the Quantum High Ground Quantum fear won't stay with Bitcoin. This post Jordi Visser: Bitcoin &amp; Crypto Are the Quantum High Ground first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/jordi-visser-bitcoin-crypto-are-the-quantum-high-ground",
+      "published_at": "Tue, 08 Dec 2026 19:18:13 +0000",
+      "collected_at": "2026-12-08T20:59:21.458478+00:00"
+    },
+    {
       "id": "03fc43e301f7a2e86cded131500df3cf5cd675fead0b77f2a66582c85055266d",
       "source": "CoinDesk",
       "source_type": "crypto_media",
@@ -2085,311 +2145,306 @@
         ]
       },
       "evaluation_status": "PENDING"
+    },
+    {
+      "id": "25c0d95597aa92a83b3b6d12fc20128ef59cd02c76a93436539593441dee4bb0",
+      "generated_at": "2026-12-08T21:02:14.010915+00:00",
+      "forecast": {
+        "forecast": "Federal Reserve signals slower pace of rate hikes in 2027 Summary of Economic Projections",
+        "topic": "MACRO",
+        "evaluation_question": "Will the Fed's December 2026 Summary of Economic Projections show a lower terminal rate or fewer 2027 hikes than previously projected?",
+        "success_criteria": "FOMC statement and SEP released December 9, 2026 show reduced 2027 rate projections compared to September 2026 SEP",
+        "evaluation_deadline_utc": "2026-12-09T20:00:00+00:00",
+        "time_window": "24H",
+        "probability_pct": 40,
+        "direction": "POSITIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Article notes December rate hike priced in; focus on Chair Warsh's press conference and SEP for 2027 signals. Bond pros buying Treasuries at 5%+ yields suggests expectations of peaking rates.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/markets/2026/12/08/fed-s-december-rate-hike-is-priced-in-projections-for-2027-are-the-real-test",
+          "https://www.coindesk.com/markets/2026/12/08/bond-pros-prefer-buying-treasury-notes-with-the-10-year-yield-above-5"
+        ],
+        "invalidation_conditions": [
+          "FOMC statement indicates higher-for-longer stance",
+          "SEP shows increased 2027 rate projections",
+          "Chair Warsh emphasizes inflation persistence"
+        ]
+      },
+      "evaluation_status": "PENDING"
     }
   ],
   "last_report": {
-    "executive_summary": "On December 8, 2026, crypto markets are focused on the Federal Reserve's two-day policy meeting (Dec 8-9) with a rate hike fully priced in and attention on 2027 projections. Major regulatory developments include the U.S. Department of Labor finalizing a rule allowing crypto in 401(k) plans, the SEC proposing a broker-dealer framework for tokenized assets, and EU policymakers proposing a KuCoin ban under Russia sanctions. Technology/security concerns dominate with Microsoft warning AI could crack encryption before quantum computers, Bitcoin developers proposing quantum-resistant upgrades, XRP Ledger testing Falcon signatures, and Aptos targeting quantum-resistant wallets. Ethereum Foundation warned Tornado Cash users of cryptographic insecurity with $422M still at risk. Market structure shows Fidelity's FBTC leading $214M net Bitcoin ETF inflows, while four firms sold 1,100 BTC to repay loans after a crash to ~$40,800. Wall Street firms (BlackRock, Morgan Stanley, Fidelity, Schwab) outlined 2027 crypto plans, UBS partnered with Galaxy for crypto-to-ETP conversions, and ICE adopted USDC for futures collateral. Congress is gearing up for 2027 scrutiny. Immunefi reported crypto hacks nearly tripling with AI-driven vulnerability discovery.",
+    "executive_summary": "On December 8, 2026, crypto markets face a convergence of regulatory, macroeconomic, and security developments. The U.S. Department of Labor finalized a rule allowing crypto in 401(k) plans, while the SEC proposed a framework for broker-dealers handling tokenized assets. The Federal Reserve's December 8-9 FOMC meeting (with Summary of Economic Projections) is the key macro event, with a rate hike priced in and focus on 2027 projections. Quantum/AI encryption threats dominate technical discourse: Microsoft warned AI could break encryption sooner than quantum computers; Bitcoin developers proposed a quantum-resistant upgrade (but left vulnerable existing wallets unchanged); XRP Ledger tested a third post-quantum signature system; Aptos targets quantum-resistant wallets by year-end; and Zcash shows near-unanimous support for quantum measures. Security incidents include a $9.9M ApeChain exploit (restart pending), Ethereum Foundation warning on Tornado Cash ($422M still at risk), and Immunefi reporting critical security flaws nearly tripling in November. EU proposed banning KuCoin under Russia sanctions; Austria already barred it. Tether invested in Ethena to expand USDT and tokenized gold in DeFi. UBS partnered with Galaxy for crypto-to-ETP conversions. Congress is gearing up for 2027 scrutiny. Four firms sold 1,100 BTC to repay loans after a crash to ~$40,800. Bitcoin consolidates near $47K ahead of Fed decision.",
     "overall_news_bias": "MIXED",
     "alert_level": "HIGH",
-    "bias_horizon": "7D",
+    "bias_horizon": "24H",
     "confidence": "HIGH",
     "key_facts": [
       {
         "fact": "U.S. Department of Labor finalized rule allowing crypto in 401(k) retirement plans",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides"
+          "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides",
+          "https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "SEC proposed broker-dealer framework for tokenized assets and non-security crypto",
+        "fact": "U.S. SEC proposed framework for broker-dealers handling tokenized assets and non-security crypto",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets"
+          "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets",
+          "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "Federal Reserve FOMC meeting December 8-9 with Summary of Economic Projections for 2027",
+        "fact": "Federal Reserve FOMC meeting scheduled December 8-9, 2026 with Summary of Economic Projections",
         "source_urls": [
           "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
         ]
       },
       {
-        "fact": "Microsoft warned AI could break encryption sooner than quantum computers",
+        "fact": "Microsoft warned AI could crack encryption ahead of quantum computers, seeks new laws",
         "source_urls": [
           "https://www.coindesk.com/markets/2026/12/08/microsoft-warns-ai-could-crack-encryption-ahead-of-quantum-computers-seeks-new-laws"
         ]
       },
       {
-        "fact": "Bitcoin developers proposed quantum-resistant upgrade (BIP) with new signature options",
+        "fact": "Bitcoin developers proposed quantum-resistant upgrade but left existing wallets unchanged",
         "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken"
+          "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken",
+          "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets"
         ]
       },
       {
-        "fact": "XRP Ledger Foundation tested third quantum-resistant signature system (Falcon) in five days",
+        "fact": "XRP Ledger Foundation tested third post-quantum signature system (Falcon) in five days on experimental network",
         "source_urls": [
           "https://www.coindesk.com/tech/2026/12/08/xrp-ledger-s-quantum-security-push-reaches-third-signature-system-in-five-days"
         ]
       },
       {
-        "fact": "Ethereum Foundation warned Tornado Cash math may be insecure; $422M remains at risk",
+        "fact": "Ethereum Foundation warned Tornado Cash users to withdraw funds; ~$422M remains at risk",
         "source_urls": [
           "https://www.coindesk.com/tech/2026/12/08/ethereum-foundation-warns-tornado-cash-users-to-withdraw-funds-but-usd400-million-remains"
         ]
       },
       {
-        "fact": "EU policymakers proposed KuCoin ban in latest Russia sanctions; Austria barred KuCoin",
+        "fact": "Immunefi confirmed 37 critical security flaws in November 2026, up from 6 a year earlier",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/08/eu-policy-makers-propose-ban-on-crypto-exchange-kucoin-in-latest-russia-sanctions"
+          "https://cointelegraph.com/news/crypto-hacks-nearly-triple-ai-hunt-security-flaws-immunefi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "Fidelity's FBTC saw $340M inflows driving $214M net Bitcoin ETF inflows Monday",
-        "source_urls": []
-      },
-      {
-        "fact": "Four public firms sold/handed over 1,100 BTC to repay loans after crash to ~$40,800",
+        "fact": "EU policymakers proposed ban on KuCoin in latest Russia sanctions; Austria barred KuCoin from EU business",
         "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans"
+          "https://www.coindesk.com/policy/2026/12/08/eu-policy-makers-propose-ban-on-crypto-exchange-kucoin-in-latest-russia-sanctions",
+          "https://cointelegraph.com/news/eu-proposes-kucoin-transaction-ban-russia-sanctions-package?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "Immunefi: crypto hacks nearly tripled in November (37 critical flaws vs 6 year ago)",
-        "source_urls": []
+        "fact": "Tether invested in Ethena Labs to bring USDT and tokenized gold deeper into DeFi; USDT lending business planned for early 2027",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment",
+          "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ]
       },
       {
-        "fact": "UBS partnered with Galaxy to help wealth clients convert crypto holdings to ETPs",
+        "fact": "UBS tapped Galaxy to help wealth clients shift crypto holdings into ETPs",
         "source_urls": [
           "https://www.coindesk.com/business/2026/12/08/ubs-taps-galaxy-to-help-wealth-clients-shift-crypto-holdings-into-etps"
         ]
       },
       {
-        "fact": "ICE (NYSE owner) adopted Circle's USDC for futures collateral",
+        "fact": "Four publicly traded firms sold or handed over 1,100 BTC to repay loans after Bitcoin crash to ~$40,800",
         "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours"
+          "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans"
         ]
       },
       {
-        "fact": "Tether invested in Ethena to bring USDT and tokenized gold deeper into DeFi",
-        "source_urls": [
-          "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment"
-        ]
-      },
-      {
-        "fact": "Aptos targets quantum-resistant wallets by year-end using hash-based signatures",
-        "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/04/aptos-targets-quantum-resistant-wallets-by-year-end-as-crypto-grapples-with-encryption-fears"
-        ]
-      },
-      {
-        "fact": "Wall Street firms (BlackRock, Morgan Stanley, Fidelity, Schwab) outlined 2027 crypto plans",
-        "source_urls": [
-          "https://www.coindesk.com/business/2026/12/08/beyond-bitcoin-how-wall-street-s-biggest-firms-are-shaping-their-crypto-plans-for-2027"
-        ]
-      },
-      {
-        "fact": "Congress preparing for 2027 hearings and investigations on crypto",
-        "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/08/the-crypto-congress-honeymoon-is-over-next-up-in-2027-scrutiny"
-        ]
-      },
-      {
-        "fact": "Senate advancing new SEC and CFTC commissioners to final confirmation vote",
+        "fact": "U.S. Senate advancing new SEC and CFTC commissioners to final confirmation vote",
         "source_urls": [
           "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each"
         ]
       },
       {
-        "fact": "ECB set May 2027 test for Pontes DLT platform with 34 firms",
-        "source_urls": []
-      },
-      {
-        "fact": "Qivalis began euro stablecoin (EURqi) rollout on Ethereum with partners, public listing early 2027",
-        "source_urls": []
+        "fact": "Congress gearing up for hearings and investigations in 2027; crypto won't be spared",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/08/the-crypto-congress-honeymoon-is-over-next-up-in-2027-scrutiny"
+        ]
       }
     ],
     "asset_impacts": [
       {
         "asset": "BTC",
         "bias": "MIXED",
-        "horizon": "7D",
-        "rationale": "Positive: 401(k) rule opens retirement inflows, ETF inflows returning ($214M net), quantum upgrade proposals show developer responsiveness. Negative: 1,100 BTC forced sales from loan liquidations, Fed rate hike uncertainty, quantum signature debate creates uncertainty over legacy coins, options show demand for downside protection.",
+        "horizon": "24H",
+        "rationale": "Bitcoin consolidating near $47K ahead of Fed decision; ETF inflows returning but options show downside protection demand; quantum upgrade proposed but leaves existing wallets vulnerable; 1,100 BTC forced sales add supply pressure",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides",
           "https://www.coindesk.com/markets/2026/12/08/bitcoin-little-changed-as-etf-inflows-return-and-fear-lingers-in-options-before-fed-decision",
-          "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans",
-          "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken"
+          "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken",
+          "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans"
         ]
       },
       {
         "asset": "ETH",
         "bias": "NEGATIVE",
-        "horizon": "7D",
-        "rationale": "Ethereum Foundation warning on Tornado Cash cryptographic insecurity with $422M still at risk raises protocol-layer security concerns. Quantum-resistant wallet development (Aptos, XRP) highlights EVM chains may lag in post-quantum preparation. No specific positive ETH catalysts in supplied articles.",
+        "horizon": "24H",
+        "rationale": "Ethereum Foundation warning on Tornado Cash security with $422M still at risk; broader quantum encryption fears affect all chains; restaking yields shrinking",
         "source_urls": [
           "https://www.coindesk.com/tech/2026/12/08/ethereum-foundation-warns-tornado-cash-users-to-withdraw-funds-but-usd400-million-remains",
-          "https://www.coindesk.com/tech/2026/12/04/aptos-targets-quantum-resistant-wallets-by-year-end-as-crypto-grapples-with-encryption-fears",
-          "https://www.coindesk.com/tech/2026/12/08/xrp-ledger-s-quantum-security-push-reaches-third-signature-system-in-five-days"
+          "https://www.coindesk.com/business/2026/12/08/crypto-s-wild-west-lending-era-is-ending-as-wall-street-style-risk-managers-take-over-in-2027"
         ]
       },
       {
         "asset": "XRP",
         "bias": "POSITIVE",
         "horizon": "7D",
-        "rationale": "XRP Ledger Foundation rapidly iterating quantum-resistant signatures (third system Falcon tested in 5 days), showing proactive security posture. Public keys 52x smaller than previous test. Live network unchanged but technical progress visible.",
+        "rationale": "XRP Ledger Foundation actively testing post-quantum signatures (third system in five days), showing proactive security posture; experimental network switched to Falcon without interrupting payments",
         "source_urls": [
           "https://www.coindesk.com/tech/2026/12/08/xrp-ledger-s-quantum-security-push-reaches-third-signature-system-in-five-days"
         ]
       },
       {
-        "asset": "SOL",
-        "bias": "NEUTRAL",
-        "horizon": "7D",
-        "rationale": "No Solana-specific news in supplied articles. General market and regulatory factors apply.",
-        "source_urls": []
-      },
-      {
         "asset": "MARKET",
         "bias": "MIXED",
-        "horizon": "7D",
-        "rationale": "Positive: Institutional adoption accelerating (401(k) access, UBS/Galaxy ETP conversion, ICE/USDC collateral, Wall Street 2027 plans, Tether/Ethena DeFi push). Negative: Fed tightening cycle, Congress 2027 scrutiny, KuCoin EU ban, security risks (AI/quantum, hacks tripling, Tornado Cash), forced BTC selling. Regulatory clarity improving (SEC broker-dealer framework) but enforcement risk rising.",
+        "horizon": "24H",
+        "rationale": "Regulatory progress (401(k) rule, SEC broker-dealer framework) positive long-term but near-term uncertainty from Fed decision, Congressional scrutiny ahead, KuCoin ban, and security incidents; Wall Street firms shaping 2027 crypto plans",
         "source_urls": [
           "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides",
-          "https://www.coindesk.com/business/2026/12/08/ubs-taps-galaxy-to-help-wealth-clients-shift-crypto-holdings-into-etps",
-          "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours",
+          "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets",
           "https://www.coindesk.com/business/2026/12/08/beyond-bitcoin-how-wall-street-s-biggest-firms-are-shaping-their-crypto-plans-for-2027",
-          "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment",
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "https://www.coindesk.com/policy/2026/12/08/the-crypto-congress-honeymoon-is-over-next-up-in-2027-scrutiny",
-          "https://www.coindesk.com/policy/2026/12/08/eu-policy-makers-propose-ban-on-crypto-exchange-kucoin-in-latest-russia-sanctions",
-          "https://www.coindesk.com/tech/2026/12/08/ethereum-foundation-warns-tornado-cash-users-to-withdraw-funds-but-usd400-million-remains",
-          "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans",
-          "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets"
+          "https://www.coindesk.com/policy/2026/12/08/the-crypto-congress-honeymoon-is-over-next-up-in-2027-scrutiny"
         ]
       }
     ],
     "future_news_forecasts": [
       {
-        "forecast": "Fed December 2026 SEP projections will signal fewer 2027 rate cuts than markets expect, pressuring risk assets including crypto",
+        "forecast": "Federal Reserve signals slower pace of rate hikes in 2027 Summary of Economic Projections",
         "topic": "MACRO",
-        "evaluation_question": "Will the Fed's Summary of Economic Projections released Dec 9, 2026 show a higher median federal funds rate for end-2027 than the current market-implied path?",
-        "success_criteria": "FOMC statement and SEP release on Dec 9, 2026 show median 2027 rate projection above current futures-implied levels",
-        "evaluation_deadline_utc": "2026-12-09T20:00:00Z",
+        "evaluation_question": "Will the Fed's December 2026 Summary of Economic Projections show a lower terminal rate or fewer 2027 hikes than previously projected?",
+        "success_criteria": "FOMC statement and SEP released December 9, 2026 show reduced 2027 rate projections compared to September 2026 SEP",
+        "evaluation_deadline_utc": "2026-12-09T20:00:00+00:00",
         "time_window": "24H",
-        "probability_pct": 65,
-        "direction": "NEGATIVE",
+        "probability_pct": 40,
+        "direction": "POSITIVE",
         "confidence": "MEDIUM",
-        "rationale": "Article states 'December rate increase fully priced into futures markets... focus to Chair Kevin Warsh's press conference and the Summary of Economic Projections for signals on how far monetary tightening will go.' Higher-for-longer rates typically negative for crypto.",
+        "rationale": "Article notes December rate hike priced in; focus on Chair Warsh's press conference and SEP for 2027 signals. Bond pros buying Treasuries at 5%+ yields suggests expectations of peaking rates.",
         "supporting_source_urls": [
           "https://www.coindesk.com/markets/2026/12/08/fed-s-december-rate-hike-is-priced-in-projections-for-2027-are-the-real-test",
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          "https://www.coindesk.com/markets/2026/12/08/bond-pros-prefer-buying-treasury-notes-with-the-10-year-yield-above-5"
         ],
         "invalidation_conditions": [
-          "Fed signals dovish pivot with 2027 rate projections below market expectations",
-          "FOMC statement emphasizes data-dependence without hawkish projections"
+          "FOMC statement indicates higher-for-longer stance",
+          "SEP shows increased 2027 rate projections",
+          "Chair Warsh emphasizes inflation persistence"
         ]
       }
     ],
     "upcoming_events": [
       {
-        "event": "FOMC Meeting with Summary of Economic Projections",
-        "scheduled_at": "2026-12-08T13:00:00Z",
+        "event": "Federal Reserve FOMC Meeting (December 2026) with Summary of Economic Projections",
+        "scheduled_at": "2026-12-08T00:00:00+00:00",
         "importance": "CRITICAL",
-        "what_to_watch": "Rate decision (hike priced in), SEP projections for 2027, Chair Warsh press conference tone on monetary tightening path",
+        "what_to_watch": "Rate decision (hike priced in), Chair Warsh press conference tone, 2027 SEP projections for rate path, impact on Bitcoin/ETH and risk assets",
         "source_urls": [
           "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
         ]
       },
       {
-        "event": "FOMC Meeting Day 2 - Statement and SEP Release",
-        "scheduled_at": "2026-12-09T19:00:00Z",
-        "importance": "CRITICAL",
-        "what_to_watch": "FOMC policy statement, Summary of Economic Projections (dot plot), press conference",
-        "source_urls": [
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-        ]
-      },
-      {
-        "event": "BLS Consumer Price Index for November 2026",
-        "scheduled_at": "2026-12-10T13:30:00Z",
+        "event": "U.S. CPI Release for November 2026",
+        "scheduled_at": "2026-12-10T13:30:00+00:00",
         "importance": "HIGH",
-        "what_to_watch": "CPI inflation data influencing Fed 2027 path, core vs headline, shelter component",
+        "what_to_watch": "Inflation trend influencing Fed 2027 policy; crypto market reaction to surprise",
         "source_urls": [
           "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
         ]
       },
       {
-        "event": "BLS Real Earnings for November 2026",
-        "scheduled_at": "2026-12-10T13:30:00Z",
+        "event": "U.S. PPI Release for November 2026",
+        "scheduled_at": "2026-12-15T13:30:00+00:00",
         "importance": "MEDIUM",
-        "what_to_watch": "Real wage growth trends affecting consumer spending and risk appetite",
+        "what_to_watch": "Producer inflation pipeline; secondary Fed policy input",
         "source_urls": [
           "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
         ]
       },
       {
-        "event": "BEA Personal Income and Outlays for November 2026",
-        "scheduled_at": "2026-12-23T13:30:00Z",
-        "importance": "MEDIUM",
-        "what_to_watch": "Consumer spending and income data, PCE inflation implications",
+        "event": "U.S. Import/Export Price Indexes for November 2026",
+        "scheduled_at": "2026-12-17T13:30:00+00:00",
+        "importance": "LOW",
+        "what_to_watch": "International price pressures; dollar implications",
+        "source_urls": [
+          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+        ]
+      },
+      {
+        "event": "BEA: U.S. International Transactions and Investment Position, Q3 2026",
+        "scheduled_at": "2026-12-18T13:30:00+00:00",
+        "importance": "LOW",
+        "what_to_watch": "Capital flows data; dollar and risk sentiment context",
         "source_urls": [
           "https://www.bea.gov/news/schedule"
         ]
       },
       {
-        "event": "BEA GDP Third Estimate for Q3 2026",
-        "scheduled_at": "2026-12-23T13:30:00Z",
+        "event": "BEA: GDP Third Estimate, Corporate Profits, State GDP, Q3 2026",
+        "scheduled_at": "2026-12-23T13:30:00+00:00",
         "importance": "MEDIUM",
-        "what_to_watch": "Final Q3 GDP reading, corporate profits, implications for Fed policy",
+        "what_to_watch": "Final Q3 GDP; corporate profits trend; recession risk signals",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
+        ]
+      },
+      {
+        "event": "BEA: Personal Income and Outlays, November 2026",
+        "scheduled_at": "2026-12-23T13:30:00+00:00",
+        "importance": "MEDIUM",
+        "what_to_watch": "Consumer spending and income; PCE inflation implications",
         "source_urls": [
           "https://www.bea.gov/news/schedule"
         ]
       }
     ],
     "limitations": [
-      "Analysis limited to supplied articles from CoinDesk and Cointelegraph on Dec 7-8, 2026; no independent verification of claims",
-      "No on-chain data, exchange order books, or proprietary research included",
-      "Fed calendar shows Dec 8-9 meeting but exact statement/press conference times not in supplied calendar extract",
-      "BLS/BEA schedules show release times in ET; converted to UTC approximately",
-      "Quantum/AI security timelines highly uncertain; expert disagreement noted in articles",
-      "Congressional hearing schedule not officially published; based on journalist assessment",
-      "KuCoin EU ban proposal not yet adopted; legal challenge announced",
-      "Bitcoin quantum BIP is proposal only; no code merge or activation timeline",
-      "Tornado Cash vulnerability severity not independently assessed",
-      "ETF flow data from single day (Monday); weekly trend not established",
-      "8 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-      "6 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+      "All information sourced from crypto media outlets (CoinDesk, Cointelegraph) which may have industry bias; no primary regulatory filings or official government statements directly verified",
+      "FOMC meeting date confirmed from Federal Reserve calendar but specific outcomes (rate decision, SEP details) are not yet known",
+      "Quantum/AI encryption threat timeline is speculative; articles report warnings and proposals but not consensus on imminence",
+      "KuCoin ban proposal is at early stage; court challenge noted but outcome uncertain",
+      "Tornado Cash warning from Ethereum Foundation researchers; not an official protocol upgrade or governance decision",
+      "Immunefi security flaw count is self-reported by a single firm; methodology not detailed in articles",
+      "Congressional hearing schedule for 2027 not yet published; article states intent but no specific dates",
+      "ECB Pontes timeline from Cointelegraph; not directly from ECB official communications",
+      "No on-chain data or exchange flow metrics provided in articles to verify ETF inflows, forced sales, or DeFi adoption claims",
+      "7 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window."
     ],
-    "generated_at": "2026-12-08T17:19:28.136212+00:00",
+    "generated_at": "2026-12-08T21:02:14.010915+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 191.137,
+    "ai_latency_seconds": 171.53,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
       "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
       "https://cointelegraph.com/magazine/higher-interest-rates-will-hurt-ai-gold-and-bitcoin-alice-liu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/bitcoin-consolidates-47k-traders-feds-tone-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/markets/fidelitys-340m-haul-bitcoin-etfs-out-slump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/apechain-restart-following-ai-cybersecurity-checks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/bittorrent-creator-proposes-smaller-quantum-resistant-signatures-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-hacks-nearly-triple-ai-hunt-security-flaws-immunefi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/dbs-launches-tokenized-physical-gold-singaporean-retail-investors?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/ecb-sets-may-2027-testing-campaign-pontes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/eu-proposes-kucoin-transaction-ban-russia-sanctions-package?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/ionic-digital-sells-bitcoin-data-center-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/qivalis-euro-stablecoin-rollout-ethereum-partners?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/should-bitcoin-honor-old-keys-if-quantum-computers-can-forge-signatures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/zcash-poll-near-unanimous-support-quantum-security-measures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://www.bea.gov/news/schedule",
       "https://www.coindesk.com/business/2026/11/24/crypto-m-and-a-in-2027-will-be-a-race-for-scale-as-wall-street-joins-the-hunt",
       "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets",
       "https://www.coindesk.com/business/2026/12/08/beyond-bitcoin-how-wall-street-s-biggest-firms-are-shaping-their-crypto-plans-for-2027",
+      "https://www.coindesk.com/business/2026/12/08/crypto-s-wild-west-lending-era-is-ending-as-wall-street-style-risk-managers-take-over-in-2027",
       "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment",
       "https://www.coindesk.com/business/2026/12/08/ubs-taps-galaxy-to-help-wealth-clients-shift-crypto-holdings-into-etps",
       "https://www.coindesk.com/daybook-us/2026/12/08/bitcoin-and-the-dollar-are-scrapping-their-usual-fourth-quarter-playbooks",
-      "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours",
       "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans",
       "https://www.coindesk.com/markets/2026/12/08/bitcoin-little-changed-as-etf-inflows-return-and-fear-lingers-in-options-before-fed-decision",
       "https://www.coindesk.com/markets/2026/12/08/bond-pros-prefer-buying-treasury-notes-with-the-10-year-yield-above-5",
@@ -2412,16 +2467,16 @@
     ],
     "telegram_notification": {
       "status": "SENT",
-      "message_id": 573
+      "message_id": 577
     }
   },
-  "updated_at": "2026-12-08T17:19:28.136427+00:00",
+  "updated_at": "2026-12-08T21:02:14.011177+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-08T17:19:28.734504+00:00",
-    "total_forecasts": 16,
+    "generated_at": "2026-12-08T21:02:14.431554+00:00",
+    "total_forecasts": 17,
     "resolved_forecasts": 0,
     "inconclusive_forecasts": 0,
-    "pending_forecasts": 16,
+    "pending_forecasts": 17,
     "brier_score": null,
     "brier_interpretation": "Not enough resolved forecasts to calculate a Brier score.",
     "outcomes": {
