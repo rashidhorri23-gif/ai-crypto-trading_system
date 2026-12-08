@@ -1,14 +1,39 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T06:55:59.663271+00:00
-- Status: analysis_failed
-- Decision: UNAVAILABLE
-- Market bias: UNKNOWN
+- Captured: 2026-12-08T07:06:02.350632+00:00
+- Status: success
+- Decision: WAIT
+- Market bias: BEARISH
 
-Analysis unavailable: RuntimeError: Model openrouter/free: output was truncated at the model token limit; incomplete output rejected.
-Model particle-ai/particle-1:free: output was truncated at the model token limit; incomplete output rejected.
-Model google/gemma-4-26b-a4b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
-Model google/gemma-4-31b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
+## Synthesis
+تحلیل‌ها سوگیری نزولی/خنثی دارند اما ورود، حد ضرر و سه هدف صریح ندارند.
+
+## Source consensus
+اکثر منابع ساختار نزولی یا رِنج را تأیید می‌کنند؛ هیچ‌کدام ستاپ کامل معاملاتی نمی‌دهند.
+
+## Analyst comparison
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی نزدیک: حرکت جانبی
+  - Levels: مقاومت۱ ۴۸,۷۹۰, مرجع ۴۷,۴۲۸, حمایت۱ ۴۶,۲۸۵
+  - Freshness: گزارش روزانه ۸ دسامبر ۲۰۲۶
+- **vexoda_bitcoin_analysis** — BEARISH: زیر میانگین ۲۰۰ و RSI اشباع فروش
+  - Levels: پیوت ۴۷,۳۲۰.۹۱, R1 ۴۸,۸۰۴.۶۰, حمایت ۴۵,۹۱۳.۸۸
+  - Freshness: جلسه ۸ دسامبر ۲۰۲۶
+- **delta_exchange_research** — BEARISH: تثبیت پس از رشد؛ ساختار زیر میانگین‌ها نزولی
+  - Levels: مقاومت ۴۸,۰۰۰-۵۰,۰۰۰, حمایت ۴۵,۰۰۰-۴۱,۰۰۰
+  - Freshness: ۸ دسامبر ۲۰۲۶
+
+## Scenarios
+- Bullish trigger: بسته‌شدن بالای ۴۸,۷۹۰ و تثبیت بالای ۵۰,۲۱۱.۶۳
+- Bearish trigger: شکست حمایت ۴۶,۲۸۵ و سپس ۴۵,۹۱۳.۸۸
+
+## Trade levels
+- Entry: None
+- Stop: None
+- Targets: None, None, None
+
+## Limitations
+- TradingView فاقد ایده قابل‌استفاده است
+- سطوح و پیش‌بینی‌ها کامل و هم‌راستا نیستند
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
