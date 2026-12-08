@@ -1,0 +1,163 @@
+"""Send deduplicated Kopyon copy-trading alerts to Telegram."""
+
+import json
+import os
+from pathlib import Path
+
+import requests
+
+ACTIVITY_REPORT = Path("Data/Reports/KopyonTop10Watcher/kopyon_trader_activity_history.json")
+WATCH_REPORT = Path("Data/Reports/KopyonTop10Watcher/kopyon_top10_position_watch.json")
+STATE_PATH = Path("Data/Signals/KopyonTelegramNotificationState.json")
+API_BASE = "https://api.telegram.org"
+
+
+def _load(path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _event_message(event, changed=False):
+    action = "به‌روزرسانی معامله" if changed else "معامله جدید"
+    return (
+        f"🔔 کپی‌تریدینگ Kopyon | {action}\n"
+        f"تریدر: {event.get('trader_name') or event.get('trader_id')}\n"
+        f"صرافی: {event.get('source')}\n"
+        f"نماد: {event.get('symbol')} | جهت: {event.get('side')}\n"
+        f"وضعیت: {event.get('status')}\n"
+        f"ورود: {event.get('entry_price')} | خروج: {event.get('close_price')}\n"
+        f"PnL: {event.get('pnl')} {event.get('pnl_currency')} ({event.get('pnl_basis')})"
+    )
+
+
+def build_notifications(activity, watch):
+    state = _load(STATE_PATH, {
+        "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": []
+    })
+    sent_events = set(state.get("sent_event_keys", []))
+    sent_alerts = set(state.get("sent_alert_keys", []))
+    sent_signals = set(state.get("sent_signal_keys", []))
+    sent_paper = set(state.get("sent_paper_keys", []))
+    notifications = []
+    new_event_keys = []
+    new_alert_keys = []
+    new_signal_keys = []
+    new_paper_keys = []
+
+    activity_generated_at = activity.get("generated_at")
+    for trader in activity.get("traders", []):
+        for event in trader.get("events", []):
+            key = event.get("event_key")
+            if not key or key in sent_events:
+                continue
+            is_new = bool(event.get("new_since_tracking_started"))
+            changed_this_poll = bool(
+                event.get("updated_at")
+                and event.get("updated_at") == activity_generated_at
+            )
+            if not (is_new or changed_this_poll):
+                continue
+            notifications.append((key, _event_message(event, changed=not is_new)))
+            new_event_keys.append(key)
+
+    for trader in watch.get("traders", []):
+        for position in trader.get("positions", []):
+            if not position.get("entry_candidate"):
+                continue
+            identity = position.get("position_id") or (
+                f"{position.get('symbol', '')}|{position.get('side', '')}|{position.get('opened_at', '')}"
+            )
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{identity}"
+            if key in sent_signals:
+                continue
+            action = position.get("paper_trade_action") or "CANDIDATE"
+            message = (
+                "📌 سیگنال کپی‌تریدینگ واجد شرایط ورود\n"
+                f"تریدر: {trader.get('name') or trader.get('trader_id')}\n"
+                f"صرافی: {trader.get('source')}\n"
+                f"{position.get('symbol')} {position.get('side')} | "
+                f"ROI تریدر: {position.get('roi_percent')}% | "
+                f"اهرم: {position.get('leverage')}x\n"
+                f"وضعیت Paper Trading: {action}\n"
+                f"قیمت مرجع OKX: {position.get('paper_trade_entry_price') or position.get('mark_price')}"
+            )
+            notifications.append((key, message))
+            new_signal_keys.append(key)
+
+    for trader in watch.get("traders", []):
+        for alert in trader.get("alerts", []):
+            position_identity = alert.get("position_id") or (
+                f"{alert.get('symbol', '')}|{alert.get('side', '')}|{alert.get('opened_at', '')}"
+            )
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{position_identity}"
+            if key in sent_alerts:
+                continue
+            message = (
+                "⚠️ هشدار پوزیشن باز زیان‌ده در کپی‌تریدینگ\n"
+                f"تریدر: {trader.get('name') or trader.get('trader_id')}\n"
+                f"صرافی: {trader.get('source')}\n"
+                f"{alert.get('symbol')} {alert.get('side')} | "
+                f"ROI: {alert.get('roi_percent')}% | "
+                f"اهرم: {alert.get('leverage')}x"
+            )
+            notifications.append((key, message))
+            new_alert_keys.append(key)
+
+    summary = watch.get("summary", {})
+    paper_counts = (
+        ("paper-open", "paper_trades_opened_this_run", "معامله شبیه‌سازی‌شده جدید باز شد"),
+        ("paper-close", "paper_trades_closed_this_run", "معامله شبیه‌سازی‌شده بسته شد"),
+    )
+    for prefix, field, description in paper_counts:
+        count = int(summary.get(field) or 0)
+        key = f"{prefix}:{watch.get('generated_at')}:{count}"
+        if count > 0 and key not in sent_paper:
+            notifications.append((key, f"🧪 Paper Trading: {count} {description}."))
+            new_paper_keys.append(key)
+
+    return notifications, state, new_event_keys, new_alert_keys, new_signal_keys, new_paper_keys
+
+
+def send_message(token, chat_id, message):
+    response = requests.post(
+        f"{API_BASE}/bot{token}/sendMessage",
+        json={"chat_id": chat_id, "text": message, "disable_web_page_preview": True},
+        timeout=30,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if not payload.get("ok"):
+        raise RuntimeError(f"Telegram rejected Kopyon notification: {payload}")
+
+
+def main():
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets are required.")
+
+    activity = _load(ACTIVITY_REPORT, {})
+    watch = _load(WATCH_REPORT, {})
+    notifications, state, event_keys, alert_keys, signal_keys, paper_keys = build_notifications(activity, watch)
+
+    delivered = 0
+    for key, message in notifications:
+        send_message(token, chat_id, message)
+        delivered += 1
+        if key in event_keys:
+            state.setdefault("sent_event_keys", []).append(key)
+        elif key in alert_keys:
+            state.setdefault("sent_alert_keys", []).append(key)
+        elif key in signal_keys:
+            state.setdefault("sent_signal_keys", []).append(key)
+        elif key in paper_keys:
+            state.setdefault("sent_paper_keys", []).append(key)
+
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Kopyon Telegram notifications delivered: {delivered}")
+
+
+if __name__ == "__main__":
+    main()
