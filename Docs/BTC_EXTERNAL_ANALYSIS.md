@@ -41,3 +41,11 @@ This report is deliberately separate from `current_btc_signal.json` and is not c
 ## Rollout
 
 The old BTC scheduled analysis and monitor workflows are disabled but remain manually dispatchable for rollback and reference. The legacy code is retained. The new pipeline must be validated against actual scheduled-run artifacts before any future integration with Paper Trading is considered.
+
+## Telegram delivery
+
+Scheduled runs and manual runs on the main branch send the report to the configured Telegram channel using `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` repository secrets.
+
+The attached image is selected from a cited source screenshot. Selection prioritizes a source whose published view matches the final market bias, then prefers quantitative analysis sources. Undated community chart ideas are excluded. If no suitable cited screenshot exists, delivery stops rather than sending an unrelated image.
+
+The Telegram caption includes the final decision, market bias, evidence-quality score, concise synthesis, relevant scenario triggers, and report link. A WAIT decision is explicitly presented as no active trade. This delivery does not connect to Paper Trading or exchange execution.
