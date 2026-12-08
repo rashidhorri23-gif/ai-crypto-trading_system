@@ -15,7 +15,7 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_trader_activity_history.py"
       - ".github/workflows/kopyon_top10_position_watcher.yml"
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
