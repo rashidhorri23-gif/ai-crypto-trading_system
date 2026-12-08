@@ -116,10 +116,10 @@ def build_notifications(activity, watch):
         if diagnostic_key not in set(state.get("sent_diagnostic_keys", [])):
             notifications.append((
                 diagnostic_key,
-                "🚨 هشدار اتصال Kopyon | اسکن ناقص است\\n"
-                f"خطای API در بررسی پوزیشن‌ها: {watch_api_errors} تریدر\\n"
-                f"خطای API در تاریخچه معاملات: {activity_api_errors} تریدر\\n"
-                "هیچ سیگنال جدیدی قابل تأیید نیست. این وضعیت به معنی نبود فرصت معاملاتی نیست؛ داده از Kopyon دریافت نشده است.\\n"
+                "🚨 هشدار اتصال Kopyon | اسکن ناقص است\n"
+                f"خطای API در بررسی پوزیشن‌ها: {watch_api_errors} تریدر\n"
+                f"خطای API در تاریخچه معاملات: {activity_api_errors} تریدر\n"
+                "هیچ سیگنال جدیدی قابل تأیید نیست. این وضعیت به معنی نبود فرصت معاملاتی نیست؛ داده از Kopyon دریافت نشده است.\n"
                 "علت ثبت‌شده در اجرای اخیر: HTTP 429 (محدودیت درخواست سرویس)."
             ))
 
