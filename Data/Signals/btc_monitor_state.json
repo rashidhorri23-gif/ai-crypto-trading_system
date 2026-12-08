@@ -27,7 +27,7 @@
     "265f5febb075b696587a2d0cdc1f30da777a7eddb0cd60c90aff3a1b21c84818",
     "2badd1676d861f4a4ca44125ae888ff82c0a24af9260651ed72cca85012ba784"
   ],
-  "last_processed_5m_timestamp": 1796701200,
+  "last_processed_5m_timestamp": 1796704800,
   "last_analysis_id": "85c07146-37f7-481b-813b-abb16b3babf9",
   "last_trade_action_analysis_id": "85c07146-37f7-481b-813b-abb16b3babf9",
   "pending_signal": null,
@@ -38,7 +38,8 @@
     "eaa9c43c8a42842d43c78d96086b6a7acfa5bb02a36f9306272ae55745ff9e2e",
     "3e6439e977da4a08f0d8783eae7bfa53f6bd105b210a89cf08cfab93625564d4",
     "f17db2a0d766f4090d0f88686f426b4a5a093b2aab5c3c49842809b659c7666c",
-    "636b8e163977a70f502d6c7ea0c80eb93651e6d2a4167ebe93ba4ef6d34bf78b"
+    "636b8e163977a70f502d6c7ea0c80eb93651e6d2a4167ebe93ba4ef6d34bf78b",
+    "bf2a5a519130c17fca183de766dce6f0acec28734d7bee043f5bc3789374f1bf"
   ],
   "last_completed_ai_close_id": "065749e6-45d5-420d-bfb2-89214d4ca8ec",
   "target_watch": {
@@ -63,14 +64,15 @@
       "TP2": false,
       "TP3": false,
       "STOP_LOSS": false,
-      "WATCH_EXPIRED": false
+      "WATCH_EXPIRED": true
     },
-    "status": "ACTIVE",
+    "status": "EXPIRED",
     "expires_at": 1796702400.0,
     "created_at": "2026-12-07T08:23:51.534080+00:00",
     "reached_at": {
       "TP1": "2026-12-07T08:35:00+00:00"
-    }
+    },
+    "expired_at": "2026-12-08T04:05:00+00:00"
   },
   "last_opened_analysis_id": "fbc1567c-c208-446b-b153-b2d5e405021e"
 }
