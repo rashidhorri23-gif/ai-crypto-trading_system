@@ -20,17 +20,24 @@ def _analysis(decision="WAIT"):
         "source_consensus": "توافق محدود",
         "analyst_comparison": [
             {
-                "source_id": "investing_technical",
+                "source_id": "coinlore_btc_technical",
                 "published_view": "NEUTRAL",
                 "key_levels": [],
                 "summary": "خنثی",
                 "freshness": "UNKNOWN",
             },
             {
-                "source_id": "tradingview_ideas",
+                "source_id": "investember_btc_technical",
                 "published_view": "UNCLEAR",
                 "key_levels": [],
                 "summary": "تحلیل دوم",
+                "freshness": "UNKNOWN",
+            },
+            {
+                "source_id": "finora_btc_analysis",
+                "published_view": "BEARISH",
+                "key_levels": [],
+                "summary": "تحلیل سوم",
                 "freshness": "UNKNOWN",
             }
         ],
@@ -42,7 +49,11 @@ def _analysis(decision="WAIT"):
         "take_profit_2": None,
         "take_profit_3": None,
         "risk_reward_ratio": None,
-        "source_references": ["investing_technical", "tradingview_ideas"],
+        "source_references": [
+            "coinlore_btc_technical",
+            "investember_btc_technical",
+            "finora_btc_analysis",
+        ],
         "data_limitations": [],
     }
 
@@ -53,7 +64,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "captured_at_utc": "2026-12-08T06:00:00Z",
             "status": "insufficient_sources",
             "analysis": None,
-            "error": "Fewer than two public sources were collected successfully.",
+            "error": "Fewer than three independent technical-analysis sources were collected successfully.",
             "sources": [],
         }
         markdown = render_markdown(report)
@@ -105,8 +116,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "\n\nRULES:", 1
         )[0]
         evidence = json.loads(evidence_text)
-        self.assertEqual(len(evidence[0]["public_ideas"]), 0)
-        self.assertEqual(len(evidence[0]["page_text"]), 320)
+        self.assertEqual(evidence, [])
         self.assertIn("Ignore undated community ideas", prompt)
         self.assertIn("max 20 words", prompt)
 
@@ -176,9 +186,9 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
 
     def setUp(self):
         self.sources = {
-            "tradingview_ideas",
-            "investing_technical",
-            "fxstreet_analysis",
+            "coinlore_btc_technical",
+            "investember_btc_technical",
+            "finora_btc_analysis",
         }
 
     def test_wait_without_trade_levels_is_valid(self):
