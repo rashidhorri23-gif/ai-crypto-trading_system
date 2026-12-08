@@ -37,7 +37,7 @@ jobs:
       - name: Install Dependencies
         run: python -m pip install requests
       - name: Run Watcher Tests
-        run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_daily_performance_report Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_trader_activity_history -v
+        run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_daily_performance_report Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_trader_activity_history Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_telegram_notifications -v
 
   watch:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
