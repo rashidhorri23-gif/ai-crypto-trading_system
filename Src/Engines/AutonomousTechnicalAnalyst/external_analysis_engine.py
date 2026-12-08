@@ -12,7 +12,7 @@ from .external_analysis_sources import collect_public_sources, save_source_colle
 from .vision_provider import ask_openrouter_vision
 
 
-MINIMUM_SUCCESSFUL_SOURCES = 2
+MINIMUM_SUCCESSFUL_SOURCES = 3
 IMAGE_WIDTH = 760
 IMAGE_HEIGHT = 520
 
@@ -86,6 +86,8 @@ def build_analysis_prompt(collection):
                     usable_ideas.append(idea)
                 if usable_ideas:
                     break
+            if not usable_ideas:
+                continue
         evidence.append({
             "source_id": source["id"],
             "source_name": source["name"],
@@ -93,7 +95,10 @@ def build_analysis_prompt(collection):
             "url": source["url"],
             "published_at_utc": source["published_at_utc"],
             "captured_at_utc": source["captured_at_utc"],
-            "page_text": (source["page_text"] or "")[:320 if is_community else 650],
+            "page_text": (
+                "" if is_community
+                else (source["page_text"] or "")[:650]
+            ),
             "public_ideas": [
                 {
                     "title": idea.get("title"),
@@ -126,7 +131,7 @@ RULES:
   Ignore undated community ideas. Never use historical community levels as current.
 - Ignore stale, contradictory-to-live-price, unrelated or promotional material.
 - Do not invent prices, patterns, authors, dates, levels or trade setups.
-- Use at most three independent usable sources. Compare at least two.
+- Use at most five independent usable sources. Compare at least three.
 - State agreement and disagreement. Treat neutral/sideways forecasts distinctly.
 - If evidence is insufficient or no defensible entry exists, choose WAIT.
 - A LONG/SHORT requires explicit, coherent source-supported entry, stop and
@@ -154,7 +159,7 @@ Return ONLY compact valid JSON with exactly these fields:
   "take_profit_2":null,
   "take_profit_3":null,
   "risk_reward_ratio":null,
-  "source_references":["source_id","source_id"],
+  "source_references":["source_id","source_id","source_id"],
   "data_limitations":["Persian short limitation"]
 }}
 For WAIT, all six trade numeric fields must be null.
@@ -186,8 +191,8 @@ def validate_analysis(data, available_source_ids):
         raise ValueError("AI confidence must be between 0 and 100.")
 
     references = data["source_references"]
-    if not isinstance(references, list) or len(set(references)) < 2:
-        raise ValueError("AI must cite at least two independent collected sources.")
+    if not isinstance(references, list) or len(set(references)) < 3:
+        raise ValueError("AI must cite at least three independent collected sources.")
     if not set(references).issubset(available_source_ids):
         raise ValueError("AI cited a source that was not collected.")
 
@@ -236,8 +241,8 @@ def validate_analysis(data, available_source_ids):
         for item in comparisons
         if isinstance(item, dict)
     }
-    if len(compared_sources) < 2:
-        raise ValueError("Analyst comparison must include at least two sources.")
+    if len(compared_sources) < 3:
+        raise ValueError("Analyst comparison must include at least three sources.")
     if not compared_sources.issubset(available_source_ids):
         raise ValueError("Analyst comparison contains an unknown source.")
     for item in comparisons:
@@ -343,6 +348,7 @@ def render_markdown(report):
         f"- Status: {report.get('status', 'UNKNOWN')}",
         f"- Decision: {analysis.get('decision', 'UNAVAILABLE')}",
         f"- Market bias: {analysis.get('market_bias', 'UNKNOWN')}",
+        f"- Sources: {report.get('usable_source_count', report.get('successful_source_count', 0))} independent technical sources",
         "",
     ]
     if analysis:
@@ -409,6 +415,11 @@ def run_external_btc_analysis():
         "asset": "BTC",
         "analysis_interval_hours": 4,
         "successful_source_count": collection["successful_source_count"],
+        "usable_source_count": sum(
+            source["status"] == "success"
+            and source.get("kind") != "community_chart_ideas"
+            for source in collection["sources"]
+        ),
         "sources": [
             {
                 key: source.get(key)
@@ -435,10 +446,10 @@ def run_external_btc_analysis():
         "error": None,
     }
 
-    if collection["successful_source_count"] < MINIMUM_SUCCESSFUL_SOURCES:
+    if report["usable_source_count"] < MINIMUM_SUCCESSFUL_SOURCES:
         report["error"] = (
-            "Fewer than two public sources were collected successfully; "
-            "AI synthesis was skipped."
+            "Fewer than three independent technical-analysis sources were "
+            "collected successfully; AI synthesis was skipped."
         )
     else:
         try:
@@ -449,6 +460,7 @@ def run_external_btc_analysis():
             source_ids = {
                 source["id"] for source in collection["sources"]
                 if source["status"] == "success"
+                and source.get("kind") != "community_chart_ideas"
             }
             prompt = build_analysis_prompt(collection)
             result = ask_openrouter_vision(
@@ -486,7 +498,8 @@ def run_external_btc_analysis():
     print(
         f"BTC external analysis status={report['status']}; "
         f"sources={report['successful_source_count']}/"
-        f"{len(report['sources'])}."
+        f"{len(report['sources'])}; "
+        f"technical_sources={report['usable_source_count']}."
     )
     if report["error"]:
         print("Analysis note: " + report["error"])
