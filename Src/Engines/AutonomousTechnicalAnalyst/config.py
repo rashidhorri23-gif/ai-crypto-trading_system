@@ -18,6 +18,7 @@ class Config:
 
     # AI request settings
     MAX_OUTPUT_TOKENS = 6000
+    MAX_VISION_OUTPUT_TOKENS = 2200
     REQUEST_TIMEOUT = 60
     MAX_RETRIES = 2
     RETRY_BASE_SECONDS = 2
