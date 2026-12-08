@@ -132,7 +132,10 @@ class KopyonAuditClient:
                         continue
                     with self._request_lock:
                         self.rate_limited_until = time.monotonic() + 60.0
-                    response.raise_for_status()
+                    raise KopyonAPIError(
+                        f"Kopyon API returned HTTP 429 for {source}/{endpoint}; "
+                        "rate-limit circuit opened for 60 seconds."
+                    )
                 if status in {500, 502, 503, 504} and attempt < MAX_ATTEMPTS - 1:
                     time.sleep(2 ** (attempt + 1))
                     continue
