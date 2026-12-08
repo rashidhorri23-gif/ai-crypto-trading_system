@@ -812,7 +812,7 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         session.get.return_value = response
         client = KopyonAuditClient("test-key", session=session, max_requests=10)
 
-        with self.assertRaises(requests.HTTPError):
+        with self.assertRaisesRegex(Exception, "rate-limit circuit opened"):
             client.get("okx-copy-trading", "openPositions", {"traderId": "1"})
 
         self.assertEqual(client.request_count, 2)
