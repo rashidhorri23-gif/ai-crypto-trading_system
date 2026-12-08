@@ -100,8 +100,8 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             }]
         }
         prompt = build_analysis_prompt(collection)
-        evidence_text = prompt.split("SOURCE EVIDENCE:\n", 1)[1].split(
-            "\n\nMANDATORY RULES:", 1
+        evidence_text = prompt.split("EVIDENCE:\n", 1)[1].split(
+            "\n\nRULES:", 1
         )[0]
         evidence = json.loads(evidence_text)
         self.assertEqual(len(evidence[0]["public_ideas"]), 0)
