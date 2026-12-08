@@ -136,9 +136,13 @@ def collect_public_sources(output_dir):
                 result["ideas"] = _extract_ideas(
                     page, source["url"], source["id"]
                 )
-                result["published_at_utc"] = page.locator(
+                published_meta = page.locator(
                     'meta[property="article:published_time"]'
-                ).get_attribute("content", timeout=1500)
+                )
+                if published_meta.count():
+                    result["published_at_utc"] = published_meta.first.get_attribute(
+                        "content", timeout=1500
+                    )
                 screenshot = output_dir / f'{source["id"]}.png'
                 page.screenshot(
                     path=str(screenshot),
