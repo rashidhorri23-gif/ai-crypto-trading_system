@@ -1,15 +1,47 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T13:29:26.192684+00:00
-- Status: analysis_failed
-- Decision: UNAVAILABLE
-- Market bias: UNKNOWN
+- Captured: 2026-12-08T17:18:55.613797+00:00
+- Status: success
+- Decision: WAIT
+- Market bias: BEARISH
 - Sources: 6 independent technical sources
 
-Analysis unavailable: RuntimeError: Model openrouter/free: output was truncated at the model token limit; incomplete output rejected.
-Model particle-ai/particle-1:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Particle AI","is_byok":false,"provider_error_code":"admission_queue_timeout","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":1,"retry_after_seconds_raw":1,"headers":{"Retry-After":"1"}}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
-Model google/gemma-4-26b-a4b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
-Model google/gemma-4-31b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
+## Synthesis
+اکثر منابع نزولی‌اند اما اشباع فروش و نبود ستاپ ورود منسجم، صبر را توجیه می‌کند.
+
+## Source consensus
+توافق بر ساختار نزولی و مقاومت نزدیک؛ اختلاف در خنثی‌بودن کوتاه‌مدت بیت‌تایمینگ.
+
+## Analyst comparison
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی خنثی و نوسان جانبی تا بسته‌شدن بعدی
+  - Levels: Resistance 1: 48,790, Support 1: 46,285
+  - Freshness: گزارش 2026-12-08
+- **vexoda_bitcoin_analysis** — BEARISH: نزولی زیر میانگین ۲۰۰ جلسه‌ای؛ فروش در مقاومت محتمل
+  - Levels: Pivot: 47,320.91, R1: 48,804.60, Invalidation: 50,211.63
+  - Freshness: جلسه 8 دسامبر بر پایه 7 دسامبر
+- **coinlore_btc_technical** — BEARISH: روند روزانه به‌شدت نزولی و اشباع فروش
+  - Levels: RSI(14): 25.87, Overall Rating: Sell -24.67
+  - Freshness: به‌روزرسانی 17 ساعت قبل از ثبت
+- **finora_btc_analysis** — BEARISH: ساختار نزولی در تایم‌فریم‌های ۱ساعته، ۴ساعته و روزانه
+  - Levels: 1h flip: 48,250.0, Last price: 46,407.8
+  - Freshness: 2026-12-08 16:20 UTC
+- **delta_exchange_research** — BEARISH: تثبیت پس از بازیابی؛ ساختار کلی همچنان نزولی
+  - Levels: Resistance: 48,000-50,000, Support: 40,000-41,000
+  - Freshness: 2026-12-08
+
+## Scenarios
+- Bullish trigger: بستن معتبر بالای 50,211.63
+- Bearish trigger: رد مقاومت 48,804.60 و ماندن زیر 50,211.63
+
+## Trade levels
+- Entry: None
+- Stop: None
+- Targets: None, None, None
+
+## Limitations
+- قیمت‌ها میان منابع متفاوت است
+- زمان انتشار برخی منابع صریح نیست
+- ستاپ ورود، حد ضرر و سه هدف منسجم ارائه نشده است
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
