@@ -5,6 +5,7 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_telegram_notifications.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_daily_performance_report.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_daily_performance_report.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_trader_activity_history.py"
@@ -79,6 +80,21 @@ jobs:
           fi
       - name: Build Daily Performance Report
         run: python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_daily_performance_report
+      - name: Send Kopyon Copy-Trading Telegram Alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications
+      - name: Persist Telegram Notification State
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data/Signals/KopyonTelegramNotificationState.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Persist Kopyon Telegram notification state"
+            git push
+          fi
       - name: Upload Position Watch and Daily Performance Reports
         uses: actions/upload-artifact@v4
         with:
