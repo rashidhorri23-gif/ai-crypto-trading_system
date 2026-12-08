@@ -35,6 +35,7 @@ def build_notifications(activity, watch):
     state = _load(STATE_PATH, {"sent_event_keys": [], "sent_alert_keys": []})
     sent_events = set(state.get("sent_event_keys", []))
     sent_alerts = set(state.get("sent_alert_keys", []))
+    sent_paper = set(state.get("sent_paper_keys", []))
     notifications = []
     new_event_keys = []
     new_alert_keys = []
@@ -54,7 +55,7 @@ def build_notifications(activity, watch):
     for trader in watch.get("traders", []):
         for alert in trader.get("alerts", []):
             key = "|".join(str(alert.get(field, "")) for field in (
-                "symbol", "side", "leverage", "roi_percent", "unrealized_pnl"
+                "symbol", "side"
             ))
             key = f"{trader.get('source')}:{trader.get('trader_id')}:{key}"
             if key in sent_alerts:
@@ -71,14 +72,16 @@ def build_notifications(activity, watch):
             new_alert_keys.append(key)
 
     summary = watch.get("summary", {})
-    if summary.get("paper_trades_opened_this_run", 0):
+    paper_open_key = f"paper-open:{watch.get('generated_at')}"
+    if summary.get("paper_trades_opened_this_run", 0) and paper_open_key not in sent_paper:
         notifications.append((
-            f"paper-open:{watch.get('generated_at')}",
+            paper_open_key,
             f"🧪 Paper Trading: {summary['paper_trades_opened_this_run']} معامله شبیه‌سازی‌شده جدید باز شد."
         ))
-    if summary.get("paper_trades_closed_this_run", 0):
+    paper_close_key = f"paper-close:{watch.get('generated_at')}"
+    if summary.get("paper_trades_closed_this_run", 0) and paper_close_key not in sent_paper:
         notifications.append((
-            f"paper-close:{watch.get('generated_at')}",
+            paper_close_key,
             f"🧪 Paper Trading: {summary['paper_trades_closed_this_run']} معامله شبیه‌سازی‌شده بسته شد."
         ))
 
