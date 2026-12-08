@@ -14,12 +14,12 @@ on:
       sample_size:
         description: "Number of top traders to inspect per source (1-50)"
         required: true
-        default: "20"
+        default: "50"
         type: string
       max_requests:
         description: "Maximum Kopyon API requests for this run, including retries"
         required: true
-        default: "1100"
+        default: "2500"
         type: string
       deep_history_rows:
         description: "Target valid closed trades for each initial Tier A candidate (20-500)"
