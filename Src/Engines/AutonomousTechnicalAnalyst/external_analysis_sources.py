@@ -199,7 +199,15 @@ def collect_public_sources(output_dir):
                     finally:
                         detail_page.close()
 
-                if result["page_text"]:
+                blocked_markers = (
+                    "access denied",
+                    "just a moment...",
+                    "verify you are human",
+                    "checking your browser",
+                )
+                if any(marker in result["page_text"].lower() for marker in blocked_markers):
+                    result["error"] = "Source returned an anti-bot or access-denied page."
+                elif result["page_text"]:
                     result["status"] = "success"
                 else:
                     result["error"] = "Page loaded but no readable text was found."
