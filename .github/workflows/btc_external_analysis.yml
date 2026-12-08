@@ -6,6 +6,7 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
@@ -16,6 +17,7 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
