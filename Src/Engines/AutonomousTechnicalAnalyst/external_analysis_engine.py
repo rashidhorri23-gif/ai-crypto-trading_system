@@ -230,12 +230,27 @@ def validate_analysis(data, available_source_ids):
             valid = stop > entry > tp1 > tp2 > tp3
         if not valid:
             raise ValueError("Trade levels have invalid LONG/SHORT geometry.")
+        expected_bias = "BULLISH" if data["decision"] == "LONG" else "BEARISH"
+        if data["market_bias"] != expected_bias:
+            raise ValueError("Trade decision conflicts with market_bias.")
         reward_ratio = data["risk_reward_ratio"]
         if reward_ratio is None or reward_ratio <= 0:
             raise ValueError("Trade setup requires a positive risk/reward ratio.")
+        expected_ratio = abs(tp1 - entry) / abs(entry - stop)
+        if abs(reward_ratio - expected_ratio) > max(0.1, expected_ratio * 0.2):
+            raise ValueError("Risk/reward ratio does not match entry, stop and TP1.")
 
     if not isinstance(data["analyst_comparison"], list):
         raise ValueError("analyst_comparison must be a list.")
+    compared_sources = {
+        item.get("source_id")
+        for item in data["analyst_comparison"]
+        if isinstance(item, dict)
+    }
+    if len(compared_sources) < 2:
+        raise ValueError("Analyst comparison must include at least two sources.")
+    if not compared_sources.issubset(available_source_ids):
+        raise ValueError("Analyst comparison contains an unknown source.")
     for item in data["analyst_comparison"]:
         if item.get("source_id") not in available_source_ids:
             raise ValueError("Analyst comparison contains an unknown source.")
