@@ -114,10 +114,10 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "\n\nMANDATORY RULES:", 1
         )[0]
         evidence = json.loads(evidence_text)
-        self.assertEqual(len(evidence[0]["public_ideas"]), 2)
-        self.assertEqual(len(evidence[0]["page_text"]), 1800)
-        self.assertEqual(len(evidence[0]["public_ideas"][0]["text"]), 600)
-        self.assertEqual(len(evidence[0]["public_ideas"][0]["detail_text"]), 1000)
+        self.assertEqual(len(evidence[0]["public_ideas"]), 1)
+        self.assertEqual(len(evidence[0]["page_text"]), 900)
+        self.assertEqual(len(evidence[0]["public_ideas"][0]["text"]), 350)
+        self.assertNotIn("detail_text", evidence[0]["public_ideas"][0])
         self.assertIn("last 48 hours", prompt)
         self.assertIn("differs from the", prompt)
 
