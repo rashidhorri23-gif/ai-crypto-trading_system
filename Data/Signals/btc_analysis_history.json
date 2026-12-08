@@ -1573,7 +1573,100 @@
       },
       "reasoning": "ساختار 4H همچنان نزولی است و تایید تغییر جهت وجود ندارد. الگوهای صعودی تاییدشده 15M با ADX ضعیف و sweep سقف متضاد هستند. تضاد تایم‌فریم‌ها و عدم ورود معتبر باعث تصمیم WAIT می‌شود.",
       "previous_signal_action": "NONE"
+    },
+    {
+      "analysis_id": "36a7541b-b8b2-48f1-bca2-11bd3a676c8a",
+      "analysis_parent_id": "85c07146-37f7-481b-813b-abb16b3babf9",
+      "generated_at": "2026-12-08T04:53:17.821743+00:00",
+      "decision": "WAIT",
+      "market_bias": "NEUTRAL",
+      "confidence": 60,
+      "entry": {
+        "entry_type": "NONE",
+        "entry_price": null,
+        "entry_zone_low": null,
+        "entry_zone_high": null,
+        "entry_expires_at": null
+      },
+      "stop_loss": null,
+      "take_profit_1": null,
+      "take_profit_2": null,
+      "take_profit_3": null,
+      "forecast": {
+        "timeframes": {
+          "4H": {
+            "bullish": {
+              "target_zone_low": 48000.0,
+              "target_zone_high": 49200.0,
+              "invalidation_price": 46550.3,
+              "horizon_candles": 6,
+              "confidence": 45,
+              "trigger": "بسته شدن 4H بالای 48272 با حجم",
+              "breakout_level": 51459.4
+            },
+            "bearish": {
+              "target_zone_low": 46000.0,
+              "target_zone_high": 46600.0,
+              "invalidation_price": 47580.0,
+              "horizon_candles": 6,
+              "confidence": 50,
+              "trigger": "بسته شدن 4H زیر 46550 با کاهش حجم",
+              "breakout_level": 40787.1
+            }
+          },
+          "15M": {
+            "bullish": {
+              "target_zone_low": 47300.0,
+              "target_zone_high": 47600.0,
+              "invalidation_price": 46966.2,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "تثبیت 15M بالای 47498 با حجم"
+            },
+            "bearish": {
+              "target_zone_low": 46800.0,
+              "target_zone_high": 47000.0,
+              "invalidation_price": 47498.4,
+              "horizon_candles": 8,
+              "confidence": 50,
+              "trigger": "بسته شدن 15M زیر 46966 با افزایش حجم"
+            }
+          },
+          "5M": {
+            "bullish": {
+              "target_zone_low": 47300.0,
+              "target_zone_high": 47500.0,
+              "invalidation_price": 47147.7,
+              "horizon_candles": 12,
+              "confidence": 50,
+              "trigger": "بسته شدن 5M بالای 47307 با حجم"
+            },
+            "bearish": {
+              "target_zone_low": 47000.0,
+              "target_zone_high": 47150.0,
+              "invalidation_price": 47307.4,
+              "horizon_candles": 12,
+              "confidence": 50,
+              "trigger": "بسته شدن 5M زیر 47147 با کاهش حجم"
+            }
+          }
+        }
+      },
+      "conditional_trade_plans": {
+        "LONG": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 51459.4
+        },
+        "SHORT": {
+          "status": "UNAVAILABLE",
+          "reason": "The 4H target or invalidation levels do not form a valid retest trade geometry.",
+          "breakout_level": 40787.1
+        }
+      },
+      "reasoning": "ساختار 4H و 1H نزولی است و مثلث متقارن تاییدشده 1H منفی است. تایم‌فریم 5M بویای صعودی دارد اما با تایم‌فریم‌های بالاتر متضاد است. عدم تایید جهت و تضاد تایم‌فریم‌ها باعث تصمیم WAIT می‌شود.",
+      "previous_signal_action": "NONE"
     }
   ],
-  "updated_at": "2026-12-07T23:57:36.861291+00:00"
+  "updated_at": "2026-12-08T04:53:21.054159+00:00"
 }
