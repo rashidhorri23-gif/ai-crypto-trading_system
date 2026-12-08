@@ -184,7 +184,11 @@ def discover_free_vision_models(limit=None):
 
             if (
                 max_completion_tokens is not None
-                and max_completion_tokens < Config.MAX_OUTPUT_TOKENS
+                and max_completion_tokens < getattr(
+                    Config,
+                    "MAX_VISION_OUTPUT_TOKENS",
+                    Config.MAX_OUTPUT_TOKENS,
+                )
             ):
                 continue
 
@@ -527,7 +531,11 @@ def ask_openrouter_vision(
                     ],
                 }
             ],
-            "max_tokens": Config.MAX_OUTPUT_TOKENS,
+            "max_tokens": getattr(
+                Config,
+                "MAX_VISION_OUTPUT_TOKENS",
+                Config.MAX_OUTPUT_TOKENS,
+            ),
             "temperature": 0.1,
         }
 
