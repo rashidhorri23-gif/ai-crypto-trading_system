@@ -742,5 +742,63 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(DEFAULT_MAX_API_REQUESTS, 1100)
 
 
+    def test_quality_watchlist_uses_deep_reassessment_tier_and_entry_status(self):
+        report = {
+            "sources": [{
+                "source": "bingx-copy-trading",
+                "label": "BingX Copy Trading",
+                "traders": [
+                    {
+                        "trader_id": "DOWNGRADED_C",
+                        "name": "Deep Tier C",
+                        "copy_quality_assessment": {
+                            "tier": "A", "entry_ready": True, "entry_ready_positions": [{"symbol": "BTCUSDT"}],
+                        },
+                        "deep_validation": {
+                            "reassessed_tier": "C",
+                            "reassessed_assessment": {
+                                "tier": "C", "entry_ready": False, "entry_ready_positions": [],
+                                "quality_rejection_reasons": ["deep_history_failed"],
+                            },
+                        },
+                    },
+                    {
+                        "trader_id": "DOWNGRADED_B",
+                        "name": "Deep Tier B",
+                        "copy_quality_assessment": {"tier": "A", "entry_ready": True},
+                        "deep_validation": {
+                            "reassessed_tier": "B",
+                            "reassessed_assessment": {
+                                "tier": "B", "entry_ready": True, "entry_ready_positions": [{"symbol": "ETHUSDT"}],
+                            },
+                        },
+                    },
+                    {
+                        "trader_id": "RETAINED_A",
+                        "name": "Deep Tier A",
+                        "copy_quality_assessment": {"tier": "A", "entry_ready": False},
+                        "deep_validation": {
+                            "reassessed_tier": "A",
+                            "reassessed_assessment": {
+                                "tier": "A", "entry_ready": True, "entry_ready_positions": [{"symbol": "SOLUSDT"}],
+                            },
+                        },
+                    },
+                ],
+            }],
+        }
+
+        watchlist = build_quality_watchlist(report)
+        by_id = {item["trader_id"]: item for item in watchlist["candidates"]}
+
+        self.assertNotIn("DOWNGRADED_C", by_id)
+        self.assertEqual(by_id["DOWNGRADED_B"]["tier"], "B")
+        self.assertFalse(by_id["DOWNGRADED_B"]["entry_ready"])
+        self.assertEqual(by_id["DOWNGRADED_B"]["watchlist_status"], "WATCHLIST_ONLY")
+        self.assertEqual(by_id["RETAINED_A"]["tier"], "A")
+        self.assertTrue(by_id["RETAINED_A"]["entry_ready"])
+        self.assertEqual(by_id["RETAINED_A"]["entry_ready_positions"][0]["symbol"], "SOLUSDT")
+
+
 if __name__ == "__main__":
     unittest.main()
