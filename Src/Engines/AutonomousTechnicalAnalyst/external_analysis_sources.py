@@ -34,6 +34,24 @@ SOURCES = [
         "url": "https://www.coindesk.com/tag/bitcoin/",
         "kind": "editorial_technical_analysis",
     },
+    {
+        "id": "btctiming_daily_analysis",
+        "name": "BTCtiming Daily Bitcoin Analysis",
+        "url": "https://btctiming.com/en/analysis/BTC/",
+        "kind": "quantitative_technical_analysis",
+    },
+    {
+        "id": "vexoda_bitcoin_analysis",
+        "name": "Vexoda Bitcoin Technical Analysis",
+        "url": "https://vexoda.com/en/analysis/btcusd",
+        "kind": "quantitative_technical_analysis",
+    },
+    {
+        "id": "delta_exchange_research",
+        "name": "Delta Exchange Daily Crypto Research",
+        "url": "https://www.delta.exchange/blog/daily-crypto-price-analysis",
+        "kind": "editorial_market_analysis",
+    },
 ]
 
 MAX_TEXT_CHARS = 10000
