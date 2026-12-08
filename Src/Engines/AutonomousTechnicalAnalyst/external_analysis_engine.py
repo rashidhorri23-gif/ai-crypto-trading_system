@@ -334,8 +334,19 @@ def run_external_btc_analysis():
                 for key in (
                     "id", "name", "url", "kind", "status",
                     "captured_at_utc", "published_at_utc",
-                    "page_title", "ideas", "error",
+                    "page_title", "http_status", "error",
                 )
+            } | {
+                "ideas": [
+                    {
+                        field: idea.get(field)
+                        for field in (
+                            "title", "url", "text", "detail_text",
+                            "published_at_utc",
+                        )
+                    }
+                    for idea in source["ideas"]
+                ]
             }
             for source in collection["sources"]
         ],
