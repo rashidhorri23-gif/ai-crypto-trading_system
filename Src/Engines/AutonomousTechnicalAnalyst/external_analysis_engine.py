@@ -257,16 +257,18 @@ def validate_analysis(data, available_source_ids):
 
 
 def render_markdown(report):
+    analysis = report.get("analysis")
+    if not isinstance(analysis, dict):
+        analysis = {}
     lines = [
         "# BTC External Technical Analysis",
         "",
-        f"- Captured: {report['captured_at_utc']}",
-        f"- Status: {report['status']}",
-        f"- Decision: {report.get('analysis', {}).get('decision', 'UNAVAILABLE')}",
-        f"- Market bias: {report.get('analysis', {}).get('market_bias', 'UNKNOWN')}",
+        f"- Captured: {report.get('captured_at_utc', 'UNKNOWN')}",
+        f"- Status: {report.get('status', 'UNKNOWN')}",
+        f"- Decision: {analysis.get('decision', 'UNAVAILABLE')}",
+        f"- Market bias: {analysis.get('market_bias', 'UNKNOWN')}",
         "",
     ]
-    analysis = report.get("analysis")
     if analysis:
         lines.extend([
             "## Synthesis",
@@ -285,8 +287,8 @@ def render_markdown(report):
         lines.extend([
             "",
             "## Scenarios",
-            f"- Bullish trigger: {analysis.get('bullish_scenario', {}).get('trigger')}",
-            f"- Bearish trigger: {analysis.get('bearish_scenario', {}).get('trigger')}",
+            f"- Bullish trigger: {(analysis.get('bullish_scenario') or {}).get('trigger', 'UNAVAILABLE')}",
+            f"- Bearish trigger: {(analysis.get('bearish_scenario') or {}).get('trigger', 'UNAVAILABLE')}",
             "",
             "## Trade levels",
             f"- Entry: {analysis.get('entry_price')}",
@@ -300,7 +302,7 @@ def render_markdown(report):
     else:
         lines.append(f"Analysis unavailable: {report.get('error', 'Unknown error')}")
     lines.extend(["", "## Source availability"])
-    for source in report["sources"]:
+    for source in report.get("sources", []):
         lines.append(
             f"- {source['name']}: {source['status']} — {source['url']}"
         )
