@@ -2,18 +2,6 @@ name: BTC Dual Scenario Monitor
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/btc_scenario_monitor.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_btc_scenario_monitor.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/btc_scenario_performance.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/daily_btc_analysis.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/vision_prompt.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/telegram_report.py"
-      - ".github/workflows/btc_scenario_monitor.yml"
-      - "Data/Signals/current_btc_signal.json"
-  schedule:
-    - cron: "5,20,35,50 * * * *"
 
 permissions:
   contents: write
