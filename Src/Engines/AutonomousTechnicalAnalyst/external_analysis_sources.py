@@ -133,7 +133,7 @@ def collect_public_sources(output_dir):
         )
 
         for source in SOURCES:
-            page = context.new_page()
+            page = None
             result = {
                 **source,
                 "status": "error",
@@ -146,11 +146,24 @@ def collect_public_sources(output_dir):
                 "error": None,
             }
             try:
-                response = page.goto(
-                    source["url"],
-                    wait_until="domcontentloaded",
-                    timeout=45000,
-                )
+                page = context.new_page()
+                response = None
+                for attempt in range(3):
+                    response = page.goto(
+                        source["url"],
+                        wait_until="domcontentloaded",
+                        timeout=45000,
+                    )
+                    status = response.status if response else None
+                    if status not in {429, 500, 502, 503, 504} or attempt == 2:
+                        break
+                    delay_ms = 2000 * (attempt + 1)
+                    print(
+                        f"WARNING: {source['id']} returned HTTP {status}; "
+                        f"retrying after {delay_ms // 1000} seconds."
+                    )
+                    page.wait_for_timeout(delay_ms)
+
                 page.wait_for_timeout(4500)
                 result["http_status"] = response.status if response else None
                 if response and response.status >= 400:
@@ -182,8 +195,9 @@ def collect_public_sources(output_dir):
                     "tradingview_ideas", "coindesk_bitcoin_analysis"
                 } else (2 if source["id"] == "fxstreet_analysis" else 0)
                 for idea_index, idea in enumerate(result["ideas"][:detail_limit], start=1):
-                    detail_page = context.new_page()
+                    detail_page = None
                     try:
+                        detail_page = context.new_page()
                         detail_response = detail_page.goto(
                             idea["url"],
                             wait_until="domcontentloaded",
@@ -221,7 +235,8 @@ def collect_public_sources(output_dir):
                             f"{type(detail_error).__name__}: {detail_error}"
                         )
                     finally:
-                        detail_page.close()
+                        if detail_page is not None:
+                            detail_page.close()
 
                 blocked_markers = (
                     "access denied",
@@ -239,7 +254,8 @@ def collect_public_sources(output_dir):
                 result["error"] = f"{type(error).__name__}: {error}"
             finally:
                 results.append(result)
-                page.close()
+                if page is not None:
+                    page.close()
 
         context.close()
         browser.close()

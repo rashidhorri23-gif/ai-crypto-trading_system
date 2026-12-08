@@ -6,6 +6,9 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
@@ -16,6 +19,9 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
@@ -61,7 +67,7 @@ jobs:
       - name: Validate Engine and Run Tests
         run: |
           python -m compileall -q Src/Engines/AutonomousTechnicalAnalyst
-          python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_external_analysis_engine Src.Engines.AutonomousTechnicalAnalyst.test_external_analysis_telegram -v
+          python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_external_analysis_engine Src.Engines.AutonomousTechnicalAnalyst.test_external_analysis_telegram Src.Engines.AutonomousTechnicalAnalyst.test_vision_provider -v
 
       - name: Run BTC External Analysis
         if: github.event_name != 'pull_request'
