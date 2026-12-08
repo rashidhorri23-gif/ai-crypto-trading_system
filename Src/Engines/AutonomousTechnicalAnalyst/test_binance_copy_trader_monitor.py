@@ -206,6 +206,19 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
         self.assertEqual(session.calls, 2)
         sleep.assert_called_once_with(2)
 
+    def test_kopyon_does_not_retry_rate_limit_response(self):
+        session = RetrySession([RetryResponse(429), RetryResponse(200)])
+        client = KopyonClient("test-key", session=session)
+
+        with patch(
+            "Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor.time.sleep"
+        ) as sleep:
+            with self.assertRaises(requests.exceptions.HTTPError):
+                client.get_ranked_traders("30D")
+
+        self.assertEqual(session.calls, 1)
+        sleep.assert_not_called()
+
     def test_selection_blends_periods_and_filters_risk(self):
         selected = select_top_traders(
             [

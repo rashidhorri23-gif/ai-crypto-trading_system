@@ -1,9 +1,9 @@
 """Monitor public Binance Futures Copy Trading portfolios through Kopyon.
 
 This module observes public position snapshots only. It never places orders.
-The free-plan mode polls one selected trader every 10 minutes in rotation.
-Leaderboard selection is refreshed hourly to keep estimated usage below
-10,000 requests per 30-day month.
+The free-plan mode polls one selected trader every 20 minutes in rotation.
+Leaderboard selection is refreshed hourly. API calls are budgeted across
+this monitor and the separate Kopyon watcher workflow.
 """
 
 import hashlib
@@ -40,7 +40,7 @@ PAPER_MARGIN_USDT = 100.0
 PAPER_STARTING_BALANCE_USDT = 10000.0
 PAPER_FEE_RATE = 0.0005
 PAPER_SLIPPAGE_RATE = 0.0002
-PAPER_CLOSE_HISTORY_CALLS_PER_DAY = 60
+PAPER_CLOSE_HISTORY_CALLS_PER_DAY = 30
 BINANCE_FUTURES_MARK_PRICE_URL = "https://fapi.binance.com/fapi/v1/premiumIndex"
 
 
@@ -66,6 +66,13 @@ class KopyonClient:
                     timeout=REQUEST_TIMEOUT,
                 )
                 status_code = getattr(response, "status_code", None)
+                if status_code == 429:
+                    print(
+                        f"WARNING: Kopyon returned HTTP 429 for {endpoint}; "
+                        "request stopped without retry to protect the shared account quota."
+                    )
+                    response.raise_for_status()
+
                 if status_code in retryable_statuses and attempt < max_attempts - 1:
                     retry_after = getattr(response, "headers", {}).get("Retry-After")
                     try:
@@ -86,6 +93,8 @@ class KopyonClient:
                 return payload.get("data") or {}
 
             except requests.exceptions.RequestException as error:
+                if getattr(response, "status_code", None) == 429:
+                    raise
                 if attempt >= max_attempts - 1:
                     raise
                 delay = 2 ** (attempt + 1)

@@ -16,7 +16,7 @@ on:
       - ".github/workflows/trader_signal_alignment.yml"
   workflow_dispatch:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/20 * * * *"
 
 permissions:
   contents: write
