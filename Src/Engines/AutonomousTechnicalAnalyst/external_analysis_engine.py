@@ -19,20 +19,28 @@ IMAGE_HEIGHT = 760
 def build_evidence_board(collection, output_path):
     cards = []
     for source in collection["sources"]:
-        image_path = source.get("screenshot_path")
-        if source["status"] != "success" or not image_path:
+        if source["status"] != "success":
             continue
-        path = Path(image_path)
-        if not path.is_file():
-            continue
-        with Image.open(path) as image:
-            image = image.convert("RGB")
-            image.thumbnail((IMAGE_WIDTH - 40, IMAGE_HEIGHT - 90))
-            card = Image.new("RGB", (IMAGE_WIDTH, IMAGE_HEIGHT), "white")
-            draw = ImageDraw.Draw(card)
-            draw.text((20, 18), source["name"], fill="black")
-            card.paste(image, (20, 55))
-            cards.append(card)
+        image_paths = source.get("screenshot_paths") or [
+            source.get("screenshot_path")
+        ]
+        for image_index, image_path in enumerate(image_paths, start=1):
+            if not image_path:
+                continue
+            path = Path(image_path)
+            if not path.is_file():
+                continue
+            with Image.open(path) as image:
+                image = image.convert("RGB")
+                image.thumbnail((IMAGE_WIDTH - 40, IMAGE_HEIGHT - 90))
+                card = Image.new("RGB", (IMAGE_WIDTH, IMAGE_HEIGHT), "white")
+                draw = ImageDraw.Draw(card)
+                label = source["name"]
+                if image_index > 1:
+                    label += f" - chart or analysis {image_index - 1}"
+                draw.text((20, 18), label, fill="black")
+                card.paste(image, (20, 55))
+                cards.append(card)
 
     if not cards:
         raise ValueError("No source screenshots are available for AI review.")
