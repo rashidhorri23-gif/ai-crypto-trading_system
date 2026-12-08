@@ -15,7 +15,7 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_trader_activity_history.py"
       - ".github/workflows/kopyon_top10_position_watcher.yml"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -74,6 +74,7 @@ jobs:
           KOPYON_API_KEY: ${{ secrets.KOPYON_API_KEY }}
           KOPYON_TOP10_WATCHLIST_PATH: Data/Signals/KopyonMultiSourceWatchlist.json
           KOPYON_ACTIVITY_MAX_REQUESTS: "10"
+          KOPYON_ACTIVITY_POLL_INTERVAL_HOURS: "24"
           PYTHONUNBUFFERED: "1"
         run: python -m Src.Engines.AutonomousTechnicalAnalyst.kopyon_trader_activity_history
       - name: Build Daily Performance Report
