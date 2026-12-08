@@ -612,6 +612,60 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
                 self.assertEqual(config["leaderboard"]["rows"], 20)
                 self.assertFalse(config["has_order_history"])
 
+    def test_deep_history_metrics_calculate_win_loss_and_realized_drawdown(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import _deep_history_metrics
+        rows = [
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 3, "closedAt": 1000, "netPnl": 10},
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 5, "closedAt": 2000, "netPnl": -4},
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 8, "closedAt": 3000, "netPnl": -6},
+            {"status": "CLOSED", "pnlCurrency": "USDT", "leverage": 3, "closedAt": 4000, "netPnl": 12},
+        ]
+        metrics = _deep_history_metrics(rows, "binance-copy-trading", limit=20)
+        self.assertEqual(metrics["valid_closed_trades"], 4)
+        self.assertAlmostEqual(metrics["win_rate"], 0.5)
+        self.assertAlmostEqual(metrics["pnl"], 12)
+        self.assertAlmostEqual(metrics["profit_factor"], 2.2)
+        self.assertAlmostEqual(metrics["average_win"], 11)
+        self.assertAlmostEqual(metrics["average_loss"], -5)
+        self.assertAlmostEqual(metrics["realized_peak_to_trough_drawdown"], 10)
+        self.assertEqual(metrics["max_consecutive_losses"], 2)
+
+    def test_deep_validation_paginates_only_initial_tier_a_candidates(self):
+        from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import deep_validate_tier_a_candidates
+        first_rows = [{
+            "positionId": str(i), "status": "CLOSED", "pnlCurrency": "USDT",
+            "leverage": 3, "closedAt": 20000 - i, "netPnl": 2 if i < 15 else -1,
+        } for i in range(20)]
+        next_rows = [{
+            "positionId": str(i), "status": "CLOSED", "pnlCurrency": "USDT",
+            "leverage": 3, "closedAt": 10000 - i, "netPnl": 1,
+        } for i in range(20, 40)]
+        class PagingClient:
+            def __init__(self):
+                self.calls = []
+            def get(self, source, endpoint, params=None):
+                self.calls.append((source, endpoint, params))
+                return {"positions": next_rows, "nextCursor": None}
+        client = PagingClient()
+        candidate = {
+            "source": "binance-copy-trading", "trader_id": "tier-a-1",
+            "position_history": {"hidden": False, "rows": first_rows},
+            "position_history_response": {"data": {"nextCursor": "cursor-1"}},
+            "copy_quality_assessment": {"tier": "A"},
+            "leaderboard": {"winRate": 0.75, "maxDrawdown": 0.1, "sharpeRatio": 2, "copierPnl": 5, "copiers": 2},
+            "open_positions_response": {"ok": True, "data": {"hidden": False, "positions": []}},
+        }
+        non_candidate = {
+            "source": "binance-copy-trading", "trader_id": "tier-b-1",
+            "position_history": {"hidden": False, "rows": first_rows},
+            "copy_quality_assessment": {"tier": "B"},
+        }
+        sources = [{"source": "binance-copy-trading", "traders": [candidate, non_candidate]}]
+        deep_validate_tier_a_candidates(client, sources, max_trades=40)
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(client.calls[0][2]["rows"], 20)
+        self.assertEqual(candidate["deep_validation"]["metrics"]["valid_closed_trades"], 40)
+        self.assertEqual(len(non_candidate["position_history"]["rows"]), 20)
     def test_default_request_budget_covers_eight_exchange_sample(self):
         from Src.Engines.AutonomousTechnicalAnalyst.kopyon_multi_source_audit import DEFAULT_MAX_API_REQUESTS
         self.assertEqual(DEFAULT_MAX_API_REQUESTS, 1100)
