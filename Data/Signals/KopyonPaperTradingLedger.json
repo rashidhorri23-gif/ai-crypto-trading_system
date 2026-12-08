@@ -2,5 +2,29 @@
   "version": 1,
   "currency": "USDT",
   "margin_per_trade": 100.0,
-  "trades": []
+  "trades": [
+    {
+      "trade_key": "okx-copy-trading:890590855323813400:id:4167335077461164032",
+      "source": "okx-copy-trading",
+      "trader_id": "890590855323813400",
+      "trader_name": "WZC-ZenTrader",
+      "source_position_id": "4167335077461164032",
+      "symbol": "ETHUSDT",
+      "side": "SHORT",
+      "okx_instrument": "ETH-USDT-SWAP",
+      "entry_price": 1429.09,
+      "last_price": 1429.09,
+      "leverage": 5.0,
+      "margin_usdt": 100.0,
+      "notional_usdt": 500.0,
+      "quantity": 0.34987299610241485,
+      "take_profit_roi_percent": 30.0,
+      "stop_loss_roi_percent": -20.0,
+      "status": "OPEN",
+      "opened_at": "2026-12-08T03:17:21.010455+00:00",
+      "last_checked_at": "2026-12-08T03:17:21.010455+00:00",
+      "last_roi_percent": 0.0,
+      "pnl_model": "gross_before_fees_and_funding"
+    }
+  ]
 }
