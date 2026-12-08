@@ -159,7 +159,7 @@ Return ONLY compact valid JSON with exactly these fields:
   "take_profit_2":null,
   "take_profit_3":null,
   "risk_reward_ratio":null,
-  "source_references":["source_id","source_id"],
+  "source_references":["source_id","source_id","source_id"],
   "data_limitations":["Persian short limitation"]
 }}
 For WAIT, all six trade numeric fields must be null.
@@ -348,6 +348,7 @@ def render_markdown(report):
         f"- Status: {report.get('status', 'UNKNOWN')}",
         f"- Decision: {analysis.get('decision', 'UNAVAILABLE')}",
         f"- Market bias: {analysis.get('market_bias', 'UNKNOWN')}",
+        f"- Sources: {report.get('usable_source_count', report.get('successful_source_count', 0))} independent technical sources",
         "",
     ]
     if analysis:
