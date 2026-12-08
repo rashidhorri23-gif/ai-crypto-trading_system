@@ -79,6 +79,8 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
                     "side": "SHORT",
                     "leverage": 3,
                     "roi_percent": -5.0,
+                    "entry_price": 92000,
+                    "mark_price": 94500,
                     "unrealized_pnl": -12,
                     "position_id": "pos-1",
                 }],
@@ -87,6 +89,8 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         notifications, _, _, alert_keys, _, _ = build_notifications({"traders": []}, watch)
         self.assertEqual(len(notifications), 1)
         self.assertIn("هشدار پوزیشن باز زیان‌ده", notifications[0][1])
+        self.assertIn("نقطه ورود تریدر: 92000", notifications[0][1])
+        self.assertIn("قیمت فعلی (Mark): 94500", notifications[0][1])
         self.assertEqual(len(alert_keys), 1)
 
     @patch(
