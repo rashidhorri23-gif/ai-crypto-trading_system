@@ -90,7 +90,7 @@ def build_notifications(activity, watch):
             position_identity = alert.get("position_id") or (
                 f"{alert.get('symbol', '')}|{alert.get('side', '')}|{alert.get('opened_at', '')}"
             )
-            key = f"{trader.get('source')}:{trader.get('trader_id')}:{position_identity}"
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{position_identity}:prices-v2"
             if key in sent_alerts:
                 continue
             message = (
