@@ -7,7 +7,6 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
@@ -20,7 +19,9 @@ on:
     paths:
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
