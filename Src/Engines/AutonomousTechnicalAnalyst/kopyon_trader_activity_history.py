@@ -22,6 +22,21 @@ def _now_utc(value=None):
     return value.astimezone(timezone.utc)
 
 
+def _timestamp_seconds(value):
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        try:
+            parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed.timestamp()
+        except ValueError:
+            return None
+
+
 def _event_key(source, trader_id, row):
     position_id = str(row.get("positionId") or row.get("id") or "").strip()
     if position_id:
@@ -45,7 +60,7 @@ def collect_trader_activity(client, watchlist, ledger=None, observed_at=None):
     ledger = ledger if ledger is not None else _new_ledger()
     ledger.setdefault("events", [])
     previous_poll = ledger.get("last_poll_at")
-    previous_keys = {item.get("event_key") for item in ledger["events"]}
+    previous_poll_seconds = _timestamp_seconds(previous_poll)
     index = {item.get("event_key"): item for item in ledger["events"]}
     traders = []
     new_event_count = 0
@@ -121,7 +136,13 @@ def collect_trader_activity(client, watchlist, ledger=None, observed_at=None):
                 "raw": row,
             }
             if existing is None:
-                is_new = bool(previous_poll)
+                activity_time = row.get("closedAt") or row.get("openedAt") or row.get("createdAt")
+                activity_seconds = _timestamp_seconds(activity_time)
+                is_new = (
+                    previous_poll_seconds is not None
+                    and activity_seconds is not None
+                    and activity_seconds >= previous_poll_seconds
+                )
                 normalized["first_seen_at"] = observed_at.isoformat()
                 normalized["last_seen_at"] = observed_at.isoformat()
                 normalized["new_since_tracking_started"] = is_new
