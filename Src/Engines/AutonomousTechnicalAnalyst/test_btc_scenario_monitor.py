@@ -232,6 +232,140 @@ class TestContinuousAnalysis(unittest.TestCase):
                 {"timeframes": {"4H": {"latest_close": 100.0}}},
             )
 
+    def test_compact_vision_context_preserves_frozen_breakout_levels(self):
+        timeframes = {
+            timeframe: {
+                "source": "OKX",
+                "freshness": {},
+                "data_quality": {},
+                "closed_candle_count": 220,
+                "latest_close": 100.0,
+                "latest_confirmed_candle": {"close": 100.0},
+                "recent_confirmed_candles": [],
+                "detected_chart_patterns": [],
+            }
+            for timeframe in ("4H", "1H", "15M", "5M")
+        }
+        market_context = {
+            "symbol": "BTC-USDT",
+            "source": "OKX",
+            "analysis_time_utc": "2026-12-08T00:00:00+00:00",
+            "scenario_activation": {
+                "frozen_4h_breakout_levels": {
+                    "LONG": 110.0,
+                    "SHORT": 90.0,
+                }
+            },
+            "timeframes": timeframes,
+            "data_status": {},
+            "data_quality": {},
+        }
+
+        compact = daily_analysis.compact_vision_context(
+            market_context, None, None
+        )
+
+        self.assertEqual(
+            compact["scenario_activation"]["frozen_4h_breakout_levels"],
+            {"LONG": 110.0, "SHORT": 90.0},
+        )
+
+    def test_frozen_4h_forecast_geometry_accepts_coherent_scenarios(self):
+        market_context = {
+            "scenario_activation": {
+                "frozen_4h_breakout_levels": {
+                    "LONG": 110.0,
+                    "SHORT": 90.0,
+                }
+            },
+            "timeframes": {"4H": {"latest_close": 100.0}},
+        }
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 112.0,
+                    "target_zone_high": 120.0,
+                    "invalidation_price": 95.0,
+                },
+                "bearish": {
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 88.0,
+                    "invalidation_price": 115.0,
+                },
+            }
+        }
+
+        daily_analysis.validate_frozen_4h_forecast_geometry(
+            forecast, market_context
+        )
+
+    def test_frozen_4h_forecast_rejects_bullish_target_below_breakout(self):
+        market_context = {
+            "scenario_activation": {
+                "frozen_4h_breakout_levels": {
+                    "LONG": 110.0,
+                    "SHORT": 90.0,
+                }
+            },
+            "timeframes": {"4H": {"latest_close": 100.0}},
+        }
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 105.0,
+                    "target_zone_high": 109.0,
+                    "invalidation_price": 95.0,
+                },
+                "bearish": {
+                    "target_zone_low": 80.0,
+                    "target_zone_high": 88.0,
+                    "invalidation_price": 115.0,
+                },
+            }
+        }
+
+        with self.assertRaisesRegex(ValueError, "bullish target zone"):
+            daily_analysis.validate_frozen_4h_forecast_geometry(
+                forecast, market_context
+            )
+
+    def test_frozen_4h_forecast_rejects_bearish_target_above_breakout(self):
+        market_context = {
+            "scenario_activation": {
+                "frozen_4h_breakout_levels": {
+                    "LONG": 110.0,
+                    "SHORT": 90.0,
+                }
+            },
+            "timeframes": {"4H": {"latest_close": 100.0}},
+        }
+        forecast = {
+            "4H": {
+                "bullish": {
+                    "target_zone_low": 112.0,
+                    "target_zone_high": 120.0,
+                    "invalidation_price": 95.0,
+                },
+                "bearish": {
+                    "target_zone_low": 92.0,
+                    "target_zone_high": 98.0,
+                    "invalidation_price": 115.0,
+                },
+            }
+        }
+
+        with self.assertRaisesRegex(ValueError, "bearish target zone"):
+            daily_analysis.validate_frozen_4h_forecast_geometry(
+                forecast, market_context
+            )
+
+    def test_frozen_4h_forecast_requires_authoritative_levels(self):
+        with self.assertRaisesRegex(ValueError, "levels are missing"):
+            daily_analysis.validate_frozen_4h_forecast_geometry(
+                {"4H": {}},
+                {"timeframes": {"4H": {"latest_close": 100.0}}},
+            )
+
     def test_wait_telegram_report_shows_conditional_entry_and_exit_levels(self):
         plan = {
             "status": "CONDITIONAL",
