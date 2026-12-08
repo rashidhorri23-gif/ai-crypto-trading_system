@@ -19,6 +19,13 @@ def _analysis(decision="WAIT"):
                 "key_levels": [],
                 "summary": "خنثی",
                 "freshness": "UNKNOWN",
+            },
+            {
+                "source_id": "tradingview_ideas",
+                "published_view": "UNCLEAR",
+                "key_levels": [],
+                "summary": "تحلیل دوم",
+                "freshness": "UNKNOWN",
             }
         ],
         "bullish_scenario": {
