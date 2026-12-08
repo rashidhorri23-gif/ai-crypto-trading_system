@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-08T04:07:23.957441+00:00",
+  "generated_at": "2026-12-08T04:29:17.243136+00:00",
   "source_count": 8,
   "sample_size_per_source": 20,
-  "api_request_count": 815,
+  "api_request_count": 812,
   "api_request_limit": 1100,
   "api_budget_exhausted": false,
   "selection_policy": {
@@ -65,7 +65,7 @@
           "symbol": "NCSKANTHROPIC2USDUSDT",
           "side": "SHORT",
           "leverage": 1.0,
-          "roi_percent": 9.66,
+          "roi_percent": 10.07,
           "opened_at": null,
           "position_status": "OPEN"
         }
@@ -254,8 +254,8 @@
           "symbol": "ETHUSDT",
           "side": "SHORT",
           "leverage": 5.0,
-          "roi_percent": -0.083458521115,
-          "unrealized_pnl": -24,
+          "roi_percent": -1.26926500862405,
+          "unrealized_pnl": -365,
           "pnl_currency": "USDT"
         },
         {
@@ -263,8 +263,8 @@
           "symbol": "ETHUSDT",
           "side": "SHORT",
           "leverage": 5.0,
-          "roi_percent": -2.1579719254138,
-          "unrealized_pnl": -618,
+          "roi_percent": -3.3486975347440504,
+          "unrealized_pnl": -959,
           "pnl_currency": "USDT"
         },
         {
@@ -272,8 +272,8 @@
           "symbol": "ETHUSDT",
           "side": "SHORT",
           "leverage": 5.0,
-          "roi_percent": -2.4211298606016,
-          "unrealized_pnl": -2079,
+          "roi_percent": -3.6124794745484503,
+          "unrealized_pnl": -3102,
           "pnl_currency": "USDT"
         }
       ],
@@ -318,8 +318,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -0.983256306134,
-          "unrealized_pnl": -245.6626,
+          "roi_percent": -2.24151167328936,
+          "unrealized_pnl": -560.0326,
           "pnl_currency": "USDT"
         },
         {
@@ -327,8 +327,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -28.790412486064643,
-          "unrealized_pnl": -719.6911,
+          "roi_percent": -29.960981047937562,
+          "unrealized_pnl": -748.9525,
           "pnl_currency": "USDT"
         },
         {
@@ -336,8 +336,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -33.26220141804916,
-          "unrealized_pnl": -831.4664,
+          "roi_percent": -34.418668685895234,
+          "unrealized_pnl": -860.375,
           "pnl_currency": "USDT"
         },
         {
@@ -345,8 +345,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -37.4302436368586,
-          "unrealized_pnl": -9357.425,
+          "roi_percent": -38.57356744249352,
+          "unrealized_pnl": -9643.2518,
           "pnl_currency": "USDT"
         }
       ],
