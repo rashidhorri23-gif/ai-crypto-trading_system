@@ -132,6 +132,17 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         self.assertIn("HTTP 429", diagnostic[0][1])
         self.assertIn("اسکن ناقص است", diagnostic[0][1])
 
+        already_sent_state = {
+            **EMPTY_STATE,
+            "sent_diagnostic_keys": ["api-scan-error:2026-12-08T16:00:00+00:00:10:10"],
+        }
+        with patch(
+            "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
+            return_value=already_sent_state,
+        ):
+            repeated, *_ = build_notifications(activity, watch)
+        self.assertFalse(any(key.startswith("api-scan-error:") for key, _ in repeated))
+
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
         return_value=EMPTY_STATE,
