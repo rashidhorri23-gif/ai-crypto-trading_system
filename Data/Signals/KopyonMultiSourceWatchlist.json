@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-08T02:07:43.709801+00:00",
+  "generated_at": "2026-12-08T04:07:23.957441+00:00",
   "source_count": 8,
   "sample_size_per_source": 20,
-  "api_request_count": 756,
+  "api_request_count": 815,
   "api_request_limit": 1100,
   "api_budget_exhausted": false,
   "selection_policy": {
@@ -28,7 +28,7 @@
     "tier_b_watchlist_only": 0,
     "entry_ready": 1,
     "candidate_count": 10,
-    "qualified_candidates_before_limit": 57,
+    "qualified_candidates_before_limit": 56,
     "selected_limit": 10
   },
   "safety": {
@@ -65,7 +65,7 @@
           "symbol": "NCSKANTHROPIC2USDUSDT",
           "side": "SHORT",
           "leverage": 1.0,
-          "roi_percent": 9.47,
+          "roi_percent": 9.66,
           "opened_at": null,
           "position_status": "OPEN"
         }
@@ -248,7 +248,35 @@
       "portfolio_visible": true,
       "entry_ready": false,
       "entry_ready_positions": [],
-      "open_position_alerts": [],
+      "open_position_alerts": [
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "ETHUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -0.083458521115,
+          "unrealized_pnl": -24,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "ETHUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -2.1579719254138,
+          "unrealized_pnl": -618,
+          "pnl_currency": "USDT"
+        },
+        {
+          "status": "OPEN_POSITION_IN_LOSS",
+          "symbol": "ETHUSDT",
+          "side": "SHORT",
+          "leverage": 5.0,
+          "roi_percent": -2.4211298606016,
+          "unrealized_pnl": -2079,
+          "pnl_currency": "USDT"
+        }
+      ],
       "entry_policy": {
         "maximum_leverage": 10,
         "maximum_positive_roi_percent_exclusive": 20,
@@ -257,7 +285,7 @@
       },
       "quality_rejection_reasons": [],
       "entry_rejection_reasons": [
-        "no_open_positions"
+        "negative_roi_open_position_alert_only"
       ],
       "selection_score": 154.5,
       "rank": 6
@@ -290,8 +318,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -3.4098916570764803,
-          "unrealized_pnl": -851.9476,
+          "roi_percent": -0.983256306134,
+          "unrealized_pnl": -245.6626,
           "pnl_currency": "USDT"
         },
         {
@@ -299,8 +327,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -31.04793756967672,
-          "unrealized_pnl": -776.1238,
+          "roi_percent": -28.790412486064643,
+          "unrealized_pnl": -719.6911,
           "pnl_currency": "USDT"
         },
         {
@@ -308,8 +336,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -35.49253114889516,
-          "unrealized_pnl": -887.2187,
+          "roi_percent": -33.26220141804916,
+          "unrealized_pnl": -831.4664,
           "pnl_currency": "USDT"
         },
         {
@@ -317,8 +345,8 @@
           "symbol": "NVDAUSDT",
           "side": "LONG",
           "leverage": 4.0,
-          "roi_percent": -39.63522526201172,
-          "unrealized_pnl": -9908.6624,
+          "roi_percent": -37.4302436368586,
+          "unrealized_pnl": -9357.425,
           "pnl_currency": "USDT"
         }
       ],
@@ -418,10 +446,10 @@
       "watchlist_status": "QUALIFIED_WAITING_FOR_POSITION",
       "sample_size": 20,
       "win_rate": 0.75,
-      "pnl": 516.61,
+      "pnl": 576.5799999999999,
       "pnl_currency": "USDT",
       "pnl_basis": "net",
-      "profit_factor": 4.983729179518815,
+      "profit_factor": 5.446175200493522,
       "high_leverage_ratio": 0.1,
       "average_historical_leverage": 10.5,
       "at_or_below_10x_ratio": 0.9,
