@@ -71,7 +71,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "take_profit_1": 105,
             "take_profit_2": 110,
             "take_profit_3": 120,
-            "risk_reward_ratio": 2,
+            "risk_reward_ratio": 1,
         })
         validate_analysis(data, self.sources)
 
@@ -84,7 +84,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "take_profit_1": 95,
             "take_profit_2": 90,
             "take_profit_3": 80,
-            "risk_reward_ratio": 2,
+            "risk_reward_ratio": 1,
         })
         validate_analysis(data, self.sources)
 
@@ -102,7 +102,7 @@ class ExternalAnalysisValidationTests(unittest.TestCase):
             "take_profit_1": 105,
             "take_profit_2": 110,
             "take_profit_3": 120,
-            "risk_reward_ratio": 2,
+            "risk_reward_ratio": 1,
         })
         with self.assertRaisesRegex(ValueError, "geometry"):
             validate_analysis(data, self.sources)
