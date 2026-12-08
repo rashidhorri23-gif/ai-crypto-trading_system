@@ -1,30 +1,30 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T07:11:45.446573+00:00
+- Captured: 2026-12-08T07:53:18.908047+00:00
 - Status: success
 - Decision: WAIT
-- Market bias: BEARISH
+- Market bias: NEUTRAL
 
 ## Synthesis
-تحلیل‌ها سطوح ورود، حد ضرر و سه هدف هماهنگ نمی‌دهند؛ بنابراین معامله قابل دفاع نیست.
+تحلیل‌ها همسو نیستند و ورود، حد ضرر و سه هدف صریح ارائه نشده است.
 
 ## Source consensus
-اکثر منابع کمی، بایاس نزولی یا خنثی دارند و مقاومت ۴۸٬۰۰۰ تا ۵۰٬۲۱۱ دلار را کلیدی می‌دانند.
+اکثر منابع روند خنثی یا نزولی با سطوح مقاومتی نزدیک و حمایت مشخص دارند.
 
 ## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی قبل از بسته شدن بعدی: روند خنثی
-  - Levels: حمایت ۴۶٬۲۸۵, مقاومت ۴۸٬۷۹۰, مرجع ۴۷٬۴۲۸
-  - Freshness: گزارش ۸ دسامبر ۲۰۲۶
-- **vexoda_bitcoin_analysis** — BEARISH: زیر میانگین ۲۰۰ دوره و RSI اشباع فروش
-  - Levels: پیوت ۴۷٬۳۲۰٫۹۱, R1 ۴۸٬۸۰۴٫۶۰, S1 ۴۵٬۹۱۳٫۸۸, لغو زیر ۵۰٬۲۱۱٫۶۳
-  - Freshness: جلسه ۸ دسامبر ۲۰۲۶ بر پایه ۷ دسامبر
-- **delta_exchange_research** — BEARISH: تثبیت پس از رشد، اما بایاس فنی نزولی
-  - Levels: مقاومت ۴۸٬۰۰۰ تا ۵۰٬۰۰۰
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی رِنج و سایدوی با مقاومت و حمایت مشخص
+  - Levels: 46,285, 47,428, 48,790
+  - Freshness: گزارش روزانه ۸ دسامبر ۲۰۲۶
+- **vexoda_bitcoin_analysis** — BEARISH: بایاس نزولی زیر ۵۰,۲۱۱ با RSI اشباع فروش
+  - Levels: 45,913.88, 47,320.91, 48,804.60, 50,211.63
+  - Freshness: جلسه ۸ دسامبر بر پایه ۷ دسامبر
+- **delta_exchange_research** — NEUTRAL: تثبیت پس از بازیابی با فشار نهادی و فدرال
+  - Levels: 47,242
   - Freshness: ۸ دسامبر ۲۰۲۶
 
 ## Scenarios
-- Bullish trigger: بسته شدن پایدار بالای ۵۰٬۲۱۱٫۶۳ دلار
-- Bearish trigger: شکست حمایت ۴۶٬۲۸۵ دلار
+- Bullish trigger: بسته شدن روزانه بالای ۵۰,۲۱۱.۶۳
+- Bearish trigger: بسته شدن روزانه زیر ۴۵,۹۱۳.۸۸
 
 ## Trade levels
 - Entry: None
@@ -32,9 +32,8 @@
 - Targets: None, None, None
 
 ## Limitations
-- منبع TradingView فاقد ایده تاریخ‌دار است
-- سطوح ورود و حد ضرر صریح ارائه نشده
-- 1 سطح عددی تأییدنشده از مقایسه منابع حذف شد
+- سطوح دقیق دلتا در متن ناقص است
+- تاریخ انتشار صریح برای TradingView ideas موجود نیست
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
