@@ -6,6 +6,7 @@ on:
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_telegram_notifications.py"
+      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_telegram_notifications.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_daily_performance_report.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_daily_performance_report.py"
       - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_trader_activity_history.py"
