@@ -670,6 +670,82 @@ def validate_trade_geometry(direction, entry, stop, targets, label):
         raise ValueError(f"{label}: invalid trade price geometry.")
 
 
+def validate_frozen_4h_forecast_geometry(forecast_timeframes, market_context):
+    """Reject 4H forecast zones that conflict with the frozen breakout levels."""
+    if not isinstance(market_context, dict):
+        raise ValueError("Market context is required to validate frozen 4H breakout levels.")
+
+    activation = market_context.get("scenario_activation")
+    frozen_levels = (
+        activation.get("frozen_4h_breakout_levels")
+        if isinstance(activation, dict) else None
+    )
+    if not isinstance(frozen_levels, dict):
+        raise ValueError("Frozen 4H breakout levels are missing from market context.")
+
+    long_level = safe_float(
+        frozen_levels.get("LONG"),
+        "frozen 4H LONG breakout level",
+    )
+    short_level = safe_float(
+        frozen_levels.get("SHORT"),
+        "frozen 4H SHORT breakout level",
+    )
+    if long_level <= short_level:
+        raise ValueError("Frozen 4H breakout levels have invalid ordering.")
+
+    timeframes = market_context.get("timeframes")
+    four_hour_context = timeframes.get("4H") if isinstance(timeframes, dict) else None
+    if not isinstance(four_hour_context, dict):
+        raise ValueError("Confirmed 4H market context is missing.")
+
+    latest_close = safe_float(
+        four_hour_context.get("latest_close"),
+        "4H latest confirmed close",
+    )
+
+    four_hour_forecast = forecast_timeframes.get("4H")
+    if not isinstance(four_hour_forecast, dict):
+        raise ValueError("4H forecast is missing.")
+
+    bullish = four_hour_forecast.get("bullish")
+    bearish = four_hour_forecast.get("bearish")
+    if not isinstance(bullish, dict) or not isinstance(bearish, dict):
+        raise ValueError("Both 4H forecast directions are required.")
+
+    bullish_low = safe_float(bullish.get("target_zone_low"), "4H bullish target low")
+    bullish_high = safe_float(bullish.get("target_zone_high"), "4H bullish target high")
+    bullish_invalidation = safe_float(
+        bullish.get("invalidation_price"),
+        "4H bullish invalidation",
+    )
+    bullish_reference = max(latest_close, long_level)
+    if bullish_low <= bullish_reference or bullish_high <= bullish_reference:
+        raise ValueError(
+            "4H bullish target zone must be above both latest close and frozen LONG breakout level."
+        )
+    if bullish_invalidation >= min(latest_close, long_level):
+        raise ValueError(
+            "4H bullish invalidation must be below both latest close and frozen LONG breakout level."
+        )
+
+    bearish_low = safe_float(bearish.get("target_zone_low"), "4H bearish target low")
+    bearish_high = safe_float(bearish.get("target_zone_high"), "4H bearish target high")
+    bearish_invalidation = safe_float(
+        bearish.get("invalidation_price"),
+        "4H bearish invalidation",
+    )
+    bearish_reference = min(latest_close, short_level)
+    if bearish_high >= bearish_reference or bearish_low >= bearish_reference:
+        raise ValueError(
+            "4H bearish target zone must be below both latest close and frozen SHORT breakout level."
+        )
+    if bearish_invalidation <= max(latest_close, short_level):
+        raise ValueError(
+            "4H bearish invalidation must be above both latest close and frozen SHORT breakout level."
+        )
+
+
 def validate_vision_analysis(
     analysis, previous_signal, open_trade, market_context=None
 ):
@@ -786,6 +862,11 @@ def validate_vision_analysis(
     expected_timeframes = ("4H", "15M", "5M")
     if not isinstance(forecast_timeframes, dict) or set(forecast_timeframes) != set(expected_timeframes):
         raise ValueError("Forecast must contain exactly 4H, 15M, and 5M.")
+
+    validate_frozen_4h_forecast_geometry(
+        forecast_timeframes,
+        market_context,
+    )
 
     market_timeframes = (
         market_context.get("timeframes", {})
@@ -1033,6 +1114,7 @@ def compact_vision_context(market_context, previous_signal, open_trade):
         "symbol": market_context.get("symbol", "BTC-USDT"),
         "source": market_context.get("source", "OKX"),
         "analysis_time_utc": market_context.get("analysis_time_utc"),
+        "scenario_activation": market_context.get("scenario_activation"),
         "timeframes": compact_timeframes,
         "data_status": market_context.get("data_status"),
         "data_quality": market_context.get("data_quality"),
@@ -1153,11 +1235,28 @@ def build_rule_based_chart_analysis(results):
 
         multiple = settings["atr_multiple"]
         distance = max(atr * multiple, close * 0.001)
+        if timeframe == "4H":
+            bullish_anchor = max(close, breakout_high)
+            bearish_anchor = min(close, breakout_low)
+            bullish_target_low = bullish_anchor + distance * 0.65
+            bullish_target_high = bullish_anchor + distance
+            bullish_invalidation = min(close, breakout_high) - distance * 0.65
+            bearish_target_low = bearish_anchor - distance
+            bearish_target_high = bearish_anchor - distance * 0.65
+            bearish_invalidation = max(close, breakout_low) + distance * 0.65
+        else:
+            bullish_target_low = close + distance * 0.65
+            bullish_target_high = close + distance
+            bullish_invalidation = close - distance * 0.65
+            bearish_target_low = close - distance
+            bearish_target_high = close - distance * 0.65
+            bearish_invalidation = close + distance * 0.65
+
         forecasts[timeframe] = {
             "bullish": {
-                "target_zone_low": round(close + distance * 0.65, 8),
-                "target_zone_high": round(close + distance, 8),
-                "invalidation_price": round(close - distance * 0.65, 8),
+                "target_zone_low": round(bullish_target_low, 8),
+                "target_zone_high": round(bullish_target_high, 8),
+                "invalidation_price": round(bullish_invalidation, 8),
                 "horizon_candles": settings["horizon"],
                 "confidence": bullish_score,
                 "breakout_level": round(breakout_high, 8),
@@ -1167,9 +1266,9 @@ def build_rule_based_chart_analysis(results):
                 ),
             },
             "bearish": {
-                "target_zone_low": round(close - distance, 8),
-                "target_zone_high": round(close - distance * 0.65, 8),
-                "invalidation_price": round(close + distance * 0.65, 8),
+                "target_zone_low": round(bearish_target_low, 8),
+                "target_zone_high": round(bearish_target_high, 8),
+                "invalidation_price": round(bearish_invalidation, 8),
                 "horizon_candles": settings["horizon"],
                 "confidence": bearish_score,
                 "breakout_level": round(breakout_low, 8),
