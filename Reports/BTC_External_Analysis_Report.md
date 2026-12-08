@@ -1,30 +1,30 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T07:53:18.908047+00:00
+- Captured: 2026-12-08T08:30:46.968295+00:00
 - Status: success
 - Decision: WAIT
-- Market bias: NEUTRAL
+- Market bias: BEARISH
 
 ## Synthesis
-تحلیل‌ها همسو نیستند و ورود، حد ضرر و سه هدف صریح ارائه نشده است.
+سطوح حمایت و مقاومت روشن است، اما هیچ منبعی ورود، حد ضرر و سه هدف هم‌راستا ارائه ن ندارد
 
 ## Source consensus
-اکثر منابع روند خنثی یا نزولی با سطوح مقاومتی نزدیک و حمایت مشخص دارند.
+اکثریت تحلیل‌ها تمایل نزولی یا خنثی دارند؛ بازگشت موقت و مقاومت بالاتر مانع ورود قطعی است
 
 ## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی رِنج و سایدوی با مقاومت و حمایت مشخص
-  - Levels: 46,285, 47,428, 48,790
-  - Freshness: گزارش روزانه ۸ دسامبر ۲۰۲۶
-- **vexoda_bitcoin_analysis** — BEARISH: بایاس نزولی زیر ۵۰,۲۱۱ با RSI اشباع فروش
-  - Levels: 45,913.88, 47,320.91, 48,804.60, 50,211.63
-  - Freshness: جلسه ۸ دسامبر بر پایه ۷ دسامبر
-- **delta_exchange_research** — NEUTRAL: تثبیت پس از بازیابی با فشار نهادی و فدرال
-  - Levels: 47,242
-  - Freshness: ۸ دسامبر ۲۰۲۶
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی خنثی تا بسته شدن بعدی
+  - Levels: حمایت ۴۶۲۸۵, مقاومت ۴۸۷۹۰, قیمت ۴۷۴۲۸
+  - Freshness: تازه؛ گزارش ۸ دسامبر ۲۰۲۶
+- **vexoda_bitcoin_analysis** — BEARISH: فروش در مقاومت و بازگشت به پیوت
+  - Levels: پیوت ۴۷۳۲۰٫۹۱, R1 ۴۸۸۰۴٫۶۰, حمایت ۴۵۹۱۳٫۸۸, آستانه ۵۰۲۱۱٫۶۳
+  - Freshness: تازه؛ جلسه ۸ دسامبر ۲۰۲۶
+- **delta_exchange_research** — BEARISH: تثبیت پس از جهش، ساختار زیر میانگین‌ها نزولی
+  - Levels: مقاومت ۴۸۰۰۰–۵۰۰۰۰
+  - Freshness: تازه؛ ۸ دسامبر ۲۰۲۶
 
 ## Scenarios
-- Bullish trigger: بسته شدن روزانه بالای ۵۰,۲۱۱.۶۳
-- Bearish trigger: بسته شدن روزانه زیر ۴۵,۹۱۳.۸۸
+- Bullish trigger: بسته شدن بالای ۵۰۲۱۱٫۶۳
+- Bearish trigger: شکست زیر ۴۵۹۱۳٫۸۸
 
 ## Trade levels
 - Entry: None
@@ -32,8 +32,9 @@
 - Targets: None, None, None
 
 ## Limitations
-- سطوح دقیق دلتا در متن ناقص است
-- تاریخ انتشار صریح برای TradingView ideas موجود نیست
+- بدون زمان انتشار دقیق؛ سطوح ورود و اهداف صریح نیست
+- تایم‌فریم‌ها و روش‌های منابع متفاوت است
+- 1 سطح عددی تأییدنشده از مقایسه منابع حذف شد
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
