@@ -37,15 +37,87 @@ def _timestamp_seconds(value):
             return None
 
 
+def _first_value(row, keys):
+    """Return the first non-empty value from known exchange field aliases."""
+    for key in keys:
+        value = row.get(key)
+        if value is not None and value != "":
+            return value
+    return None
+
+
+def _history_value(row, keys):
+    value = _first_value(row, keys)
+    if value is not None:
+        return value
+    details = row.get("sourceDetails")
+    if isinstance(details, dict):
+        return _first_value(details, keys)
+    return None
+
+
+def _normalized_history_fields(row):
+    """Normalize documented/common Bybit history aliases without guessing PnL."""
+    status = _history_value(row, (
+        "status", "positionStatus", "tradeStatus", "state",
+    ))
+    if status is None:
+        closed_at = _history_value(row, (
+            "closedAt", "closeTime", "closedTime", "closeTimestamp",
+        ))
+        status = "CLOSED" if closed_at not in (None, "", 0, "0") else "UNKNOWN"
+
+    pnl = _history_value(row, (
+        "netPnl", "netProfit", "realizedPnl", "realizedProfit",
+        "closedPnl", "grossPnl", "profit", "pnl",
+    ))
+    pnl_basis = None
+    if pnl is not None:
+        pnl_basis = "net" if any(
+            row.get(key) is not None
+            for key in ("netPnl", "netProfit", "realizedPnl", "realizedProfit", "closedPnl")
+        ) else "gross"
+
+    return {
+        "status": str(status).upper() if status is not None else "UNKNOWN",
+        "entry_price": _history_value(row, (
+            "entryPrice", "avgEntryPrice", "openPrice", "averageOpenPrice",
+        )),
+        "close_price": _history_value(row, (
+            "closePrice", "avgClosePrice", "exitPrice", "closeAvgPrice",
+        )),
+        "opened_at": _history_value(row, (
+            "openedAt", "openTime", "createdAt", "createdTime",
+        )),
+        "closed_at": _history_value(row, (
+            "closedAt", "closeTime", "closedTime", "closeTimestamp",
+        )),
+        "pnl": pnl,
+        "pnl_basis": pnl_basis,
+        "pnl_currency": _history_value(row, (
+            "pnlCurrency", "profitCurrency", "settleCoin", "quoteCoin", "currency",
+        )),
+        "size": _history_value(row, (
+            "size", "qty", "quantity", "closedSize",
+        )),
+        "closed_volume": _history_value(row, (
+            "closedVolume", "closedQty", "closeQty", "execQty",
+        )),
+    }
+
+
 def _event_key(source, trader_id, row):
-    position_id = str(row.get("positionId") or row.get("id") or "").strip()
+    position_id = str(_first_value(row, (
+        "positionId", "position_id", "tradeId", "trade_id", "id",
+    )) or "").strip()
     if position_id:
         identity = f"id:{position_id}"
     else:
+        fields = _normalized_history_fields(row)
         identity = "fallback:{}:{}:{}".format(
             str(row.get("symbol") or "").upper(),
             str(row.get("side") or "").upper(),
-            str(row.get("openedAt") or row.get("createdAt") or ""),
+            str(fields.get("opened_at") or ""),
         )
     return f"{source}:{trader_id}:{identity}"
 
@@ -114,29 +186,30 @@ def collect_trader_activity(client, watchlist, ledger=None, observed_at=None):
                 continue
             key = _event_key(source, trader_id, row)
             existing = index.get(key)
+            fields = _normalized_history_fields(row)
             normalized = {
                 "event_key": key,
                 "source": source,
                 "trader_id": trader_id,
                 "trader_name": candidate.get("name"),
-                "position_id": row.get("positionId") or row.get("id"),
+                "position_id": _first_value(row, ("positionId", "position_id", "tradeId", "trade_id", "id")),
                 "symbol": row.get("symbol"),
                 "side": row.get("side"),
-                "status": row.get("status"),
-                "leverage": row.get("leverage"),
-                "entry_price": row.get("entryPrice"),
-                "close_price": row.get("closePrice"),
-                "opened_at": row.get("openedAt"),
-                "closed_at": row.get("closedAt"),
-                "pnl": row.get("netPnl") if row.get("netPnl") is not None else row.get("grossPnl"),
-                "pnl_basis": "net" if row.get("netPnl") is not None else "gross" if row.get("grossPnl") is not None else None,
-                "pnl_currency": row.get("pnlCurrency"),
-                "size": row.get("size"),
-                "closed_volume": row.get("closedVolume"),
+                "status": fields["status"],
+                "leverage": _first_value(row, ("leverage", "leverageRate")),
+                "entry_price": fields["entry_price"],
+                "close_price": fields["close_price"],
+                "opened_at": fields["opened_at"],
+                "closed_at": fields["closed_at"],
+                "pnl": fields["pnl"],
+                "pnl_basis": fields["pnl_basis"],
+                "pnl_currency": fields["pnl_currency"],
+                "size": fields["size"],
+                "closed_volume": fields["closed_volume"],
                 "raw": row,
             }
             if existing is None:
-                activity_time = row.get("closedAt") or row.get("openedAt") or row.get("createdAt")
+                activity_time = fields.get("closed_at") or fields.get("opened_at")
                 activity_seconds = _timestamp_seconds(activity_time)
                 is_new = (
                     previous_poll_seconds is not None
