@@ -1,35 +1,37 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-08T21:00:29.754796+00:00
+- Captured: 2026-12-09T01:29:17.486449+00:00
 - Status: success
 - Decision: WAIT
 - Market bias: BEARISH
 - Sources: 6 independent technical sources
 
 ## Synthesis
-چند منبع روند نزولی و اشباع فروش را نشان می‌دهند؛ اما ستاپ ورود، حد ضرر و اهداف صریح نیست.
+اکثریت نزولی اما اشباع فروش و یک منبع خنثی؛ ستاپ کامل ورود، حدضرر و سه هدف هماهنگ نیست.
 
 ## Source consensus
-اکثریت نزولی‌اند، اما BTCtiming خنثی/رِنج است و همه به اشباع فروش نزدیک حمایت اشاره دارند.
+چهار منبع نزولی، BTCtiming خنثی؛ توافق بر ضعف روند زیر میانگین‌های بلندمدت.
 
 ## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: رِنج با مقاومت ۴۸,۷۹۰ و حمایت ۴۶,۲۸۵
-  - Levels: 48,790, 47,428, 46,285
-  - Freshness: 2026-12-08
-- **vexoda_bitcoin_analysis** — BEARISH: نزولی زیر ۵۰,۲۱۱؛ RSI اشباع فروش
-  - Levels: 50,211.63, 48,804.60, 47,320.91, 47,397.58
-  - Freshness: 2026-12-08
-- **coinlore_btc_technical** — BEARISH: فروش قوی؛ RSI ۲۵.۸۷ و روند نزولی
-  - Freshness: 2026-12-08
-- **investember_btc_technical** — BEARISH: فروش؛ زیر میانگین ۲۰۰روزه و RSI پایین
-  - Freshness: 2026-12-08
-- **finora_btc_analysis** — BEARISH: نزولی در ۱ساعت/۴ساعت/روزانه؛ فلیپ ۴۸,۱۴۶.۹
-  - Levels: 48,146.9, 47,709.9
-  - Freshness: 2026-12-08
+- **btctiming_daily_analysis** — NEUTRAL: خنثی و sideways، قیمت زیر مقاومت اول
+  - Levels: Resistance 1 48,945, Support 1 43,875
+  - Freshness: گزارش 9 دسامبر؛ انتشار نامشخص
+- **vexoda_bitcoin_analysis** — BEARISH: نزولی زیر پیوت؛ RSI اشباع فروش
+  - Levels: Pivot 47,191.99, R1 48,225.53, Invalidation 49,166.04
+  - Freshness: جلسه 9 دسامبر بر پایه 8 دسامبر
+- **delta_exchange_research** — BEARISH: تثبیت زیر میانگین‌ها؛ ساختار نزولی پابرجا
+  - Levels: Resistance 48,000-50,000, Support 40,000-41,000
+  - Freshness: 8 دسامبر 2026
+- **coinlore_btc_technical** — BEARISH: فروش قوی، روند نزولی، RSI اشباع فروش
+  - Levels: Resistance 48,689-48,966, Support 45,442-46,449
+  - Freshness: به‌روزرسانی یک ساعت پیش
+- **finora_btc_analysis** — BEARISH: نزولی در 1h، 4h و روزانه
+  - Levels: 1h flip 47,868.0
+  - Freshness: 01:20 UTC، 9 دسامبر 2026
 
 ## Scenarios
-- Bullish trigger: بستن ۱ساعته بالای ۴۸,۱۴۶.۹
-- Bearish trigger: شکست و تثبیت زیر ۴۶,۲۸۵
+- Bullish trigger: بسته‌شدن بالای 49,166.04
+- Bearish trigger: ماندن زیر 49,166.04 و ردشدن از 48,225.53
 
 ## Trade levels
 - Entry: None
@@ -37,9 +39,8 @@
 - Targets: None, None, None
 
 ## Limitations
-- ستاپ کامل ورود/حدضرر/سه هدف ارائه نشده
-- برخی صفحات تاریخ انتشار صریح ندارند
-- 3 سطح عددی تأییدنشده از مقایسه منابع حذف شد
+- تاریخ انتشار برخی منابع نامشخص است
+- سطوح منابع متفاوت و بدون ستاپ کامل است
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
