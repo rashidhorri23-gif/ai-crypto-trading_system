@@ -3,6 +3,8 @@ from unittest.mock import patch
 
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications import (
     build_notifications,
+    _event_message,
+    deliver_notifications,
 )
 
 
@@ -16,6 +18,52 @@ EMPTY_STATE = {
 
 
 class KopyonTelegramNotificationTests(unittest.TestCase):
+
+    def test_missing_activity_fields_are_rendered_as_unavailable_not_none(self):
+        message = _event_message({
+            "trader_name": "Red Shark",
+            "source": "bybit-copy-trading",
+            "symbol": "ZETAUSDT",
+            "side": "LONG",
+            "status": "UNKNOWN",
+            "entry_price": 0.07274168,
+            "close_price": 0.06575262,
+            "pnl": None,
+            "pnl_currency": None,
+            "pnl_basis": None,
+        })
+        self.assertIn("وضعیت: UNKNOWN", message)
+        self.assertIn("PnL: ناموجود", message)
+        self.assertNotIn("None", message)
+
+    def test_each_confirmed_delivery_is_persisted_and_failures_do_not_stop_later_alerts(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        notifications = [("event-1", "first"), ("event-2", "second"), ("event-3", "third")]
+        calls = []
+
+        def sender(_token, _chat_id, message):
+            calls.append(message)
+            if message == "second":
+                raise ConnectionError("connection reset")
+
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state = {"sent_event_keys": []}
+            delivered, failed = deliver_notifications(
+                notifications, state, ["event-1", "event-2", "event-3"],
+                [], [], [], [], "token", "chat",
+                state_path=state_path, sender=sender,
+            )
+            persisted = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(delivered, 2)
+        self.assertEqual(len(failed), 1)
+        self.assertEqual(calls, ["first", "second", "third"])
+        self.assertEqual(persisted["sent_event_keys"], ["event-1", "event-3"])
+
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
         return_value=EMPTY_STATE,
