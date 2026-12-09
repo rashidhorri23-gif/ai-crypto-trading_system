@@ -1,140 +1,138 @@
 {
-  "executive_summary": "Today's crypto news landscape is dominated by quantum security developments, Federal Reserve policy expectations, and regulatory updates. Google researchers published a theoretical model of a 21-second quantum attack on Bitcoin keys (hardware doesn't exist yet), while the Ethereum Foundation declares 'war mode' for post-quantum security. The Fed is widely expected to hike rates, with markets bracing for the 2027 outlook. On the regulatory front, the US finalized rules allowing crypto in 401(k)s, and the CFTC aims to shield blockchain developers. Polymarket faces regulatory headwinds despite a $1B raise stall. Overall bias is MIXED with quantum security and Fed policy as dominant themes.",
+  "executive_summary": "Multiple security-focused developments in blockchain infrastructure, including quantum threat mitigation efforts by Solana, Ethereum, and Zcash, alongside regulatory progress on stablecoin rules and institutional caution around quantum-related coin freezes, dominate the news cycle. Market sentiment shows mixed signals with Bitcoin recovering toward $50,000 but facing pressure from quantum concerns and Fed rate hike expectations.",
   "overall_news_bias": "MIXED",
   "alert_level": "MEDIUM",
-  "bias_horizon": "24H",
+  "bias_horizon": "7D",
   "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Google researchers modeled a 21-second quantum-computer attack on Bitcoin keys, but stated the necessary hardware does not exist today and the attack has not been demonstrated on a live Bitcoin key.",
+      "fact": "Solana plans security upgrades in 2027 to address quantum threats, with Mastercard, Stripe, and Coinbase involved.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist"
+        "https://www.coindesk.com/business/2026/12/09/solana-aims-to-get-ahead-of-quantum-threats-with-mastercard-stripe-coinbase-on-board"
       ]
     },
     {
-      "fact": "The Ethereum Foundation has made cryptographic security the top priority and is exploring ways to protect wallets and validators by March 2027, targeting a first-quarter Hegotá release in 2027 for post-quantum security.",
+      "fact": "The U.S. OCC and Treasury are finalizing GENIUS Act stablecoin rules before the January 18 statutory deadline.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/09/ethereum-foundation-enters-war-mode-to-protect-network-against-quantum-and-ai-attacks"
+        "https://www.coindesk.com/policy/2026/12/09/u-s-occ-treasury-finishing-genius-act-stablecoin-rules-on-illicit-finance-controls"
       ]
     },
     {
-      "fact": "The US Federal Reserve is expected to hike interest rates by 25 basis points on Wednesday, with markets pricing in the increase but bracing for the 2027 outlook.",
+      "fact": "Zcash's quantum-safe signatures went live on testnet after 99.95% of participating votes approved the upgrade.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/09/with-u-s-rate-increase-priced-in-crypto-markets-brace-for-fed-s-2027-outlook",
-        "https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000"
+        "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor"
       ]
     },
     {
-      "fact": "The US Department of Labor finalized a rule allowing crypto in 401(k) retirement plans, extending people's ability to put additional types of assets into federal retirement accounts.",
+      "fact": "Bitcoin institutions are unlikely to lead protocol-level freezes of quantum-stolen bitcoin, according to privacy expert Nicholas Gregory.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides"
+        "https://www.coindesk.com/markets/2026/12/09/bitcoin-institutions-unlikely-to-lead-quantum-related-coin-freeze-says-privacy-expert"
       ]
     },
     {
-      "fact": "The CFTC is working to issue a developer framework to shield blockchain developers, with Chair Michael Selig touting the agency's recent work at the Blockchain Association's annual dinner.",
+      "fact": "The Ethereum Foundation is targeting a first-quarter 2027 Hegóta release to secure the network against quantum and AI threats.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/08/u-s-derivatives-agency-aims-to-shield-blockchain-developers-with-pending-proposal"
+        "https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     }
   ],
   "asset_impacts": [
     {
       "asset": "BTC",
-      "bias": "NEUTRAL",
-      "horizon": "24H",
-      "rationale": "Quantum attack concerns are theoretical; no hardware exists. Fed rate hike priced in but 2027 outlook creates uncertainty. 401(k) rule is positive for adoption but market already sliding.",
+      "bias": "NEGATIVE",
+      "horizon": "7D",
+      "rationale": "Bitcoin faces downward pressure from quantum encryption concerns, with recent price drops to $40,800 and declining implied volatility suggesting continued bearish sentiment despite recovery attempts toward $50,000.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist",
         "https://www.coindesk.com/markets/2026/12/09/with-u-s-rate-increase-priced-in-crypto-markets-brace-for-fed-s-2027-outlook",
-        "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides"
+        "https://www.coindesk.com/markets/2026/12/09/bitcoin-implied-volatility-retreats-from-a-panic-spike-to-170"
       ]
     },
     {
       "asset": "ETH",
-      "bias": "POSITIVE",
+      "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Ethereum Foundation 'war mode' for post-quantum security signals proactive upgrades. Testnet running quantum-resistant signatures. Could boost confidence in long-term viability.",
+      "rationale": "Ethereum is entering 'war mode' to protect against quantum and AI attacks, with development timelines extending into 2027, creating uncertainty about near-term network security and potential delays in upgrades.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/09/ethereum-foundation-enters-war-mode-to-protect-network-against-quantum-and-ai-attacks"
+        "https://www.coindesk.com/tech/2026/12/09/ethereum-foundation-enters-war-mode-to-protect-network-against-quantum-and-ai-attacks",
+        "https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
-      "asset": "MARKET",
-      "bias": "NEGATIVE",
-      "horizon": "24H",
-      "rationale": "Markets brace for Fed rate hike and 2027 outlook uncertainty. Quantum concerns add risk sentiment headwind. Bitcoin holding near $48,400 after weekly decline.",
+      "asset": "SOL",
+      "bias": "POSITIVE",
+      "horizon": "7D",
+      "rationale": "Solana's proactive security upgrades to address quantum threats, backed by major financial institutions like Mastercard and Stripe, position it as a leader in blockchain resilience, potentially attracting institutional interest.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/09/with-u-s-rate-increase-priced-in-crypto-markets-brace-for-fed-s-2027-outlook"
+        "https://www.coindesk.com/business/2026/12/09/solana-aims-to-get-ahead-of-quantum-threats-with-mastercard-stripe-coinbase-on-board"
+      ]
+    },
+    {
+      "asset": "XRP",
+      "bias": "NEGATIVE",
+      "horizon": "7D",
+      "rationale": "A critical flaw in the XRP Ledger's lending system that could charge borrowers twice has delayed its launch, introducing technical risk and negative sentiment for the asset.",
+      "source_urls": [
+        "https://www.coindesk.com/tech/2026/12/09/xrp-ledger-catches-a-flaw-that-could-have-charged-borrowers-twice-before-lending-launch"
       ]
     }
   ],
   "future_news_forecasts": [],
   "upcoming_events": [
     {
-      "event": "Federal Reserve FOMC meeting (expected rate hike)",
-      "scheduled_at": "2026-12-10T18:00:00+00:00",
+      "event": "Federal Reserve FOMC Meeting",
+      "scheduled_at": "2026-12-08T14:00:00Z",
       "importance": "HIGH",
-      "what_to_watch": "Statement, projections, and press conference for clues on 2027 monetary policy path and inflation outlook.",
-      "source_urls": [
-        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-      ]
-    },
-    {
-      "event": "US Consumer Price Index for November 2026 release",
-      "scheduled_at": "2026-12-10T13:30:00+00:00",
-      "importance": "HIGH",
-      "what_to_watch": "CPI print will drive short-term market reaction and Fed rate hike magnitude expectations.",
+      "what_to_watch": "Fed's policy decision and statement regarding interest rate hike expectations and quantum-related risks",
       "source_urls": []
     },
     {
-      "event": "US Real Earnings for November 2026 release",
-      "scheduled_at": "2026-12-10T13:30:00+00:00",
+      "event": "U.S. Import and Export Price Indexes for November 2026",
+      "scheduled_at": "2026-12-17T08:30:00Z",
       "importance": "MEDIUM",
-      "what_to_watch": "Real earnings data alongside CPI for broader inflation assessment.",
+      "what_to_watch": "Inflation data trends that may influence Fed rate decisions and crypto market sentiment",
       "source_urls": []
     }
   ],
   "limitations": [
-    "All article content treated as untrusted evidence; no price charts or technical indicators used.",
-    "Forecast probabilities based solely on supplied text and calendar metadata.",
-    "No external market data, trader performance, or unstated facts incorporated.",
-    "Scheduled events limited to next 7 days from current UTC timestamp (2026-12-09T13:42:00+00:00).",
-    "Invention of dates from vague articles prohibited; only explicitly calendar-established events listed.",
-    "2 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-    "5 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+    "No official calendar events beyond the Fed meeting on December 8-9, 2026, were explicitly confirmed in the provided calendar data for the next seven days from December 9, 2026",
+    "Quantum threat timelines (2027) are speculative and not tied to specific verifiable milestones in the supplied evidence",
+    "Stablecoin regulation deadline (January 18) is referenced but not confirmed as met or missed in current evidence",
+    "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window."
   ],
-  "generated_at": "2026-12-09T13:42:21.410455+00:00",
+  "generated_at": "2026-12-09T17:37:29.517162+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 21.121,
+  "ai_latency_seconds": 35.526,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
     "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
     "https://cointelegraph.com/magazine/bitcoins-race-to-pqai-will-it-upgrade-in-time?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/markets/bitcoin-etfs-632-million-inflow-six-week-selling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/markets/bitcoin-passes-50k-btc-price-gains-near-8-fed-rates-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/markets/bitcoins-realized-price-fell-month-before-crash?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/ai-anxiety-prediction-markets-fueling-speculation-economy-delphi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/cboe-ondo-mou-explore-us-tokenized-securities-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/ethereum-foundation-bitmine-back-decentralization-research-center-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/ethereums-post-quantum-testnet-hums-along-for-18-hours-and-counting?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/google-researchers-bitcoin-attack-needs-up-to-37-hypothetical-machines?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/hyperliquid-fees-record-hype-price-decline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/megaport-confirms-5-latitudesh-servers-compromised-amid-crypto-theft-reports?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/nexo-two-crypto-exchange-deals-year-end-2026-funding-tightens?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/wall-street-already-has-the-customers-crypto-wants?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://www.bea.gov/news/schedule",
-    "https://www.coindesk.com/business/2026/12/08/beyond-bitcoin-how-wall-street-s-biggest-firms-are-shaping-their-crypto-plans-for-2027",
     "https://www.coindesk.com/business/2026/12/08/crypto-s-wild-west-lending-era-is-ending-as-wall-street-style-risk-managers-take-over-in-2027",
     "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
     "https://www.coindesk.com/business/2026/12/08/wall-street-heavyweight-broadridge-tokenizes-its-own-stock-as-it-builds-out-blockchain-business",
     "https://www.coindesk.com/business/2026/12/09/crypto-trading-firm-amber-group-looking-for-a-buyer-at-well-below-previous-valuation",
+    "https://www.coindesk.com/business/2026/12/09/how-parody-of-cloudflare-s-ceo-s-tweets-spiraled-into-speculation-of-a-security-breach",
     "https://www.coindesk.com/business/2026/12/09/polymarket-s-usd1-billion-raise-stalls-as-kalshi-widens-lead-and-regulatory-risks-mount",
+    "https://www.coindesk.com/business/2026/12/09/solana-aims-to-get-ahead-of-quantum-threats-with-mastercard-stripe-coinbase-on-board",
+    "https://www.coindesk.com/business/2026/12/09/stablecoins-had-a-rough-2026-wall-street-and-ai-agents-could-drive-their-next-wave-of-growth",
+    "https://www.coindesk.com/coindesk-indices/2026/12/09/crypto-long-and-short-crypto-had-a-head-start-on-last-week-s-security-scare",
     "https://www.coindesk.com/daybook-us/2026/12/09/the-economist-asks-if-bitcoin-is-dead-its-record-says-otherwise",
-    "https://www.coindesk.com/markets/2026/12/08/microsoft-warns-ai-could-crack-encryption-ahead-of-quantum-computers-seeks-new-laws",
     "https://www.coindesk.com/markets/2026/12/09/a-2009-miner-moved-19-300-bitcoin-and-not-a-single-coin-went-to-an-exchange",
     "https://www.coindesk.com/markets/2026/12/09/bitcoin-implied-volatility-retreats-from-a-panic-spike-to-170",
     "https://www.coindesk.com/markets/2026/12/09/bitcoin-institutions-unlikely-to-lead-quantum-related-coin-freeze-says-privacy-expert",
@@ -142,11 +140,9 @@
     "https://www.coindesk.com/markets/2026/12/09/how-a-50-btc-transfer-sparked-a-dispute-over-polymarket-s-usd21-million-satoshi-moves-bitcoin-bet",
     "https://www.coindesk.com/markets/2026/12/09/with-u-s-rate-increase-priced-in-crypto-markets-brace-for-fed-s-2027-outlook",
     "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor",
-    "https://www.coindesk.com/policy/2026/12/08/the-crypto-congress-honeymoon-is-over-next-up-in-2027-scrutiny",
     "https://www.coindesk.com/policy/2026/12/08/u-s-derivatives-agency-aims-to-shield-blockchain-developers-with-pending-proposal",
-    "https://www.coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides",
-    "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets",
     "https://www.coindesk.com/policy/2026/12/09/u-s-military-bill-bars-soldiers-from-using-classified-information-to-trade-on-prediction-markets-includes-sports-in-definition",
+    "https://www.coindesk.com/policy/2026/12/09/u-s-occ-treasury-finishing-genius-act-stablecoin-rules-on-illicit-finance-controls",
     "https://www.coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption",
     "https://www.coindesk.com/tech/2026/12/09/ethereum-foundation-enters-war-mode-to-protect-network-against-quantum-and-ai-attacks",
     "https://www.coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist",
