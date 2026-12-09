@@ -91,7 +91,8 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         }
         notifications, _, event_keys, _, _, _, _ = build_notifications(activity, {"traders": []})
         self.assertEqual(len(notifications), 1)
-        self.assertIn("معامله جدید", notifications[0][1])
+        self.assertIn("رکورد جدید در تاریخچه", notifications[0][1])
+        self.assertIn("به معنی سیگنال ورود", notifications[0][1])
         self.assertEqual(event_keys, ["okx:123:id:1"])
 
     @patch(
