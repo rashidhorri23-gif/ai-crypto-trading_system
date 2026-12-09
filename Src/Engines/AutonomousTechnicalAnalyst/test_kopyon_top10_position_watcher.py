@@ -77,10 +77,53 @@ class KopyonPaperTradingTests(unittest.TestCase):
             "leverage": 3, "roi": -0.05, "pnlCurrency": "USDT", "entryPrice": 91000, "markPrice": 90000,
         }, "A")
         self.assertFalse(result["entry_candidate"])
+        self.assertTrue(result["paper_adoption_candidate"])
+        self.assertEqual(result["status"], "LOSS_POSITION_ADOPTION_CANDIDATE")
         self.assertEqual(result["alert"]["status"], "OPEN_POSITION_IN_LOSS")
         self.assertEqual(result["alert"]["entry_price"], 91000)
         self.assertEqual(result["alert"]["mark_price"], 90000)
         self.assertEqual(result["entry_price"], 91000)
+
+
+    def test_negative_roi_position_is_adopted_at_current_okx_mark_not_source_entry(self):
+        losing_position = {
+            "positionId": "loss-1", "symbol": "EDENUSDT", "side": "SHORT",
+            "size": 1000, "leverage": 10, "roi": -0.278,
+            "pnlCurrency": "USDT", "entryPrice": 0.08168046, "markPrice": 0.08395,
+            "openedAt": "2026-12-08T10:00:00Z",
+        }
+        client = FakeClient({
+            ("test-source", "1"): {"hidden": False, "positions": [losing_position]}
+        })
+        ledger = _new_ledger()
+        report = run_top10_watcher(
+            client, self.watchlist, observed_at=self.now, ledger=ledger,
+            mark_prices={"EDEN-USDT-SWAP": 0.08395},
+        )
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 1)
+        self.assertEqual(report["summary"]["paper_loss_positions_adopted_this_run"], 1)
+        trade = ledger["trades"][0]
+        self.assertEqual(trade["trade_type"], "ADOPTED_OPEN_POSITION")
+        self.assertEqual(trade["entry_basis"], "OKX_MARK_AT_ADOPTION")
+        self.assertEqual(trade["entry_price"], 0.08395)
+        self.assertEqual(trade["source_entry_price"], 0.08168046)
+        self.assertAlmostEqual(trade["source_roi_at_adoption_percent"], -27.8, places=8)
+        self.assertEqual(trade["last_roi_percent"], 0.0)
+        self.assertEqual(trade["leverage"], 10)
+        self.assertEqual(trade["status"], "OPEN")
+        position_result = report["traders"][0]["positions"][0]
+        self.assertFalse(position_result["entry_candidate"])
+        self.assertTrue(position_result["paper_adoption_candidate"])
+        self.assertEqual(position_result["paper_trade_action"], "PAPER_LOSS_POSITION_ADOPTED")
+        self.assertEqual(position_result["paper_trade_entry_price"], 0.08395)
+
+    def test_negative_roi_tier_b_position_is_not_adopted(self):
+        result = evaluate_open_position({
+            "symbol": "ETHUSDT", "side": "SHORT", "size": 1,
+            "leverage": 3, "roi": -0.05, "pnlCurrency": "USDT", "markPrice": 3000,
+        }, "B")
+        self.assertFalse(result["paper_adoption_candidate"])
+        self.assertIn("tier_b_watchlist_only", result["rejection_reasons"])
 
     def test_twenty_percent_and_eleven_x_are_rejected(self):
         at_twenty = evaluate_open_position({

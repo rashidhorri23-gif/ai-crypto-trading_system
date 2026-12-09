@@ -33,17 +33,19 @@ def _event_message(event, changed=False):
 
 def build_notifications(activity, watch):
     state = _load(STATE_PATH, {
-        "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": [], "sent_diagnostic_keys": []
+        "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": [], "sent_adoption_keys": [], "sent_diagnostic_keys": []
     })
     sent_events = set(state.get("sent_event_keys", []))
     sent_alerts = set(state.get("sent_alert_keys", []))
     sent_signals = set(state.get("sent_signal_keys", []))
     sent_paper = set(state.get("sent_paper_keys", []))
+    sent_adoptions = set(state.get("sent_adoption_keys", []))
     notifications = []
     new_event_keys = []
     new_alert_keys = []
     new_signal_keys = []
     new_paper_keys = []
+    new_adoption_keys = []
 
     activity_generated_at = activity.get("generated_at")
     for trader in activity.get("traders", []):
@@ -84,6 +86,29 @@ def build_notifications(activity, watch):
             )
             notifications.append((key, message))
             new_signal_keys.append(key)
+
+    for trader in watch.get("traders", []):
+        for position in trader.get("positions", []):
+            if not position.get("paper_adoption_candidate") or position.get("paper_trade_action") != "PAPER_LOSS_POSITION_ADOPTED":
+                continue
+            identity = position.get("position_id") or (
+                f"{position.get('symbol', '')}|{position.get('side', '')}|{position.get('opened_at', '')}"
+            )
+            key = f"{trader.get('source')}:{trader.get('trader_id')}:{identity}:paper-loss-adoption-v1"
+            if key in sent_adoptions:
+                continue
+            message = (
+                "🧪 Paper Trading | پوزیشن باز زیان‌ده پذیرفته شد\n"
+                f"تریدر: {trader.get('name') or trader.get('trader_id')}\n"
+                f"صرافی: {trader.get('source')}\n"
+                f"{position.get('symbol')} {position.get('side')} | اهرم: {position.get('leverage')}x\n"
+                f"ROI تریدر هنگام پذیرش: {position.get('roi_percent')}%\n"
+                f"قیمت ورود شبیه‌سازی: {position.get('paper_trade_entry_price')} (OKX Mark)\n"
+                "محاسبه عملکرد Paper از همین قیمت شروع می‌شود؛ زیان قبلی تریدر منتقل نشده است.\n"
+                "فقط شبیه‌سازی؛ هیچ سفارش واقعی ارسال نشده است."
+            )
+            notifications.append((key, message))
+            new_adoption_keys.append(key)
 
     for trader in watch.get("traders", []):
         for alert in trader.get("alerts", []):
@@ -134,7 +159,7 @@ def build_notifications(activity, watch):
             notifications.append((key, f"🧪 Paper Trading: {count} {description}."))
             new_paper_keys.append(key)
 
-    return notifications, state, new_event_keys, new_alert_keys, new_signal_keys, new_paper_keys
+    return notifications, state, new_event_keys, new_alert_keys, new_signal_keys, new_paper_keys, new_adoption_keys
 
 
 def send_message(token, chat_id, message):
@@ -157,7 +182,7 @@ def main():
 
     activity = _load(ACTIVITY_REPORT, {})
     watch = _load(WATCH_REPORT, {})
-    notifications, state, event_keys, alert_keys, signal_keys, paper_keys = build_notifications(activity, watch)
+    notifications, state, event_keys, alert_keys, signal_keys, paper_keys, adoption_keys = build_notifications(activity, watch)
 
     delivered = 0
     for key, message in notifications:
@@ -171,6 +196,8 @@ def main():
             state.setdefault("sent_signal_keys", []).append(key)
         elif key in paper_keys:
             state.setdefault("sent_paper_keys", []).append(key)
+        elif key in adoption_keys:
+            state.setdefault("sent_adoption_keys", []).append(key)
         elif key.startswith("api-scan-error:"):
             state.setdefault("sent_diagnostic_keys", []).append(key)
 
