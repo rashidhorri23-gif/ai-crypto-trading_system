@@ -124,6 +124,17 @@ class KopyonTraderActivityHistoryTests(unittest.TestCase):
         self.assertEqual(fields["pnl_currency"], "USDT")
         self.assertEqual(fields["opened_at"], 1796809200000)
 
+    def test_bybit_explicit_net_pnl_alias_is_labeled_net(self):
+        fields = _normalized_history_fields({
+            "symbol": "ZETAUSDT",
+            "side": "LONG",
+            "netProfit": "-0.42",
+            "sourceDetails": {"settleCoin": "USDT"},
+        })
+        self.assertEqual(fields["pnl"], "-0.42")
+        self.assertEqual(fields["pnl_basis"], "net")
+        self.assertEqual(fields["pnl_currency"], "USDT")
+
     def test_bybit_missing_status_and_pnl_are_explicitly_unknown(self):
         fields = _normalized_history_fields({
             "symbol": "ZETAUSDT",
