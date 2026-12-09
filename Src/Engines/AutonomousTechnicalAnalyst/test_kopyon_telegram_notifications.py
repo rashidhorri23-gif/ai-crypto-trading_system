@@ -60,7 +60,7 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
                 ]
             }],
         }
-        notifications, _, event_keys, _, _, _ = build_notifications(activity, {"traders": []})
+        notifications, _, event_keys, _, _, _, _ = build_notifications(activity, {"traders": []})
         self.assertEqual(len(notifications), 1)
         self.assertEqual(event_keys, ["current"])
         self.assertIn("به‌روزرسانی معامله", notifications[0][1])
