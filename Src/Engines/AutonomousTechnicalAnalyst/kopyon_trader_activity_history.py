@@ -76,9 +76,7 @@ def _normalized_history_fields(row):
     if pnl is not None:
         pnl_basis = (
             "net"
-            if _history_value(row, (
-                "netPnl", "netProfit", "realizedPnl", "realizedProfit", "closedPnl",
-            )) is not None
+            if _history_value(row, ("netPnl", "netProfit")) is not None
             else "gross"
         )
 
@@ -118,11 +116,22 @@ def _event_key(source, trader_id, row):
         identity = f"id:{position_id}"
     else:
         fields = _normalized_history_fields(row)
-        identity = "fallback:{}:{}:{}".format(
-            str(row.get("symbol") or "").upper(),
-            str(row.get("side") or "").upper(),
-            str(fields.get("opened_at") or ""),
-        )
+        opened_at = fields.get("opened_at")
+        if opened_at not in (None, ""):
+            identity = "fallback:{}:{}:{}".format(
+                str(row.get("symbol") or "").upper(),
+                str(row.get("side") or "").upper(),
+                str(opened_at),
+            )
+        else:
+            identity = "fallback:{}:{}:{}:{}:{}:{}".format(
+                str(row.get("symbol") or "").upper(),
+                str(row.get("side") or "").upper(),
+                str(fields.get("entry_price") or ""),
+                str(fields.get("close_price") or ""),
+                str(fields.get("size") or ""),
+                str(fields.get("closed_at") or ""),
+            )
     return f"{source}:{trader_id}:{identity}"
 
 
