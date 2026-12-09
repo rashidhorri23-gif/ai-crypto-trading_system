@@ -107,7 +107,7 @@ class KopyonPaperTradingTests(unittest.TestCase):
         self.assertEqual(trade["entry_basis"], "OKX_MARK_AT_ADOPTION")
         self.assertEqual(trade["entry_price"], 0.08395)
         self.assertEqual(trade["source_entry_price"], 0.08168046)
-        self.assertEqual(trade["source_roi_at_adoption_percent"], -27.8)
+        self.assertAlmostEqual(trade["source_roi_at_adoption_percent"], -27.8, places=8)
         self.assertEqual(trade["last_roi_percent"], 0.0)
         self.assertEqual(trade["leverage"], 10)
         self.assertEqual(trade["status"], "OPEN")
