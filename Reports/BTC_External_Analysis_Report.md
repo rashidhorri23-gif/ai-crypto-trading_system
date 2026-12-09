@@ -1,35 +1,37 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-09T13:48:08.898036+00:00
+- Captured: 2026-12-09T17:40:48.211885+00:00
 - Status: success
 - Decision: WAIT
 - Market bias: BEARISH
 - Sources: 6 independent technical sources
 
 ## Synthesis
-اکثر منابع نزولی‌اند اما سطوح و قیمت‌ها ناسازگارند؛ ورود مطمئن نیست.
+قیمت‌های متناقض و نبود ورود/حد ضرر/اهداف هماهنگ؛ معامله قابل دفاع نیست.
 
 ## Source consensus
-سه منبع نزولی، یک منبع خنثی و یک منبع با سیگنال فروش؛ اجماع کامل نیست.
+اکثریت گرایش نزولی یا خنثی دارند، اما قیمت مرجع بین ۴۷.۳ هزار و ۵۰.۷ هزار متناقض است.
 
 ## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی رِنجی تا بسته‌شدن بعدی.
-  - Levels: 47,328, 48,945, 43,875
-  - Freshness: گزارش ۹ دسامبر ۲۰۲۶
-- **vexoda_bitcoin_analysis** — BEARISH: زیر میانگین ۲۰۰ و RSI اشباع فروش.
-  - Levels: 47,191.99, 48,225.53, 49,166.04
-  - Freshness: جلسه ۹ دسامبر ۲۰۲۶
-- **coinlore_btc_technical** — BEARISH: روند نزولی و RSI اشباع فروش.
-  - Freshness: به‌روزرسانی ۱۴ ساعت پیش
-- **finora_btc_analysis** — BEARISH: روزانه نزولی؛ یک‌ساعته صعودی.
-  - Levels: 46,815.1, 49,554.7
-  - Freshness: ۱۳:۲۰ UTC، ۹ دسامبر ۲۰۲۶
-- **investember_btc_technical** — BEARISH: خلاصه و میانگین‌ها فروش قوی.
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی رِنج و ساید‌ویز تا بسته‌شدن بعدی
+  - Levels: 48,945, 47,328, 43,875
+  - Freshness: تحلیل روز ۹ دسامبر ۲۰۲۶
+- **vexoda_bitcoin_analysis** — BEARISH: زیر میانگین ۲۰۰ و RSI اشباع فروش؛ نزولی
+  - Levels: 49,166.04, 48,225.53, 47,191.99
+  - Freshness: جلسه ۹ دسامبر بر پایه ۸ دسامبر
+- **delta_exchange_research** — BEARISH: ادامه ساختار نزولی و ضعف مومنتوم بازیابی
+  - Levels: 47,000
   - Freshness: ۹ دسامبر ۲۰۲۶
+- **coinlore_btc_technical** — BEARISH: امتیاز فروش و روند نزولی؛ RSI اشباع فروش
+  - Levels: 50,724.84
+  - Freshness: به‌روزرسانی ۱۸ ساعت پیش؛ قیمت متناقض
+- **finora_btc_analysis** — BEARISH: روزانه نزولی اما ۱ساعته و ۴ساعته صعودی
+  - Levels: 50,739.6, 46,815.1
+  - Freshness: تا ۱۷:۲۰ UTC ۹ دسامبر ۲۰۲۶
 
 ## Scenarios
-- Bullish trigger: بسته‌شدن بالای ۴۹,۱۶۶.۰۴ و تثبیت بالای مقاومت.
-- Bearish trigger: بسته‌شدن زیر ۴۶,۸۱۵.۱ یا شکست حمایت ۴۷,۱۹۱.۹۹.
+- Bullish trigger: بسته‌شدن بالای 49,166.04 دید نزولی وکسودا را باطل می‌کند.
+- Bearish trigger: UNAVAILABLE
 
 ## Trade levels
 - Entry: None
@@ -37,9 +39,11 @@
 - Targets: None, None, None
 
 ## Limitations
-- قیمت‌های لحظه‌ای منابع ناسازگارند.
-- سطوح ورود/حدضرر/اهداف هم‌راستا نیست.
-- 6 سطح عددی تأییدنشده از مقایسه منابع حذف شد
+- قیمت لحظه‌ای منابع متناقض است.
+- برخی صفحات تاریخ انتشار دقیق ندارند.
+- هیچ منبعی ستاپ کامل ورود، حد ضرر و سه هدف نداد.
+- شرط سناریو به‌دلیل نداشتن تطبیق عددی با منابع حذف شد
+- 2 سطح عددی تأییدنشده از مقایسه منابع حذف شد
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
