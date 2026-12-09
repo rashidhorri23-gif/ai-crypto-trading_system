@@ -25,6 +25,10 @@ RANKING_REFRESH_SECONDS = 3600
 TOP_N = 10
 RANKING_ROWS = 20
 HISTORY_BACKFILL_TRADERS_PER_DAY = 5
+CANDIDATE_RESEARCH_PER_DAY = 1
+CANDIDATE_RESEARCH_PAGE_SIZE = 20
+CANDIDATE_RESEARCH_HIDDEN_RETRY_DAYS = 7
+CANDIDATE_RESEARCH_EXHAUSTED_RETRY_DAYS = 30
 REQUEST_TIMEOUT = 30
 HEARTBEAT_INTERVAL_SECONDS = 3600
 MAX_COPY_LEVERAGE = 20.0
@@ -1030,9 +1034,8 @@ def selection_refresh_due(state, now, force=False):
     """Refresh leaderboard candidates hourly, or immediately for an explicit audit run."""
     if force:
         return True
-    cached_selection = state.get("selection") or []
     selection_updated_at = state.get("selection_updated_at")
-    if not cached_selection or not selection_updated_at or state.get("selection_policy_version") != 3:
+    if not selection_updated_at or state.get("selection_policy_version") != 3:
         return True
     try:
         age_seconds = (now - datetime.fromisoformat(selection_updated_at)).total_seconds()
@@ -1053,6 +1056,120 @@ def select_history_backfill_traders(selected, observed_date, max_traders=HISTORY
         trader_ids[(start + offset) % len(trader_ids)]
         for offset in range(count)
     }
+
+
+def refresh_candidate_research_queue(existing_queue, candidate_audit, observed_at):
+    """Keep only ranked candidates blocked solely by an incomplete closed-USDT history sample."""
+    existing = {
+        str(item.get("trader_id")): item
+        for item in (existing_queue or [])
+        if isinstance(item, dict) and item.get("trader_id")
+    }
+    queue = []
+    for candidate in sorted(
+        candidate_audit or [],
+        key=lambda item: (
+            _number(item.get("weighted_rank"), float("inf")),
+            str(item.get("trader_id") or ""),
+        ),
+    ):
+        if candidate.get("rejection_reason") != "insufficient_closed_usdt_history":
+            continue
+        trader_id = str(candidate.get("trader_id") or "").strip()
+        if not trader_id:
+            continue
+        item = existing.get(trader_id, {
+            "trader_id": trader_id,
+            "first_seen_at": observed_at,
+            "status": "PENDING",
+            "history_cursor": None,
+            "last_attempt_date": None,
+            "retry_after_date": None,
+            "history_pages_fetched": 0,
+        })
+        item["name"] = candidate.get("name") or item.get("name") or f"Trader {trader_id[-6:]}"
+        item["weighted_rank"] = candidate.get("weighted_rank")
+        item["rejection_reason"] = candidate.get("rejection_reason")
+        item["last_seen_at"] = observed_at
+        if item.get("status") in {"BLOCKED_PROFILE", "READY_FOR_REEVALUATION"}:
+            item["status"] = "PENDING"
+        queue.append(item)
+    return queue
+
+
+def select_candidate_research_target(queue, observed_date, last_trader_id=None):
+    """Select one due research candidate per UTC day, rotating to avoid starvation."""
+    due = [
+        item for item in (queue or [])
+        if item.get("status", "PENDING") == "PENDING"
+        and item.get("last_attempt_date") != observed_date
+        and (
+            not item.get("retry_after_date")
+            or str(item.get("retry_after_date")) <= observed_date
+        )
+    ]
+    if not due:
+        return None
+    if last_trader_id:
+        last_index = next(
+            (index for index, item in enumerate(due)
+             if str(item.get("trader_id")) == str(last_trader_id)),
+            None,
+        )
+        if last_index is not None:
+            due = due[last_index + 1:] + due[:last_index + 1]
+    return due[0]
+
+
+def merge_candidate_research_history(analytics_database, trader_id, trader_name, history, observed_at):
+    """Persist one bounded history page for a non-selected candidate without altering selection."""
+    traders = analytics_database.setdefault("traders", {})
+    entry = traders.setdefault(trader_id, {
+        "trader_id": trader_id,
+        "name": trader_name,
+        "snapshots": {period: [] for period in PERFORMANCE_PERIODS},
+    })
+    entry["name"] = trader_name or entry.get("name")
+    stored_trades = entry.setdefault("history_trades", {})
+    positions = history.get("positions") or []
+    for trade in positions:
+        position_id = trade.get("positionId")
+        if position_id is not None:
+            stored_trades[str(position_id)] = trade
+
+    now_ms = int(datetime.fromisoformat(observed_at).timestamp() * 1000)
+    cutoff_90d = now_ms - 90 * 86400000
+    entry["history_trades"] = {
+        position_id: trade
+        for position_id, trade in stored_trades.items()
+        if trade.get("closedAt") is not None
+        and _number(trade.get("closedAt"), 0) >= cutoff_90d
+    }
+    entry["history_provider_total"] = history.get("total")
+    entry["history_has_more"] = bool(history.get("nextCursor"))
+    entry["history_last_fetched_at"] = observed_at
+    entry["history_latest_page_rows"] = len(positions)
+    entry["history_backfill_cursor"] = history.get("nextCursor")
+    entry["history_backfill_pages_total"] = (
+        int(entry.get("history_backfill_pages_total", 0)) + 1
+    )
+    entry["history_backfill_last_fetched_at"] = observed_at
+
+    rows = list(entry["history_trades"].values())
+    windows = {
+        f"{days}D": _trade_window_stats(rows, now_ms - days * 86400000)
+        for days in (7, 30, 90)
+    }
+    entry["trade_history_sample"] = {
+        "unique_positions_stored": len(entry["history_trades"]),
+        "provider_total_latest": entry.get("history_provider_total"),
+        "latest_page_rows": entry.get("history_latest_page_rows", 0),
+        "has_more_pages": entry.get("history_has_more", False),
+        "coverage": "PARTIAL_INCREMENTAL_SAMPLE",
+        "windows": windows,
+    }
+    analytics_database["updated_at"] = observed_at
+    return trader_copy_quality_profile(entry["history_trades"].values())
 
 
 def _trade_window_stats(trades, cutoff_ms):
@@ -1516,6 +1633,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             for trader_id, entry in (state.get("traders") or {}).items()
             if isinstance((entry.get("diagnostics") or {}).get("profile"), dict)
         }
+        profile_map.update(state.get("candidate_research_profiles") or {})
         selected, selection_diagnostics = select_top_traders(
             ranking_30d, ranking_90d, return_diagnostics=True,
             history_trades_by_trader=strict_history,
@@ -1523,6 +1641,11 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         )
         selection_updated_at = now.isoformat()
         state["selection_policy_version"] = 3
+        state["candidate_research_queue"] = refresh_candidate_research_queue(
+            state.get("candidate_research_queue"),
+            selection_diagnostics.get("candidate_audit") or [],
+            now.isoformat(),
+        )
     else:
         selected = cached_selection
         selection_diagnostics = state.get("selection_diagnostics") or {
@@ -1582,6 +1705,150 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         select_history_backfill_traders(selected, today)
         if run_diagnostics else set()
     )
+
+    candidate_research_queue = state.get("candidate_research_queue") or []
+    candidate_research_profiles = state.get("candidate_research_profiles") or {}
+    candidate_research_result = {
+        "status": "not_due",
+        "trader_id": None,
+        "api_calls": 0,
+        "history_sample_size": None,
+        "queue_pending": sum(
+            1 for item in candidate_research_queue
+            if item.get("status", "PENDING") == "PENDING"
+        ),
+    }
+    candidate_research_performed = False
+    candidate_research_succeeded = True
+    if state.get("candidate_research_last_attempt_date") != today:
+        research_target = select_candidate_research_target(
+            candidate_research_queue,
+            today,
+            state.get("candidate_research_last_trader_id"),
+        )
+        if research_target is not None:
+            candidate_research_performed = True
+            trader_id = str(research_target["trader_id"])
+            trader_name = research_target.get("name") or f"Trader {trader_id[-6:]}"
+            research_target["last_attempt_date"] = today
+            state["candidate_research_last_attempt_date"] = today
+            state["candidate_research_last_trader_id"] = trader_id
+            candidate_research_result.update({
+                "status": "started",
+                "trader_id": trader_id,
+            })
+
+            profile = candidate_research_profiles.get(trader_id)
+            if not isinstance(profile, dict) or profile.get("profile_status") != "ok":
+                try:
+                    raw_profile = client.get_trader_profile(trader_id)
+                    candidate_research_result["api_calls"] += 1
+                    profile = _profile_summary(raw_profile)
+                    candidate_research_profiles[trader_id] = profile
+                except (requests.exceptions.RequestException, RuntimeError, ValueError, AttributeError) as error:
+                    candidate_research_succeeded = False
+                    research_target["retry_after_date"] = (
+                        now.date() + timedelta(days=1)
+                    ).isoformat()
+                    research_target["last_error"] = _safe_api_error(error)
+                    candidate_research_result.update({
+                        "status": "profile_error",
+                        "error": _safe_api_error(error),
+                    })
+                    profile = None
+
+            if profile is not None:
+                portfolio_status = str(profile.get("portfolio_status") or "").upper()
+                shared = profile.get("positions_shared")
+                shared_is_false = (
+                    shared is False
+                    or str(shared).strip().lower() in {"false", "0", "no"}
+                )
+                profile_allows_copy = (
+                    not shared_is_false
+                    and not (
+                        portfolio_status
+                        and portfolio_status != "ACTIVE"
+                    )
+                )
+                if not profile_allows_copy:
+                    research_target["status"] = "BLOCKED_PROFILE"
+                    research_target["blocked_reason"] = "noncopyable_portfolio"
+                    candidate_research_result["status"] = "blocked_profile"
+                elif candidate_research_result["status"] != "profile_error":
+                    analytics_entry = (
+                        analytics_database.get("traders", {}).get(trader_id) or {}
+                    )
+                    history_cursor = (
+                        analytics_entry.get("history_backfill_cursor")
+                        or research_target.get("history_cursor")
+                    )
+                    try:
+                        history = client.get_position_history(
+                            trader_id,
+                            rows=CANDIDATE_RESEARCH_PAGE_SIZE,
+                            sort_by="closed",
+                            cursor=history_cursor,
+                        )
+                        candidate_research_result["api_calls"] += 1
+                        if history.get("hidden"):
+                            research_target["retry_after_date"] = (
+                                now.date() + timedelta(
+                                    days=CANDIDATE_RESEARCH_HIDDEN_RETRY_DAYS
+                                )
+                            ).isoformat()
+                            candidate_research_result["status"] = "history_hidden"
+                        else:
+                            quality = merge_candidate_research_history(
+                                analytics_database,
+                                trader_id,
+                                trader_name,
+                                history,
+                                now.isoformat(),
+                            )
+                            research_target["history_cursor"] = history.get("nextCursor")
+                            research_target["history_pages_fetched"] = (
+                                int(research_target.get("history_pages_fetched", 0)) + 1
+                            )
+                            research_target["history_sample_size"] = quality["sample_size"]
+                            research_target["history_required_sample_size"] = quality["required_sample_size"]
+                            research_target["last_error"] = None
+                            candidate_research_result["history_sample_size"] = quality["sample_size"]
+                            if quality["sample_size"] >= quality["required_sample_size"]:
+                                research_target["status"] = "READY_FOR_REEVALUATION"
+                                research_target["retry_after_date"] = None
+                                candidate_research_result["status"] = "ready_for_reevaluation"
+                            elif history.get("nextCursor"):
+                                research_target["status"] = "PENDING"
+                                research_target["retry_after_date"] = (
+                                    now.date() + timedelta(days=1)
+                                ).isoformat()
+                                candidate_research_result["status"] = "history_page_saved"
+                            else:
+                                research_target["status"] = "PENDING"
+                                research_target["retry_after_date"] = (
+                                    now.date() + timedelta(
+                                        days=CANDIDATE_RESEARCH_EXHAUSTED_RETRY_DAYS
+                                    )
+                                ).isoformat()
+                                candidate_research_result["status"] = "history_exhausted"
+                    except (requests.exceptions.RequestException, RuntimeError, ValueError, AttributeError) as error:
+                        candidate_research_succeeded = False
+                        research_target["retry_after_date"] = (
+                            now.date() + timedelta(days=1)
+                        ).isoformat()
+                        research_target["last_error"] = _safe_api_error(error)
+                        candidate_research_result.update({
+                            "status": "history_error",
+                            "error": _safe_api_error(error),
+                        })
+
+            state["candidate_research_profiles"] = candidate_research_profiles
+            state["candidate_research_queue"] = candidate_research_queue
+            candidate_research_result["queue_pending"] = sum(
+                1 for item in candidate_research_queue
+                if item.get("status", "PENDING") == "PENDING"
+            )
 
     for trader in traders_to_poll:
         trader_id = trader["trader_id"]
@@ -1920,6 +2187,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
             if selected_performance_current:
                 analytics_database["performance_date"] = today
         save_analytics_database(analytics_database, analytics_path)
+    elif candidate_research_result.get("status") in {
+        "history_page_saved", "ready_for_reevaluation", "history_exhausted"
+    }:
+        save_analytics_database(analytics_database, analytics_path)
 
     selected_history_fresh = bool(selected) and all(
         str(
@@ -1955,6 +2226,10 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "selection_updated_at": selection_updated_at,
         "selection_policy_version": 3,
         "selection_diagnostics": selection_diagnostics,
+        "candidate_research_queue": candidate_research_queue,
+        "candidate_research_profiles": candidate_research_profiles,
+        "candidate_research_last_attempt_date": state.get("candidate_research_last_attempt_date"),
+        "candidate_research_last_trader_id": state.get("candidate_research_last_trader_id"),
         "poll_index": (poll_index + 1) % len(selected) if selected else 0,
         "last_polled_trader_id": traders_to_poll[0]["trader_id"] if traders_to_poll else None,
         "traders": next_traders,
@@ -1981,6 +2256,17 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         state_traders=next_traders,
         selection_updated_at=selection_updated_at,
     )
+    audit_report["candidate_research"] = {
+        "pending_candidates": sum(
+            1 for item in candidate_research_queue
+            if item.get("status", "PENDING") == "PENDING"
+        ),
+        "last_attempt_date": next_state.get("candidate_research_last_attempt_date"),
+        "last_researched_trader_id": next_state.get("candidate_research_last_trader_id"),
+        "latest_result": candidate_research_result,
+        "daily_candidate_limit": CANDIDATE_RESEARCH_PER_DAY,
+        "max_history_pages_per_attempt": 1,
+    }
     save_copy_trader_audit_report(audit_report, audit_path)
     save_state(next_state, state_path)
 
@@ -1997,6 +2283,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
     elif (
         (run_performance and not performance_succeeded)
         or (run_diagnostics and not diagnostics_succeeded)
+        or (candidate_research_performed and not candidate_research_succeeded)
         or (notify and not telegram_delivery_success)
     ):
         run_status = "partial"
@@ -2005,6 +2292,7 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
         "status": run_status,
         "selected_traders": len(selected),
         "selection_diagnostics": selection_diagnostics,
+        "candidate_research": candidate_research_result,
         "diagnostics_ran": run_diagnostics,
         "performance_ran": run_performance,
         "performance_refresh_date": analytics_database.get("performance_date"),
