@@ -26,7 +26,8 @@ def _timestamp_seconds(value):
     if value is None or value == "":
         return None
     try:
-        return float(value)
+        number = float(value)
+        return number / 1000.0 if number > 100000000000 else number
     except (TypeError, ValueError):
         try:
             parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -73,10 +74,13 @@ def _normalized_history_fields(row):
     ))
     pnl_basis = None
     if pnl is not None:
-        pnl_basis = "net" if any(
-            row.get(key) is not None
-            for key in ("netPnl", "netProfit", "realizedPnl", "realizedProfit", "closedPnl")
-        ) else "gross"
+        pnl_basis = (
+            "net"
+            if _history_value(row, (
+                "netPnl", "netProfit", "realizedPnl", "realizedProfit", "closedPnl",
+            )) is not None
+            else "gross"
+        )
 
     return {
         "status": str(status).upper() if status is not None else "UNKNOWN",
