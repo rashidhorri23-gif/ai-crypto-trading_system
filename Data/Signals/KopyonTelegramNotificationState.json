@@ -2,7 +2,8 @@
   "sent_event_keys": [],
   "sent_alert_keys": [
     "mexc-copy-trading:21000490:BTCUSDT|SHORT|",
-    "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:POWERUSDT|LONG|"
+    "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:POWERUSDT|LONG|",
+    "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:EDENUSDT|SHORT|:prices-v2"
   ],
   "sent_signal_keys": [],
   "sent_paper_keys": [],
