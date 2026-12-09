@@ -21,6 +21,9 @@ from Src.Engines.AutonomousTechnicalAnalyst.binance_copy_trader_monitor import (
     selection_refresh_due,
     build_copy_trader_audit_report,
     select_history_backfill_traders,
+    refresh_candidate_research_queue,
+    select_candidate_research_target,
+    merge_candidate_research_history,
     position_quality_rejection,
     filter_position_quality,
     historical_median_margin,
@@ -286,6 +289,106 @@ class BinanceCopyTraderMonitorTests(unittest.TestCase):
             "selection_policy_version": 3,
         }
         self.assertTrue(selection_refresh_due(cached_state, now))
+
+    def test_empty_selection_still_uses_hourly_leaderboard_cache(self):
+        cached_state = {
+            "selection": [],
+            "selection_updated_at": "2026-12-08T00:00:00+00:00",
+            "selection_policy_version": 3,
+        }
+        within_hour = datetime(2026, 12, 8, 0, 40, tzinfo=timezone.utc)
+        after_hour = datetime(2026, 12, 8, 1, 0, tzinfo=timezone.utc)
+        self.assertFalse(selection_refresh_due(cached_state, within_hour))
+        self.assertTrue(selection_refresh_due(cached_state, after_hour))
+
+    def test_candidate_research_queue_only_tracks_history_incomplete_candidates(self):
+        observed_at = "2026-12-09T09:00:00+00:00"
+        existing = [{
+            "trader_id": "A",
+            "status": "PENDING",
+            "history_cursor": "cursor-2",
+            "last_attempt_date": "2026-12-08",
+            "history_pages_fetched": 1,
+        }]
+        audit = [
+            {"trader_id": "A", "name": "Alpha", "weighted_rank": 1,
+             "rejection_reason": "insufficient_closed_usdt_history"},
+            {"trader_id": "B", "name": "Beta", "weighted_rank": 2,
+             "rejection_reason": "low_win_rate"},
+            {"trader_id": "C", "name": "Gamma", "weighted_rank": 3,
+             "rejection_reason": "insufficient_closed_usdt_history"},
+        ]
+        queue = refresh_candidate_research_queue(existing, audit, observed_at)
+        self.assertEqual([item["trader_id"] for item in queue], ["A", "C"])
+        self.assertEqual(queue[0]["history_cursor"], "cursor-2")
+        self.assertEqual(queue[0]["last_attempt_date"], "2026-12-08")
+        self.assertEqual(queue[1]["status"], "PENDING")
+
+    def test_candidate_research_target_rotates_and_obeys_daily_attempt_guard(self):
+        queue = [
+            {"trader_id": "A", "status": "PENDING", "last_attempt_date": None},
+            {"trader_id": "B", "status": "PENDING", "last_attempt_date": None},
+            {"trader_id": "C", "status": "PENDING", "last_attempt_date": None},
+        ]
+        today = "2026-12-09"
+        first = select_candidate_research_target(queue, today)
+        self.assertEqual(first["trader_id"], "A")
+        first["last_attempt_date"] = today
+        second = select_candidate_research_target(queue, today, "A")
+        self.assertEqual(second["trader_id"], "B")
+        self.assertEqual(
+            select_candidate_research_target(queue, today, "B")["trader_id"],
+            "C",
+        )
+        self.assertIsNone(select_candidate_research_target(
+            [{"trader_id": "A", "status": "PENDING", "last_attempt_date": today}],
+            today,
+        ))
+
+    def test_candidate_history_research_merges_pages_and_reaches_required_sample(self):
+        observed = datetime(2026, 12, 9, 9, 0, tzinfo=timezone.utc)
+        closed_at = int(observed.timestamp() * 1000)
+        database = {"version": 1, "traders": {}}
+        first_page = {
+            "positions": [{
+                "positionId": f"P{index}",
+                "status": "CLOSED",
+                "pnlCurrency": "USDT",
+                "leverage": 3,
+                "closedAt": closed_at - index * 1000,
+                "grossPnl": 2,
+            } for index in range(10)],
+            "total": 20,
+            "nextCursor": "cursor-page-2",
+        }
+        first_quality = merge_candidate_research_history(
+            database, "A", "Alpha", first_page, observed.isoformat()
+        )
+        self.assertEqual(first_quality["sample_size"], 10)
+        self.assertEqual(database["traders"]["A"]["history_backfill_cursor"], "cursor-page-2")
+
+        second_page = {
+            "positions": [{
+                "positionId": f"P{index}",
+                "status": "CLOSED",
+                "pnlCurrency": "USDT",
+                "leverage": 3,
+                "closedAt": closed_at - index * 1000,
+                "grossPnl": 2,
+            } for index in range(10, 20)],
+            "total": 20,
+            "nextCursor": None,
+        }
+        second_quality = merge_candidate_research_history(
+            database, "A", "Alpha", second_page, observed.isoformat()
+        )
+        self.assertEqual(second_quality["sample_size"], 20)
+        self.assertTrue(second_quality["qualified"])
+        self.assertEqual(
+            database["traders"]["A"]["trade_history_sample"]["unique_positions_stored"],
+            20,
+        )
+        self.assertIsNone(database["traders"]["A"]["history_backfill_cursor"])
 
     def test_copy_trader_audit_report_joins_performance_and_history(self):
         report = build_copy_trader_audit_report(
