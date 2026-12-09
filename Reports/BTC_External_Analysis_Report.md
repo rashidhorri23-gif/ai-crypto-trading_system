@@ -1,46 +1,16 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-09T01:29:17.486449+00:00
-- Status: success
-- Decision: WAIT
-- Market bias: BEARISH
+- Captured: 2026-12-09T05:43:51.494364+00:00
+- Status: analysis_failed
+- Decision: UNAVAILABLE
+- Market bias: UNKNOWN
 - Sources: 6 independent technical sources
 
-## Synthesis
-اکثریت نزولی اما اشباع فروش و یک منبع خنثی؛ ستاپ کامل ورود، حدضرر و سه هدف هماهنگ نیست.
-
-## Source consensus
-چهار منبع نزولی، BTCtiming خنثی؛ توافق بر ضعف روند زیر میانگین‌های بلندمدت.
-
-## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: خنثی و sideways، قیمت زیر مقاومت اول
-  - Levels: Resistance 1 48,945, Support 1 43,875
-  - Freshness: گزارش 9 دسامبر؛ انتشار نامشخص
-- **vexoda_bitcoin_analysis** — BEARISH: نزولی زیر پیوت؛ RSI اشباع فروش
-  - Levels: Pivot 47,191.99, R1 48,225.53, Invalidation 49,166.04
-  - Freshness: جلسه 9 دسامبر بر پایه 8 دسامبر
-- **delta_exchange_research** — BEARISH: تثبیت زیر میانگین‌ها؛ ساختار نزولی پابرجا
-  - Levels: Resistance 48,000-50,000, Support 40,000-41,000
-  - Freshness: 8 دسامبر 2026
-- **coinlore_btc_technical** — BEARISH: فروش قوی، روند نزولی، RSI اشباع فروش
-  - Levels: Resistance 48,689-48,966, Support 45,442-46,449
-  - Freshness: به‌روزرسانی یک ساعت پیش
-- **finora_btc_analysis** — BEARISH: نزولی در 1h، 4h و روزانه
-  - Levels: 1h flip 47,868.0
-  - Freshness: 01:20 UTC، 9 دسامبر 2026
-
-## Scenarios
-- Bullish trigger: بسته‌شدن بالای 49,166.04
-- Bearish trigger: ماندن زیر 49,166.04 و ردشدن از 48,225.53
-
-## Trade levels
-- Entry: None
-- Stop: None
-- Targets: None, None, None
-
-## Limitations
-- تاریخ انتشار برخی منابع نامشخص است
-- سطوح منابع متفاوت و بدون ستاپ کامل است
+Analysis unavailable: RuntimeError: Model openrouter/free: output was truncated at the model token limit; incomplete output rejected.
+Model particle-ai/particle-1:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Particle AI","is_byok":false,"provider_error_code":"admission_queue_timeout","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","retry_after_seconds":1,"retry_after_seconds_raw":1,"headers":{"Retry-After":"1"}}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
+Model nvidia/nemotron-3.5-super-vl:free: output was truncated at the model token limit; incomplete output rejected.
+Model google/gemma-4-26b-a4b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
+Model google/gemma-4-31b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
