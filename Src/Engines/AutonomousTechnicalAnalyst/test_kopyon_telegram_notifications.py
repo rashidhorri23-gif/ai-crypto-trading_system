@@ -11,6 +11,7 @@ EMPTY_STATE = {
     "sent_alert_keys": [],
     "sent_signal_keys": [],
     "sent_paper_keys": [],
+    "sent_adoption_keys": [],
 }
 
 
@@ -40,7 +41,7 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
                 }],
             }]
         }
-        notifications, _, event_keys, _, _, _ = build_notifications(activity, {"traders": []})
+        notifications, _, event_keys, _, _, _, _ = build_notifications(activity, {"traders": []})
         self.assertEqual(len(notifications), 1)
         self.assertIn("معامله جدید", notifications[0][1])
         self.assertEqual(event_keys, ["okx:123:id:1"])
@@ -86,7 +87,7 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
                 }],
             }]
         }
-        notifications, _, _, alert_keys, _, _ = build_notifications({"traders": []}, watch)
+        notifications, _, _, alert_keys, _, _, _ = build_notifications({"traders": []}, watch)
         self.assertEqual(len(notifications), 1)
         self.assertIn("هشدار پوزیشن باز زیان‌ده", notifications[0][1])
         self.assertIn("نقطه ورود تریدر: 92000", notifications[0][1])
@@ -106,10 +107,40 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
                 "paper_trades_closed_this_run": 2,
             },
         }
-        notifications, _, _, _, _, paper_keys = build_notifications({"traders": []}, watch)
+        notifications, _, _, _, _, paper_keys, _ = build_notifications({"traders": []}, watch)
         self.assertEqual(len(notifications), 2)
         self.assertEqual(len(paper_keys), 2)
 
+
+
+    @patch(
+        "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
+        return_value=EMPTY_STATE,
+    )
+    def test_adopted_losing_position_generates_separate_paper_notification(self, _):
+        watch = {
+            "traders": [{
+                "name": "Red Shark",
+                "trader_id": "r-1",
+                "source": "bybit-copy-trading",
+                "positions": [{
+                    "paper_adoption_candidate": True,
+                    "paper_trade_action": "PAPER_LOSS_POSITION_ADOPTED",
+                    "position_id": "loss-1",
+                    "symbol": "EDENUSDT",
+                    "side": "SHORT",
+                    "leverage": 10,
+                    "roi_percent": -27.8,
+                    "paper_trade_entry_price": 0.08395,
+                }],
+            }]
+        }
+        notifications, _, _, _, _, _, adoption_keys = build_notifications({"traders": []}, watch)
+        self.assertEqual(len(notifications), 1)
+        self.assertIn("پوزیشن باز زیان‌ده پذیرفته شد", notifications[0][1])
+        self.assertIn("قیمت ورود شبیه‌سازی: 0.08395", notifications[0][1])
+        self.assertIn("زیان قبلی تریدر منتقل نشده است", notifications[0][1])
+        self.assertEqual(len(adoption_keys), 1)
 
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
@@ -126,7 +157,7 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
             "summary": {"api_errors": 10},
             "traders": [],
         }
-        notifications, _, _, _, _, _ = build_notifications(activity, watch)
+        notifications, _, _, _, _, _, _ = build_notifications(activity, watch)
         diagnostic = [item for item in notifications if item[0].startswith("api-scan-error:")]
         self.assertEqual(len(diagnostic), 1)
         self.assertIn("HTTP 429", diagnostic[0][1])
@@ -166,7 +197,7 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
                 }],
             }],
         }
-        notifications, _, _, _, signal_keys, _ = build_notifications({"traders": []}, watch)
+        notifications, _, _, _, signal_keys, _, _ = build_notifications({"traders": []}, watch)
         self.assertEqual(len(notifications), 1)
         self.assertIn("سیگنال کپی‌تریدینگ واجد شرایط ورود", notifications[0][1])
         self.assertEqual(len(signal_keys), 1)
