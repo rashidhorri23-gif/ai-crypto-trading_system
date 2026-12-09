@@ -5,6 +5,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.kopyon_trader_activity_history impor
     _new_ledger,
     collect_trader_activity,
     history_poll_due,
+    _normalized_history_fields,
 )
 
 
@@ -99,6 +100,38 @@ class KopyonTraderActivityHistoryTests(unittest.TestCase):
         )
         self.assertEqual(report["summary"]["new_events_since_previous_poll"], 1)
         self.assertTrue(ledger["events"][0]["new_since_tracking_started"])
+
+
+    def test_bybit_history_aliases_normalize_status_prices_pnl_and_millisecond_time(self):
+        row = {
+            "symbol": "ZETAUSDT",
+            "side": "LONG",
+            "avgEntryPrice": "0.07274168",
+            "avgClosePrice": "0.06575262",
+            "closeTime": 1796812800000,
+            "openTime": 1796809200000,
+            "realizedPnl": "-1.25",
+            "settleCoin": "USDT",
+            "qty": "100",
+        }
+        fields = _normalized_history_fields(row)
+        self.assertEqual(fields["status"], "CLOSED")
+        self.assertEqual(fields["entry_price"], "0.07274168")
+        self.assertEqual(fields["close_price"], "0.06575262")
+        self.assertEqual(fields["pnl"], "-1.25")
+        self.assertEqual(fields["pnl_basis"], "net")
+        self.assertEqual(fields["pnl_currency"], "USDT")
+        self.assertEqual(fields["opened_at"], 1796809200000)
+
+    def test_bybit_missing_status_and_pnl_are_explicitly_unknown(self):
+        fields = _normalized_history_fields({
+            "symbol": "ZETAUSDT",
+            "side": "LONG",
+            "avgEntryPrice": "0.07",
+        })
+        self.assertEqual(fields["status"], "UNKNOWN")
+        self.assertIsNone(fields["pnl"])
+        self.assertIsNone(fields["pnl_basis"])
 
     def test_hidden_and_api_error_are_not_reported_as_empty_history(self):
         watchlist = {"candidates": [
