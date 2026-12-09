@@ -6,6 +6,7 @@ from Src.Engines.AutonomousTechnicalAnalyst.kopyon_trader_activity_history impor
     collect_trader_activity,
     history_poll_due,
     _normalized_history_fields,
+    _event_key,
 )
 
 
@@ -132,6 +133,21 @@ class KopyonTraderActivityHistoryTests(unittest.TestCase):
         self.assertEqual(fields["status"], "UNKNOWN")
         self.assertIsNone(fields["pnl"])
         self.assertIsNone(fields["pnl_basis"])
+
+
+    def test_bybit_rows_without_position_ids_use_price_fields_to_avoid_collisions(self):
+        first = {
+            "symbol": "ZETAUSDT", "side": "LONG",
+            "avgEntryPrice": "0.07274168", "avgClosePrice": "0.06575262",
+        }
+        second = {
+            "symbol": "ZETAUSDT", "side": "LONG",
+            "avgEntryPrice": "0.07236571", "avgClosePrice": "0.06575263",
+        }
+        self.assertNotEqual(
+            _event_key("bybit-copy-trading", "red-shark", first),
+            _event_key("bybit-copy-trading", "red-shark", second),
+        )
 
     def test_hidden_and_api_error_are_not_reported_as_empty_history(self):
         watchlist = {"candidates": [
