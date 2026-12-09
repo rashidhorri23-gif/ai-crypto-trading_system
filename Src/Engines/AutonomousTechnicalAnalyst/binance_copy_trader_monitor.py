@@ -1759,8 +1759,13 @@ def run_monitor(client=None, state_path=STATE_PATH, notify=True, analytics_path=
 
             if profile is not None:
                 portfolio_status = str(profile.get("portfolio_status") or "").upper()
+                shared = profile.get("positions_shared")
+                shared_is_false = (
+                    shared is False
+                    or str(shared).strip().lower() in {"false", "0", "no"}
+                )
                 profile_allows_copy = (
-                    profile.get("positions_shared") is not False
+                    not shared_is_false
                     and not (
                         portfolio_status
                         and portfolio_status != "ACTIVE"
