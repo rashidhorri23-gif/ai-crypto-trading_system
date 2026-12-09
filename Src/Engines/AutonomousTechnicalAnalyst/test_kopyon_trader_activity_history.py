@@ -120,7 +120,7 @@ class KopyonTraderActivityHistoryTests(unittest.TestCase):
         self.assertEqual(fields["entry_price"], "0.07274168")
         self.assertEqual(fields["close_price"], "0.06575262")
         self.assertEqual(fields["pnl"], "-1.25")
-        self.assertEqual(fields["pnl_basis"], "net")
+        self.assertEqual(fields["pnl_basis"], "gross")
         self.assertEqual(fields["pnl_currency"], "USDT")
         self.assertEqual(fields["opened_at"], 1796809200000)
 
