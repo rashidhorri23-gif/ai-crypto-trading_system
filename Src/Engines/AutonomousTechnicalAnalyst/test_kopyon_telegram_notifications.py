@@ -112,7 +112,8 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         notifications, _, event_keys, _, _, _, _ = build_notifications(activity, {"traders": []})
         self.assertEqual(len(notifications), 1)
         self.assertEqual(event_keys, ["current"])
-        self.assertIn("به‌روزرسانی معامله", notifications[0][1])
+        self.assertIn("به‌روزرسانی رکورد تاریخچه", notifications[0][1])
+        self.assertIn("به معنی سیگنال ورود", notifications[0][1])
 
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
@@ -159,8 +160,6 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         notifications, _, _, _, _, paper_keys, _ = build_notifications({"traders": []}, watch)
         self.assertEqual(len(notifications), 2)
         self.assertEqual(len(paper_keys), 2)
-
-
 
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
