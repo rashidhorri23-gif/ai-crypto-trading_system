@@ -25,9 +25,11 @@ def _event_message(event, changed=False):
         f"تریدر: {event.get('trader_name') or event.get('trader_id')}\n"
         f"صرافی: {event.get('source')}\n"
         f"نماد: {event.get('symbol')} | جهت: {event.get('side')}\n"
-        f"وضعیت: {event.get('status')}\n"
-        f"ورود: {event.get('entry_price')} | خروج: {event.get('close_price')}\n"
-        f"PnL: {event.get('pnl')} {event.get('pnl_currency')} ({event.get('pnl_basis')})"
+        f"وضعیت: {event.get('status') or 'نامشخص'}\n"
+        f"ورود: {event.get('entry_price') if event.get('entry_price') is not None else 'ناموجود'} | "
+        f"خروج: {event.get('close_price') if event.get('close_price') is not None else 'ناموجود'}\n"
+        f"PnL: {event.get('pnl') if event.get('pnl') is not None else 'ناموجود'} "
+        f"{event.get('pnl_currency') or ''} ({event.get('pnl_basis') or 'نامشخص'})"
     )
 
 
@@ -174,6 +176,60 @@ def send_message(token, chat_id, message):
         raise RuntimeError(f"Telegram rejected Kopyon notification: {payload}")
 
 
+def _save_state(state, path=STATE_PATH):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = path.with_suffix(path.suffix + ".tmp")
+    temporary_path.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    temporary_path.replace(path)
+
+
+def _sent_state_bucket(key, event_keys, alert_keys, signal_keys, paper_keys, adoption_keys):
+    if key in event_keys:
+        return "sent_event_keys"
+    if key in alert_keys:
+        return "sent_alert_keys"
+    if key in signal_keys:
+        return "sent_signal_keys"
+    if key in paper_keys:
+        return "sent_paper_keys"
+    if key in adoption_keys:
+        return "sent_adoption_keys"
+    if key.startswith("api-scan-error:"):
+        return "sent_diagnostic_keys"
+    return None
+
+
+def deliver_notifications(notifications, state, event_keys, alert_keys,
+                          signal_keys, paper_keys, adoption_keys,
+                          token, chat_id, state_path=None, sender=None):
+    """Persist each confirmed Telegram delivery before attempting the next message."""
+    state_path = state_path or STATE_PATH
+    sender = sender or send_message
+    delivered = 0
+    failed = []
+    for key, message in notifications:
+        try:
+            sender(token, chat_id, message)
+        except Exception as error:
+            failed.append((key, f"{type(error).__name__}: {error}"))
+            print(f"Kopyon Telegram delivery failed for {key}: {type(error).__name__}: {error}")
+            continue
+
+        bucket = _sent_state_bucket(
+            key, event_keys, alert_keys, signal_keys, paper_keys, adoption_keys
+        )
+        if bucket:
+            sent = state.setdefault(bucket, [])
+            if key not in sent:
+                sent.append(key)
+        _save_state(state, state_path)
+        delivered += 1
+    return delivered, failed
+
+
 def main():
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
@@ -184,26 +240,12 @@ def main():
     watch = _load(WATCH_REPORT, {})
     notifications, state, event_keys, alert_keys, signal_keys, paper_keys, adoption_keys = build_notifications(activity, watch)
 
-    delivered = 0
-    for key, message in notifications:
-        send_message(token, chat_id, message)
-        delivered += 1
-        if key in event_keys:
-            state.setdefault("sent_event_keys", []).append(key)
-        elif key in alert_keys:
-            state.setdefault("sent_alert_keys", []).append(key)
-        elif key in signal_keys:
-            state.setdefault("sent_signal_keys", []).append(key)
-        elif key in paper_keys:
-            state.setdefault("sent_paper_keys", []).append(key)
-        elif key in adoption_keys:
-            state.setdefault("sent_adoption_keys", []).append(key)
-        elif key.startswith("api-scan-error:"):
-            state.setdefault("sent_diagnostic_keys", []).append(key)
-
-    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    delivered, failed = deliver_notifications(
+        notifications, state, event_keys, alert_keys, signal_keys,
+        paper_keys, adoption_keys, token, chat_id,
+    )
     print(f"Kopyon Telegram notifications delivered: {delivered}")
+    print(f"Kopyon Telegram notifications pending after failures: {len(failed)}")
 
 
 if __name__ == "__main__":
