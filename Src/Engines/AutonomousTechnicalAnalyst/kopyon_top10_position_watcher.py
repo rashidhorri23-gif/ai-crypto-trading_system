@@ -127,8 +127,9 @@ def evaluate_open_position(position, tier):
             "mark_price": mark_price,
             "unrealized_pnl": position.get("unrealizedPnl"),
             "pnl_currency": position.get("pnlCurrency"),
+            "position_id": position.get("positionId"),
+            "opened_at": position.get("openedAt"),
         }
-        reasons.append("negative_roi_alert_only")
     if leverage is None or leverage <= 0:
         reasons.append("leverage_missing_or_invalid")
     elif leverage > 10:
@@ -152,10 +153,12 @@ def evaluate_open_position(position, tier):
     if tier != "A":
         reasons.append("tier_b_watchlist_only")
 
-    eligible = not reasons
+    eligible = not reasons and roi is not None and roi > 0
+    adoption_candidate = bool(alert) and not reasons
     return {
-        "status": "ENTRY_CANDIDATE" if eligible else "OPEN_POSITION_IN_LOSS" if alert else "OPEN_POSITION_NOT_ELIGIBLE",
+        "status": "ENTRY_CANDIDATE" if eligible else "LOSS_POSITION_ADOPTION_CANDIDATE" if adoption_candidate else "OPEN_POSITION_IN_LOSS" if alert else "OPEN_POSITION_NOT_ELIGIBLE",
         "entry_candidate": eligible,
+        "paper_adoption_candidate": adoption_candidate,
         "symbol": position.get("symbol"),
         "side": str(position.get("side") or "").upper(),
         "leverage": leverage,
@@ -225,7 +228,7 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             item["positions"].append(evaluated)
             if evaluated.get("alert"):
                 item["alerts"].append(evaluated["alert"])
-            if not evaluated["entry_candidate"]:
+            if not (evaluated["entry_candidate"] or evaluated.get("paper_adoption_candidate")):
                 continue
             trade_key = _position_key(source, trader_id, position)
             if trade_key in known_keys:
@@ -237,8 +240,14 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
                 evaluated["paper_trade_action"] = "WAITING_FOR_OKX_MARK_PRICE"
                 continue
             leverage = float(evaluated["leverage"])
+            is_loss_adoption = bool(evaluated.get("paper_adoption_candidate"))
             trade = {
                 "trade_key": trade_key,
+                "trade_type": "ADOPTED_OPEN_POSITION" if is_loss_adoption else "NEW_COPY_ENTRY",
+                "entry_basis": "OKX_MARK_AT_ADOPTION" if is_loss_adoption else "OKX_MARK_AT_ENTRY",
+                "source_entry_price": evaluated.get("entry_price"),
+                "source_roi_at_adoption_percent": evaluated.get("roi_percent") if is_loss_adoption else None,
+                "adopted_at": observed_at.isoformat() if is_loss_adoption else None,
                 "source": source,
                 "trader_id": trader_id,
                 "trader_name": candidate.get("name"),
@@ -263,7 +272,7 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             ledger["trades"].append(trade)
             known_keys.add(trade_key)
             opened_count += 1
-            evaluated["paper_trade_action"] = "PAPER_TRADE_OPENED"
+            evaluated["paper_trade_action"] = "PAPER_LOSS_POSITION_ADOPTED" if is_loss_adoption else "PAPER_TRADE_OPENED"
             evaluated["paper_trade_entry_price"] = float(entry_price)
         results.append(item)
 
@@ -285,6 +294,10 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             "entry_candidates": sum(1 for item in results for position in item["positions"] if position.get("entry_candidate")),
             "loss_alerts": sum(len(item["alerts"]) for item in results),
             "paper_trades_opened_this_run": opened_count,
+            "paper_loss_positions_adopted_this_run": sum(
+                1 for item in results for position in item["positions"]
+                if position.get("paper_trade_action") == "PAPER_LOSS_POSITION_ADOPTED"
+            ),
             "paper_trades_closed_this_run": closed_count,
             "paper_trades_open": len(open_trades),
             "paper_trades_closed_total": len(closed_trades),
@@ -327,6 +340,7 @@ def build_markdown_report(report):
         f"- Stop loss: {STOP_LOSS_ROI * 100:.0f}% ROI",
         "- ROI and PnL are gross, before fees and funding.",
         f"- Opened this run: {summary['paper_trades_opened_this_run']}",
+        f"- Losing open positions adopted: {summary.get('paper_loss_positions_adopted_this_run', 0)}",
         f"- Closed this run: {summary['paper_trades_closed_this_run']}",
         f"- Currently open: {summary['paper_trades_open']}",
         f"- Gross realized PnL: {summary['paper_trading_gross_realized_pnl_usdt']:.4f} USDT",
