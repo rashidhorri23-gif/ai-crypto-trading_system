@@ -210,10 +210,35 @@ class KopyonPaperTradingTests(unittest.TestCase):
         trader = report["traders"][0]
         self.assertEqual(trader["profile_visibility_status"], "HIDDEN")
         self.assertEqual(trader["profile_visibility"]["kind"], "CLASSIC")
+        self.assertEqual(trader["portfolio_visibility_status"], "HIDDEN")
         self.assertEqual(trader["snapshot_status"], "PORTFOLIO_HIDDEN")
         self.assertEqual(trader["hidden_position_count"], 3)
         self.assertEqual(report["summary"]["entry_candidates"], 0)
         self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 0)
+
+    def test_missing_profile_metadata_is_not_confused_with_live_portfolio_visibility(self):
+        client = FakeClient({
+            ("test-source", "1"): {"hidden": False, "positions": []}
+        })
+        report = run_top10_watcher(
+            client, self.watchlist, observed_at=self.now, ledger=_new_ledger(),
+            mark_prices={},
+        )
+        trader = report["traders"][0]
+        self.assertEqual(trader["profile_visibility_status"], "NOT_PROVIDED_BY_WATCHLIST")
+        self.assertEqual(trader["portfolio_visibility_status"], "VISIBLE")
+        self.assertEqual(trader["snapshot_status"], "VISIBLE")
+
+    def test_api_error_marks_live_portfolio_visibility_unavailable(self):
+        client = FakeClient({("test-source", "1"): RuntimeError("temporary failure")})
+        report = run_top10_watcher(
+            client, self.watchlist, observed_at=self.now, ledger=_new_ledger(),
+            mark_prices={},
+        )
+        trader = report["traders"][0]
+        self.assertEqual(trader["profile_visibility_status"], "NOT_PROVIDED_BY_WATCHLIST")
+        self.assertEqual(trader["portfolio_visibility_status"], "UNAVAILABLE")
+        self.assertEqual(trader["snapshot_status"], "API_ERROR")
 
     def test_watcher_polls_at_most_ten_and_reports_alerts(self):
         watchlist = {"candidates": [
