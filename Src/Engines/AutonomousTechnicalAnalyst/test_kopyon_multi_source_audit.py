@@ -375,7 +375,11 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         source = "okx-copy-trading"
         responses = {
             (source, "traders"): {"traders": [{"traderId": "T1", "name": "Trader One"}], "hasMore": True},
-            (source, "traderProfile"): {"traderId": "T1", "name": "Trader One"},
+            (source, "traderProfile"): {
+                "traderId": "T1",
+                "name": "Trader One",
+                "sourceDetails": {"kind": "portfolio", "daysActive": 120, "positionsHidden": True},
+            },
             (source, "performance"): {"period": "30D", "copierPnl": 50},
             (source, "openPositions"): {
                 "hidden": True, "hiddenPositions": 2,
@@ -391,6 +395,9 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
         self.assertEqual(result["status"], "OK")
         self.assertTrue(result["traders"][0]["positions_hidden"])
         self.assertEqual(result["traders"][0]["hidden_position_count"], 2)
+        self.assertEqual(result["traders"][0]["profile_visibility"], {
+            "kind": "portfolio", "days_active": 120, "positions_hidden": True,
+        })
         self.assertEqual(result["summary"]["visible_open_positions"], 1)
         self.assertEqual(result["summary"]["closed_history_rows"], 1)
         self.assertEqual(
