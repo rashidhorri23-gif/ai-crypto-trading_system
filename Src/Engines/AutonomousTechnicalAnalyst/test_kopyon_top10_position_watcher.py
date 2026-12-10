@@ -192,6 +192,29 @@ class KopyonPaperTradingTests(unittest.TestCase):
         self.assertEqual(ledger["trades"][0]["status"], "CLOSED_STOP_LOSS")
         self.assertEqual(report["summary"]["paper_trades_closed_this_run"], 1)
 
+    def test_profile_visibility_metadata_is_reported_without_changing_snapshot_logic(self):
+        watchlist = {"candidates": [{
+            "candidate_id": "test:T1", "source": "test-source",
+            "trader_id": "1", "name": "Trader 1", "tier": "A", "rank": 1,
+            "profile_visibility": {
+                "kind": "CLASSIC", "days_active": 120, "positions_hidden": True,
+            },
+        }]}
+        client = FakeClient({
+            ("test-source", "1"): {"hidden": True, "positions": [], "hiddenPositions": 3}
+        })
+        report = run_top10_watcher(
+            client, watchlist, observed_at=self.now, ledger=_new_ledger(),
+            mark_prices={"BTC-USDT-SWAP": 90000},
+        )
+        trader = report["traders"][0]
+        self.assertEqual(trader["profile_visibility_status"], "HIDDEN")
+        self.assertEqual(trader["profile_visibility"]["kind"], "CLASSIC")
+        self.assertEqual(trader["snapshot_status"], "PORTFOLIO_HIDDEN")
+        self.assertEqual(trader["hidden_position_count"], 3)
+        self.assertEqual(report["summary"]["entry_candidates"], 0)
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 0)
+
     def test_watcher_polls_at_most_ten_and_reports_alerts(self):
         watchlist = {"candidates": [
             {"candidate_id": f"test:T{i}", "source": "test-source",
