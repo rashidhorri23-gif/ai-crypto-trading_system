@@ -158,26 +158,29 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
         return_value=EMPTY_STATE,
     )
-    def test_api_errors_generate_deduplicated_telegram_diagnostic(self, _):
+    def test_budget_exhaustion_diagnostic_does_not_claim_http_429(self, _):
         activity = {
             "generated_at": "2026-12-08T16:00:00+00:00",
-            "summary": {"api_errors": 10},
+            "summary": {"api_errors": 0},
             "traders": [],
         }
         watch = {
             "generated_at": "2026-12-08T16:00:00+00:00",
-            "summary": {"api_errors": 10},
-            "traders": [],
+            "summary": {"api_errors": 1},
+            "traders": [{
+                "error": "KopyonAuditBudgetExceeded: Kopyon API request budget exhausted (10)."
+            }],
         }
         notifications, _, _, _, _, _, _ = build_notifications(activity, watch)
         diagnostic = [item for item in notifications if item[0].startswith("api-scan-error:")]
         self.assertEqual(len(diagnostic), 1)
-        self.assertIn("HTTP 429", diagnostic[0][1])
+        self.assertIn("سقف داخلی درخواست‌های این اجرای Watcher تکمیل شده", diagnostic[0][1])
+        self.assertNotIn("HTTP 429", diagnostic[0][1])
         self.assertIn("اسکن ناقص است", diagnostic[0][1])
 
         already_sent_state = {
             **EMPTY_STATE,
-            "sent_diagnostic_keys": ["api-scan-error:2026-12-08T16:00:00+00:00:10:10"],
+            "sent_diagnostic_keys": ["api-scan-error:2026-12-08T16:00:00+00:00:1:0"],
         }
         with patch(
             "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
@@ -185,6 +188,39 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         ):
             repeated, *_ = build_notifications(activity, watch)
         self.assertFalse(any(key.startswith("api-scan-error:") for key, _ in repeated))
+
+    @patch(
+        "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
+        return_value=EMPTY_STATE,
+    )
+    def test_actual_http_429_is_reported_only_when_present_in_error_details(self, _):
+        watch = {
+            "generated_at": "2026-12-08T17:00:00+00:00",
+            "summary": {"api_errors": 1},
+            "traders": [{
+                "error": "KopyonAPIError: Kopyon API returned HTTP 429 for bitget-copy-trading/openPositions."
+            }],
+        }
+        notifications, *_ = build_notifications({"traders": []}, watch)
+        diagnostic = [message for key, message in notifications if key.startswith("api-scan-error:")]
+        self.assertEqual(len(diagnostic), 1)
+        self.assertIn("پاسخ واقعی HTTP 429", diagnostic[0])
+
+    @patch(
+        "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
+        return_value=EMPTY_STATE,
+    )
+    def test_unknown_api_error_does_not_guess_http_429(self, _):
+        watch = {
+            "generated_at": "2026-12-08T18:00:00+00:00",
+            "summary": {"api_errors": 1},
+            "traders": [{"error": "ConnectionError: connection reset"}],
+        }
+        notifications, *_ = build_notifications({"traders": []}, watch)
+        diagnostic = [message for key, message in notifications if key.startswith("api-scan-error:")]
+        self.assertEqual(len(diagnostic), 1)
+        self.assertIn("پاسخ HTTP 429 تأیید نشده است", diagnostic[0])
+        self.assertNotIn("HTTP 429 (محدودیت درخواست سرویس)", diagnostic[0])
 
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
