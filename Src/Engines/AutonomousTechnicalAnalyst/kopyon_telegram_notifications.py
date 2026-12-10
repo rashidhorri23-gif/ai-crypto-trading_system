@@ -19,9 +19,10 @@ def _load(path, default):
 
 
 def _event_message(event, changed=False):
-    action = "به‌روزرسانی معامله" if changed else "معامله جدید"
+    action = "به‌روزرسانی رکورد تاریخچه" if changed else "رکورد جدید در تاریخچه"
     return (
-        f"🔔 کپی‌تریدینگ Kopyon | {action}\n"
+        f"📚 کپی‌تریدینگ Kopyon | {action}\n"
+        "نوع پیام: گزارش تاریخچه معاملات؛ به معنی سیگنال ورود یا باز شدن معامله در Paper Trading نیست.\n"
         f"تریدر: {event.get('trader_name') or event.get('trader_id')}\n"
         f"صرافی: {event.get('source')}\n"
         f"نماد: {event.get('symbol')} | جهت: {event.get('side')}\n"
