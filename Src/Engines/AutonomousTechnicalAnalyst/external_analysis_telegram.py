@@ -156,9 +156,13 @@ def send_external_analysis_to_telegram(
         raise RuntimeError(f"Telegram API rejected the BTC report: {payload}")
 
     message = payload.get("result", {})
+    chat = message.get("chat") or {}
     return {
         "message_id": message.get("message_id"),
-        "chat_id": str((message.get("chat") or {}).get("id", chat_id)),
+        "chat_type": chat.get("type"),
+        "chat_title": chat.get("title"),
+        "chat_username": chat.get("username"),
+        "chat_matches_config": str(chat.get("id", "")) == chat_id,
         "selected_source_id": source_id,
         "selected_source_name": source_name,
         "image_path": str(image_path),
@@ -173,8 +177,12 @@ def main():
         "https://github.com/rashidhorri23-gif/ai-crypto-trading_system/blob/main/Reports/BTC_External_Analysis_Report.md",
     )
     print(
-        "BTC external analysis sent to Telegram: "
+        "Telegram API accepted BTC external analysis: "
         f"message_id={result['message_id']}, "
+        f"chat_type={result.get('chat_type')}, "
+        f"chat_username={result.get('chat_username')}, "
+        f"chat_title={result.get('chat_title')}, "
+        f"configured_chat_match={result.get('chat_matches_config')}, "
         f"image_source={result['selected_source_id']}."
     )
 
