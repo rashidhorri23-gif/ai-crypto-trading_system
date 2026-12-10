@@ -18,6 +18,37 @@ def _load(path, default):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _collect_error_messages(report):
+    messages = []
+
+    def visit(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "error" and isinstance(child, str):
+                    messages.append(child)
+                else:
+                    visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(report)
+    return messages
+
+
+def _api_diagnostic_cause(activity, watch):
+    errors = _collect_error_messages(activity) + _collect_error_messages(watch)
+    normalized = [error.lower() for error in errors]
+
+    if any("http 429" in error or "429 client error" in error for error in normalized):
+        return "علت ثبت‌شده: پاسخ واقعی HTTP 429 از Kopyon؛ درخواست مجدد خودکار انجام نشده است."
+    if any("kopyonauditbudgetexceeded" in error or "request budget exhausted" in error for error in normalized):
+        return "علت ثبت‌شده: سقف داخلی درخواست‌های این اجرای Watcher تکمیل شده است؛ درخواست بیشتری ارسال نشده است."
+    if any("rate-limit circuit is open" in error for error in normalized):
+        return "علت ثبت‌شده: مدار حفاظتی محدودیت نرخ فعال بوده و درخواست جدید بدون ارسال به Kopyon متوقف شده است."
+    return "علت دقیق از جزئیات موجود در گزارش قابل تشخیص نیست؛ پاسخ HTTP 429 تأیید نشده است."
+
+
 def build_notifications(activity, watch):
     state = _load(STATE_PATH, {
         "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": [], "sent_adoption_keys": [], "sent_diagnostic_keys": []
@@ -119,7 +150,7 @@ def build_notifications(activity, watch):
                 f"خطای API در بررسی پوزیشن‌ها: {watch_api_errors} تریدر\n"
                 f"خطای API در تاریخچه معاملات: {activity_api_errors} تریدر\n"
                 "هیچ سیگنال جدیدی قابل تأیید نیست. این وضعیت به معنی نبود فرصت معاملاتی نیست؛ داده از Kopyon دریافت نشده است.\n"
-                "علت ثبت‌شده در اجرای اخیر: HTTP 429 (محدودیت درخواست سرویس)."
+                + _api_diagnostic_cause(activity, watch)
             ))
 
     paper_counts = (
