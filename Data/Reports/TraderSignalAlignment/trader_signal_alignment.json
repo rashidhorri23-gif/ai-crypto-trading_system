@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T16:00:21.624373+00:00",
+  "generated_at": "2026-12-10T06:19:24.733105+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -26,11 +26,11 @@
     "trader_coverage": [
       {
         "trader_name": "聂佳佳",
-        "history_rows_stored": 20,
+        "history_rows_stored": 40,
         "btc_closed_rows_stored": 0,
         "open_btc_positions_visible": 0,
         "portfolio_hidden": false,
-        "history_last_fetched_at": "2026-12-09T11:23:27.639105+00:00",
+        "history_last_fetched_at": "2026-12-10T05:50:04.823874+00:00",
         "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "provider_history_total": 89
       }
