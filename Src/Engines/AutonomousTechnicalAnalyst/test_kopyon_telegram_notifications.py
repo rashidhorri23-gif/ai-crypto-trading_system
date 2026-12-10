@@ -3,7 +3,6 @@ from unittest.mock import patch
 
 from Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications import (
     build_notifications,
-    _event_message,
     deliver_notifications,
 )
 
@@ -18,23 +17,6 @@ EMPTY_STATE = {
 
 
 class KopyonTelegramNotificationTests(unittest.TestCase):
-
-    def test_missing_activity_fields_are_rendered_as_unavailable_not_none(self):
-        message = _event_message({
-            "trader_name": "Red Shark",
-            "source": "bybit-copy-trading",
-            "symbol": "ZETAUSDT",
-            "side": "LONG",
-            "status": "UNKNOWN",
-            "entry_price": 0.07274168,
-            "close_price": 0.06575262,
-            "pnl": None,
-            "pnl_currency": None,
-            "pnl_basis": None,
-        })
-        self.assertIn("وضعیت: UNKNOWN", message)
-        self.assertIn("PnL: ناموجود", message)
-        self.assertNotIn("None", message)
 
     def test_each_confirmed_delivery_is_persisted_and_failures_do_not_stop_later_alerts(self):
         import json
@@ -68,52 +50,34 @@ class KopyonTelegramNotificationTests(unittest.TestCase):
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
         return_value=EMPTY_STATE,
     )
-    def test_new_trader_activity_generates_notification(self, _):
+    def test_trade_history_records_do_not_generate_telegram_notifications(self, _):
         activity = {
             "generated_at": "2026-12-08T10:00:00+00:00",
             "traders": [{
                 "name": "Trader A",
                 "trader_id": "123",
-                "source": "okx-copy-trading",
-                "events": [{
-                    "event_key": "okx:123:id:1",
-                    "new_since_tracking_started": True,
-                    "updated_at": None,
-                    "trader_name": "Trader A",
-                    "trader_id": "123",
-                    "source": "okx-copy-trading",
-                    "symbol": "BTCUSDT",
-                    "side": "LONG",
-                    "status": "OPEN",
-                    "entry_price": 90000,
-                }],
-            }]
-        }
-        notifications, _, event_keys, _, _, _, _ = build_notifications(activity, {"traders": []})
-        self.assertEqual(len(notifications), 1)
-        self.assertIn("رکورد جدید در تاریخچه", notifications[0][1])
-        self.assertIn("به معنی سیگنال ورود", notifications[0][1])
-        self.assertEqual(event_keys, ["okx:123:id:1"])
-
-    @patch(
-        "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
-        return_value=EMPTY_STATE,
-    )
-    def test_only_activity_updated_in_current_poll_is_notified(self, _):
-        activity = {
-            "generated_at": "2026-12-08T10:00:00+00:00",
-            "traders": [{
+                "source": "bitget-copy-trading",
                 "events": [
-                    {"event_key": "old", "updated_at": "2026-12-07T10:00:00+00:00"},
-                    {"event_key": "current", "updated_at": "2026-12-08T10:00:00+00:00"},
-                ]
+                    {
+                        "event_key": "bitget:123:closed-1",
+                        "new_since_tracking_started": True,
+                        "status": "CLOSED",
+                        "symbol": "BTCUSDT",
+                        "side": "LONG",
+                    },
+                    {
+                        "event_key": "bitget:123:open-history-2",
+                        "updated_at": "2026-12-08T10:00:00+00:00",
+                        "status": "OPEN",
+                        "symbol": "ETHUSDT",
+                        "side": "SHORT",
+                    },
+                ],
             }],
         }
         notifications, _, event_keys, _, _, _, _ = build_notifications(activity, {"traders": []})
-        self.assertEqual(len(notifications), 1)
-        self.assertEqual(event_keys, ["current"])
-        self.assertIn("به‌روزرسانی رکورد تاریخچه", notifications[0][1])
-        self.assertIn("به معنی سیگنال ورود", notifications[0][1])
+        self.assertEqual(notifications, [])
+        self.assertEqual(event_keys, [])
 
     @patch(
         "Src.Engines.AutonomousTechnicalAnalyst.kopyon_telegram_notifications._load",
