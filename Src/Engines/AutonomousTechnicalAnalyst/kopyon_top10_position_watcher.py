@@ -200,6 +200,14 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             "name": candidate.get("name"),
             "tier": candidate.get("tier"),
             "rank": candidate.get("rank"),
+            "profile_visibility": candidate.get("profile_visibility") or {},
+            "profile_visibility_status": (
+                "HIDDEN"
+                if (candidate.get("profile_visibility") or {}).get("positions_hidden") is True
+                else "VISIBLE"
+                if (candidate.get("profile_visibility") or {}).get("positions_hidden") is False
+                else "UNKNOWN"
+            ),
             "snapshot_status": "UNKNOWN",
             "positions": [],
             "alerts": [],
@@ -345,14 +353,15 @@ def build_markdown_report(report):
         f"- Currently open: {summary['paper_trades_open']}",
         f"- Gross realized PnL: {summary['paper_trading_gross_realized_pnl_usdt']:.4f} USDT",
         "",
-        "| Rank | Trader | Source | Tier | Snapshot | Source positions | Entry candidates | Loss alerts |",
-        "|---:|---|---|:---:|---|---:|---:|---:|",
+        "| Rank | Trader | Source | Tier | Snapshot | Profile positions hidden | Source positions | Entry candidates | Loss alerts |",
+        "|---:|---|---|:---:|---|:---:|---:|---:|---:|",
     ]
     for trader in report["traders"]:
         entry_count = sum(1 for item in trader["positions"] if item.get("entry_candidate"))
         lines.append(
             f"| {trader.get('rank') or '-'} | {trader.get('name') or trader.get('trader_id')} | "
             f"{trader.get('source')} | {trader.get('tier')} | {trader.get('snapshot_status')} | "
+            f"{trader.get('profile_visibility_status', 'UNKNOWN')} | "
             f"{trader.get('open_position_count', 0)} | {entry_count} | {len(trader['alerts'])} |"
         )
         for alert in trader["alerts"]:
