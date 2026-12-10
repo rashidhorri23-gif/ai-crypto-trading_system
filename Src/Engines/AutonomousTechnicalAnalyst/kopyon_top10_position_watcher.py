@@ -206,30 +206,35 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
                 if (candidate.get("profile_visibility") or {}).get("positions_hidden") is True
                 else "VISIBLE"
                 if (candidate.get("profile_visibility") or {}).get("positions_hidden") is False
-                else "UNKNOWN"
+                else "NOT_PROVIDED_BY_WATCHLIST"
             ),
+            "portfolio_visibility_status": "NOT_CHECKED",
             "snapshot_status": "UNKNOWN",
             "positions": [],
             "alerts": [],
         }
         if not source or not trader_id:
             item["snapshot_status"] = "INVALID_WATCHLIST_ROW"
+            item["portfolio_visibility_status"] = "NOT_CHECKED"
             results.append(item)
             continue
         try:
             data = client.get(source, "openPositions", {"traderId": trader_id})
         except Exception as error:
             item["snapshot_status"] = "API_ERROR"
+            item["portfolio_visibility_status"] = "UNAVAILABLE"
             item["error"] = f"{type(error).__name__}: {error}"
             results.append(item)
             continue
         if data.get("hidden") is True or data.get("positionsHidden") is True:
             item["snapshot_status"] = "PORTFOLIO_HIDDEN"
+            item["portfolio_visibility_status"] = "HIDDEN"
             item["hidden_position_count"] = data.get("hiddenPositions")
             results.append(item)
             continue
         positions = data.get("positions") or []
         item["snapshot_status"] = "VISIBLE"
+        item["portfolio_visibility_status"] = "VISIBLE"
         item["open_position_count"] = len(positions)
         for position in positions:
             evaluated = evaluate_open_position(position, candidate.get("tier"))
