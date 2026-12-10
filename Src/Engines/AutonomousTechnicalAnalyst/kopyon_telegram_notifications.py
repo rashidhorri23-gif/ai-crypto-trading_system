@@ -18,22 +18,6 @@ def _load(path, default):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _event_message(event, changed=False):
-    action = "به‌روزرسانی رکورد تاریخچه" if changed else "رکورد جدید در تاریخچه"
-    return (
-        f"📚 کپی‌تریدینگ Kopyon | {action}\n"
-        "نوع پیام: گزارش تاریخچه معاملات؛ به معنی سیگنال ورود یا باز شدن معامله در Paper Trading نیست.\n"
-        f"تریدر: {event.get('trader_name') or event.get('trader_id')}\n"
-        f"صرافی: {event.get('source')}\n"
-        f"نماد: {event.get('symbol')} | جهت: {event.get('side')}\n"
-        f"وضعیت: {event.get('status') or 'نامشخص'}\n"
-        f"ورود: {event.get('entry_price') if event.get('entry_price') is not None else 'ناموجود'} | "
-        f"خروج: {event.get('close_price') if event.get('close_price') is not None else 'ناموجود'}\n"
-        f"PnL: {event.get('pnl') if event.get('pnl') is not None else 'ناموجود'} "
-        f"{event.get('pnl_currency') or ''} ({event.get('pnl_basis') or 'نامشخص'})"
-    )
-
-
 def build_notifications(activity, watch):
     state = _load(STATE_PATH, {
         "sent_event_keys": [], "sent_alert_keys": [], "sent_signal_keys": [], "sent_paper_keys": [], "sent_adoption_keys": [], "sent_diagnostic_keys": []
@@ -50,21 +34,8 @@ def build_notifications(activity, watch):
     new_paper_keys = []
     new_adoption_keys = []
 
-    activity_generated_at = activity.get("generated_at")
-    for trader in activity.get("traders", []):
-        for event in trader.get("events", []):
-            key = event.get("event_key")
-            if not key or key in sent_events:
-                continue
-            is_new = bool(event.get("new_since_tracking_started"))
-            changed_this_poll = bool(
-                event.get("updated_at")
-                and event.get("updated_at") == activity_generated_at
-            )
-            if not (is_new or changed_this_poll):
-                continue
-            notifications.append((key, _event_message(event, changed=not is_new)))
-            new_event_keys.append(key)
+    # Activity history remains available for internal analysis and API diagnostics.
+    # Closed history records do not generate Telegram notifications.
 
     for trader in watch.get("traders", []):
         for position in trader.get("positions", []):
