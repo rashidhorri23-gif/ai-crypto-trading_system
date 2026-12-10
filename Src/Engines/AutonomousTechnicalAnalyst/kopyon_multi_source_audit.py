@@ -248,6 +248,13 @@ def audit_trader(client, source, trader, config, observed_at=None):
 
     profile = _safe_call(client, source, "traderProfile", {"traderId": trader_id})
     result["profile"] = profile
+    profile_data = (profile.get("data") or {}) if profile.get("ok") else {}
+    profile_source_details = profile_data.get("sourceDetails") or {}
+    result["profile_visibility"] = {
+        "kind": profile_source_details.get("kind"),
+        "days_active": profile_source_details.get("daysActive"),
+        "positions_hidden": profile_source_details.get("positionsHidden"),
+    }
 
     performance = _safe_call(
         client, source, "performance", {"traderId": trader_id, "period": PERIOD}
@@ -1057,6 +1064,13 @@ def build_markdown_report(report):
             lines.append(
                 f"- **{trader.get('name') or trader.get('trader_id')}** "
                 f"({trader.get('trader_id')}): {trader.get('tp_sl_audit', {}).get('interpretation', 'Not assessed')}"
+            )
+            profile_visibility = trader.get("profile_visibility") or {}
+            lines.append(
+                "  - Profile visibility: "
+                f"kind={profile_visibility.get('kind')}, "
+                f"positionsHidden={profile_visibility.get('positions_hidden')}, "
+                f"daysActive={profile_visibility.get('days_active')}"
             )
             for position in trader.get("open_positions", []):
                 lines.append(
