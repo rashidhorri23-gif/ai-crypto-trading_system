@@ -41,6 +41,11 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
+            if (context.payload.schedule === "17 */3 * * *") {
+              core.info("Primary three-hour schedule; running the normal watcher.");
+              core.setOutput("should_run", "true");
+              return;
+            }
             const response = await github.rest.actions.listWorkflowRunsForWorkflow({
               owner,
               repo,
@@ -59,20 +64,20 @@ jobs:
               core.setOutput("should_run", "false");
               return;
             }
-            const lastSuccess = previousRuns.find(run => run.conclusion === "success");
-            if (!lastSuccess) {
-              core.warning("No successful scheduled watcher run was found; fallback will run.");
+            const lastCompleted = previousRuns.find(run => run.status === "completed");
+            if (!lastCompleted) {
+              core.warning("No completed scheduled watcher run was found; fallback will run.");
               core.setOutput("should_run", "true");
               return;
             }
-            const ageMs = Date.now() - Date.parse(lastSuccess.created_at);
+            const ageMs = Date.now() - Date.parse(lastCompleted.updated_at);
             const thresholdMs = 3.5 * 60 * 60 * 1000;
-            core.info(`Last successful scheduled run: ${lastSuccess.created_at}; age: ${Math.round(ageMs / 60000)} minutes.`);
+            core.info(`Last completed scheduled run: ${lastCompleted.updated_at}; age: ${Math.round(ageMs / 60000)} minutes.`);
             const shouldRun = ageMs >= thresholdMs;
             core.setOutput("should_run", shouldRun ? "true" : "false");
             core.info(shouldRun
               ? "Last successful run is stale; starting the guarded fallback watch."
-              : "Last successful run is recent; skipping Kopyon API work.");
+              : "A recent scheduled run exists; skipping Kopyon API work.");
 
   tests:
     needs: preflight
@@ -94,7 +99,7 @@ jobs:
         run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_multi_source_audit Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_daily_performance_report Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_trader_activity_history Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_telegram_notifications -v
 
   watch:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && needs.preflight.outputs.should_run == 'true')
+    if: always() && ((github.event_name == 'workflow_dispatch' && needs.tests.result == 'success') || (github.event_name == 'schedule' && needs.preflight.outputs.should_run == 'true' && needs.tests.result == 'success'))
     needs: [tests, preflight]
     runs-on: ubuntu-latest
     timeout-minutes: 10
