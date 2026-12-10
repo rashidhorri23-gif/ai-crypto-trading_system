@@ -16,9 +16,11 @@ on:
       - ".github/workflows/kopyon_top10_position_watcher.yml"
   schedule:
     - cron: "17 */3 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -26,7 +28,60 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  preflight:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      should_run: ${{ steps.guard.outputs.should_run }}
+    steps:
+      - name: Check last successful scheduled watcher run
+        id: guard
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            if (context.payload.schedule === "17 */3 * * *") {
+              core.info("Primary three-hour schedule; running the normal watcher.");
+              core.setOutput("should_run", "true");
+              return;
+            }
+            const response = await github.rest.actions.listWorkflowRunsForWorkflow({
+              owner,
+              repo,
+              workflow_id: "kopyon_top10_position_watcher.yml",
+              event: "schedule",
+              per_page: 30
+            });
+            const previousRuns = response.data.workflow_runs
+              .filter(run => run.id !== context.runId)
+              .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+            const activeRun = previousRuns.find(run =>
+              run.status === "queued" || run.status === "in_progress"
+            );
+            if (activeRun) {
+              core.info(`Another scheduled run is ${activeRun.status}; fallback will not start.`);
+              core.setOutput("should_run", "false");
+              return;
+            }
+            const lastCompleted = previousRuns.find(run => run.status === "completed");
+            if (!lastCompleted) {
+              core.warning("No completed scheduled watcher run was found; fallback will run.");
+              core.setOutput("should_run", "true");
+              return;
+            }
+            const ageMs = Date.now() - Date.parse(lastCompleted.updated_at);
+            const thresholdMs = 3.5 * 60 * 60 * 1000;
+            core.info(`Last completed scheduled run: ${lastCompleted.updated_at}; age: ${Math.round(ageMs / 60000)} minutes.`);
+            const shouldRun = ageMs >= thresholdMs;
+            core.setOutput("should_run", shouldRun ? "true" : "false");
+            core.info(shouldRun
+              ? "Last successful run is stale; starting the guarded fallback watch."
+              : "A recent scheduled run exists; skipping Kopyon API work.");
+
   tests:
+    needs: preflight
+    if: always() && (github.event_name != 'schedule' || needs.preflight.outputs.should_run == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -44,8 +99,8 @@ jobs:
         run: python -m unittest Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_multi_source_audit Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_top10_position_watcher Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_daily_performance_report Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_trader_activity_history Src.Engines.AutonomousTechnicalAnalyst.test_kopyon_telegram_notifications -v
 
   watch:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    needs: tests
+    if: always() && ((github.event_name == 'workflow_dispatch' && needs.tests.result == 'success') || (github.event_name == 'schedule' && needs.preflight.outputs.should_run == 'true' && needs.tests.result == 'success'))
+    needs: [tests, preflight]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -129,4 +184,3 @@ jobs:
           done
           echo "Unable to persist Kopyon state after three safe attempts."
           exit 1
-
