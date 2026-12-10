@@ -13,7 +13,7 @@
       "side": "SHORT",
       "okx_instrument": "ETH-USDT-SWAP",
       "entry_price": 1429.09,
-      "last_price": 1471.33,
+      "last_price": 1459.16,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -22,8 +22,8 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-08T03:17:21.010455+00:00",
-      "last_checked_at": "2026-12-10T20:37:09.898171+00:00",
-      "last_roi_percent": -14.778635355366005,
+      "last_checked_at": "2026-12-10T21:55:47.821909+00:00",
+      "last_roi_percent": -10.520680992799672,
       "pnl_model": "gross_before_fees_and_funding",
       "last_price_status": "OK"
     }
