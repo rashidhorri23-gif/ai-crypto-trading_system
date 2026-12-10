@@ -500,6 +500,9 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
                         {
                             "trader_id": "A1",
                             "name": "Tier A Trader",
+                            "profile_visibility": {
+                                "kind": "CLASSIC", "days_active": 120, "positions_hidden": True,
+                            },
                             "copy_quality_assessment": {
                                 "tier": "A", "sample_size": 20, "win_rate": 0.7,
                                 "pnl": 25, "pnl_currency": "USDT", "pnl_basis": "net",
@@ -549,6 +552,9 @@ class KopyonMultiSourceAuditTests(unittest.TestCase):
             "qualified_candidates_before_limit": 3, "selected_limit": 10,
         })
         self.assertTrue(by_id["A1"]["entry_ready"])
+        self.assertEqual(by_id["A1"]["profile_visibility"], {
+            "kind": "CLASSIC", "days_active": 120, "positions_hidden": True,
+        })
         self.assertFalse(by_id["B1"]["entry_ready"])
         self.assertEqual(by_id["B1"]["entry_ready_positions"], [])
         self.assertEqual(by_id["B1"]["watchlist_status"], "WATCHLIST_ONLY")

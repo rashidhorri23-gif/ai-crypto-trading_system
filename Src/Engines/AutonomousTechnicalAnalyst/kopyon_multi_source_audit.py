@@ -916,6 +916,7 @@ def build_quality_watchlist(report, limit=10):
                 "leverage_data_complete": assessment.get("leverage_data_complete"),
                 "max_drawdown": assessment.get("max_drawdown"),
                 "portfolio_visible": assessment.get("portfolio_visible"),
+                "profile_visibility": trader.get("profile_visibility"),
                 "entry_ready": entry_ready,
                 "entry_ready_positions": (
                     assessment.get("entry_ready_positions") or [] if entry_ready else []
