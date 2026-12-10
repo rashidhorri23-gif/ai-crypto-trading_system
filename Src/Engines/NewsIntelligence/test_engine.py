@@ -587,6 +587,105 @@ class NewsIntelligenceTests(unittest.TestCase):
 
 
 
+    def test_forecast_evaluation_uses_news_fallback_models_and_json_mode(self):
+        now = datetime.now(timezone.utc)
+        issue = now - timedelta(days=3)
+        deadline = now - timedelta(days=1)
+        article_url = "https://example.com/evaluation-evidence"
+        state = {
+            "articles": [{
+                "id": "article-fallback",
+                "url": article_url,
+                "title": "Evidence",
+                "published_at": (now - timedelta(days=2)).isoformat(),
+                "collected_at": (now - timedelta(days=2)).isoformat(),
+            }],
+            "forecasts": [{
+                "id": "fallback-forecast",
+                "generated_at": issue.isoformat(),
+                "forecast": {
+                    "evaluation_deadline_utc": deadline.isoformat(),
+                    "probability_pct": 65,
+                },
+                "evaluation_status": "PENDING",
+            }],
+        }
+        failed = {"status": "error", "error": "Model unavailable"}
+        success = {
+            "status": "success",
+            "response_text": json.dumps({"evaluations": [{
+                "forecast_id": "fallback-forecast",
+                "outcome": "YES",
+                "evidence_basis": "DIRECT_CONFIRMATION",
+                "rationale": "Direct evidence confirms the criteria.",
+                "evidence_urls": [article_url],
+            }]}),
+        }
+        with patch.dict("os.environ", {}, clear=True):
+            with patch.object(engine, "ask_openrouter", side_effect=[failed, success]) as ask:
+                updated, applied = engine.evaluate_due_forecasts(state)
+
+        self.assertEqual(applied, ["fallback-forecast"])
+        self.assertEqual(updated["forecasts"][0]["evaluation_status"], "RESOLVED")
+        self.assertEqual(ask.call_count, 2)
+        self.assertEqual(
+            ask.call_args_list[0].kwargs["model_override"],
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+        )
+        self.assertEqual(
+            ask.call_args_list[1].kwargs["model_override"],
+            "nvidia/nemotron-3.5-lightning:free",
+        )
+        self.assertEqual(ask.call_args_list[0].kwargs["reasoning_effort"], "none")
+        self.assertEqual(
+            ask.call_args_list[0].kwargs["response_format"],
+            {"type": "json_object"},
+        )
+
+    def test_forecast_evaluation_provider_failure_keeps_forecast_pending(self):
+        now = datetime.now(timezone.utc)
+        issue = now - timedelta(days=3)
+        deadline = now - timedelta(days=1)
+        article_url = "https://example.com/evaluation-evidence"
+        state = {
+            "articles": [{
+                "id": "article-retry",
+                "url": article_url,
+                "title": "Evidence",
+                "published_at": (now - timedelta(days=2)).isoformat(),
+                "collected_at": (now - timedelta(days=2)).isoformat(),
+            }],
+            "forecasts": [{
+                "id": "retry-forecast",
+                "generated_at": issue.isoformat(),
+                "forecast": {
+                    "evaluation_deadline_utc": deadline.isoformat(),
+                    "probability_pct": 65,
+                },
+                "evaluation_status": "PENDING",
+            }],
+        }
+        with patch.object(
+            engine,
+            "ask_openrouter",
+            return_value={"status": "error", "error": "HTTP 404: model not found"},
+        ):
+            updated, applied = engine.evaluate_due_forecasts(state)
+
+        self.assertEqual(applied, [])
+        self.assertEqual(updated["forecasts"][0]["evaluation_status"], "PENDING")
+        self.assertEqual(
+            updated["forecasts"][0]["last_evaluation_attempt"]["status"],
+            "RETRY_PENDING",
+        )
+        self.assertEqual(updated["forecast_scorecard"]["pending_forecasts"], 1)
+
+    def test_news_notification_gate_sends_daily_digest_and_important_alerts(self):
+        self.assertTrue(engine.should_send_telegram_report({"alert_level": "LOW"}, force_analysis=True))
+        self.assertTrue(engine.should_send_telegram_report({"alert_level": "HIGH"}))
+        self.assertTrue(engine.should_send_telegram_report({"alert_level": "CRITICAL"}))
+        self.assertFalse(engine.should_send_telegram_report({"alert_level": "MEDIUM"}))
+
     def test_openrouter_provider_passes_json_response_format(self):
         provider_response = {
             "choices": [{

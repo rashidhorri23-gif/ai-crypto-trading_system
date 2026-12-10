@@ -7,7 +7,7 @@ on:
       - ".github/workflows/news_intelligence.yml"
   schedule:
     - cron: "13 */4 * * *"
-    - cron: "0 7 * * 1"
+    - cron: "0 7 * * *"
   workflow_dispatch:
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      NEWS_FORCE_ANALYSIS: ${{ github.event.schedule == '0 7 * * 1' && '1' || '0' }}
+      NEWS_FORCE_ANALYSIS: ${{ github.event.schedule == '0 7 * * *' && '1' || '0' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Checkout Repository

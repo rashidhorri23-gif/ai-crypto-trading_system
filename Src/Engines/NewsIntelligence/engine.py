@@ -687,6 +687,67 @@ def build_forecast_scorecard(state):
     }
 
 
+def _normalize_forecast_evaluations(evaluations, eligible, evidence_by_id):
+    if not isinstance(evaluations, list):
+        raise ValueError("Forecast evaluator returned no evaluations list.")
+    if len(evaluations) != len(eligible):
+        raise ValueError("Forecast evaluator must return exactly one result per eligible forecast.")
+
+    eligible_ids = {item["id"] for item in eligible}
+    allowed_urls_by_id = {
+        forecast_id: {article.get("url") for article in rows}
+        for forecast_id, rows in evidence_by_id.items()
+    }
+    normalized = []
+    seen_ids = set()
+
+    for evaluation in evaluations:
+        if not isinstance(evaluation, dict):
+            raise ValueError("Forecast evaluator returned a malformed evaluation.")
+        forecast_id = evaluation.get("forecast_id")
+        if forecast_id not in eligible_ids:
+            raise ValueError("Forecast evaluator returned an unknown or ineligible forecast ID.")
+        if forecast_id in seen_ids:
+            raise ValueError("Forecast evaluator returned a duplicate forecast ID.")
+        seen_ids.add(forecast_id)
+
+        evidence_urls = evaluation.get("evidence_urls", [])
+        if not isinstance(evidence_urls, list) or any(
+            url not in allowed_urls_by_id[forecast_id] for url in evidence_urls
+        ):
+            raise ValueError("Forecast evaluator cited evidence not supplied for that forecast.")
+
+        outcome = evaluation.get("outcome")
+        if outcome not in ("YES", "NO", "UNCLEAR"):
+            raise ValueError("Forecast evaluator returned an invalid outcome.")
+        evidence_basis = evaluation.get("evidence_basis")
+        if evidence_basis not in (
+            "DIRECT_CONFIRMATION",
+            "DIRECT_CONTRADICTION",
+            "ABSENCE_ONLY",
+            "AMBIGUOUS",
+        ):
+            evidence_basis = "AMBIGUOUS"
+        if outcome == "YES" and evidence_basis != "DIRECT_CONFIRMATION":
+            outcome = "UNCLEAR"
+        elif outcome == "NO" and evidence_basis != "DIRECT_CONTRADICTION":
+            outcome = "UNCLEAR"
+        if outcome in ("YES", "NO") and not evidence_urls:
+            raise ValueError("Resolved forecast outcomes must cite supporting news evidence.")
+
+        normalized.append({
+            "forecast_id": forecast_id,
+            "outcome": outcome,
+            "evidence_basis": evidence_basis,
+            "rationale": evaluation.get("rationale", ""),
+            "evidence_urls": evidence_urls,
+        })
+
+    if seen_ids != eligible_ids:
+        raise ValueError("Forecast evaluator omitted one or more eligible forecast IDs.")
+    return normalized
+
+
 def evaluate_due_forecasts(state, model=None):
     now = datetime.now(timezone.utc)
     due = []
@@ -750,60 +811,70 @@ def evaluate_due_forecasts(state, model=None):
         + "\\n\\nEvaluate each forecast using only the news_evidence attached to that forecast:\\n"
         + json.dumps(request_payload, ensure_ascii=False, indent=2)
     )
-    result = ask_openrouter(prompt, model_override=model or Config.OPENROUTER_MODEL)
-    if result.get("status") != "success":
-        raise RuntimeError("Forecast evaluation failed: " + str(result.get("error")))
-    parsed = _extract_json(result.get("response_text", ""))
-    evaluations = parsed.get("evaluations")
-    if not isinstance(evaluations, list):
-        raise ValueError("Forecast evaluator returned no evaluations list.")
+
+    primary_model = model or os.getenv(
+        "NEWS_EVALUATION_MODEL",
+        os.getenv("NEWS_OPENROUTER_RETRY_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free"),
+    )
+    fallback_model = os.getenv(
+        "NEWS_EVALUATION_FALLBACK_MODEL",
+        "nvidia/nemotron-3.5-lightning:free",
+    )
+    model_candidates = list(dict.fromkeys([primary_model, fallback_model]))
+    evaluation_errors = []
+    normalized_evaluations = None
+
+    for selected_model in model_candidates:
+        result = ask_openrouter(
+            prompt,
+            model_override=selected_model,
+            reasoning_effort="none",
+            max_tokens_override=int(os.getenv("NEWS_EVALUATION_MAX_TOKENS", "8000")),
+            response_format={"type": "json_object"},
+        )
+        if result.get("status") != "success":
+            evaluation_errors.append(
+                f"{selected_model}: {result.get('error', 'unknown provider error')}"
+            )
+            continue
+        try:
+            parsed = _extract_json(result.get("response_text", ""))
+            normalized_evaluations = _normalize_forecast_evaluations(
+                parsed.get("evaluations"), eligible, evidence_by_id
+            )
+            print(f"Forecast evaluation model succeeded: {selected_model}")
+            break
+        except (AttributeError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            evaluation_errors.append(f"{selected_model}: invalid evaluation: {exc}")
+
+    if normalized_evaluations is None:
+        for item in eligible:
+            item["last_evaluation_attempt"] = {
+                "attempted_at": _now(),
+                "status": "RETRY_PENDING",
+                "errors": evaluation_errors[-2:],
+            }
+        print(
+            "Forecast evaluation deferred; forecasts remain PENDING for a later run: "
+            + " | ".join(evaluation_errors)
+        )
+        state["forecast_scorecard"] = build_forecast_scorecard(state)
+        return state, applied
 
     eligible_by_id = {item["id"]: item for item in eligible}
-    if len(evaluations) != len(eligible):
-        raise ValueError("Forecast evaluator must return exactly one result per eligible forecast.")
-    seen_ids = set()
-    allowed_urls_by_id = {
-        forecast_id: {article.get("url") for article in rows}
-        for forecast_id, rows in evidence_by_id.items()
-    }
-    for evaluation in evaluations:
-        forecast_id = evaluation.get("forecast_id")
-        if forecast_id not in eligible_by_id:
-            raise ValueError("Forecast evaluator returned an unknown or ineligible forecast ID.")
-        if forecast_id in seen_ids:
-            raise ValueError("Forecast evaluator returned a duplicate forecast ID.")
-        seen_ids.add(forecast_id)
-        evidence_urls = evaluation.get("evidence_urls", [])
-        if not isinstance(evidence_urls, list) or any(
-            url not in allowed_urls_by_id[forecast_id] for url in evidence_urls
-        ):
-            raise ValueError("Forecast evaluator cited evidence not supplied for that forecast.")
-        outcome = evaluation.get("outcome")
-        if outcome not in ("YES", "NO", "UNCLEAR"):
-            raise ValueError("Forecast evaluator returned an invalid outcome.")
-        evidence_basis = evaluation.get("evidence_basis")
-        if evidence_basis not in (
-            "DIRECT_CONFIRMATION",
-            "DIRECT_CONTRADICTION",
-            "ABSENCE_ONLY",
-            "AMBIGUOUS",
-        ):
-            evidence_basis = "AMBIGUOUS"
-        if outcome == "YES" and evidence_basis != "DIRECT_CONFIRMATION":
-            outcome = "UNCLEAR"
-        elif outcome == "NO" and evidence_basis != "DIRECT_CONTRADICTION":
-            outcome = "UNCLEAR"
-        if outcome in ("YES", "NO") and not evidence_urls:
-            raise ValueError("Resolved forecast outcomes must cite supporting news evidence.")
-
-        item = eligible_by_id[forecast_id]
+    for evaluation in normalized_evaluations:
+        item = eligible_by_id[evaluation["forecast_id"]]
+        outcome = evaluation["outcome"]
+        evidence_basis = evaluation["evidence_basis"]
+        evidence_urls = evaluation["evidence_urls"]
         item["evaluation"] = {
             "outcome": outcome,
             "evidence_basis": evidence_basis,
-            "rationale": evaluation.get("rationale", ""),
+            "rationale": evaluation["rationale"],
             "evidence_urls": evidence_urls,
             "evaluated_at": _now(),
         }
+        item.pop("last_evaluation_attempt", None)
         if outcome == "UNCLEAR":
             item["evaluation_status"] = "INCONCLUSIVE"
             item["brier_score"] = None
@@ -886,13 +957,33 @@ def send_telegram_message(message):
     payload = response.json()
     if not payload.get("ok"):
         raise RuntimeError(f"Telegram API rejected the message: {payload}")
-    return payload.get("result", {}).get("message_id")
+    result = payload.get("result", {})
+    chat = result.get("chat") or {}
+    return {
+        "message_id": result.get("message_id"),
+        "chat_type": chat.get("type"),
+        "chat_title": chat.get("title"),
+        "chat_username": chat.get("username"),
+        "chat_matches_config": str(chat.get("id", "")) == chat_id,
+    }
+
+
+def should_send_telegram_report(report, force_analysis=False):
+    return force_analysis or report.get("alert_level") in ("HIGH", "CRITICAL")
 
 
 def deliver_telegram_report(report, new_count, errors):
     try:
-        message_id = send_telegram_message(build_telegram_message(report, new_count, errors))
-        return {"status": "SENT", "message_id": message_id}
+        delivery = send_telegram_message(build_telegram_message(report, new_count, errors))
+        print(
+            "Telegram API accepted news report: "
+            f"message_id={delivery.get('message_id')}, "
+            f"chat_type={delivery.get('chat_type')}, "
+            f"chat_username={delivery.get('chat_username')}, "
+            f"chat_title={delivery.get('chat_title')}, "
+            f"configured_chat_match={delivery.get('chat_matches_config')}."
+        )
+        return {"status": "SENT", **delivery}
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
         print(f"Telegram delivery failed; report persistence will continue: {error}")
@@ -921,7 +1012,7 @@ def run(force_analysis=False, send_telegram=True):
         else:
             report = analyze_news(articles[:MAX_ARTICLES], calendar_pages=calendar_pages)
             state, added = merge_state(state, articles, report)
-            should_alert = report.get("alert_level") in ("HIGH", "CRITICAL") or force_analysis
+            should_alert = should_send_telegram_report(report, force_analysis=force_analysis)
             notification = {"status": "SKIPPED"}
             if send_telegram and should_alert:
                 notification = deliver_telegram_report(report, len(added), errors)
@@ -931,7 +1022,7 @@ def run(force_analysis=False, send_telegram=True):
                         "error": notification["error"],
                     })
             elif send_telegram:
-                print("Telegram alert skipped: report importance is below HIGH.")
+                print("Telegram notification skipped: report is below alert threshold and no daily digest is due.")
             report["telegram_notification"] = notification
             REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
             REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
