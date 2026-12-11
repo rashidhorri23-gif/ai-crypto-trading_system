@@ -50,13 +50,31 @@
   "sent_alert_keys": [
     "mexc-copy-trading:21000490:BTCUSDT|SHORT|",
     "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:POWERUSDT|LONG|",
-    "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:EDENUSDT|SHORT|:prices-v2"
+    "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:EDENUSDT|SHORT|:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4177699557315518464:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4177608763485265920:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4177603338102710272:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4177561458782576640:prices-v2"
   ],
-  "sent_signal_keys": [],
-  "sent_paper_keys": [],
+  "sent_signal_keys": [
+    "okx-copy-trading:7D34F0975D241797:4178300648256249856",
+    "okx-copy-trading:7D34F0975D241797:4177843093914591232",
+    "okx-copy-trading:7D34F0975D241797:4177842537447890944",
+    "okx-copy-trading:7D34F0975D241797:4177775880494981120",
+    "okx-copy-trading:7D34F0975D241797:4177757412169162752"
+  ],
+  "sent_paper_keys": [
+    "paper-open:2026-12-11T23:43:57.911464+00:00:9"
+  ],
   "sent_diagnostic_keys": [
     "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0",
     "api-scan-error:2026-12-08T21:00:07.368455+00:00:10:0",
     "api-scan-error:2026-12-10T09:47:54.209583+00:00:1:0"
+  ],
+  "sent_adoption_keys": [
+    "okx-copy-trading:7D34F0975D241797:4177699557315518464:paper-loss-adoption-v1",
+    "okx-copy-trading:7D34F0975D241797:4177608763485265920:paper-loss-adoption-v1",
+    "okx-copy-trading:7D34F0975D241797:4177603338102710272:paper-loss-adoption-v1",
+    "okx-copy-trading:7D34F0975D241797:4177561458782576640:paper-loss-adoption-v1"
   ]
 }
