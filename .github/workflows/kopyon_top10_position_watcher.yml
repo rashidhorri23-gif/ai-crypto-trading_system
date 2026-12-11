@@ -46,7 +46,7 @@ jobs:
               core.setOutput("should_run", "true");
               return;
             }
-            const response = await github.rest.actions.listWorkflowRunsForWorkflow({
+            const response = await github.request("GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs", {
               owner,
               repo,
               workflow_id: "kopyon_top10_position_watcher.yml",
