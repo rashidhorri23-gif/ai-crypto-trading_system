@@ -1,58 +1,118 @@
 {
-  "executive_summary": "Crypto markets face heightened security and regulatory uncertainty. Key developments include a suspected Ledger Taproot vulnerability prompting urgent wallet migration warnings, Japan's SBI facing ~$100M paper loss on XRP treasury firm Evernorth, EU proposing sanctions on KuCoin within Russia sanctions package, and U.S. regulators advancing crypto rules (stablecoins, custody) before 2027 political shift. Macro headwinds persist: U.S. core inflation remains above Fed target, rate hikes expected in 2027, and Bitcoin dropped below $48K. Quantum readiness is accelerating across exchanges (Coinbase Jan deadline, Bybit Sep 2027) and blockchains (Tezos, Ethereum, Aptos). Tokenization advances with NYSE/Nasdaq 2027 launch targets. Optimism's OP Labs laid off ~50% staff. No major scheduled events in next 7 days beyond standard data releases. Overall bias negative for risk assets, alert level elevated due to security flaw.",
+  "executive_summary": "Crypto markets face significant pressure as Bitcoin nears a record losing streak, trading around $46,700 (33% below long-term trend) amid AI financing fears hammering Asian tech stocks and Fed tightening concerns. Key developments include: Goldman Sachs withdrawing its Bitcoin income ETF filing, Zcash launching quantum-resistant testnet upgrade, Ledger expanding security vulnerability disclosures to 7 more apps, Kraken's failed $2B acquisition attempt of FalconX, and growing regulatory uncertainty with EU sanctions targeting KuCoin and US agencies preparing 2027 rulemaking wave. The FDIC approved GENIUS Act stablecoin rules, while a Washington judge ruled Coinbase staking is not a security. SBI faces $100M paper loss on XRP treasury firm Evernorth. Onchain perps and AI-crypto integration are projected for 2027 growth but face liquidity risks. New Zealand central bank took website offline amid cyberattacks.",
   "overall_news_bias": "NEGATIVE",
   "alert_level": "HIGH",
   "bias_horizon": "7D",
   "confidence": "HIGH",
   "key_facts": [
     {
-      "fact": "Developer Robert Clarke warns of suspected security weakness in older Ledger wallets allowing key recovery for certain Bitcoin Taproot addresses; users urged to migrate funds. Ledger has not confirmed findings.",
+      "fact": "Bitcoin dropped nearly 5% to $46,700, nearing record 9-week losing streak that would break 2022 record with 46% value erosion",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-nears-record-losing-streak-as-quantum-computing-ai-selloff-weigh-on-crypto",
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks"
+      ]
+    },
+    {
+      "fact": "Goldman Sachs withdrew its Bitcoin Premium Income ETF filing (Form AW) days after closing $2.25B NEOS acquisition",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/11/goldman-pulls-the-plug-on-its-bitcoin-income-etf-before-it-ever-launches"
+      ]
+    },
+    {
+      "fact": "Zcash activated quantum-resistant payment upgrade on official testnet with post-quantum signatures for transparent addresses",
+      "source_urls": [
+        "https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet"
+      ]
+    },
+    {
+      "fact": "Ledger expanded security vulnerability to 7 more apps (Kaspa, Qtum) following Bitcoin Taproot flaw disclosure; patched in November but stolen funds reported",
       "source_urls": [
         "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins"
       ]
     },
     {
-      "fact": "Japan's SBI Group faces ~$100M paper loss on XRP-focused treasury firm Evernorth after shares dropped from $16.54 avg purchase to ~$7 post-Nasdaq listing.",
+      "fact": "Kraken owner Payward offered ~$2B for FalconX last year but prime broker declined",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/11/japan-s-sbi-faces-usd100-million-paper-loss-on-xrp-treasury-firm-evernorth"
+        "https://www.coindesk.com/business/2026/12/07/kraken-owner-payward-offered-to-buy-falconx-for-around-usd2-billion-last-year"
       ]
     },
     {
-      "fact": "EU's 22nd Russia sanctions package reportedly includes crypto exchange KuCoin; KuCoin calls plan confusing and says it was never heard.",
-      "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap"
-      ]
-    },
-    {
-      "fact": "U.S. FDIC approved GENIUS Act rule for stablecoin issuers; joins OCC, awaits Federal Reserve. Regulators advancing crypto rules (stablecoins, custody, retirement) before 2027 Democratic control.",
+      "fact": "FDIC approved GENIUS Act final rule for stablecoin issuers, joining OCC; awaits Federal Reserve",
       "source_urls": [
         "https://www.coindesk.com/policy/2026/12/10/u-s-fdic-s-approval-of-genius-act-rule-means-most-regulators-are-set-for-stablecoins"
       ]
     },
     {
-      "fact": "U.S. CPI fell 0.1% in Nov but core inflation remains well above Fed's 2% target; Fed raised rates and signaled continued hikes in 2027. Bitcoin fell below $48K.",
+      "fact": "Washington state judge ruled Coinbase staking service is not a security, setting aside $4M fine",
+      "source_urls": []
+    },
+    {
+      "fact": "EU's 22nd Russia sanctions package reportedly includes KuCoin; exchange calls plan confusing",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/10/u-s-cpi-fell-in-november-but-core-inflation-pressures-remained-well-above-fed-s-2-target"
+        "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap"
       ]
     },
     {
-      "fact": "Quantum readiness accelerating: Coinbase sets Jan deadline for Bitcoin quantum upgrades; Bybit targets Sep 2027; Tezos aims first post-quantum phase late 2026/early 2027; Ethereum considers consensus overhaul; Aptos names new CTO for post-quantum push.",
+      "fact": "SBI Group faces ~$100M paper loss on XRP treasury firm Evernorth (bought at $16.54, now ~$7)",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/10/bybit-sets-september-2027-deadline-to-upgrade-its-security-against-future-quantum-attacks"
+        "https://www.coindesk.com/markets/2026/12/11/japan-s-sbi-faces-usd100-million-paper-loss-on-xrp-treasury-firm-evernorth"
       ]
     },
     {
-      "fact": "NYSE picks Clear Street for tokenized stock trades on Avalanche; Nasdaq targets 2027 launch for Latitude ATS with BNY and Kraken parent.",
+      "fact": "US Rep. Dina Titus moved to overturn CFTC's prediction market/event contracts rule",
+      "source_urls": []
+    },
+    {
+      "fact": "NYSE selected Clear Street for tokenized stock trades on Avalanche-based ledger, racing Nasdaq",
       "source_urls": [
-        "https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq",
-        "https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board"
+        "https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq"
       ]
     },
     {
-      "fact": "Optimism developer OP Labs laid off roughly half its workforce in second round of cuts amid customer departures and cryptography security concerns.",
+      "fact": "New Zealand central bank pulled website offline citing vulnerabilities amid cyberattack wave",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/10/optimism-developer-op-labs-lays-off-roughly-half-its-workforce-engineer-says"
+        "https://www.coindesk.com/tech/2026/12/11/no-one-is-immune-new-zealand-central-bank-pulls-website-offline-citing-vulnerabilities"
       ]
+    },
+    {
+      "fact": "Bitcoin trades 33% below long-term trend; other assets faring worse per CoinDesk daybook",
+      "source_urls": [
+        "https://www.coindesk.com/daybook-us/2026/12/11/bitcoin-trades-at-33-below-its-long-term-trend-other-assets-are-faring-worse"
+      ]
+    },
+    {
+      "fact": "Crypto venture funding faces 2027 reckoning as talent/capital gravitates to AI",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/11/after-ai-ate-the-seed-funding-crypto-venture-faces-2027-reckoning"
+      ]
+    },
+    {
+      "fact": "Onchain perpetuals projected for 2027 boom via Wall Street rails but with liquidity risks",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/11/onchain-perps-are-bound-for-a-2027-boom-via-wall-street-s-rails-and-with-liquidity-risks-included"
+      ]
+    },
+    {
+      "fact": "AI agents went mainstream in 2026 but crypto use limited to micropayments; may not change in 2027",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/11/ai-agents-went-mainstream-in-2026-but-their-use-of-crypto-was-mostly-limited-to-micropayments-that-might-not-change-in-2027"
+      ]
+    },
+    {
+      "fact": "Blockchain.com among first exchanges registered by Nigerian SEC",
+      "source_urls": []
+    },
+    {
+      "fact": "Robinhood event contracts up 117% as crypto trading volume nearly halved",
+      "source_urls": []
+    },
+    {
+      "fact": "Tezos co-founder pitched emergency 'rescue keys' for post-quantum upgrade; validator phase late 2026/early 2027",
+      "source_urls": []
+    },
+    {
+      "fact": "Mesh expanded to Brazil via Aurex acquisition, seeking regulatory approval for Pix payment network integration",
+      "source_urls": []
     }
   ],
   "asset_impacts": [
@@ -60,197 +120,201 @@
       "asset": "BTC",
       "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Bitcoin dropped below $48K on macro headwinds (persistent core inflation, Fed hawkishness into 2027) and security scare from Ledger Taproot vulnerability affecting older wallets. Quantum fork legislative risk (Lummis bill) adds uncertainty.",
+      "rationale": "Bitcoin near record 9-week losing streak, down 46% from peak, trading 33% below long-term trend at ~$46.7K. AI financing fears, quantum computing concerns, Fed tightening pressure, and Goldman ETF withdrawal creating sustained negative momentum.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/10/bitcoin-falls-back-to-usd49-000-ahead-of-u-s-cpi-inflation-report",
-        "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins",
-        "https://www.coindesk.com/markets/2026/12/10/new-lummis-bill-would-bar-bitcoin-etfs-from-ditching-coins-after-a-quantum-fork"
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-nears-record-losing-streak-as-quantum-computing-ai-selloff-weigh-on-crypto",
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks",
+        "https://www.coindesk.com/daybook-us/2026/12/11/bitcoin-trades-at-33-below-its-long-term-trend-other-assets-are-faring-worse",
+        "https://www.coindesk.com/markets/2026/12/11/goldman-pulls-the-plug-on-its-bitcoin-income-etf-before-it-ever-launches"
       ]
     },
     {
       "asset": "ETH",
-      "bias": "MIXED",
+      "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Ethereum faces quantum threat consensus overhaul discussions (potentially centralizing validation around large stakers like Lido) and layer-2 consolidation (Optimism OP Labs layoffs, 3 L2s capture 90% fees). Tokenization adoption (NYSE/Nasdaq on Avalanche) may divert activity.",
+      "rationale": "Ether lost ~2% in recent selloff per CoinDesk; broader crypto market pressure from AI fears and macro conditions affecting all major assets. Correlation with Bitcoin's decline.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/10/crypto-has-more-blockchains-than-it-can-pay-for-2027-might-close-more-of-them",
-        "https://www.coindesk.com/business/2026/12/10/optimism-developer-op-labs-lays-off-roughly-half-its-workforce-engineer-says",
-        "https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq"
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks"
+      ]
+    },
+    {
+      "asset": "SOL",
+      "bias": "NEGATIVE",
+      "horizon": "7D",
+      "rationale": "General crypto market selloff pressure; no specific SOL news but 'other assets are faring worse' than Bitcoin's 33% below trend.",
+      "source_urls": [
+        "https://www.coindesk.com/daybook-us/2026/12/11/bitcoin-trades-at-33-below-its-long-term-trend-other-assets-are-faring-worse"
       ]
     },
     {
       "asset": "XRP",
       "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "SBI's ~$100M paper loss on Evernorth (XRP treasury firm) signals institutional XRP strategy distress. Evernorth shares down ~58% from SBI's avg purchase price post-listing.",
+      "rationale": "SBI Group facing ~$100M paper loss on XRP treasury firm Evernorth (shares down from $16.54 to ~$7), indicating significant XRP ecosystem valuation pressure.",
       "source_urls": [
         "https://www.coindesk.com/markets/2026/12/11/japan-s-sbi-faces-usd100-million-paper-loss-on-xrp-treasury-firm-evernorth"
       ]
     },
     {
-      "asset": "SOL",
-      "bias": "NEUTRAL",
+      "asset": "ZEC",
+      "bias": "MIXED",
       "horizon": "7D",
-      "rationale": "No specific Solana news in supplied articles. General macro and regulatory headwinds apply.",
-      "source_urls": []
+      "rationale": "ZEC led major losses with 7% drop, but quantum-resistant testnet upgrade activated - positive long-term technical development offset by near-term selloff.",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks",
+        "https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet"
+      ]
     },
     {
       "asset": "MARKET",
       "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Broad risk-off: Bitcoin <$48K, U.S. stocks -3%, persistent inflation, Fed hikes expected 2027. Regulatory overhang (EU sanctions on KuCoin, US rulemaking rush). Security crisis (Ledger flaw). Quantum uncertainty. Corporate distress (OP Labs layoffs, L2 consolidation, Trump venture complexity).",
+      "rationale": "Broad negative sentiment: venture funding crunch (AI absorbing capital), regulatory uncertainty (EU sanctions, US 2027 rulemaking wave), exchange consolidation (Kraken-FalconX failed), security concerns (Ledger), ETF withdrawal, and macro pressure (Fed tightening, AI financing fears).",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
+        "https://www.coindesk.com/business/2026/12/11/after-ai-ate-the-seed-funding-crypto-venture-faces-2027-reckoning",
         "https://www.coindesk.com/policy/2026/12/10/wave-of-u-s-rules-coming-for-crypto-prediction-markets-in-2027-despite-legislative-gap",
+        "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap",
         "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins"
       ]
     }
   ],
   "future_news_forecasts": [
     {
-      "forecast": "Ledger will issue official firmware update or migration tool addressing the suspected Taproot key-recovery vulnerability within 7 days.",
-      "topic": "SECURITY",
-      "evaluation_question": "Will Ledger publish an official security advisory, firmware update, or migration guide acknowledging and addressing the Taproot vulnerability reported by Robert Clarke by 2026-12-18?",
-      "success_criteria": "Ledger blog, support site, or official communication channels publish a security advisory, firmware release notes, or migration guide explicitly referencing the Taproot key-recovery issue and providing remediation steps.",
-      "evaluation_deadline_utc": "2026-12-18T05:48:43+00:00",
-      "time_window": "7 days",
+      "forecast": "Bitcoin will test or break below $45,000 support level within 7 days as AI financing fears and Fed tightening concerns persist",
+      "topic": "MACRO",
+      "evaluation_question": "Will Bitcoin trade at or below $45,000 at any point before 2026-12-19T00:19:41Z?",
+      "success_criteria": "Credible market data sources report Bitcoin price at or below $45,000 before the deadline",
+      "evaluation_deadline_utc": "2026-12-19T00:19:41.849508+00:00",
+      "time_window": "7D",
       "probability_pct": 65,
-      "direction": "POSITIVE",
-      "confidence": "MEDIUM",
-      "rationale": "Ledger has not yet confirmed findings (per articles). Historical precedent suggests hardware wallet vendors respond to credible researcher disclosures with advisories/updates. However, Ledger's silence so far and the complexity of a potential hardware-level flaw in older devices introduce uncertainty.",
-      "supporting_source_urls": [
-        "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins"
-      ],
-      "invalidation_conditions": [
-        "Ledger explicitly denies vulnerability exists after investigation",
-        "No Ledger communication by deadline",
-        "Researcher retracts claim"
-      ]
-    },
-    {
-      "forecast": "EU will finalize 22nd Russia sanctions package including KuCoin designation, prompting KuCoin to restrict EU/Russia-related services.",
-      "topic": "REGULATION",
-      "evaluation_question": "Will the European Council adopt the 22nd Russia sanctions package listing KuCoin, and will KuCoin announce service restrictions for EU/Russian users by 2026-12-18?",
-      "success_criteria": "Official EU Journal publication of regulation listing KuCoin; KuCoin blog/announcement restricting EU/Russian IP access, KYC, or services.",
-      "evaluation_deadline_utc": "2026-12-18T05:48:43+00:00",
-      "time_window": "7 days",
-      "probability_pct": 55,
       "direction": "NEGATIVE",
-      "confidence": "LOW",
-      "rationale": "Article states KuCoin is \"said to be included\" in proposed package; KuCoin claims it was never heard. EU sanctions adoption process can be swift but requires member state consensus. KuCoin's pushback may delay or modify inclusion.",
+      "confidence": "MEDIUM",
+      "rationale": "Bitcoin at $46,700 with 9-week losing streak, 33% below trend. AI fears hammering Asian tech, Fed committed to tightening per live updates. Cointelegraph notes Bitcoin eyeing $45K. But oil tumble and tech rebound could provide support.",
       "supporting_source_urls": [
-        "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap"
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-nears-record-losing-streak-as-quantum-computing-ai-selloff-weigh-on-crypto",
+        "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000"
       ],
       "invalidation_conditions": [
-        "EU package adopted without KuCoin",
-        "KuCoin successfully lobbies removal",
-        "Process extends beyond 7 days"
+        "Bitcoin sustains above $48,000 for 48+ hours",
+        "Fed signals dovish pivot",
+        "Positive AI infrastructure funding news"
       ]
     }
   ],
   "upcoming_events": [
     {
-      "event": "U.S. Producer Price Index (PPI) for November 2026",
+      "event": "FOMC Meeting (December 2026) - Statement, Press Conference, Summary of Economic Projections",
+      "scheduled_at": "2026-12-08T00:00:00+00:00",
+      "importance": "CRITICAL",
+      "what_to_watch": "Fed policy rate decision, dot plot projections for 2027, Powell press conference on inflation/employment outlook, balance sheet runoff pace. Crypto markets highly sensitive to Fed tightening expectations.",
+      "source_urls": [
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ]
+    },
+    {
+      "event": "BLS Consumer Price Index (CPI) for November 2026 Release",
+      "scheduled_at": "2026-12-10T13:30:00+00:00",
+      "importance": "HIGH",
+      "what_to_watch": "Core CPI month-over-month and year-over-year; shelter, services inflation trends. Key input for Fed December meeting (already occurred per calendar).",
+      "source_urls": [
+        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+      ]
+    },
+    {
+      "event": "BLS Producer Price Index (PPI) for November 2026 Release",
       "scheduled_at": "2026-12-15T13:30:00+00:00",
       "importance": "MEDIUM",
-      "what_to_watch": "Producer inflation trend; input cost pressures feeding into CPI. Market reaction if PPI surprises hot/cold.",
+      "what_to_watch": "Pipeline inflation pressures; goods vs services PPI. Forward indicator for CPI/PCE.",
       "source_urls": [
         "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
       ]
     },
     {
-      "event": "U.S. Import and Export Price Indexes for November 2026",
-      "scheduled_at": "2026-12-17T13:30:00+00:00",
-      "importance": "LOW",
-      "what_to_watch": "Trade price pressures; dollar impact on import costs.",
-      "source_urls": [
-        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
-      ]
-    },
-    {
-      "event": "U.S. GDP (Third Estimate), Corporate Profits, State GDP for Q3 2026",
+      "event": "BEA GDP Third Estimate, Corporate Profits, State GDP for Q3 2026 Release",
       "scheduled_at": "2026-12-23T13:30:00+00:00",
       "importance": "MEDIUM",
-      "what_to_watch": "Final Q3 growth revision; corporate profit trends; consumer resilience signals.",
+      "what_to_watch": "Final Q3 GDP growth rate; corporate profits (key for equity/crypto risk appetite); personal income/spending.",
       "source_urls": [
         "https://www.bea.gov/news/schedule"
       ]
     },
     {
-      "event": "U.S. Personal Income and Outlays for November 2026",
+      "event": "BEA Personal Income and Outlays for November 2026 Release",
       "scheduled_at": "2026-12-23T13:30:00+00:00",
       "importance": "MEDIUM",
-      "what_to_watch": "Consumer spending power; savings rate; PCE price index (Fed's preferred inflation gauge).",
+      "what_to_watch": "Real disposable income growth; PCE price index (Fed's preferred inflation gauge); savings rate. Critical for consumer spending outlook.",
       "source_urls": [
         "https://www.bea.gov/news/schedule"
       ]
     }
   ],
   "limitations": [
-    "All information sourced solely from supplied CoinDesk/Cointelegraph articles (Dec 10-11, 2026) and official calendar pages. No price charts, on-chain data, or external verification used.",
-    "Ledger vulnerability unconfirmed by Ledger; based on single researcher (Robert Clarke) reports.",
-    "EU sanctions package content not officially published; based on reporting that KuCoin \"is said to be included.\"",
-    "Quantum timelines (Coinbase Jan, Bybit Sep 2027, Tezos late 2026/early 2027) are announced targets, not guaranteed delivery dates.",
-    "FOMC minutes release date (Dec 30) inferred from calendar pattern (3 weeks post-meeting); not explicitly listed for Dec 2026 meeting.",
-    "No crypto-specific scheduled events (conferences, hard forks, token unlocks) found in supplied calendars for next 7 days.",
-    "Article timestamps suggest rapid publication cycle; some summaries may lack full context.",
-    "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+    "All price/market data from news articles only - no independent verification via exchanges or onchain analytics",
+    "Forward-looking forecasts based on journalist analysis and unnamed sources; not official guidance",
+    "Calendar events from official .gov sources but crypto-specific events (conferences, token unlocks, governance votes) not captured",
+    "Ledger vulnerability details incomplete - no CVE number, affected firmware versions, or exploitability assessment from vendor",
+    "KuCoin sanctions inclusion unconfirmed by EU official journal - based on exchange statement and CoinDesk reporting",
+    "Kraken-FalconX acquisition attempt dated 'last year' - no specific timeline or current status",
+    "AI-crypto integration forecasts highly speculative - based on 2026 observations projected to 2027",
+    "No data on stablecoin flows, ETF flows (beyond Goldman withdrawal), or onchain activity metrics",
+    "Time window for 'next 7 days' includes FOMC meeting that already occurred (Dec 8-9 per calendar)",
+    "9 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
     "11 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
   ],
-  "generated_at": "2026-12-11T05:50:07.710224+00:00",
+  "generated_at": "2026-12-12T00:22:22.441569+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 84.482,
+  "ai_latency_seconds": 160.591,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
     "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
-    "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/markets/bitcoin-losses-ai-financing-fears-asian-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/anthropic-warns-it-may-be-unable-to-stop-ai-from-deploying-itself?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/aptos-labs-taps-founding-engineer-as-cto-to-lead-post-quantum-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/dolomite-no-bad-debt-usd1-withdrawal-crunch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/ethereum-foundation-framework-funding-critical-infrastructure?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/nasdaq-tokenization-plans-q2-2027-stock-trading-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/ledger-finds-seven-apps-affected-private-key-vulnerability-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/mesh-brazil-aurex-acquisition-pix-payment-network?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/robinhood-event-contracts-rise-117-crypto-trading-halves?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/tezos-co-founder-pitches-emergency-rescue-keys-in-post-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/us-regulators-push-crypto-rules-democrats-take-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/thorchain-proposal-nodes-turn-away-illicit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/washington-judge-rules-coinbase-staking-service-not-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/zcash-post-quantum-addresses-testnet-freezes-sapling-deposits?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://www.bea.gov/news/schedule",
-    "https://www.coindesk.com/business/2026/12/10/coinbase-paypal-among-crypto-firms-pledging-to-publish-quantum-security-roadmaps",
+    "https://www.coindesk.com/business/2026/12/07/kraken-owner-payward-offered-to-buy-falconx-for-around-usd2-billion-last-year",
     "https://www.coindesk.com/business/2026/12/10/how-the-trump-family-s-crypto-venture-became-lender-borrower-and-depositor-all-at-once",
-    "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
-    "https://www.coindesk.com/business/2026/12/10/optimism-developer-op-labs-lays-off-roughly-half-its-workforce-engineer-says",
+    "https://www.coindesk.com/business/2026/12/11/after-ai-ate-the-seed-funding-crypto-venture-faces-2027-reckoning",
+    "https://www.coindesk.com/business/2026/12/11/ai-agents-went-mainstream-in-2026-but-their-use-of-crypto-was-mostly-limited-to-micropayments-that-might-not-change-in-2027",
+    "https://www.coindesk.com/business/2026/12/11/onchain-perps-are-bound-for-a-2027-boom-via-wall-street-s-rails-and-with-liquidity-risks-included",
     "https://www.coindesk.com/coindesk-indices/2026/12/10/crypto-for-advisors",
-    "https://www.coindesk.com/daybook-us/2026/12/10/bitcoin-traders-still-have-their-seat-belts-on",
+    "https://www.coindesk.com/daybook-us/2026/12/11/bitcoin-trades-at-33-below-its-long-term-trend-other-assets-are-faring-worse",
     "https://www.coindesk.com/markets/2026/11/25/bitcoin-s-2026-treasury-bust-leaves-strategy-below-nav-and-rivals-heading-for-the-exit",
-    "https://www.coindesk.com/markets/2026/12/10/bitcoin-falls-back-to-usd49-000-ahead-of-u-s-cpi-inflation-report",
-    "https://www.coindesk.com/markets/2026/12/10/dormant-bitcoin-address-moves-usd28-million-after-15-years",
-    "https://www.coindesk.com/markets/2026/12/10/new-lummis-bill-would-bar-bitcoin-etfs-from-ditching-coins-after-a-quantum-fork",
-    "https://www.coindesk.com/markets/2026/12/10/nvidia-cuts-jensen-huang-s-salary-to-usd1-and-warns-of-material-export-control-fines",
-    "https://www.coindesk.com/markets/2026/12/10/u-s-cpi-fell-in-november-but-core-inflation-pressures-remained-well-above-fed-s-2-target",
+    "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks",
+    "https://www.coindesk.com/markets/2026/12/11/bitcoin-nears-record-losing-streak-as-quantum-computing-ai-selloff-weigh-on-crypto",
+    "https://www.coindesk.com/markets/2026/12/11/goldman-pulls-the-plug-on-its-bitcoin-income-etf-before-it-ever-launches",
     "https://www.coindesk.com/markets/2026/12/11/japan-s-sbi-faces-usd100-million-paper-loss-on-xrp-treasury-firm-evernorth",
+    "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000",
     "https://www.coindesk.com/opinion/2026/12/10/selling-everything-is-not-a-security-plan",
+    "https://www.coindesk.com/opinion/2026/12/11/reports-of-bitcoin-s-death-have-always-been-greatly-exaggerated",
     "https://www.coindesk.com/policy/2026/12/10/bessent-s-u-s-financial-stability-council-boosts-ai-sees-government-itself-as-top-threat",
     "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap",
-    "https://www.coindesk.com/policy/2026/12/10/eu-announces-digital-euro-deal-laying-groundwork-for-future-offline-payments",
     "https://www.coindesk.com/policy/2026/12/10/u-s-fdic-s-approval-of-genius-act-rule-means-most-regulators-are-set-for-stablecoins",
     "https://www.coindesk.com/policy/2026/12/10/wave-of-u-s-rules-coming-for-crypto-prediction-markets-in-2027-despite-legislative-gap",
-    "https://www.coindesk.com/tech/2026/12/10/bybit-sets-september-2027-deadline-to-upgrade-its-security-against-future-quantum-attacks",
     "https://www.coindesk.com/tech/2026/12/10/crypto-has-more-blockchains-than-it-can-pay-for-2027-might-close-more-of-them",
-    "https://www.coindesk.com/tech/2026/12/10/this-usd137-desktop-bitcoin-miner-offers-a-one-in-25-400-annual-shot-at-usd150-000",
+    "https://www.coindesk.com/tech/2026/12/11/ai-is-solving-the-math-that-once-seemed-impossible-what-does-that-mean-for-bitcoin-in-2027",
     "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins",
-    "https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board",
+    "https://www.coindesk.com/tech/2026/12/11/no-one-is-immune-new-zealand-central-bank-pulls-website-offline-citing-vulnerabilities",
+    "https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet",
     "https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq",
     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   ],
   "telegram_notification": {
     "status": "SENT",
-    "message_id": 649,
+    "message_id": 665,
     "chat_type": "private",
     "chat_title": null,
     "chat_username": "Raashid289711",
