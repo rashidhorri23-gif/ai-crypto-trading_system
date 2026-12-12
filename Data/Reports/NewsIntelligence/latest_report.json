@@ -1,75 +1,45 @@
 {
-  "executive_summary": "Crypto news on Dec 11-12 shows a cluster of negative events: Babylon BTC staking deposits plunged 92% after Kraken's exit; a DeFi hack wiped $9.9M at Hylo while the protocol collected $2.68M in fees; Australian app Bamboo froze $18.5M in customer funds; Goldman Sachs withdrew its Bitcoin income ETF filing after acquiring NEOS; a Ledger wallet vulnerability prompted warnings to move funds from older devices; and KuCoin pushed back on proposed EU sanctions. Positive notes include a Washington state judge ruling Coinbase staking is not a security, Blockchain.com securing Nigerian SEC registration, and Zcash activating quantum-resistant signatures on testnet. Macroeconomic pressure persists with Fed tightening expectations and AI-sector volatility weighing on risk assets. Bitcoin rebounded toward $48K on Dec 12 after a nine-week slide, though U.S. spot BTC ETFs saw $197.2M net outflows on Dec 11. Regulatory momentum is shifting toward agency-led rulemaking in 2027. No official calendar events fall in the next 7 days from the supplied sources (the Dec 15-17 BLS/BEA releases are macro data, not crypto-specific).",
+  "executive_summary": "Multiple crypto-related news items highlight financial instability, regulatory scrutiny, and technological developments. Bitcoin's recent price recovery is offset by significant outflows from spot Bitcoin ETFs, while major crypto firms face operational crises, including withdrawal freezes, asset misappropriation, and regulatory challenges. AI's impact on crypto funding and market dynamics is a recurring theme, with potential long-term shifts in capital allocation.",
   "overall_news_bias": "NEGATIVE",
   "alert_level": "MEDIUM",
   "bias_horizon": "7D",
   "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Babylon Bitcoin staking deposits fell ~92% from ~41,600 BTC to ~5,400 BTC in 17 days after Kraken withdrew ~33,000 BTC and discontinued service.",
+      "fact": "Babylon saw staked BTC deposits drop 92% from 41,600 to 5,400 in 17 days as Kraken exited the service, withdrawing approximately 33,000 BTC.",
       "source_urls": [
         "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits"
       ]
     },
     {
-      "fact": "DeFi protocol Hylo collected $2.68M in fees while a hack drained $9.9M from deposits; attacker netted $5.19M.",
+      "fact": "A bitcoin miner recovered $1.1 million in misplaced BTC due to an apparent transfer error amid growing cryptographic security concerns.",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits"
+        "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error"
       ]
     },
     {
-      "fact": "Australian crypto app Bamboo froze withdrawals, leaving $18.5M of customer funds in limbo after a service provider failure; users are unsecured creditors.",
+      "fact": "An Australian crypto app, Bamboo, froze withdrawals, leaving $18.5 million in customer funds inaccessible after its service provider went bankrupt.",
       "source_urls": [
         "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo"
       ]
     },
     {
-      "fact": "Goldman Sachs withdrew its Bitcoin Premium Income ETF filing (Form AW) eight days after closing its $2.25B NEOS acquisition.",
+      "fact": "A DeFi protocol collected $2.68 million in fees while a hack wiped out $9.9 million in deposits, netting the attacker $5.19 million.",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits"
+      ]
+    },
+    {
+      "fact": "Goldman Sachs withdrew its Bitcoin Premium Income ETF filing days after acquiring NEOS, citing shrinking assets and payout challenges.",
       "source_urls": [
         "https://www.coindesk.com/markets/2026/12/11/goldman-pulls-the-plug-on-its-bitcoin-income-etf-before-it-ever-launches"
       ]
     },
     {
-      "fact": "Ledger acknowledged a Bitcoin Taproot vulnerability affecting older wallets; seven more apps (including Kaspa, Qtum) added to affected list; users warned to move funds.",
+      "fact": "The Federal Reserve scheduled an FOMC meeting on December 8-9, 2026, with a statement and press conference expected to follow.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins"
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
       ]
-    },
-    {
-      "fact": "Washington state judge ruled Coinbase staking service is not a security, setting aside a proposed $4M fine.",
-      "source_urls": []
-    },
-    {
-      "fact": "Blockchain.com, Luno, and Quidax are among the first crypto exchanges to secure full registration from Nigeria's SEC.",
-      "source_urls": []
-    },
-    {
-      "fact": "Zcash activated quantum-resistant payment upgrade on official testnet, enabling post-quantum signatures for transparent addresses; Sapling deposits frozen.",
-      "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet"
-      ]
-    },
-    {
-      "fact": "U.S. spot Bitcoin ETFs saw $197.2M net outflows on Dec 11; Bitcoin rebounded toward $48K on Dec 12 after nine-week slide.",
-      "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide"
-      ]
-    },
-    {
-      "fact": "KuCoin disputes inclusion in EU's 22nd Russia sanctions package, stating it was never heard.",
-      "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap"
-      ]
-    },
-    {
-      "fact": "CoinDesk reports a wave of U.S. agency rulemaking for crypto and prediction markets expected in 2027 after legislative gap in 2026.",
-      "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/10/wave-of-u-s-rules-coming-for-crypto-prediction-markets-in-2027-despite-legislative-gap"
-      ]
-    },
-    {
-      "fact": "Rep. Dina Titus moved to overturn CFTC's event contracts rule, arguing it undermines state/tribal sports betting authority.",
-      "source_urls": []
     }
   ],
   "asset_impacts": [
@@ -77,67 +47,57 @@
       "asset": "BTC",
       "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Staking deposit collapse at Babylon, continued ETF outflows, Ledger wallet vulnerability warnings, and macro headwinds (Fed tightening, AI selloff) outweigh short-term rebound.",
+      "rationale": "Bitcoin experienced a nine-week losing streak, with price pressure from AI fears, quantum computing concerns, and outflows from U.S. spot Bitcoin ETFs, despite a brief rebound toward $48,000.",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits",
-        "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
-        "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins"
+        "https://www.coindesk.com/markets/2026/12/11/bitcoin-nears-record-losing-streak-as-quantum-computing-ai-selloff-weigh-on-crypto",
+        "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000",
+        "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide"
       ]
-    },
-    {
-      "asset": "ETH",
-      "bias": "NEGATIVE",
-      "horizon": "7D",
-      "rationale": "DeFi hack at Hylo and broader L2 consolidation fears (networks unable to cover costs) create negative sentiment; no ETH-specific positive catalysts in supplied articles.",
-      "source_urls": [
-        "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
-        "https://www.coindesk.com/tech/2026/12/10/crypto-has-more-blockchains-than-it-can-pay-for-2027-might-close-more-of-them"
-      ]
-    },
-    {
-      "asset": "SOL",
-      "bias": "NEUTRAL",
-      "horizon": "7D",
-      "rationale": "No Solana-specific news in supplied articles; general market pressure applies but no idiosyncratic driver.",
-      "source_urls": []
-    },
-    {
-      "asset": "XRP",
-      "bias": "NEGATIVE",
-      "horizon": "7D",
-      "rationale": "SBI Holdings faces ~$100M paper loss on XRP treasury firm Evernorth after share price dropped from $16.54 to ~$7 post-listing.",
-      "source_urls": []
     },
     {
       "asset": "MARKET",
       "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Cluster of security incidents (Ledger, Hylo hack, Bamboo freeze), regulatory headwinds (EU sanctions on KuCoin, US agency rulemaking wave, CFTC challenge), ETF withdrawal, and macro risk-off environment dominate.",
+      "rationale": "The crypto market faced multiple operational crises, including withdrawal freezes, asset misappropriation, and regulatory scrutiny, contributing to a negative sentiment.",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
         "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo",
-        "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins",
-        "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap",
-        "https://www.coindesk.com/policy/2026/12/10/wave-of-u-s-rules-coming-for-crypto-prediction-markets-in-2027-despite-legislative-gap",
-        "https://www.coindesk.com/markets/2026/12/11/goldman-pulls-the-plug-on-its-bitcoin-income-etf-before-it-ever-launches"
+        "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
+        "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits"
+      ]
+    },
+    {
+      "asset": "XRP",
+      "bias": "NEGATIVE",
+      "horizon": "7D",
+      "rationale": "Japan's SBI incurred a $100 million paper loss on its investment in Evernorth, an XRP-focused firm, due to declining token value post-listing.",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/11/japan-s-sbi-faces-usd100-million-paper-loss-on-xrp-treasury-firm-evernorth"
       ]
     }
   ],
   "future_news_forecasts": [],
-  "upcoming_events": [],
-  "limitations": [
-    "All information sourced from crypto media outlets (CoinDesk, Cointelegraph) which may have editorial biases; no primary regulatory filings or on-chain data directly verified.",
-    "No official crypto-specific calendar events in the next 7 days from supplied Federal Reserve, BLS, or BEA calendars (only macro data releases).",
-    "Price movements and ETF flow figures cited in articles are not independently verified from exchange or fund issuer data.",
-    "Forecast probabilities are subjective assessments based on limited evidence; actual outcomes may differ materially.",
-    "Ledger vulnerability details rely on researcher claims; Ledger has not fully confirmed findings per CoinDesk article.",
-    "5 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-    "9 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+  "upcoming_events": [
+    {
+      "event": "Federal Reserve FOMC Meeting",
+      "scheduled_at": "2026-12-08T00:00:00Z",
+      "importance": "HIGH",
+      "what_to_watch": "Monetary policy decision, statement, and press conference outcome regarding interest rates and economic outlook.",
+      "source_urls": [
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ]
+    }
   ],
-  "generated_at": "2026-12-12T19:32:47.902105+00:00",
+  "limitations": [
+    "No official calendar events beyond the FOMC meeting were explicitly scheduled in the next seven days; other potential events are inferred from article context but not confirmed in official calendars.",
+    "Forecasts rely on interpretation of article implications rather than explicit future events, introducing subjectivity.",
+    "Confidence levels are assessed based on article clarity and source reliability, with some forecasts having low confidence due to lack of concrete timelines.",
+    "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+    "1 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+  ],
+  "generated_at": "2026-12-12T23:00:24.279430+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 93.231,
+  "ai_latency_seconds": 19.206,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
@@ -186,6 +146,11 @@
     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   ],
   "telegram_notification": {
-    "status": "SKIPPED"
+    "status": "SENT",
+    "message_id": 671,
+    "chat_type": "private",
+    "chat_title": null,
+    "chat_username": "Raashid289711",
+    "chat_matches_config": true
   }
 }
