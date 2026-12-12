@@ -13,7 +13,7 @@
       "side": "SHORT",
       "okx_instrument": "ETH-USDT-SWAP",
       "entry_price": 1429.09,
-      "last_price": 1445.57,
+      "last_price": 1471.32,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -22,8 +22,8 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-08T03:17:21.010455+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": -5.765906975767803,
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -14.775136625404986,
       "pnl_model": "gross_before_fees_and_funding",
       "last_price_status": "OK"
     },
@@ -42,7 +42,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -51,9 +51,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177843093914591232",
@@ -70,7 +71,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -79,9 +80,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177842537447890944",
@@ -98,7 +100,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -107,9 +109,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177775880494981120",
@@ -126,7 +129,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -135,9 +138,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177757412169162752",
@@ -154,7 +158,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -163,9 +167,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177699557315518464",
@@ -182,7 +187,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -191,9 +196,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177608763485265920",
@@ -210,7 +216,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -219,9 +225,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177603338102710272",
@@ -238,7 +245,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -247,9 +254,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     },
     {
       "trade_key": "okx-copy-trading:7D34F0975D241797:id:4177561458782576640",
@@ -266,7 +274,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 38.74,
-      "last_price": 38.74,
+      "last_price": 39.75,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -275,7 +283,34 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-11T23:43:57.911464+00:00",
-      "last_checked_at": "2026-12-11T23:43:57.911464+00:00",
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_roi_percent": -13.035622096024754,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
+    },
+    {
+      "trade_key": "binance-copy-trading:5289279989880956161:fallback:AVAXUSDT:SHORT:",
+      "trade_type": "NEW_COPY_ENTRY",
+      "entry_basis": "OKX_MARK_AT_ENTRY",
+      "source_entry_price": 5.822,
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "source_position_id": null,
+      "symbol": "AVAXUSDT",
+      "side": "SHORT",
+      "okx_instrument": "AVAX-USDT-SWAP",
+      "entry_price": 5.811,
+      "last_price": 5.811,
+      "leverage": 5.0,
+      "margin_usdt": 100.0,
+      "notional_usdt": 500.0,
+      "quantity": 86.04371020478403,
+      "take_profit_roi_percent": 30.0,
+      "stop_loss_roi_percent": -20.0,
+      "status": "OPEN",
+      "opened_at": "2026-12-12T14:55:31.506345+00:00",
+      "last_checked_at": "2026-12-12T14:55:31.506345+00:00",
       "last_roi_percent": 0.0,
       "pnl_model": "gross_before_fees_and_funding"
     }
