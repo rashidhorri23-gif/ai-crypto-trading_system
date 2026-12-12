@@ -108,7 +108,7 @@ class KopyonPaperTradingTests(unittest.TestCase):
         self.assertFalse(position_result["entry_candidate"])
         self.assertFalse(position_result["paper_adoption_candidate"])
         self.assertEqual(position_result["paper_trade_action"], "LOSS_POSITION_ADOPTION_DISABLED")
-        self.assertEqual(position_result["alert"]["roi_percent"], -27.8)
+        self.assertAlmostEqual(position_result["alert"]["roi_percent"], -27.8, places=8)
 
     def test_only_one_open_trade_per_trader_symbol_and_side(self):
         positions = [
