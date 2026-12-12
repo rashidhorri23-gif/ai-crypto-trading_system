@@ -18,6 +18,8 @@ LEDGER_PATH = Path(os.getenv("KOPYON_PAPER_TRADING_LEDGER_PATH", "Data/Signals/K
 OUTPUT_DIR = Path(os.getenv("KOPYON_TOP10_WATCHER_OUTPUT_DIR", "Data/Reports/KopyonTop10Watcher"))
 DEFAULT_WATCHER_MAX_REQUESTS = 10
 PAPER_MARGIN_USDT = 100.0
+MAX_OPEN_MARGIN_PER_TRADER_USDT = 200.0
+MAX_OPEN_TRADES_PER_TRADER_SYMBOL_SIDE = 1
 TAKE_PROFIT_ROI = 0.30
 STOP_LOSS_ROI = -0.20
 OKX_MARK_PRICE_URL = "https://www.okx.com/api/v5/public/mark-price"
@@ -154,9 +156,11 @@ def evaluate_open_position(position, tier):
         reasons.append("tier_b_watchlist_only")
 
     eligible = not reasons and roi is not None and roi > 0
-    adoption_candidate = bool(alert) and not reasons
+    adoption_candidate = False
+    if alert:
+        reasons.append("loss_position_adoption_disabled")
     return {
-        "status": "ENTRY_CANDIDATE" if eligible else "LOSS_POSITION_ADOPTION_CANDIDATE" if adoption_candidate else "OPEN_POSITION_IN_LOSS" if alert else "OPEN_POSITION_NOT_ELIGIBLE",
+        "status": "ENTRY_CANDIDATE" if eligible else "OPEN_POSITION_IN_LOSS" if alert else "OPEN_POSITION_NOT_ELIGIBLE",
         "entry_candidate": eligible,
         "paper_adoption_candidate": adoption_candidate,
         "symbol": position.get("symbol"),
@@ -189,6 +193,8 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
     known_keys = {trade.get("trade_key") for trade in ledger["trades"]}
     results = []
     opened_count = 0
+    symbol_side_limit_count = 0
+    trader_margin_limit_count = 0
 
     for candidate in candidates:
         source = candidate.get("source")
@@ -241,11 +247,37 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             item["positions"].append(evaluated)
             if evaluated.get("alert"):
                 item["alerts"].append(evaluated["alert"])
-            if not (evaluated["entry_candidate"] or evaluated.get("paper_adoption_candidate")):
+            if evaluated.get("alert") and not evaluated["entry_candidate"]:
+                evaluated["paper_trade_action"] = "LOSS_POSITION_ADOPTION_DISABLED"
+            if not evaluated["entry_candidate"]:
                 continue
             trade_key = _position_key(source, trader_id, position)
             if trade_key in known_keys:
                 evaluated["paper_trade_action"] = "ALREADY_TRACKED"
+                continue
+            normalized_symbol = str(evaluated.get("symbol") or "").upper()
+            normalized_side = str(evaluated.get("side") or "").upper()
+            open_trades = [trade for trade in ledger["trades"] if trade.get("status") == "OPEN"]
+            same_symbol_side = any(
+                str(trade.get("source") or "") == str(source)
+                and str(trade.get("trader_id") or "") == trader_id
+                and str(trade.get("symbol") or "").upper() == normalized_symbol
+                and str(trade.get("side") or "").upper() == normalized_side
+                for trade in open_trades
+            )
+            if same_symbol_side:
+                symbol_side_limit_count += 1
+                evaluated["paper_trade_action"] = "BLOCKED_TRADER_SYMBOL_SIDE_LIMIT"
+                continue
+            trader_open_margin = sum(
+                float(trade.get("margin_usdt") or 0)
+                for trade in open_trades
+                if str(trade.get("source") or "") == str(source)
+                and str(trade.get("trader_id") or "") == trader_id
+            )
+            if trader_open_margin + PAPER_MARGIN_USDT > MAX_OPEN_MARGIN_PER_TRADER_USDT:
+                trader_margin_limit_count += 1
+                evaluated["paper_trade_action"] = "BLOCKED_TRADER_MARGIN_LIMIT"
                 continue
             instrument = _symbol_to_okx_swap(position.get("symbol"))
             entry_price = mark_prices.get(instrument)
@@ -253,14 +285,11 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
                 evaluated["paper_trade_action"] = "WAITING_FOR_OKX_MARK_PRICE"
                 continue
             leverage = float(evaluated["leverage"])
-            is_loss_adoption = bool(evaluated.get("paper_adoption_candidate"))
             trade = {
                 "trade_key": trade_key,
-                "trade_type": "ADOPTED_OPEN_POSITION" if is_loss_adoption else "NEW_COPY_ENTRY",
-                "entry_basis": "OKX_MARK_AT_ADOPTION" if is_loss_adoption else "OKX_MARK_AT_ENTRY",
+                "trade_type": "NEW_COPY_ENTRY",
+                "entry_basis": "OKX_MARK_AT_ENTRY",
                 "source_entry_price": evaluated.get("entry_price"),
-                "source_roi_at_adoption_percent": evaluated.get("roi_percent") if is_loss_adoption else None,
-                "adopted_at": observed_at.isoformat() if is_loss_adoption else None,
                 "source": source,
                 "trader_id": trader_id,
                 "trader_name": candidate.get("name"),
@@ -285,7 +314,7 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             ledger["trades"].append(trade)
             known_keys.add(trade_key)
             opened_count += 1
-            evaluated["paper_trade_action"] = "PAPER_LOSS_POSITION_ADOPTED" if is_loss_adoption else "PAPER_TRADE_OPENED"
+            evaluated["paper_trade_action"] = "PAPER_TRADE_OPENED"
             evaluated["paper_trade_entry_price"] = float(entry_price)
         results.append(item)
 
@@ -307,10 +336,9 @@ def run_top10_watcher(client, watchlist, observed_at=None, ledger=None, mark_pri
             "entry_candidates": sum(1 for item in results for position in item["positions"] if position.get("entry_candidate")),
             "loss_alerts": sum(len(item["alerts"]) for item in results),
             "paper_trades_opened_this_run": opened_count,
-            "paper_loss_positions_adopted_this_run": sum(
-                1 for item in results for position in item["positions"]
-                if position.get("paper_trade_action") == "PAPER_LOSS_POSITION_ADOPTED"
-            ),
+            "paper_loss_positions_adopted_this_run": 0,
+            "paper_entries_blocked_symbol_side_limit": symbol_side_limit_count,
+            "paper_entries_blocked_trader_margin_limit": trader_margin_limit_count,
             "paper_trades_closed_this_run": closed_count,
             "paper_trades_open": len(open_trades),
             "paper_trades_closed_total": len(closed_trades),
@@ -354,6 +382,8 @@ def build_markdown_report(report):
         "- ROI and PnL are gross, before fees and funding.",
         f"- Opened this run: {summary['paper_trades_opened_this_run']}",
         f"- Losing open positions adopted: {summary.get('paper_loss_positions_adopted_this_run', 0)}",
+        f"- Entries blocked by trader/symbol/side limit: {summary.get('paper_entries_blocked_symbol_side_limit', 0)}",
+        f"- Entries blocked by trader margin limit: {summary.get('paper_entries_blocked_trader_margin_limit', 0)}",
         f"- Closed this run: {summary['paper_trades_closed_this_run']}",
         f"- Currently open: {summary['paper_trades_open']}",
         f"- Gross realized PnL: {summary['paper_trading_gross_realized_pnl_usdt']:.4f} USDT",
