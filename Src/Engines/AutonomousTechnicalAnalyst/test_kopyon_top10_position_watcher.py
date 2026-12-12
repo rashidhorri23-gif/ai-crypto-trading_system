@@ -77,15 +77,16 @@ class KopyonPaperTradingTests(unittest.TestCase):
             "leverage": 3, "roi": -0.05, "pnlCurrency": "USDT", "entryPrice": 91000, "markPrice": 90000,
         }, "A")
         self.assertFalse(result["entry_candidate"])
-        self.assertTrue(result["paper_adoption_candidate"])
-        self.assertEqual(result["status"], "LOSS_POSITION_ADOPTION_CANDIDATE")
+        self.assertFalse(result["paper_adoption_candidate"])
+        self.assertEqual(result["status"], "OPEN_POSITION_IN_LOSS")
+        self.assertIn("loss_position_adoption_disabled", result["rejection_reasons"])
         self.assertEqual(result["alert"]["status"], "OPEN_POSITION_IN_LOSS")
         self.assertEqual(result["alert"]["entry_price"], 91000)
         self.assertEqual(result["alert"]["mark_price"], 90000)
         self.assertEqual(result["entry_price"], 91000)
 
 
-    def test_negative_roi_position_is_adopted_at_current_okx_mark_not_source_entry(self):
+    def test_negative_roi_position_is_alerted_but_never_adopted(self):
         losing_position = {
             "positionId": "loss-1", "symbol": "EDENUSDT", "side": "SHORT",
             "size": 1000, "leverage": 10, "roi": -0.278,
@@ -100,22 +101,45 @@ class KopyonPaperTradingTests(unittest.TestCase):
             client, self.watchlist, observed_at=self.now, ledger=ledger,
             mark_prices={"EDEN-USDT-SWAP": 0.08395},
         )
-        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 1)
-        self.assertEqual(report["summary"]["paper_loss_positions_adopted_this_run"], 1)
-        trade = ledger["trades"][0]
-        self.assertEqual(trade["trade_type"], "ADOPTED_OPEN_POSITION")
-        self.assertEqual(trade["entry_basis"], "OKX_MARK_AT_ADOPTION")
-        self.assertEqual(trade["entry_price"], 0.08395)
-        self.assertEqual(trade["source_entry_price"], 0.08168046)
-        self.assertAlmostEqual(trade["source_roi_at_adoption_percent"], -27.8, places=8)
-        self.assertEqual(trade["last_roi_percent"], 0.0)
-        self.assertEqual(trade["leverage"], 10)
-        self.assertEqual(trade["status"], "OPEN")
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 0)
+        self.assertEqual(report["summary"]["paper_loss_positions_adopted_this_run"], 0)
+        self.assertEqual(ledger["trades"], [])
         position_result = report["traders"][0]["positions"][0]
         self.assertFalse(position_result["entry_candidate"])
-        self.assertTrue(position_result["paper_adoption_candidate"])
-        self.assertEqual(position_result["paper_trade_action"], "PAPER_LOSS_POSITION_ADOPTED")
-        self.assertEqual(position_result["paper_trade_entry_price"], 0.08395)
+        self.assertFalse(position_result["paper_adoption_candidate"])
+        self.assertEqual(position_result["paper_trade_action"], "LOSS_POSITION_ADOPTION_DISABLED")
+        self.assertEqual(position_result["alert"]["roi_percent"], -27.8)
+
+    def test_only_one_open_trade_per_trader_symbol_and_side(self):
+        positions = [
+            {**self.position, "positionId": f"btc-{i}", "roi": 0.05 + i * 0.01}
+            for i in range(3)
+        ]
+        client = FakeClient({("test-source", "1"): {"hidden": False, "positions": positions}})
+        ledger = _new_ledger()
+        report = run_top10_watcher(
+            client, self.watchlist, self.now, ledger, {"BTC-USDT-SWAP": 90000}
+        )
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 1)
+        self.assertEqual(report["summary"]["paper_entries_blocked_symbol_side_limit"], 2)
+        self.assertEqual(len([x for x in ledger["trades"] if x["status"] == "OPEN"]), 1)
+
+    def test_open_margin_is_capped_at_two_hundred_usdt_per_trader(self):
+        positions = [
+            {**self.position, "positionId": "btc-1", "symbol": "BTCUSDT"},
+            {**self.position, "positionId": "eth-1", "symbol": "ETHUSDT"},
+            {**self.position, "positionId": "ltc-1", "symbol": "LTCUSDT"},
+        ]
+        client = FakeClient({("test-source", "1"): {"hidden": False, "positions": positions}})
+        ledger = _new_ledger()
+        report = run_top10_watcher(
+            client, self.watchlist, self.now, ledger,
+            {"BTC-USDT-SWAP": 90000, "ETH-USDT-SWAP": 3000, "LTC-USDT-SWAP": 100},
+        )
+        self.assertEqual(report["summary"]["paper_trades_opened_this_run"], 2)
+        self.assertEqual(report["summary"]["paper_entries_blocked_trader_margin_limit"], 1)
+        open_margin = sum(x["margin_usdt"] for x in ledger["trades"] if x["status"] == "OPEN")
+        self.assertEqual(open_margin, 200.0)
 
     def test_negative_roi_tier_b_position_is_not_adopted(self):
         result = evaluate_open_position({
