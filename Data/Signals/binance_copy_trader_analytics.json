@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T11:38:30.636679+00:00",
-  "performance_date": "2026-12-09",
+  "updated_at": "2026-12-12T04:32:25.129838+00:00",
+  "performance_date": "2026-12-12",
   "traders": {
     "5292846940217951489": {
       "trader_id": "5292846940217951489",
@@ -14153,9 +14153,54 @@
       "trader_id": "5301652918951086593",
       "name": "宋词bnb",
       "snapshots": {
-        "7D": [],
-        "30D": [],
-        "90D": []
+        "7D": [
+          {
+            "period": "7D",
+            "roi": 0.2427061221,
+            "pnl": 1298.71623724,
+            "copier_pnl": 1988.09195066,
+            "max_drawdown": 0.019819818,
+            "win_rate": 0.125,
+            "wins": 1,
+            "trades": 8,
+            "losses": 7,
+            "sharpe_ratio": 10.82324514,
+            "observed_at": "2026-12-12T04:32:25.129838+00:00",
+            "observed_date": "2026-12-12"
+          }
+        ],
+        "30D": [
+          {
+            "period": "30D",
+            "roi": 0.4596770651,
+            "pnl": 2094.10294904,
+            "copier_pnl": 2607.84941519,
+            "max_drawdown": 0.019819818,
+            "win_rate": 0.678571,
+            "wins": 19,
+            "trades": 28,
+            "losses": 9,
+            "sharpe_ratio": 10.82324514,
+            "observed_at": "2026-12-12T04:32:25.129838+00:00",
+            "observed_date": "2026-12-12"
+          }
+        ],
+        "90D": [
+          {
+            "period": "90D",
+            "roi": 0.4777108532,
+            "pnl": 2149.69883944,
+            "copier_pnl": 2679.29660998,
+            "max_drawdown": 0.019819818,
+            "win_rate": 0.678571,
+            "wins": 19,
+            "trades": 28,
+            "losses": 9,
+            "sharpe_ratio": 10.82324514,
+            "observed_at": "2026-12-12T04:32:25.129838+00:00",
+            "observed_date": "2026-12-12"
+          }
+        ]
       },
       "history_trades": {
         "1182690047318761472": {
@@ -14577,20 +14622,41 @@
           "sourceDetails": {
             "marketType": "UM"
           }
+        },
+        "1172800477408206848": {
+          "positionId": "1172800477408206848",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 10,
+          "roi": 0.87759443,
+          "entryPrice": 996.10187572,
+          "closePrice": 908.11,
+          "openedAt": 1794382223393,
+          "closedAt": 1794544468683,
+          "updatedAt": 1794544468683,
+          "closedVolume": 0.869,
+          "maxOpenInterest": 0.869,
+          "grossPnl": 75.9656735,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
         }
       },
       "history_provider_total": 21,
-      "history_has_more": true,
-      "history_last_fetched_at": "2026-12-11T11:38:30.636679+00:00",
-      "history_latest_page_rows": 20,
-      "history_backfill_cursor": "YWMyOGUxMGFkMjFkNDBiMi4y",
-      "history_backfill_pages_total": 1,
-      "history_backfill_last_fetched_at": "2026-12-11T11:38:30.636679+00:00",
+      "history_has_more": false,
+      "history_last_fetched_at": "2026-12-12T04:32:25.129838+00:00",
+      "history_latest_page_rows": 21,
+      "history_backfill_cursor": null,
+      "history_backfill_pages_total": 3,
+      "history_backfill_last_fetched_at": "2026-12-12T04:32:25.129838+00:00",
       "trade_history_sample": {
-        "unique_positions_stored": 20,
+        "unique_positions_stored": 21,
         "provider_total_latest": 21,
-        "latest_page_rows": 20,
-        "has_more_pages": true,
+        "latest_page_rows": 21,
+        "has_more_pages": false,
         "coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "windows": {
           "7D": {
@@ -14621,19 +14687,19 @@
           },
           "30D": {
             "USDT": {
-              "closed_trades": 20,
-              "wins": 17,
+              "closed_trades": 21,
+              "wins": 18,
               "losses": 3,
-              "win_rate": 0.85,
-              "gross_trade_count": 20,
-              "gross_pnl": 989.0126670399998,
-              "average_trade_gross": 49.45063335199999,
-              "wins_gross": 17,
+              "win_rate": 0.8571428571428571,
+              "gross_trade_count": 21,
+              "gross_pnl": 1064.9783405399999,
+              "average_trade_gross": 50.713254311428564,
+              "wins_gross": 18,
               "losses_gross": 3,
-              "win_rate_gross": 0.85,
-              "average_win_gross": 59.71897512764705,
+              "win_rate_gross": 0.8571428571428571,
+              "average_win_gross": 60.62156948166666,
               "average_loss_gross": -8.736636709999999,
-              "profit_factor_gross": 38.73430210689547,
+              "profit_factor_gross": 41.63265899263883,
               "net_trade_count": 0,
               "net_coverage_ratio": 0.0,
               "net_pnl": null,
@@ -14647,19 +14713,19 @@
           },
           "90D": {
             "USDT": {
-              "closed_trades": 20,
-              "wins": 17,
+              "closed_trades": 21,
+              "wins": 18,
               "losses": 3,
-              "win_rate": 0.85,
-              "gross_trade_count": 20,
-              "gross_pnl": 989.0126670399998,
-              "average_trade_gross": 49.45063335199999,
-              "wins_gross": 17,
+              "win_rate": 0.8571428571428571,
+              "gross_trade_count": 21,
+              "gross_pnl": 1064.9783405399999,
+              "average_trade_gross": 50.713254311428564,
+              "wins_gross": 18,
               "losses_gross": 3,
-              "win_rate_gross": 0.85,
-              "average_win_gross": 59.71897512764705,
+              "win_rate_gross": 0.8571428571428571,
+              "average_win_gross": 60.62156948166666,
               "average_loss_gross": -8.736636709999999,
-              "profit_factor_gross": 38.73430210689547,
+              "profit_factor_gross": 41.63265899263883,
               "net_trade_count": 0,
               "net_coverage_ratio": 0.0,
               "net_pnl": null,
@@ -14672,11 +14738,65 @@
             }
           }
         }
-      }
+      },
+      "scorecard": {
+        "latest_by_period": {
+          "7D": {
+            "period": "7D",
+            "roi": 0.2427061221,
+            "pnl": 1298.71623724,
+            "copier_pnl": 1988.09195066,
+            "max_drawdown": 0.019819818,
+            "win_rate": 0.125,
+            "wins": 1,
+            "trades": 8,
+            "losses": 7,
+            "sharpe_ratio": 10.82324514,
+            "observed_at": "2026-12-12T04:32:25.129838+00:00",
+            "observed_date": "2026-12-12"
+          },
+          "30D": {
+            "period": "30D",
+            "roi": 0.4596770651,
+            "pnl": 2094.10294904,
+            "copier_pnl": 2607.84941519,
+            "max_drawdown": 0.019819818,
+            "win_rate": 0.678571,
+            "wins": 19,
+            "trades": 28,
+            "losses": 9,
+            "sharpe_ratio": 10.82324514,
+            "observed_at": "2026-12-12T04:32:25.129838+00:00",
+            "observed_date": "2026-12-12"
+          },
+          "90D": {
+            "period": "90D",
+            "roi": 0.4777108532,
+            "pnl": 2149.69883944,
+            "copier_pnl": 2679.29660998,
+            "max_drawdown": 0.019819818,
+            "win_rate": 0.678571,
+            "wins": 19,
+            "trades": 28,
+            "losses": 9,
+            "sharpe_ratio": 10.82324514,
+            "observed_at": "2026-12-12T04:32:25.129838+00:00",
+            "observed_date": "2026-12-12"
+          }
+        },
+        "positive_periods": 3,
+        "periods_available": 3,
+        "consistency_ratio": 1.0,
+        "data_complete": true
+      },
+      "performance_last_attempt_date": "2026-12-12",
+      "performance_last_attempt_at": "2026-12-12T04:32:25.129838+00:00",
+      "performance_observed_at": "2026-12-12T04:32:25.129838+00:00",
+      "performance_status": "complete"
     }
   },
   "selected_trader_count": 1,
-  "performance_attempt_date": "2026-12-09",
+  "performance_attempt_date": "2026-12-12",
   "performance_status": "complete",
-  "performance_last_attempt_at": "2026-12-09T13:04:47.933779+00:00"
+  "performance_last_attempt_at": "2026-12-12T04:32:25.129838+00:00"
 }
