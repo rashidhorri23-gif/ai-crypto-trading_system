@@ -1,15 +1,43 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-11T05:50:39.187821+00:00
-- Status: analysis_failed
-- Decision: UNAVAILABLE
-- Market bias: UNKNOWN
+- Captured: 2026-12-12T01:29:53.403428+00:00
+- Status: success
+- Decision: WAIT
+- Market bias: BEARISH
 - Sources: 6 independent technical sources
 
-Analysis unavailable: RuntimeError: Model openrouter/free: output was truncated at the model token limit; incomplete output rejected.
-Model nvidia/nemotron-3.5-super-vl:free: HTTP 503: {"error":{"message":"Provider returned error","code":503,"metadata":{"raw":"{\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}","provider_name":"Nvidia","is_byok":false}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
-Model google/gemma-4-26b-a4b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
-Model google/gemma-4-31b-it:free: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3LNwnbfCl69WHCCbTCcE5MsZgGY"}
+## Synthesis
+اکثر منابع روزانه نزولی‌اند اما یک منبع خنثی و فینورا کوتاه‌مدت صعودی است؛ ستاپ منسجم ورود، حدضرر و سه هدف وجود ندارد.
+
+## Source consensus
+اجماع روزانه نزولی است؛ بی‌تی‌سی‌تایمینگ خنثی و فینورا کوتاه‌مدت صعودی، بدون توافق معاملاتی.
+
+## Analyst comparison
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی خنثی و sideways پیش از بسته‌شدن بعدی
+  - Levels: Resistance 1: 51,266, Support 1: 43,754, Price: 46,963
+  - Freshness: گزارش 2026-12-12؛ زمان انتشار نامشخص
+- **vexoda_bitcoin_analysis** — BEARISH: تمایل نزولی زیر 48,429.41 با RSI اشباع فروش
+  - Levels: Pivot: 46,653.50, R1: 47,678.84, Invalidation: 48,429.41, Downside target: 45,902.93
+  - Freshness: جلسه 2026-12-12 بر مبنای 2026-12-11
+- **coinlore_btc_technical** — BEARISH: روند روزانه نزولی و امتیاز کلی فروش
+  - Levels: Price: 47,515.15, Overall Rating: Sell -39.39, RSI(14): 30.35
+  - Freshness: به‌روزرسانی روزانه؛ حدود یک ساعت قبل از ثبت
+- **finora_btc_analysis** — UNCLEAR: روزانه نزولی اما 1h و 4h صعودی
+  - Levels: Last price: 47,222.7, 4h flip level: 46,182.9
+  - Freshness: 2026-12-12 ساعت 01:20 UTC
+
+## Scenarios
+- Bullish trigger: بسته‌شدن بالای 48,429.41 طبق Vexoda دید نزولی را باطل می‌کند
+- Bearish trigger: بسته‌شدن 4h زیر 46,182.9 طبق Finora روند 4h را نزولی می‌کند
+
+## Trade levels
+- Entry: None
+- Stop: None
+- Targets: None, None, None
+
+## Limitations
+- زمان انتشار بیشتر منابع نامشخص و فقط زمان ثبت موجود است
+- سطوح منابع متفاوت و ستاپ کامل مشترک ارائه نشده است
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
