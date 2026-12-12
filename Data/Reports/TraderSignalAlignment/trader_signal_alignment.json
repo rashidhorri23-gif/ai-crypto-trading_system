@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-11T12:08:28.824364+00:00",
+  "generated_at": "2026-12-12T05:58:03.400032+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -21,65 +21,76 @@
       "SHORT": 0,
       "WAIT": 16
     },
-    "selected_traders_available": 0,
-    "selected_traders_with_analytics": 0,
-    "trader_coverage": []
+    "selected_traders_available": 1,
+    "selected_traders_with_analytics": 1,
+    "trader_coverage": [
+      {
+        "trader_name": "宋词bnb",
+        "history_rows_stored": 21,
+        "btc_closed_rows_stored": 6,
+        "open_btc_positions_visible": 0,
+        "portfolio_hidden": false,
+        "history_last_fetched_at": "2026-12-12T04:32:25.129838+00:00",
+        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
+        "provider_history_total": 21
+      }
+    ]
   },
   "trader_btc_activity": {
-    "btc_trades_observed": 0,
-    "closed_btc_trades_observed": 0,
+    "btc_trades_observed": 6,
+    "closed_btc_trades_observed": 6,
     "open_btc_positions_observed": 0,
-    "copyable_leverage_trades": 0,
-    "above_10x_trades_excluded_from_copyable_benchmark": 0,
+    "copyable_leverage_trades": 5,
+    "above_10x_trades_excluded_from_copyable_benchmark": 1,
     "unknown_leverage_trades_excluded_from_copyable_benchmark": 0,
     "explicit_trader_tpsl_records": 0,
     "direction_statistics": {
       "all_observed": {
         "LONG": {
-          "trades": 0,
-          "closed_trades": 0,
-          "profitable_closed_trades": 0,
+          "trades": 2,
+          "closed_trades": 2,
+          "profitable_closed_trades": 2,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 0,
-          "gross_pnl": 0,
-          "positive_roi_count": 0,
+          "gross_pnl_known_trades": 2,
+          "gross_pnl": 48.29561362,
+          "positive_roi_count": 2,
           "negative_roi_count": 0
         },
         "SHORT": {
-          "trades": 0,
-          "closed_trades": 0,
-          "profitable_closed_trades": 0,
+          "trades": 4,
+          "closed_trades": 4,
+          "profitable_closed_trades": 4,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 0,
-          "gross_pnl": 0,
-          "positive_roi_count": 0,
+          "gross_pnl_known_trades": 4,
+          "gross_pnl": 414.62288079,
+          "positive_roi_count": 4,
           "negative_roi_count": 0
         }
       },
       "copyable_leverage_only": {
         "LONG": {
-          "trades": 0,
-          "closed_trades": 0,
-          "profitable_closed_trades": 0,
+          "trades": 2,
+          "closed_trades": 2,
+          "profitable_closed_trades": 2,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 0,
-          "gross_pnl": 0,
-          "positive_roi_count": 0,
+          "gross_pnl_known_trades": 2,
+          "gross_pnl": 48.29561362,
+          "positive_roi_count": 2,
           "negative_roi_count": 0
         },
         "SHORT": {
-          "trades": 0,
-          "closed_trades": 0,
-          "profitable_closed_trades": 0,
+          "trades": 3,
+          "closed_trades": 3,
+          "profitable_closed_trades": 3,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 0,
-          "gross_pnl": 0,
-          "positive_roi_count": 0,
+          "gross_pnl_known_trades": 3,
+          "gross_pnl": 50.63939234,
+          "positive_roi_count": 3,
           "negative_roi_count": 0
         }
       }
     },
-    "closed_copyable_trade_gross_pnl": 0
+    "closed_copyable_trade_gross_pnl": 98.93500596
   },
   "ai_signal_comparison": {
     "actionable_signal_count": 1,
