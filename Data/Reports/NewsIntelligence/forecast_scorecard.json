@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-13T08:32:47.280630+00:00",
-  "total_forecasts": 24,
+  "generated_at": "2026-12-13T22:45:03.882525+00:00",
+  "total_forecasts": 25,
   "resolved_forecasts": 4,
   "inconclusive_forecasts": 9,
-  "pending_forecasts": 11,
+  "pending_forecasts": 12,
   "brier_score": 0.331875,
   "brier_interpretation": "Lower is better; 0 is perfect and 1 is worst for binary outcomes.",
   "outcomes": {
