@@ -56,7 +56,12 @@
     "okx-copy-trading:7D34F0975D241797:4177603338102710272:prices-v2",
     "okx-copy-trading:7D34F0975D241797:4177561458782576640:prices-v2",
     "binance-copy-trading:5289279989880956161:SENTUSDT|SHORT|None:prices-v2",
-    "okx-copy-trading:7D34F0975D241797:4180581725352042496:prices-v2"
+    "okx-copy-trading:7D34F0975D241797:4180581725352042496:prices-v2",
+    "binance-copy-trading:5289279989880956161:TRXUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:ETCUSDT|SHORT|None:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4183450228044144640:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4183447467588132864:prices-v2",
+    "okx-copy-trading:7D34F0975D241797:4183170816128131072:prices-v2"
   ],
   "sent_signal_keys": [
     "okx-copy-trading:7D34F0975D241797:4178300648256249856",
@@ -65,12 +70,16 @@
     "okx-copy-trading:7D34F0975D241797:4177775880494981120",
     "okx-copy-trading:7D34F0975D241797:4177757412169162752",
     "binance-copy-trading:5289279989880956161:AVAXUSDT|SHORT|None",
-    "okx-copy-trading:7D34F0975D241797:4181034220624879616"
+    "okx-copy-trading:7D34F0975D241797:4181034220624879616",
+    "binance-copy-trading:5289279989880956161:ENSUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:PUMPUSDT|SHORT|None",
+    "okx-copy-trading:7D34F0975D241797:4183450800449200128"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
     "paper-open:2026-12-12T14:55:31.506345+00:00:1",
-    "paper-close:2026-12-13T06:00:34.349129+00:00:1"
+    "paper-close:2026-12-13T06:00:34.349129+00:00:1",
+    "paper-open:2026-12-13T21:56:10.439848+00:00:1"
   ],
   "sent_diagnostic_keys": [
     "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0",
