@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-13T10:04:16.233233+00:00",
+  "generated_at": "2026-12-14T02:00:10.876930+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -30,7 +30,7 @@
         "btc_closed_rows_stored": 6,
         "open_btc_positions_visible": 0,
         "portfolio_hidden": false,
-        "history_last_fetched_at": "2026-12-13T08:45:21.870292+00:00",
+        "history_last_fetched_at": "2026-12-14T00:41:58.417559+00:00",
         "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "provider_history_total": 21
       }
