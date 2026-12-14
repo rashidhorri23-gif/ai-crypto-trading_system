@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T03:45:42.203365+00:00",
+  "generated_at": "2026-12-14T20:44:29.628535+00:00",
   "total_forecasts": 25,
-  "resolved_forecasts": 4,
-  "inconclusive_forecasts": 9,
-  "pending_forecasts": 12,
-  "brier_score": 0.331875,
+  "resolved_forecasts": 8,
+  "inconclusive_forecasts": 10,
+  "pending_forecasts": 7,
+  "brier_score": 0.2391,
   "brier_interpretation": "Lower is better; 0 is perfect and 1 is worst for binary outcomes.",
   "outcomes": {
-    "yes": 1,
-    "no": 3
+    "yes": 4,
+    "no": 4
   },
   "topic_performance": {
     "MACRO": {
@@ -16,6 +16,12 @@
       "mean_probability_pct": 68.75,
       "observed_yes_rate_pct": 25.0,
       "brier_score": 0.331875
+    },
+    "UNCLASSIFIED": {
+      "resolved_forecasts": 4,
+      "mean_probability_pct": 71.25,
+      "observed_yes_rate_pct": 75.0,
+      "brier_score": 0.146325
     }
   },
   "probability_calibration": {
@@ -32,16 +38,16 @@
       "brier_score": null
     },
     "60-69": {
-      "resolved_forecasts": 1,
-      "mean_probability_pct": 65.0,
+      "resolved_forecasts": 2,
+      "mean_probability_pct": 63.5,
       "observed_yes_rate_pct": 0.0,
-      "brier_score": 0.4225
+      "brier_score": 0.40345
     },
     "70-79": {
-      "resolved_forecasts": 0,
-      "mean_probability_pct": null,
-      "observed_yes_rate_pct": null,
-      "brier_score": null
+      "resolved_forecasts": 3,
+      "mean_probability_pct": 74.33,
+      "observed_yes_rate_pct": 100.0,
+      "brier_score": 0.066967
     },
     "80-89": {
       "resolved_forecasts": 2,
