@@ -61,7 +61,9 @@
     "binance-copy-trading:5289279989880956161:ETCUSDT|SHORT|None:prices-v2",
     "okx-copy-trading:7D34F0975D241797:4183450228044144640:prices-v2",
     "okx-copy-trading:7D34F0975D241797:4183447467588132864:prices-v2",
-    "okx-copy-trading:7D34F0975D241797:4183170816128131072:prices-v2"
+    "okx-copy-trading:7D34F0975D241797:4183170816128131072:prices-v2",
+    "binance-copy-trading:5289279989880956161:PUMPUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:UNIUSDT|SHORT|None:prices-v2"
   ],
   "sent_signal_keys": [
     "okx-copy-trading:7D34F0975D241797:4178300648256249856",
@@ -73,7 +75,10 @@
     "okx-copy-trading:7D34F0975D241797:4181034220624879616",
     "binance-copy-trading:5289279989880956161:ENSUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:PUMPUSDT|SHORT|None",
-    "okx-copy-trading:7D34F0975D241797:4183450800449200128"
+    "okx-copy-trading:7D34F0975D241797:4183450800449200128",
+    "binance-copy-trading:5289279989880956161:ETCUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:CAKEUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:GMTUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
