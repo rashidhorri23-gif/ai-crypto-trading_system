@@ -1,37 +1,35 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-14T03:46:07.054570+00:00
+- Captured: 2026-12-14T20:47:06.396960+00:00
 - Status: success
 - Decision: WAIT
 - Market bias: BEARISH
-- Sources: 6 independent technical sources
+- Sources: 5 independent technical sources
 
 ## Synthesis
-اکثر منابع روزانه نزولی‌اند اما ورود، حد ضرر و سه هدف کامل و منسجم ارائه نشده است.
+بیشتر منابع نزولی هستند اما استراتژی معامله کامل وجود ندارد
 
 ## Source consensus
-توافق بر فشار نزولی؛ اختلاف در خنثی‌ماندن کوتاه‌مدت و سطح برگشت.
+بیشتر منابع نزولی، یک منبع نوسانی؛ استراتژی معامله‌ای نیست
 
 ## Analyst comparison
-- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی خنثی تا بسته‌شدن بعدی
-  - Levels: 49347 مقاومت, 43709 حمایت, 47601 قیمت
-  - Freshness: گزارش 14 دسامبر؛ انتشار نامشخص
-- **vexoda_bitcoin_analysis** — BEARISH: نزولی زیر پیوت و میانگین 200
-  - Levels: 47895.26 پیوت, 48378.69 R1, 49186.74 ابطال
-  - Freshness: جلسه 14 دسامبر بر پایه 13 دسامبر
-- **coinlore_btc_technical** — NEUTRAL: امتیاز کلی خنثی، روند نزولی قوی
-  - Levels: 32.18 RSI, امتیاز -10.81
-  - Freshness: به‌روزرسانی 4 ساعت پیش در صفحه
-- **finora_btc_analysis** — BEARISH: روزانه و 1h نزولی، 4h صعودی
-  - Levels: 48166.2 سطح برگشت 1h, 47463.4 آخرین قیمت
-  - Freshness: 03:20 UTC، 14 دسامبر 2026
-- **investember_btc_technical** — BEARISH: فروش قوی؛ 10 فروش از 14 شاخص
-  - Levels: 32.03 RSI, زیر میانگین 200 روزه
-  - Freshness: بسته‌شدن 13 دسامبر 2026
+- **btctiming_daily_analysis** — NEUTRAL: پیش‌بینی نوسانی و معلق
+  - Levels: 49,347 مقاومت, 43,709 پشتیبانی, 47,601 قیمت
+  - Freshness: 2026-12-14
+- **vexoda_bitcoin_analysis** — BEARISH: بیشتر منابع نزولی، یک منبع نوسانی
+  - Freshness: 2026-12-14
+- **delta_exchange_research** — BEARISH: بیشتر منابع نزولی، یک منبع نوسانی
+  - Levels: 47,700 قیمت, رد شدن از 50 EMA
+  - Freshness: 2026-12-14
+- **coinlore_btc_technical** — BEARISH: بیشتر منابع نزولی، یک منبع نوسانی
+  - Levels: RSI 32.18
+  - Freshness: 21 ساعت قبل
+- **finora_btc_analysis** — BEARISH: بیشتر منابع نزولی، یک منبع نوسانی
+  - Freshness: 2026-12-14 20:20 UTC
 
 ## Scenarios
-- Bullish trigger: بسته‌شدن بالای 49186.74
-- Bearish trigger: ماندن زیر 49186.74 و ردشدن در 48378.69
+- Bullish trigger: UNAVAILABLE
+- Bearish trigger: UNAVAILABLE
 
 ## Trade levels
 - Entry: None
@@ -39,8 +37,8 @@
 - Targets: None, None, None
 
 ## Limitations
-- تاریخ انتشار اکثر صفحات نامشخص است
-- سطوح کامل ورود، حد ضرر و سه هدف در یک منبع نیست
+- منابع هدف و استاپ صریح ارائه نمی‌دهند
+- 6 سطح عددی تأییدنشده از مقایسه منابع حذف شد
 
 ## Source availability
 - TradingView Public Ideas: success — https://www.tradingview.com/symbols/BTCUSDT/ideas/
@@ -48,5 +46,9 @@
 - Vexoda Bitcoin Technical Analysis: success — https://vexoda.com/en/analysis/btcusd
 - Delta Exchange Daily Crypto Research: success — https://www.delta.exchange/blog/daily-crypto-price-analysis
 - CoinLore Bitcoin Technical Analysis: success — https://www.coinlore.com/coin/bitcoin/technical-analysis
-- Investember BTC/USD Technical Analysis: success — https://investember.com/technical-analysis/btc-usd
+- Investember BTC/USD Technical Analysis: error — https://investember.com/technical-analysis/btc-usd
+  - TimeoutError: Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "https://investember.com/technical-analysis/btc-usd", waiting until "domcontentloaded"
+
 - Finora Bitcoin Technical Analysis: success — https://finorabot.com/analysis/btc/
