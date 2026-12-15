@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T15:26:32.450183+00:00",
-  "performance_date": "2026-12-12",
+  "updated_at": "2026-12-15T12:13:19.313823+00:00",
+  "performance_date": "2026-12-15",
   "traders": {
     "5292846940217951489": {
       "trader_id": "5292846940217951489",
@@ -14798,9 +14798,54 @@
       "trader_id": "5310952377755728640",
       "name": "钱块来",
       "snapshots": {
-        "7D": [],
-        "30D": [],
-        "90D": []
+        "7D": [
+          {
+            "period": "7D",
+            "roi": 0.0577202337,
+            "pnl": 75.92967806,
+            "copier_pnl": 12.7343831,
+            "max_drawdown": 0.0061614982,
+            "win_rate": 0.901961,
+            "wins": 46,
+            "trades": 51,
+            "losses": 5,
+            "sharpe_ratio": 7.87556009,
+            "observed_at": "2026-12-15T12:13:19.313823+00:00",
+            "observed_date": "2026-12-15"
+          }
+        ],
+        "30D": [
+          {
+            "period": "30D",
+            "roi": 0.3152388975,
+            "pnl": 353.85630746,
+            "copier_pnl": 12.7343831,
+            "max_drawdown": 0.037474224,
+            "win_rate": 0.912281,
+            "wins": 156,
+            "trades": 171,
+            "losses": 15,
+            "sharpe_ratio": 7.87556009,
+            "observed_at": "2026-12-15T12:13:19.313823+00:00",
+            "observed_date": "2026-12-15"
+          }
+        ],
+        "90D": [
+          {
+            "period": "90D",
+            "roi": 0.3029375376,
+            "pnl": 347.12281336,
+            "copier_pnl": 12.7343831,
+            "max_drawdown": 0.087420417,
+            "win_rate": 0.903382,
+            "wins": 187,
+            "trades": 207,
+            "losses": 20,
+            "sharpe_ratio": 7.87556009,
+            "observed_at": "2026-12-15T12:13:19.313823+00:00",
+            "observed_date": "2026-12-15"
+          }
+        ]
       },
       "history_trades": {
         "1184874359075495936": {
@@ -15222,37 +15267,457 @@
           "sourceDetails": {
             "marketType": "UM"
           }
+        },
+        "1185083144155029504": {
+          "positionId": "1185083144155029504",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15126452,
+          "entryPrice": 635.71,
+          "closePrice": 630.39,
+          "openedAt": 1797310639346,
+          "closedAt": 1797312218363,
+          "updatedAt": 1797312218363,
+          "closedVolume": 0.471,
+          "maxOpenInterest": 0.471,
+          "grossPnl": 2.26457667,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1185050406463070208": {
+          "positionId": "1185050406463070208",
+          "symbol": "BTWUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.01170296,
+          "entryPrice": 3.99204189,
+          "closePrice": 3.97906757,
+          "openedAt": 1797302834072,
+          "closedAt": 1797306218274,
+          "updatedAt": 1797306218274,
+          "closedVolume": 74,
+          "maxOpenInterest": 74,
+          "grossPnl": 0.69143724,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1185046118512844800": {
+          "positionId": "1185046118512844800",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.03695383,
+          "entryPrice": 631.35,
+          "closePrice": 629.72,
+          "openedAt": 1797301811745,
+          "closedAt": 1797301993234,
+          "updatedAt": 1797301993234,
+          "closedVolume": 0.95,
+          "maxOpenInterest": 0.95,
+          "grossPnl": 1.10821316,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1185022845498548224": {
+          "positionId": "1185022845498548224",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.03957431,
+          "entryPrice": 631.46,
+          "closePrice": 629.58,
+          "openedAt": 1797296263026,
+          "closedAt": 1797296405745,
+          "updatedAt": 1797296405745,
+          "closedVolume": 0.95,
+          "maxOpenInterest": 0.95,
+          "grossPnl": 1.187006,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1184914629959737344": {
+          "positionId": "1184914629959737344",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.00556854,
+          "entryPrice": 688.69,
+          "closePrice": 687.81,
+          "openedAt": 1797270462431,
+          "closedAt": 1797278247630,
+          "updatedAt": 1797278247630,
+          "closedVolume": 0.871,
+          "maxOpenInterest": 0.871,
+          "grossPnl": 0.16701426,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1184901952134832128": {
+          "positionId": "1184901952134832128",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": -0.16270806,
+          "entryPrice": 687.06,
+          "closePrice": 691.96,
+          "openedAt": 1797267439802,
+          "closedAt": 1797270073795,
+          "updatedAt": 1797270073794,
+          "closedVolume": 0.582,
+          "maxOpenInterest": 0.582,
+          "grossPnl": -3.25309482,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1184889321512624128": {
+          "positionId": "1184889321512624128",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.4292476,
+          "entryPrice": 703.75,
+          "closePrice": 687.95,
+          "openedAt": 1797264428427,
+          "closedAt": 1797267347122,
+          "updatedAt": 1797267347121,
+          "closedVolume": 0.284,
+          "maxOpenInterest": 0.284,
+          "grossPnl": 4.2895786,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183832799726657536": {
+          "positionId": "1183832799726657536",
+          "symbol": "CAPUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.00448917,
+          "entryPrice": 0.14508,
+          "closePrice": 0.1453,
+          "openedAt": 1797012534004,
+          "closedAt": 1797012896972,
+          "updatedAt": 1797012896971,
+          "closedVolume": 861,
+          "maxOpenInterest": 861,
+          "grossPnl": 0.11215194,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183829240125710336": {
+          "positionId": "1183829240125710336",
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.02092234,
+          "entryPrice": 4.2606,
+          "closePrice": 4.2827,
+          "openedAt": 1797011685329,
+          "closedAt": 1797012052305,
+          "updatedAt": 1797012052305,
+          "closedVolume": 2,
+          "maxOpenInterest": 2,
+          "grossPnl": 0.0356567,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183811626376749056": {
+          "positionId": "1183811626376749056",
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.03711588,
+          "entryPrice": 4.1724,
+          "closePrice": 4.2057,
+          "openedAt": 1797007485884,
+          "closedAt": 1797010064899,
+          "updatedAt": 1797010064899,
+          "closedVolume": 29,
+          "maxOpenInterest": 29,
+          "grossPnl": 0.89820135,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183790584950284288": {
+          "positionId": "1183790584950284288",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.05149955,
+          "entryPrice": 708.51,
+          "closePrice": 706.03,
+          "openedAt": 1797002469217,
+          "closedAt": 1797006838192,
+          "updatedAt": 1797006838192,
+          "closedVolume": 0.282,
+          "maxOpenInterest": 0.282,
+          "grossPnl": 0.51448013,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183691650034688000": {
+          "positionId": "1183691650034688000",
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.0075791,
+          "entryPrice": 4.11416833,
+          "closePrice": 4.1228,
+          "openedAt": 1796978881295,
+          "closedAt": 1796999735681,
+          "updatedAt": 1796999735681,
+          "closedVolume": 120,
+          "maxOpenInterest": 120,
+          "grossPnl": 0.74836072,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183610353060798464": {
+          "positionId": "1183610353060798464",
+          "symbol": "ZECUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.22331421,
+          "entryPrice": 745.86355184,
+          "closePrice": 736.79144584,
+          "openedAt": 1796959498586,
+          "closedAt": 1796978823091,
+          "updatedAt": 1796978823091,
+          "closedVolume": 2.151,
+          "maxOpenInterest": 2.151,
+          "grossPnl": 17.9137362,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183661181809319936": {
+          "positionId": "1183661181809319936",
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.07807619,
+          "entryPrice": 3.656,
+          "closePrice": 3.71626923,
+          "openedAt": 1796971617104,
+          "closedAt": 1796971949869,
+          "updatedAt": 1796971949869,
+          "closedVolume": 13,
+          "maxOpenInterest": 13,
+          "grossPnl": 0.74216105,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183427213168074752": {
+          "positionId": "1183427213168074752",
+          "symbol": "ZECUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": -0.26098436,
+          "entryPrice": 763.25837476,
+          "closePrice": 753.82,
+          "openedAt": 1796915834633,
+          "closedAt": 1796929060166,
+          "updatedAt": 1796929060166,
+          "closedVolume": 1.046,
+          "maxOpenInterest": 1.046,
+          "grossPnl": -10.41808182,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183344619390885888": {
+          "positionId": "1183344619390885888",
+          "symbol": "ZECUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.1309402,
+          "entryPrice": 782.7,
+          "closePrice": 788.61,
+          "openedAt": 1796896142742,
+          "closedAt": 1796905958117,
+          "updatedAt": 1796905958117,
+          "closedVolume": 0.127,
+          "maxOpenInterest": 0.127,
+          "grossPnl": 0.65079182,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183322510040096768": {
+          "positionId": "1183322510040096768",
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.03234661,
+          "entryPrice": 2.33832712,
+          "closePrice": 2.35527627,
+          "openedAt": 1796890871462,
+          "closedAt": 1796895720881,
+          "updatedAt": 1796895720881,
+          "closedVolume": 59,
+          "maxOpenInterest": 59,
+          "grossPnl": 0.89251611,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183319206685958144": {
+          "positionId": "1183319206685958144",
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.00848524,
+          "entryPrice": 2.4165,
+          "closePrice": 2.4224,
+          "openedAt": 1796890083881,
+          "closedAt": 1796890825000,
+          "updatedAt": 1796890825000,
+          "closedVolume": 41,
+          "maxOpenInterest": 41,
+          "grossPnl": 0.16813775,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183272286709997568": {
+          "positionId": "1183272286709997568",
+          "symbol": "UNITREEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.05565591,
+          "entryPrice": 108.81,
+          "closePrice": 109.2,
+          "openedAt": 1796878897287,
+          "closedAt": 1796879920509,
+          "updatedAt": 1796879920509,
+          "closedVolume": 1.83,
+          "maxOpenInterest": 1.83,
+          "grossPnl": 0.55411668,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1183093300038066176": {
+          "positionId": "1183093300038066176",
+          "symbol": "ALLOUSDT",
+          "side": "SHORT",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 5,
+          "roi": 0.00632935,
+          "entryPrice": 0.17818575,
+          "closePrice": 0.17780501,
+          "openedAt": 1796836223539,
+          "closedAt": 1796843824819,
+          "updatedAt": 1796843824819,
+          "closedVolume": 1682,
+          "maxOpenInterest": 1682,
+          "grossPnl": 0.37939241,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
         }
       },
-      "history_provider_total": 200,
+      "history_provider_total": 207,
       "history_has_more": true,
-      "history_last_fetched_at": "2026-12-14T15:26:32.450183+00:00",
-      "history_latest_page_rows": 20,
-      "history_backfill_cursor": "NDJmNDNkNGQwYzMxZjNhOC4y",
-      "history_backfill_pages_total": 1,
-      "history_backfill_last_fetched_at": "2026-12-14T15:26:32.450183+00:00",
+      "history_last_fetched_at": "2026-12-15T12:13:19.313823+00:00",
+      "history_latest_page_rows": 40,
+      "history_backfill_cursor": "NDJmNDNkNGQwYzMxZjNhOC4z",
+      "history_backfill_pages_total": 3,
+      "history_backfill_last_fetched_at": "2026-12-15T12:13:19.313823+00:00",
       "trade_history_sample": {
-        "unique_positions_stored": 20,
-        "provider_total_latest": 200,
-        "latest_page_rows": 20,
+        "unique_positions_stored": 40,
+        "provider_total_latest": 207,
+        "latest_page_rows": 40,
         "has_more_pages": true,
         "coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 20,
-              "wins": 17,
-              "losses": 3,
-              "win_rate": 0.85,
-              "gross_trade_count": 20,
-              "gross_pnl": 49.00135668,
-              "average_trade_gross": 2.450067834,
-              "wins_gross": 17,
-              "losses_gross": 3,
-              "win_rate_gross": 0.85,
-              "average_win_gross": 3.075608044705882,
-              "average_loss_gross": -1.0946600266666666,
-              "profit_factor_gross": 15.921331885789025,
+              "closed_trades": 40,
+              "wins": 35,
+              "losses": 5,
+              "win_rate": 0.875,
+              "gross_trade_count": 40,
+              "gross_pnl": 68.64770883,
+              "average_trade_gross": 1.71619272075,
+              "wins_gross": 35,
+              "losses_gross": 5,
+              "win_rate_gross": 0.875,
+              "average_win_gross": 2.445796158571428,
+              "average_loss_gross": -3.3910313439999995,
+              "profit_factor_gross": 5.048780554710201,
               "net_trade_count": 0,
               "net_coverage_ratio": 0.0,
               "net_pnl": null,
@@ -15266,19 +15731,19 @@
           },
           "30D": {
             "USDT": {
-              "closed_trades": 20,
-              "wins": 17,
-              "losses": 3,
-              "win_rate": 0.85,
-              "gross_trade_count": 20,
-              "gross_pnl": 49.00135668,
-              "average_trade_gross": 2.450067834,
-              "wins_gross": 17,
-              "losses_gross": 3,
-              "win_rate_gross": 0.85,
-              "average_win_gross": 3.075608044705882,
-              "average_loss_gross": -1.0946600266666666,
-              "profit_factor_gross": 15.921331885789025,
+              "closed_trades": 40,
+              "wins": 35,
+              "losses": 5,
+              "win_rate": 0.875,
+              "gross_trade_count": 40,
+              "gross_pnl": 68.64770883,
+              "average_trade_gross": 1.71619272075,
+              "wins_gross": 35,
+              "losses_gross": 5,
+              "win_rate_gross": 0.875,
+              "average_win_gross": 2.445796158571428,
+              "average_loss_gross": -3.3910313439999995,
+              "profit_factor_gross": 5.048780554710201,
               "net_trade_count": 0,
               "net_coverage_ratio": 0.0,
               "net_pnl": null,
@@ -15292,19 +15757,19 @@
           },
           "90D": {
             "USDT": {
-              "closed_trades": 20,
-              "wins": 17,
-              "losses": 3,
-              "win_rate": 0.85,
-              "gross_trade_count": 20,
-              "gross_pnl": 49.00135668,
-              "average_trade_gross": 2.450067834,
-              "wins_gross": 17,
-              "losses_gross": 3,
-              "win_rate_gross": 0.85,
-              "average_win_gross": 3.075608044705882,
-              "average_loss_gross": -1.0946600266666666,
-              "profit_factor_gross": 15.921331885789025,
+              "closed_trades": 40,
+              "wins": 35,
+              "losses": 5,
+              "win_rate": 0.875,
+              "gross_trade_count": 40,
+              "gross_pnl": 68.64770883,
+              "average_trade_gross": 1.71619272075,
+              "wins_gross": 35,
+              "losses_gross": 5,
+              "win_rate_gross": 0.875,
+              "average_win_gross": 2.445796158571428,
+              "average_loss_gross": -3.3910313439999995,
+              "profit_factor_gross": 5.048780554710201,
               "net_trade_count": 0,
               "net_coverage_ratio": 0.0,
               "net_pnl": null,
@@ -15317,11 +15782,65 @@
             }
           }
         }
-      }
+      },
+      "scorecard": {
+        "latest_by_period": {
+          "7D": {
+            "period": "7D",
+            "roi": 0.0577202337,
+            "pnl": 75.92967806,
+            "copier_pnl": 12.7343831,
+            "max_drawdown": 0.0061614982,
+            "win_rate": 0.901961,
+            "wins": 46,
+            "trades": 51,
+            "losses": 5,
+            "sharpe_ratio": 7.87556009,
+            "observed_at": "2026-12-15T12:13:19.313823+00:00",
+            "observed_date": "2026-12-15"
+          },
+          "30D": {
+            "period": "30D",
+            "roi": 0.3152388975,
+            "pnl": 353.85630746,
+            "copier_pnl": 12.7343831,
+            "max_drawdown": 0.037474224,
+            "win_rate": 0.912281,
+            "wins": 156,
+            "trades": 171,
+            "losses": 15,
+            "sharpe_ratio": 7.87556009,
+            "observed_at": "2026-12-15T12:13:19.313823+00:00",
+            "observed_date": "2026-12-15"
+          },
+          "90D": {
+            "period": "90D",
+            "roi": 0.3029375376,
+            "pnl": 347.12281336,
+            "copier_pnl": 12.7343831,
+            "max_drawdown": 0.087420417,
+            "win_rate": 0.903382,
+            "wins": 187,
+            "trades": 207,
+            "losses": 20,
+            "sharpe_ratio": 7.87556009,
+            "observed_at": "2026-12-15T12:13:19.313823+00:00",
+            "observed_date": "2026-12-15"
+          }
+        },
+        "positive_periods": 3,
+        "periods_available": 3,
+        "consistency_ratio": 1.0,
+        "data_complete": true
+      },
+      "performance_last_attempt_date": "2026-12-15",
+      "performance_last_attempt_at": "2026-12-15T12:13:19.313823+00:00",
+      "performance_observed_at": "2026-12-15T12:13:19.313823+00:00",
+      "performance_status": "complete"
     }
   },
   "selected_trader_count": 1,
-  "performance_attempt_date": "2026-12-12",
+  "performance_attempt_date": "2026-12-15",
   "performance_status": "complete",
-  "performance_last_attempt_at": "2026-12-12T04:32:25.129838+00:00"
+  "performance_last_attempt_at": "2026-12-15T12:13:19.313823+00:00"
 }
