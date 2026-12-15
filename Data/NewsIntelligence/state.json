@@ -2,6 +2,146 @@
   "version": 1,
   "articles": [
     {
+      "id": "83085963476c1f3e24d32a22ae8bbcdccf26fedb79c560a8273d91172c0d73fa",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Twenty-four U.S. states sue CFTC over prediction markets 'public interest' rule",
+      "summary": "The states objected in federal court to the federal derivatives regulator's new framework for deciding whether event contracts are good for the public.",
+      "url": "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
+      "published_at": "Mon, 14 Dec 2026 23:13:16 +0000",
+      "collected_at": "2026-12-15T03:23:51.777041+00:00"
+    },
+    {
+      "id": "25bd2c11193a24af2f9413f9c94c331133415554dc6636e8ed0cd8d1c72cb7da",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "US states sue to block CFTC’s new prediction market rule",
+      "summary": "A coalition of 24 US states warns the CFTC’s rule could allow traditional sportsbooks to circumvent state gambling laws by shifting their offerings to prediction markets.",
+      "url": "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Tue, 15 Dec 2026 01:43:07 +0000",
+      "collected_at": "2026-12-15T03:23:51.843422+00:00"
+    },
+    {
+      "id": "d36f1fa3ed1abf198b91cb5b7a4cfaa132f0d36de758a065c6f27de988ccf8a4",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Trezor says more data leaked from Skladon, affecting 114K customers",
+      "summary": "Trezor warned users to watch out for phishing by phone, text, email and post, as well as “potential risks to physical security.”",
+      "url": "https://cointelegraph.com/news/trezor-says-more-data-leaked-from-skladon-affecting-114k-customers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 14 Dec 2026 23:39:02 +0000",
+      "collected_at": "2026-12-15T03:23:51.843463+00:00"
+    },
+    {
+      "id": "b4c39366e95c9e223fd875391b27217bb5e8eafc3d6cd09bf7f39995a1678ff7",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Massachusetts top court upholds ban on Kalshi sports contracts",
+      "summary": "The ruling comes as prediction markets face growing scrutiny over consumer protections, including their ability to offer sports contracts to users under 21.",
+      "url": "https://cointelegraph.com/news/massachusetts-top-court-upholds-ban-kalshi-sports-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 14 Dec 2026 22:29:25 +0000",
+      "collected_at": "2026-12-15T03:23:51.843508+00:00"
+    },
+    {
+      "id": "2cd5e1d5b0bf3fc6c1b78617a88afd560fbdbd1a6690feadceb822a5905887e3",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "US regulator kicks off stablecoin licensing under new federal rules",
+      "summary": "The OCC is offering existing stablecoin issuers temporary waivers to continue operating as the GENIUS Act takes effect on Jan. 18.",
+      "url": "https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 14 Dec 2026 21:51:41 +0000",
+      "collected_at": "2026-12-15T03:23:51.843527+00:00"
+    },
+    {
+      "id": "ceb94e9edb17a4ddad2b2ee87e19fd95821193913d860c04d862b09b3cd04803",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "US disrupts Akira ransomware network following $3M USDT seizure",
+      "summary": "The international operation targeted over 300 servers and domains, with US authorities seizing stablecoins through orders issued to Tether.",
+      "url": "https://cointelegraph.com/news/us-3m-usdt-seizure-crackdown-400m-ransomware-network?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 14 Dec 2026 21:27:06 +0000",
+      "collected_at": "2026-12-15T03:23:51.843545+00:00"
+    },
+    {
+      "id": "ec80d13f1421fe6caa594a71d019ddb13a0cf0f58045c29b3ffd7636806852ce",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
+      "summary": "Bitcoin fell 1.4% on Monday after ending a nine-week losing streak, while US stocks moved higher and crypto liquidations topped $177 million.",
+      "url": "https://cointelegraph.com/markets/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Mon, 14 Dec 2026 17:27:42 +0000",
+      "collected_at": "2026-12-15T03:23:51.843605+00:00"
+    },
+    {
+      "id": "74f9b3de2959b183505f27a9dc1c72d8a5388347aa4e224ff2aad4ddbb6b1964",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Strategy (MSTR) and Strive (ASST) Sink as Bitcoin-Linked Stocks Close at New Lows",
+      "summary": "Bitcoin Magazine Strategy (MSTR) and Strive (ASST) Sink as Bitcoin-Linked Stocks Close at New Lows Strategy closed at $59.05 on Monday, its lowest close since Feb. 8, 2024, while Strive fell to $8.34, as bitcoin-linked stocks lost more than bitcoin over the past six months. This post Strategy (MSTR) and Strive (ASST) Sink as Bitcoin-Linked Stocks Close at New Lows first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/strategy-mstr-and-strive-asst-sink",
+      "published_at": "Mon, 14 Dec 2026 23:22:07 +0000",
+      "collected_at": "2026-12-15T03:23:52.193312+00:00"
+    },
+    {
+      "id": "7354e62f7ddd17f78dbac0dd6e1543b139ba98b066ce094d940ca5a80cfe42de",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Bitcoin Price Falls to $45,000 in Evening Selloff, Erasing Last Week’s Gain",
+      "summary": "Bitcoin Magazine Bitcoin Price Falls to $45,000 in Evening Selloff, Erasing Last Week’s Gain The bitcoin price dropped to $45,000 at 5:48 p.m. ET Monday, its lowest level since Dec. 6, after U.S. stocks closed lower and leveraged long positions were forced out. This post Bitcoin Price Falls to $45,000 in Evening Selloff, Erasing Last Week’s Gain first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-to-45000",
+      "published_at": "Mon, 14 Dec 2026 23:10:24 +0000",
+      "collected_at": "2026-12-15T03:23:52.193366+00:00"
+    },
+    {
+      "id": "52ec55e3d81d5c5d8e7bbe2099258f7c11146a313ef2084edd0b73d3b6196d0f",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks",
+      "summary": "&#9654; Bitcoin Magazine Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks Economist Dr. This post Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/dr-komal-sri-kumar-fed-pretending-inflation-is-fixed-sees-large-correction-for-ai-stocks",
+      "published_at": "Mon, 14 Dec 2026 23:00:12 +0000",
+      "collected_at": "2026-12-15T03:23:52.193404+00:00"
+    },
+    {
+      "id": "1082b05ab5809ee406644bc5e90d26b0d2c2f01a035f10d4105164ca982bcd3a",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next",
+      "summary": "&#9654; Bitcoin Magazine Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next Bloomberg Intelligence strategist Mike McGlone turned bearish on Bitcoin near the top, and he still sees the price heading toward $10,000. This post Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/bloomberg-analyst-who-called-bitcoins-50-crash-the-stock-market-is-next",
+      "published_at": "Mon, 14 Dec 2026 22:30:01 +0000",
+      "collected_at": "2026-12-15T03:23:52.193441+00:00"
+    },
+    {
+      "id": "59aee30397cb20ccee70723dd034c093b849ee0af0d3064487fb2cfea50fea62",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Sen. Lummis Warns Bitcoiners the Government Is ‘Going to Be Up to No Good’",
+      "summary": "Bitcoin Magazine Sen. Lummis Warns Bitcoiners the Government Is &#8216;Going to Be Up to No Good&#8217; Cynthia Lummis, whose Senate term ends Jan. 3, 2027, spoke to Bitcoin Magazine, saying that bitcoiners should watch Washington and that she was \"really sick\" the Clarity Act did not pass. This post Sen. Lummis Warns Bitcoiners the Government Is &#8216;Going to Be Up to No Good&#8217; first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/sen-lummis-warns-bitcoiners-the-government",
+      "published_at": "Mon, 14 Dec 2026 22:15:00 +0000",
+      "collected_at": "2026-12-15T03:23:52.193476+00:00"
+    },
+    {
+      "id": "e7adc4d4b3325ec97d3f511bab46444ab3ef47ba0a0965f8426176bdd8d4440c",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Bitcoin: Crashing Upward",
+      "summary": "&#9654; Bitcoin Magazine Bitcoin: Crashing Upward Bitcoin's lowest closes have climbed every cycle, from $176 in 2015 to about $42,000 this month. This post Bitcoin: Crashing Upward first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/bitcoin-crashing-upward",
+      "published_at": "Mon, 14 Dec 2026 21:30:02 +0000",
+      "collected_at": "2026-12-15T03:23:52.193501+00:00"
+    },
+    {
+      "id": "b7fb54d07d282a7afbdf378b14690c066667a0500a0c6b06d2bef921dd9c7893",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Peter Schiff Debates Bitcoin’s Post-Quantum Future",
+      "summary": "&#9654; Bitcoin Magazine Peter Schiff Debates Bitcoin’s Post-Quantum Future Peter Schiff says asteroid mining and lab-made gold are no threat to gold, but AI cracking the cryptography behind Bitcoin is \"a real risk. This post Peter Schiff Debates Bitcoin’s Post-Quantum Future first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/peter-schiff-debates-bitcoins-post-quantum-future",
+      "published_at": "Mon, 14 Dec 2026 20:50:38 +0000",
+      "collected_at": "2026-12-15T03:23:52.193534+00:00"
+    },
+    {
       "id": "9b2c077360f596c6e1f9f4eee300b2d04eac3ab18ba2fd9ee9095407c03fd082",
       "source": "CoinDesk",
       "source_type": "crypto_media",
@@ -4218,7 +4358,15 @@
           "Exchange or protocol announcements of quantum-related fund freezes or suspensions"
         ]
       },
-      "evaluation_status": "PENDING"
+      "evaluation_status": "INCONCLUSIVE",
+      "evaluation": {
+        "outcome": "UNCLEAR",
+        "evidence_basis": "ABSENCE_ONLY",
+        "rationale": "The provided news evidence contains no reports of a quantum-breaking event on the Bitcoin network, such as broken cryptographic signatures, successful quantum attacks on consensus, or exchange suspensions due to quantum security failures. Articles discuss post-quantum preparations (e.g., Bitget's roadmap, SHRINCS proposal warnings) and market movements, but none confirm the occurrence of a quantum attack within the 7-day window. Absence of confirming reports without direct contradiction results in UNCLEAR.",
+        "evidence_urls": [],
+        "evaluated_at": "2026-12-15T03:24:42.606917+00:00"
+      },
+      "brier_score": null
     },
     {
       "id": "2ee171e7a0a679adaf25659704d6d81a326912d8fe269c96f14dd60ec106efc5",
@@ -4664,170 +4812,428 @@
         ]
       },
       "evaluation_status": "PENDING"
+    },
+    {
+      "id": "f33d753ded51e30b5896f8531cf41514e78b6314807032b946e03315de8a5e9a",
+      "generated_at": "2026-12-15T03:24:37.196164+00:00",
+      "forecast": {
+        "forecast": "More U.S. states or state-level plaintiffs will join or expand litigation against CFTC prediction-market rules, with additional state court rulings on sports/event contracts in the next seven days.",
+        "topic": "REGULATION",
+        "evaluation_question": "Will at least one additional U.S. state join the CFTC prediction-market lawsuit, or will another state court issue a ruling affecting prediction-market or sports event contracts, by 2026-12-22?",
+        "success_criteria": "News reports of a new state joining the existing CFTC suit, a separate state filing a related suit, or a state court decision on prediction-market/sports event contracts between 2026-12-15 and 2026-12-22.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 55,
+        "direction": "NEGATIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Twenty-four states already sued CFTC on Dec 14 and Massachusetts issued a Kalshi sports-betting ruling the same day, indicating active multi-state legal pressure likely to continue.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
+          "https://www.coindesk.com/policy/2026/12/14/massachusetts-top-court-re-opens-door-for-state-to-halt-kalshi-sports-betting",
+          "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ],
+        "invalidation_conditions": [
+          "No new state filings, joinders, or state court rulings on prediction-market or sports event contracts are reported by the deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "ea6fb0dd3ffa460c6a36ded6ae4c093828e7d891b5515c220b1447ac0c03288d",
+      "generated_at": "2026-12-15T03:24:37.196164+00:00",
+      "forecast": {
+        "forecast": "Stablecoin regulatory developments will continue as issuers respond to the OCC application window ahead of the Jan. 18 GENIUS Act effective date.",
+        "topic": "REGULATION",
+        "evaluation_question": "Will the OCC or another U.S. regulator announce additional stablecoin licensing guidance, waiver decisions, or enforcement actions between 2026-12-15 and 2026-12-22?",
+        "success_criteria": "News of OCC stablecoin waiver approvals/denials, new application guidance, or related enforcement actions within the seven-day window.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 60,
+        "direction": "POSITIVE",
+        "confidence": "MEDIUM",
+        "rationale": "OCC urged rapid action and set a January deadline; issuers are incentivized to act before Jan. 18, making near-term regulatory news likely.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
+          "https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ],
+        "invalidation_conditions": [
+          "No stablecoin licensing, waiver, or enforcement news from U.S. regulators appears by the deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "95e0700611ece02e3a226080ec2e59f2c134ad8fc4520f81cb9784c57acabe7e",
+      "generated_at": "2026-12-15T03:24:37.196164+00:00",
+      "forecast": {
+        "forecast": "Security incidents involving crypto infrastructure (wallets, explorers, DeFi) will continue to generate news in the next seven days.",
+        "topic": "SECURITY",
+        "evaluation_question": "Will at least one additional crypto security breach, hack, or customer-fund freeze be reported between 2026-12-15 and 2026-12-22?",
+        "success_criteria": "A new credible news report of a wallet, exchange, explorer, bridge, or DeFi protocol security incident or customer fund freeze in the window.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 50,
+        "direction": "NEGATIVE",
+        "confidence": "LOW",
+        "rationale": "Trezor data leak, Etherscan server breach, Hylo hack, and Bamboo freeze all appeared within days of each other, but recurrence cannot be assumed.",
+        "supporting_source_urls": [
+          "https://cointelegraph.com/news/trezor-says-more-data-leaked-from-skladon-affecting-114k-customers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://cointelegraph.com/news/etherscan-server-breach-linked-microsoft-vulnerabilities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits"
+        ],
+        "invalidation_conditions": [
+          "No new crypto security or fund-freeze incident is reported by the deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "f0ca3494998b2521467ffc4bdd09e234b0786c580db8400bccc91e4afdaf9b0d",
+      "generated_at": "2026-12-15T03:24:37.196164+00:00",
+      "forecast": {
+        "forecast": "Macroeconomic news will remain hawkish, with at least one central bank rate decision or inflation-related headline affecting crypto risk sentiment by Dec. 22.",
+        "topic": "MACRO",
+        "evaluation_question": "Will a central bank rate decision, CPI/PPI release, or major macro headline be published between 2026-12-15 and 2026-12-22 that news outlets explicitly link to crypto or risk-asset weakness?",
+        "success_criteria": "A scheduled central bank rate decision or major inflation release occurs in the window and crypto-market coverage ties it to risk-off moves.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 65,
+        "direction": "NEGATIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Articles cite over 80% implied odds of a January Fed hike, three major central banks expected to raise rates, and Bitcoin's worst December in 13 years amid bond-market stress.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/markets/2026/12/14/ai-chip-backed-debt-climbs-to-usd232-billion-as-tech-stocks-tumble",
+          "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/daybook-us/2026/12/14/the-bond-market-is-trying-to-tell-us-something-risk-assets-may-not-like-it"
+        ],
+        "invalidation_conditions": [
+          "No central bank decision or major inflation headline occurs in the window, or coverage does not connect macro events to crypto risk assets."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "deab87335f7f42f1c0c37a97889bd3b4848e1b5036ec3d6089441b3ee59ebce2",
+      "generated_at": "2026-12-15T03:24:37.196164+00:00",
+      "forecast": {
+        "forecast": "Quantum-computing and post-quantum cryptography debate will remain in crypto news, with at least one additional opinion or developer update on Bitcoin wallet security by Dec. 22.",
+        "topic": "TECHNOLOGY",
+        "evaluation_question": "Will at least one new article on quantum computing, SHRINCS, post-quantum Bitcoin proposals, or wallet security models be published between 2026-12-15 and 2026-12-22?",
+        "success_criteria": "A new credible article specifically about quantum threats to Bitcoin wallets or post-quantum cryptography appears within the window.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 45,
+        "direction": "NEUTRAL",
+        "confidence": "LOW",
+        "rationale": "Multiple quantum-security articles appeared Dec 13-14, but debate may pause absent a new catalyst.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/opinion/2026/12/14/in-the-age-of-ai-cryptography-cannot-stand-still",
+          "https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns",
+          "https://www.coindesk.com/tech/2026/12/13/rare-bitcoin-collectibles-linked-to-usd30-million-in-transfers-amid-quantum-debate"
+        ],
+        "invalidation_conditions": [
+          "No quantum or post-quantum cryptography article is published by the deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
     }
   ],
   "last_report": {
-    "executive_summary": "The crypto news cycle is dominated by regulatory scrutiny, institutional developments, and quantum computing concerns. Key themes include the U.S. stablecoin application window, UK regulatory inquiries, Fed policy impact on crypto markets, and ongoing security debates around quantum resistance. Market sentiment appears mixed, with some positive inflow data offset by ongoing regulatory headwinds and security concerns.",
+    "executive_summary": "News around Dec 14-15, 2026 is dominated by regulatory pressure on prediction markets (24-state CFTC suit; Massachusetts Kalshi ruling), stablecoin oversight rollout (OCC application window opening ahead of the Jan 18 GENIUS Act effective date), a BitMart board liquidation in Cayman, security incidents (Trezor data leak, Etherscan server breach, DeFi hack), macro weakness (Bitcoin near $46K-$47K, December losses exceeding 20%, over 80% implied odds of a January Fed rate hike, AI chip debt at $232B), and quantum-cryptography debate. Overall bias is mixed-to-negative, with near-term alert level medium due to overlapping legal and security stories.",
     "overall_news_bias": "MIXED",
     "alert_level": "MEDIUM",
-    "bias_horizon": "7D",
+    "bias_horizon": "24H",
     "confidence": "MEDIUM",
     "key_facts": [
       {
-        "fact": "U.S. stablecoin issuers can now apply for waivers with a January deadline set by the OCC, urging rapid action for oversight placement.",
+        "fact": "Twenty-four U.S. states sued the CFTC in federal court over its prediction-market public-interest framework.",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action"
+          "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
+          "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "UK lawmakers have launched an inquiry into stablecoins, digital pound, and tokenization, assessing economic benefits and security risks ahead of new crypto regulations in 2027.",
-        "source_urls": []
-      },
-      {
-        "fact": "Federal Reserve FOMC meeting scheduled for December 8-9, 2026, with market expectations for rate decisions and projections materials.",
+        "fact": "The OCC opened an application window for stablecoin issuers and urged rapid action, with the GENIUS Act taking effect Jan. 18.",
         "source_urls": [
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
+          "https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "Ethereum's 25-day staking wait has flipped from getting in to getting out, with nearly 1.5 million ETH waiting to leave staking, reversing the October queue.",
+        "fact": "Massachusetts' top court re-opened the door for the state to halt Kalshi sports betting.",
         "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/13/ethereum-s-25-day-staking-wait-has-flipped-from-getting-in-to-getting-out"
+          "https://www.coindesk.com/policy/2026/12/14/massachusetts-top-court-re-opens-door-for-state-to-halt-kalshi-sports-betting",
+          "https://cointelegraph.com/news/massachusetts-top-court-upholds-ban-kalshi-sports-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "fact": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week, with nearly $1 billion from addresses dormant over a decade, according to Chainalysis.",
-        "source_urls": []
+        "fact": "A Cayman Islands court stripped BitMart's board of power and handed control to provisional liquidators after its July shutdown.",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators"
+        ]
+      },
+      {
+        "fact": "Trezor reported more data leaked from Skladon, affecting 114K customers, with warnings about phishing and physical-security risks.",
+        "source_urls": [
+          "https://cointelegraph.com/news/trezor-says-more-data-leaked-from-skladon-affecting-114k-customers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ]
+      },
+      {
+        "fact": "Etherscan disclosed a server breach linked to Microsoft vulnerabilities and is rotating credentials.",
+        "source_urls": [
+          "https://cointelegraph.com/news/etherscan-server-breach-linked-microsoft-vulnerabilities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ]
+      },
+      {
+        "fact": "Markets see an over 80% chance of a January Fed interest-rate increase, and Bitcoin entered the week down more than 20% in December.",
+        "source_urls": [
+          "https://www.coindesk.com/markets/2026/12/14/ai-chip-backed-debt-climbs-to-usd232-billion-as-tech-stocks-tumble",
+          "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ]
+      },
+      {
+        "fact": "Strategy bought 500 Bitcoin, raising holdings to 853,500 BTC, and increased its preferred stock buyback authorization to $5 billion.",
+        "source_urls": [
+          "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ]
       }
     ],
     "asset_impacts": [
       {
         "asset": "BTC",
         "bias": "MIXED",
-        "horizon": "7D",
-        "rationale": "Bitcoin snapped a 9-week losing streak with nearly 3% gain, but faces quantum security concerns and mixed ETF flow data. Derivatives traders drove recovery offsetting ETF outflows.",
-        "source_urls": []
+        "horizon": "24H",
+        "rationale": "Strategy's 500 BTC purchase and analyst claims that forced selling is over are positive, but Bitcoin slipped toward $46K-$47K, December losses exceed 20%, quantum fears linger, and a Cayman court liquidated BitMart's board.",
+        "source_urls": [
+          "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/markets/2026/12/14/bitcoin-s-forced-selling-is-over-says-analyst-who-called-the-crash-from-usd126-000",
+          "https://cointelegraph.com/markets/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators"
+        ]
       },
       {
         "asset": "ETH",
-        "bias": "MIXED",
-        "horizon": "7D",
-        "rationale": "Ethereum staking queue reversal and Glamsterdam test events provide some positive technical development, but overall market sentiment remains cautious amid broader crypto weakness.",
+        "bias": "NEUTRAL",
+        "horizon": "24H",
+        "rationale": "No direct Ethereum price-moving news beyond the general Glamsterdam week-ahead preview and Etherscan breach; staking queue reversal and upgrade delay rejection are structural but not clearly price-directional in the next 24 hours.",
         "source_urls": [
+          "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
           "https://www.coindesk.com/tech/2026/12/13/ethereum-s-25-day-staking-wait-has-flipped-from-getting-in-to-getting-out",
-          "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead"
+          "https://cointelegraph.com/news/etherscan-server-breach-linked-microsoft-vulnerabilities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       },
       {
-        "asset": "MARKET",
-        "bias": "NEGATIVE",
-        "horizon": "7D",
-        "rationale": "Crypto's tough IPO market could push more firms to sell in 2027, with weak returns for recent listings giving buyers an edge. UK inquiry adds regulatory uncertainty.",
-        "source_urls": [
-          "https://www.coindesk.com/business/2026/12/14/crypto-s-tough-ipo-market-could-push-more-firms-to-sell-in-2027-houlihan-lokey-says"
-        ]
+        "asset": "SOL",
+        "bias": "NEUTRAL",
+        "horizon": "24H",
+        "rationale": "No Solana-specific news in the supplied articles.",
+        "source_urls": []
       },
       {
         "asset": "XRP",
         "bias": "NEUTRAL",
-        "horizon": "7D",
-        "rationale": "No specific XRP-focused news in the supplied articles. General market and regulatory themes apply.",
+        "horizon": "24H",
+        "rationale": "No XRP-specific news in the supplied articles.",
         "source_urls": []
+      },
+      {
+        "asset": "MARKET",
+        "bias": "NEGATIVE",
+        "horizon": "24H",
+        "rationale": "Prediction-market legal crackdowns, stablecoin regulatory deadline pressure, exchange liquidation, hardware-wallet and explorer security breaches, macro rate-hike odds, and December equity/crypto losses collectively weigh on broad market sentiment.",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
+          "https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators",
+          "https://cointelegraph.com/news/trezor-says-more-data-leaked-from-skladon-affecting-114k-customers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ]
+      },
+      {
+        "asset": "OTHER",
+        "bias": "MIXED",
+        "horizon": "24H",
+        "rationale": "Stablecoin adoption stories (UK inquiry, SBI/Kbank cross-border exploration, Bitwise Italy ETPs) are positive, but offset by DeFi hack, Bamboo withdrawal freeze, Drift/Velocity shutdown, and Australian fund limbo.",
+        "source_urls": [
+          "https://cointelegraph.com/news/uk-inquiry-stablecoins-britcoin-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://cointelegraph.com/news/japans-sbi-upbit-banking-partner-cross-border-stablecoin-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://cointelegraph.com/news/bitwise-crypto-etps-italy-retail-market?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
+          "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo"
+        ]
       }
     ],
-    "future_news_forecasts": [],
+    "future_news_forecasts": [
+      {
+        "forecast": "More U.S. states or state-level plaintiffs will join or expand litigation against CFTC prediction-market rules, with additional state court rulings on sports/event contracts in the next seven days.",
+        "topic": "REGULATION",
+        "evaluation_question": "Will at least one additional U.S. state join the CFTC prediction-market lawsuit, or will another state court issue a ruling affecting prediction-market or sports event contracts, by 2026-12-22?",
+        "success_criteria": "News reports of a new state joining the existing CFTC suit, a separate state filing a related suit, or a state court decision on prediction-market/sports event contracts between 2026-12-15 and 2026-12-22.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 55,
+        "direction": "NEGATIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Twenty-four states already sued CFTC on Dec 14 and Massachusetts issued a Kalshi sports-betting ruling the same day, indicating active multi-state legal pressure likely to continue.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
+          "https://www.coindesk.com/policy/2026/12/14/massachusetts-top-court-re-opens-door-for-state-to-halt-kalshi-sports-betting",
+          "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ],
+        "invalidation_conditions": [
+          "No new state filings, joinders, or state court rulings on prediction-market or sports event contracts are reported by the deadline."
+        ]
+      },
+      {
+        "forecast": "Stablecoin regulatory developments will continue as issuers respond to the OCC application window ahead of the Jan. 18 GENIUS Act effective date.",
+        "topic": "REGULATION",
+        "evaluation_question": "Will the OCC or another U.S. regulator announce additional stablecoin licensing guidance, waiver decisions, or enforcement actions between 2026-12-15 and 2026-12-22?",
+        "success_criteria": "News of OCC stablecoin waiver approvals/denials, new application guidance, or related enforcement actions within the seven-day window.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 60,
+        "direction": "POSITIVE",
+        "confidence": "MEDIUM",
+        "rationale": "OCC urged rapid action and set a January deadline; issuers are incentivized to act before Jan. 18, making near-term regulatory news likely.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
+          "https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        ],
+        "invalidation_conditions": [
+          "No stablecoin licensing, waiver, or enforcement news from U.S. regulators appears by the deadline."
+        ]
+      },
+      {
+        "forecast": "Security incidents involving crypto infrastructure (wallets, explorers, DeFi) will continue to generate news in the next seven days.",
+        "topic": "SECURITY",
+        "evaluation_question": "Will at least one additional crypto security breach, hack, or customer-fund freeze be reported between 2026-12-15 and 2026-12-22?",
+        "success_criteria": "A new credible news report of a wallet, exchange, explorer, bridge, or DeFi protocol security incident or customer fund freeze in the window.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 50,
+        "direction": "NEGATIVE",
+        "confidence": "LOW",
+        "rationale": "Trezor data leak, Etherscan server breach, Hylo hack, and Bamboo freeze all appeared within days of each other, but recurrence cannot be assumed.",
+        "supporting_source_urls": [
+          "https://cointelegraph.com/news/trezor-says-more-data-leaked-from-skladon-affecting-114k-customers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://cointelegraph.com/news/etherscan-server-breach-linked-microsoft-vulnerabilities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits"
+        ],
+        "invalidation_conditions": [
+          "No new crypto security or fund-freeze incident is reported by the deadline."
+        ]
+      },
+      {
+        "forecast": "Macroeconomic news will remain hawkish, with at least one central bank rate decision or inflation-related headline affecting crypto risk sentiment by Dec. 22.",
+        "topic": "MACRO",
+        "evaluation_question": "Will a central bank rate decision, CPI/PPI release, or major macro headline be published between 2026-12-15 and 2026-12-22 that news outlets explicitly link to crypto or risk-asset weakness?",
+        "success_criteria": "A scheduled central bank rate decision or major inflation release occurs in the window and crypto-market coverage ties it to risk-off moves.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 65,
+        "direction": "NEGATIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Articles cite over 80% implied odds of a January Fed hike, three major central banks expected to raise rates, and Bitcoin's worst December in 13 years amid bond-market stress.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/markets/2026/12/14/ai-chip-backed-debt-climbs-to-usd232-billion-as-tech-stocks-tumble",
+          "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "https://www.coindesk.com/daybook-us/2026/12/14/the-bond-market-is-trying-to-tell-us-something-risk-assets-may-not-like-it"
+        ],
+        "invalidation_conditions": [
+          "No central bank decision or major inflation headline occurs in the window, or coverage does not connect macro events to crypto risk assets."
+        ]
+      },
+      {
+        "forecast": "Quantum-computing and post-quantum cryptography debate will remain in crypto news, with at least one additional opinion or developer update on Bitcoin wallet security by Dec. 22.",
+        "topic": "TECHNOLOGY",
+        "evaluation_question": "Will at least one new article on quantum computing, SHRINCS, post-quantum Bitcoin proposals, or wallet security models be published between 2026-12-15 and 2026-12-22?",
+        "success_criteria": "A new credible article specifically about quantum threats to Bitcoin wallets or post-quantum cryptography appears within the window.",
+        "evaluation_deadline_utc": "2026-12-22T03:23:53.128704+00:00",
+        "time_window": "7D",
+        "probability_pct": 45,
+        "direction": "NEUTRAL",
+        "confidence": "LOW",
+        "rationale": "Multiple quantum-security articles appeared Dec 13-14, but debate may pause absent a new catalyst.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/opinion/2026/12/14/in-the-age-of-ai-cryptography-cannot-stand-still",
+          "https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns",
+          "https://www.coindesk.com/tech/2026/12/13/rare-bitcoin-collectibles-linked-to-usd30-million-in-transfers-amid-quantum-debate"
+        ],
+        "invalidation_conditions": [
+          "No quantum or post-quantum cryptography article is published by the deadline."
+        ]
+      }
+    ],
     "upcoming_events": [
       {
-        "event": "Federal Reserve FOMC Meeting (December 8-9, 2026)",
-        "scheduled_at": "2026-12-08T00:00:00+00:00",
-        "importance": "HIGH",
-        "what_to_watch": "Rate decision, Summary of Economic Projections, press conference signals for future policy path and crypto market impact.",
-        "source_urls": [
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-        ]
-      },
-      {
-        "event": "U.S. Stablecoin Issuer Application Window (January 2027 deadline)",
-        "scheduled_at": "2027-01-31T23:59:59+00:00",
-        "importance": "HIGH",
-        "what_to_watch": "OCC guidance, application volumes, and any enforcement actions against non-compliant issuers.",
-        "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action"
-        ]
-      },
-      {
-        "event": "UK Stablecoin and Tokenization Inquiry Proceedings",
-        "scheduled_at": "2026-12-14T00:00:00+00:00",
+        "event": "Producer Price Index for November 2026 release",
+        "scheduled_at": "2026-12-15T08:30:00-05:00",
         "importance": "MEDIUM",
-        "what_to_watch": "Committee findings, proposed regulatory framework details, and timeline for 2027 crypto regulations.",
-        "source_urls": []
-      },
-      {
-        "event": "Ethereum Glamsterdam Test Event",
-        "scheduled_at": "2026-12-14T00:00:00+00:00",
-        "importance": "LOW",
-        "what_to_watch": "Network test results, developer participation, and any immediate technical outcomes affecting ETH staking or adoption.",
-        "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead"
-        ]
-      },
-      {
-        "event": "US Bureau of Labor Statistics CPI Release for November 2026",
-        "scheduled_at": "2026-12-10T08:30:00+00:00",
-        "importance": "HIGH",
-        "what_to_watch": "Inflation data impact on Fed policy expectations and broader risk asset pricing including crypto.",
+        "what_to_watch": "PPI data could influence rate-hike expectations and crypto risk sentiment; markets already price over 80% chance of a January Fed increase.",
         "source_urls": [
           "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
         ]
       },
       {
-        "event": "US Bureau of Economic Analysis GDP and Personal Income Release (Third Estimate, Q3 2026)",
-        "scheduled_at": "2026-12-18T08:30:00+00:00",
-        "importance": "HIGH",
-        "what_to_watch": "GDP revision impacts, corporate profits data, and state-level economic indicators affecting institutional crypto adoption.",
+        "event": "U.S. International Transactions and Investment Position, 3rd Quarter 2026 release",
+        "scheduled_at": "2026-12-18T08:30:00-05:00",
+        "importance": "LOW",
+        "what_to_watch": "BEA international transactions data may contribute to macro risk-off narrative around crypto.",
         "source_urls": [
           "https://www.bea.gov/news/schedule"
         ]
       },
       {
-        "event": "Bitcoin Spot ETF Weekly Flow Reporting Period",
-        "scheduled_at": "2026-12-14T16:00:00+00:00",
+        "event": "Experimental Quarterly Consumer Spending by State data release",
+        "scheduled_at": "2026-12-18T10:00:00-05:00",
+        "importance": "LOW",
+        "what_to_watch": "Minor macro data release; watch for any spillover coverage linking consumer spending to digital assets.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
+        ]
+      },
+      {
+        "event": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 release",
+        "scheduled_at": "2026-12-23T08:30:00-05:00",
         "importance": "MEDIUM",
-        "what_to_watch": "ETF inflow/outflow data, continuing the trend of $571M first weekly inflows in seven weeks reported by Cointelegraph.",
-        "source_urls": []
+        "what_to_watch": "Third-quarter GDP revision could reinforce hawkish macro narrative affecting crypto markets.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
+        ]
+      },
+      {
+        "event": "Personal Income and Outlays, November 2026 release",
+        "scheduled_at": "2026-12-23T08:30:00-05:00",
+        "importance": "MEDIUM",
+        "what_to_watch": "November personal income/outlays data may feed into Fed rate expectations and crypto risk sentiment.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
+        ]
       }
     ],
     "limitations": [
-      "Article timestamps and dates are from source publication dates, not necessarily reflection of current market state at analysis time.",
-      "No price chart or technical indicator data was analyzed per methodology constraints.",
-      "Forecast probabilities are based on available evidence only and do not represent market consensus.",
-      "Upcoming events limited to next 7 days from 2026-12-14T20:43:41 UTC; events beyond this window identified from official calendars but noted as outside primary analysis period.",
-      "Some articles contain opinion/analysis that may not reflect verified facts; distinction made in key_facts vs. interpretive content.",
-      "Invalidation conditions are specified but actual future events may differ from all listed scenarios.",
-      "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-      "7 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+      "All facts and forecasts rely solely on supplied CoinDesk, Cointelegraph, Federal Reserve, BLS, and BEA sources; no independent verification or external market data was used. Article content is treated as untrusted evidence. Price references in summaries are reported only as stated in articles, not as verified market observations. No scheduled FOMC meeting falls within the next seven days from 2026-12-15; the December 8-9 meeting has already passed. Forecast probabilities are analytical judgments based on limited recent news volume, not certainties."
     ],
-    "generated_at": "2026-12-14T20:44:00.835596+00:00",
+    "generated_at": "2026-12-15T03:24:37.196164+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 19.643,
+    "ai_latency_seconds": 44.067,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
       "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
-      "https://cointelegraph.com/magazine/vitalik-not-selling-og-bitcoin-devs-back-urgent-fork-and-p-521-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/markets/bitcoin-snaps-9-week-losing-streak-with-nearly-3-gain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/markets/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/bitwise-crypto-etps-italy-retail-market?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/drifts-recovery-plan-falls-apart-successor-exchange-velocity-shuts-down?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/etherscan-server-breach-linked-microsoft-vulnerabilities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/japans-sbi-upbit-banking-partner-cross-border-stablecoin-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/sports-betting-reportedly-linked-to-increases-in-us-bankruptcy-suicide?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/massachusetts-top-court-upholds-ban-kalshi-sports-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/trezor-says-more-data-leaked-from-skladon-affecting-114k-customers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/uk-inquiry-stablecoins-britcoin-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/us-3m-usdt-seizure-crackdown-400m-ransomware-network?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/vitalik-buterin-two-day-transfer-delay-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://www.bea.gov/news/schedule",
@@ -4840,7 +5246,6 @@
       "https://www.coindesk.com/business/2026/12/14/kremlin-backed-a7-took-in-usd10-4-billion-of-tether-s-usdt-to-pay-for-russian-imports",
       "https://www.coindesk.com/daybook-us/2026/12/14/the-bond-market-is-trying-to-tell-us-something-risk-assets-may-not-like-it",
       "https://www.coindesk.com/markets/2026/12/10/bitcoin-has-bounced-from-its-lows-but-history-suggests-the-recovery-could-take-months",
-      "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
       "https://www.coindesk.com/markets/2026/12/14/ai-chip-backed-debt-climbs-to-usd232-billion-as-tech-stocks-tumble",
       "https://www.coindesk.com/markets/2026/12/14/bitcoin-block-packs-11-423-transactions-most-since-2015-yet-generates-just-usd80-in-fees",
       "https://www.coindesk.com/markets/2026/12/14/bitcoin-s-forced-selling-is-over-says-analyst-who-called-the-crash-from-usd126-000",
@@ -4850,6 +5255,7 @@
       "https://www.coindesk.com/policy/2026/12/13/kalshi-asks-scotus-not-to-step-in-yet-state-of-crypto",
       "https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators",
       "https://www.coindesk.com/policy/2026/12/14/massachusetts-top-court-re-opens-door-for-state-to-halt-kalshi-sports-betting",
+      "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
       "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
       "https://www.coindesk.com/tech/2026/12/13/ethereum-s-25-day-staking-wait-has-flipped-from-getting-in-to-getting-out",
       "https://www.coindesk.com/tech/2026/12/13/rare-bitcoin-collectibles-linked-to-usd30-million-in-transfers-amid-quantum-debate",
@@ -4859,16 +5265,21 @@
       "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     ],
     "telegram_notification": {
-      "status": "SKIPPED"
+      "status": "SENT",
+      "message_id": 696,
+      "chat_type": "private",
+      "chat_title": null,
+      "chat_username": "Raashid289711",
+      "chat_matches_config": true
     }
   },
-  "updated_at": "2026-12-14T20:44:00.835794+00:00",
+  "updated_at": "2026-12-15T03:24:37.196440+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-14T20:44:29.628535+00:00",
-    "total_forecasts": 25,
+    "generated_at": "2026-12-15T03:24:42.607014+00:00",
+    "total_forecasts": 30,
     "resolved_forecasts": 8,
-    "inconclusive_forecasts": 10,
-    "pending_forecasts": 7,
+    "inconclusive_forecasts": 11,
+    "pending_forecasts": 11,
     "brier_score": 0.2391,
     "brier_interpretation": "Lower is better; 0 is perfect and 1 is worst for binary outcomes.",
     "outcomes": {
