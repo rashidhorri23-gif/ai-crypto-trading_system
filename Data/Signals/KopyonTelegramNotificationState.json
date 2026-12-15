@@ -78,13 +78,16 @@
     "okx-copy-trading:7D34F0975D241797:4183450800449200128",
     "binance-copy-trading:5289279989880956161:ETCUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:CAKEUSDT|SHORT|None",
-    "binance-copy-trading:5289279989880956161:GMTUSDT|SHORT|None"
+    "binance-copy-trading:5289279989880956161:GMTUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:MAGICUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
     "paper-open:2026-12-12T14:55:31.506345+00:00:1",
     "paper-close:2026-12-13T06:00:34.349129+00:00:1",
-    "paper-open:2026-12-13T21:56:10.439848+00:00:1"
+    "paper-open:2026-12-13T21:56:10.439848+00:00:1",
+    "paper-open:2026-12-15T07:53:06.183714+00:00:1",
+    "paper-close:2026-12-15T07:53:06.183714+00:00:1"
   ],
   "sent_diagnostic_keys": [
     "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0",
