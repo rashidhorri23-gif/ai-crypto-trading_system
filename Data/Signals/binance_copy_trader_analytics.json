@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T06:00:30.957322+00:00",
-  "performance_date": "2026-12-15",
+  "updated_at": "2026-12-16T17:26:11.084914+00:00",
+  "performance_date": "2026-12-16",
   "traders": {
     "5292846940217951489": {
       "trader_id": "5292846940217951489",
@@ -15842,9 +15842,54 @@
       "trader_id": "5314958317828937728",
       "name": "丸子ovo",
       "snapshots": {
-        "7D": [],
-        "30D": [],
-        "90D": []
+        "7D": [
+          {
+            "period": "7D",
+            "roi": 0.104208132,
+            "pnl": 55.53986875,
+            "copier_pnl": 47.96921444,
+            "max_drawdown": 0.016361611,
+            "win_rate": 1,
+            "wins": 6,
+            "trades": 6,
+            "losses": 0,
+            "sharpe_ratio": 8.60182304,
+            "observed_at": "2026-12-16T17:26:11.084914+00:00",
+            "observed_date": "2026-12-16"
+          }
+        ],
+        "30D": [
+          {
+            "period": "30D",
+            "roi": 0.0669832528,
+            "pnl": 472.51916245,
+            "copier_pnl": 21.88151189,
+            "max_drawdown": 0.0029491976,
+            "win_rate": 1,
+            "wins": 27,
+            "trades": 27,
+            "losses": 0,
+            "sharpe_ratio": 8.60182304,
+            "observed_at": "2026-12-16T17:26:11.084914+00:00",
+            "observed_date": "2026-12-16"
+          }
+        ],
+        "90D": [
+          {
+            "period": "90D",
+            "roi": 0.075258178,
+            "pnl": 526.80724615,
+            "copier_pnl": 21.88151189,
+            "max_drawdown": 0.0029491976,
+            "win_rate": 1,
+            "wins": 32,
+            "trades": 32,
+            "losses": 0,
+            "sharpe_ratio": 8.60182304,
+            "observed_at": "2026-12-16T17:26:11.084914+00:00",
+            "observed_date": "2026-12-16"
+          }
+        ]
       },
       "history_trades": {
         "1183988529352605696": {
@@ -16284,17 +16329,17 @@
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 5,
-              "wins": 5,
+              "closed_trades": 4,
+              "wins": 4,
               "losses": 0,
               "win_rate": 1.0,
-              "gross_trade_count": 5,
-              "gross_pnl": 78.28334318,
-              "average_trade_gross": 15.656668636000001,
-              "wins_gross": 5,
+              "gross_trade_count": 4,
+              "gross_pnl": 45.31276174,
+              "average_trade_gross": 11.328190435,
+              "wins_gross": 4,
               "losses_gross": 0,
               "win_rate_gross": 1.0,
-              "average_win_gross": 15.656668636000001,
+              "average_win_gross": 11.328190435,
               "average_loss_gross": null,
               "profit_factor_gross": null,
               "net_trade_count": 0,
@@ -16361,11 +16406,65 @@
             }
           }
         }
-      }
+      },
+      "scorecard": {
+        "latest_by_period": {
+          "7D": {
+            "period": "7D",
+            "roi": 0.104208132,
+            "pnl": 55.53986875,
+            "copier_pnl": 47.96921444,
+            "max_drawdown": 0.016361611,
+            "win_rate": 1,
+            "wins": 6,
+            "trades": 6,
+            "losses": 0,
+            "sharpe_ratio": 8.60182304,
+            "observed_at": "2026-12-16T17:26:11.084914+00:00",
+            "observed_date": "2026-12-16"
+          },
+          "30D": {
+            "period": "30D",
+            "roi": 0.0669832528,
+            "pnl": 472.51916245,
+            "copier_pnl": 21.88151189,
+            "max_drawdown": 0.0029491976,
+            "win_rate": 1,
+            "wins": 27,
+            "trades": 27,
+            "losses": 0,
+            "sharpe_ratio": 8.60182304,
+            "observed_at": "2026-12-16T17:26:11.084914+00:00",
+            "observed_date": "2026-12-16"
+          },
+          "90D": {
+            "period": "90D",
+            "roi": 0.075258178,
+            "pnl": 526.80724615,
+            "copier_pnl": 21.88151189,
+            "max_drawdown": 0.0029491976,
+            "win_rate": 1,
+            "wins": 32,
+            "trades": 32,
+            "losses": 0,
+            "sharpe_ratio": 8.60182304,
+            "observed_at": "2026-12-16T17:26:11.084914+00:00",
+            "observed_date": "2026-12-16"
+          }
+        },
+        "positive_periods": 3,
+        "periods_available": 3,
+        "consistency_ratio": 1.0,
+        "data_complete": true
+      },
+      "performance_last_attempt_date": "2026-12-16",
+      "performance_last_attempt_at": "2026-12-16T17:26:11.084914+00:00",
+      "performance_observed_at": "2026-12-16T17:26:11.084914+00:00",
+      "performance_status": "complete"
     }
   },
   "selected_trader_count": 1,
-  "performance_attempt_date": "2026-12-15",
+  "performance_attempt_date": "2026-12-16",
   "performance_status": "complete",
-  "performance_last_attempt_at": "2026-12-15T12:13:19.313823+00:00"
+  "performance_last_attempt_at": "2026-12-16T17:26:11.084914+00:00"
 }
