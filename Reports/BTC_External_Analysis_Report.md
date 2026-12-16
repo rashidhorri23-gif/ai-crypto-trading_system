@@ -1,6 +1,6 @@
 # BTC External Technical Analysis
 
-- Captured: 2026-12-16T09:12:23.444522+00:00
+- Captured: 2026-12-16T21:00:46.849699+00:00
 - Status: analysis_failed
 - Decision: UNAVAILABLE
 - Market bias: UNKNOWN
