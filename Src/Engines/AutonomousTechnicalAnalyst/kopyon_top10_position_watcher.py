@@ -104,6 +104,14 @@ def _update_existing_trades(ledger, mark_prices, observed_at):
         trade["exit_price"] = current_price
         trade["exit_roi_percent"] = roi * 100.0
         trade["realized_pnl_usdt_gross"] = float(trade["margin_usdt"]) * roi
+        threshold_roi = TAKE_PROFIT_ROI if trade["status"] == "CLOSED_TAKE_PROFIT" else STOP_LOSS_ROI
+        direction = 1.0 if str(trade["side"]).upper() == "LONG" else -1.0
+        trigger_price = float(trade["entry_price"]) * (
+            1.0 + direction * threshold_roi / float(trade["leverage"])
+        )
+        trade["exit_trigger_price"] = trigger_price
+        trade["exit_price_gap_percent"] = abs(current_price - trigger_price) / trigger_price * 100.0
+        trade["exit_detection"] = "MARK_PRICE_SNAPSHOT_FALLBACK"
         trade["closed_at"] = observed_at.isoformat()
         closed_now += 1
     return closed_now
@@ -421,9 +429,12 @@ def main():
         raise FileNotFoundError(f"Top-ten watchlist not found: {WATCHLIST_PATH}")
     watchlist = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
     ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else _new_ledger()
+    from Src.Engines.AutonomousTechnicalAnalyst.kopyon_paper_stop_monitor import run_monitor
+    stop_monitor_report = run_monitor(ledger)
     client = KopyonAuditClient(api_key, max_requests=max_requests)
     mark_prices = fetch_okx_mark_prices()
     report = run_top10_watcher(client, watchlist, ledger=ledger, mark_prices=mark_prices)
+    report["stop_monitor"] = stop_monitor_report
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
     LEDGER_PATH.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
