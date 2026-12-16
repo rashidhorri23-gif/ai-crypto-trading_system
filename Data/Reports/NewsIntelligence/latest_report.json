@@ -1,182 +1,250 @@
 {
-  "executive_summary": "Crypto markets face significant headwinds as Bitcoin drops below $43K amid strong dollar rally and risk-off sentiment. Major negative catalysts include: Turkey's first arrests for crypto prediction market promotion, 24 U.S. states suing CFTC over prediction market rules, and Strategy (MicroStrategy) acknowledging STRC over-issuance with bitcoin floor price falling to $16,152. Positive developments include BlackRock expanding tokenized ETFs on Coinbase Base, WisdomTree securing SEC no-action letter for tokenized ETF shares, and Ethereum staking resilience despite 1.5M ETH exit queue. Macro backdrop remains challenging with China's 10-year yield at record lows, Bank of America flagging recession risk, and Dow Theory sell signal flashing. Quantum computing advances prompt post-quantum crypto preparations but no immediate Bitcoin threat. Regulatory pressure intensifies globally with OCC opening stablecoin application window and Bank of England finalizing sterling stablecoin rules.",
-  "overall_news_bias": "NEGATIVE",
-  "alert_level": "HIGH",
+  "executive_summary": "Supplied news from Dec 15-16, 2026 depicts broad crypto market weakness: Bitcoin fell below $43,000 to new lows, ETF outflows totaled $780M, and quantum-computing/security fears added downward pressure. Notable negative developments include Gemini flagging potential Bitcoin sales after a record-low share price, Strategy admitting STRC over-issuance and reducing its bitcoin 'floor' to $16,152, Turkey arresting individuals over crypto prediction-market promotion, and Dutch Senate retaining an unrealized-gains crypto tax. Positive/neutral items include WisdomTree SEC relief for tokenized ETF shares, BlackRock iShares ETFs being tokenized on Coinbase Base, Ukraine's first seized-crypto sale raising $7.7M, and Zcash/ZKsync protocol upgrades. Regulatory attention remains elevated with Sherrod Brown leading the Senate panel overseeing the CFTC and Warren previewing scrutiny of World Liberty. Official calendars show upcoming macro releases (PPI Dec 17, CPI Dec 10 already passed, BEA GDP/Personal Income Dec 23), with no FOMC meeting within the next seven days. Bias is mixed but leaning negative due to price declines, ETF outflows, security concerns, and exchange/firm stress.",
+  "overall_news_bias": "MIXED",
+  "alert_level": "MEDIUM",
   "bias_horizon": "7D",
-  "confidence": "HIGH",
+  "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Bitcoin dropped below $43,000 as dollar rally continues and risk assets sell off",
+      "fact": "Bitcoin fell below $43,000 amid dollar strength and $780M in ETF outflows; investors brace for UK/Japan rate hikes and US-China trade tensions.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/16/live-updates-bitcoin-re-testing-lows-as-stocks-and-u-s-dollar-surge"
+        "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins"
       ]
     },
     {
-      "fact": "Turkey made first known arrests over promotion of crypto prediction markets, examining 17 markets with $185.7B volume",
+      "fact": "Gemini may sell bitcoin to meet redemptions on a proposed $50M retail yield product; shares touched a record low of $1.08.",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets"
+        "https://www.coindesk.com/business/2026/12/15/gemini-says-it-may-sell-bitcoin-to-meet-redemptions-on-proposed-usd50-million-retail-yield-product",
+        "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
-      "fact": "24 U.S. states sued CFTC over prediction markets 'public interest' rule",
+      "fact": "Strategy lowered its bitcoin 'floor' to $16,152 after STRC buybacks and acknowledged over-issuing STRC.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule"
+        "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks",
+        "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
-      "fact": "Strategy's bitcoin floor price fell to $16,152 after STRC buybacks, down 36% since May",
+      "fact": "WisdomTree received SEC no-action relief that could open the $16 trillion ETF market for tokenization; BlackRock iShares ETFs are being tokenized on Coinbase Base.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks"
-      ]
-    },
-    {
-      "fact": "BlackRock expanding tokenized iShares ETFs via Coinbase on Base blockchain",
-      "source_urls": [
+        "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization",
         "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base"
       ]
     },
     {
-      "fact": "WisdomTree received SEC no-action letter for tokenized ETF shares, potentially opening $16T market",
+      "fact": "Turkey made first known arrests over promotion of crypto prediction markets; investigators examined 17 prediction markets handling $185.7 billion in global volume.",
       "source_urls": [
-        "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization"
+        "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
+        "https://cointelegraph.com/news/ava-labs-ceo-denies-promoting-prediction-markets-amid-turkey-probe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
-      "fact": "Ether's slump leaves Tether's USDT as crypto's second-largest token",
+      "fact": "U.S. Senator Sherrod Brown won leadership of the Senate Agriculture Committee overseeing CFTC crypto and prediction-market efforts; CFTC is also weighing wider 24/7 trading hours.",
       "source_urls": [
-        "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token"
+        "https://www.coindesk.com/policy/2026/12/15/u-s-senator-sherrod-brown-wins-leadership-of-senate-panel-overseeing-cftc",
+        "https://www.coindesk.com/policy/2026/12/15/u-s-cftc-weighs-wider-trading-hours-hearing-from-crypto-veterans-in-24-7-action"
       ]
     },
     {
-      "fact": "China's 10-year yield hit record low, Bank of America flags recession risk",
+      "fact": "Quantum-computing fears were cited alongside rising rates as drivers of broad crypto declines; AI paper claims cryptographic advance but poses no immediate Bitcoin threat.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/16/china-s-10-year-yield-hits-record-low-and-bank-of-america-flags-recession-risk"
+        "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins",
+        "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
-      "fact": "U.S. OCC opened application window for stablecoin issuers with January deadline",
+      "fact": "Ukraine raised $7.7 million in its first-ever sale of seized crypto for the war effort.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action"
+        "https://www.coindesk.com/business/2026/12/16/ukraine-raises-usd7-7-million-for-war-effort-with-first-ever-sale-of-seized-crypto"
       ]
     },
     {
-      "fact": "Ethereum staking holds up despite 1.5M ETH exit queue; Glamsterdam upgrade may cut exit waits",
-      "source_urls": []
+      "fact": "Dutch Senate passed tax reform keeping crypto subject to unrealized gains tax in 2029.",
+      "source_urls": [
+        "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      ]
     }
   ],
   "asset_impacts": [
     {
       "asset": "BTC",
       "bias": "NEGATIVE",
-      "horizon": "7D",
-      "rationale": "Bitcoin below $43K with $780M ETF outflows, Strategy floor price collapsing to $16K, dollar strength, risk-off sentiment, and Dow Theory sell signal all point to continued downside pressure",
+      "horizon": "24H",
+      "rationale": "Bitcoin fell below $43,000, fell harder than other coins in a sharp downturn for the first time in at least three years, and faced $780M in ETF outflows plus potential Gemini sales.",
       "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/16/live-updates-bitcoin-re-testing-lows-as-stocks-and-u-s-dollar-surge",
-        "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks",
-        "https://www.coindesk.com/markets/2026/12/16/a-100-year-old-wall-street-signal-flashes-red-as-u-s-rates-head-higher-may-foretell-deeper-slide"
+        "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins",
+        "https://www.coindesk.com/business/2026/12/15/gemini-says-it-may-sell-bitcoin-to-meet-redemptions-on-proposed-usd50-million-retail-yield-product"
       ]
     },
     {
       "asset": "ETH",
       "bias": "NEGATIVE",
-      "horizon": "7D",
-      "rationale": "ETH lost second-largest token position to USDT, significant exit queue of 1.5M ETH, though Glamsterdam upgrade may improve staking dynamics",
+      "horizon": "24H",
+      "rationale": "Ether's slump left Tether's USDT as crypto's second-largest token, indicating relative ETH weakness.",
       "source_urls": [
         "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token"
       ]
     },
     {
       "asset": "MARKET",
-      "bias": "NEGATIVE",
+      "bias": "MIXED",
       "horizon": "7D",
-      "rationale": "Broad risk-off with dollar surge, China yield curve signaling recession, Turkey crackdown on prediction markets, US states suing CFTC, Strategy financial distress, Kraken pulling SPAC backing",
+      "rationale": "Negative price action, ETF outflows, quantum/security concerns, and exchange/firm stress contrast with tokenized ETF progress, WisdomTree SEC relief, and protocol upgrades.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/16/china-s-10-year-yield-hits-record-low-and-bank-of-america-flags-recession-risk",
-        "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
-        "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
-        "https://www.coindesk.com/business/2026/12/15/kraken-pulls-backing-from-usd345-million-spac-that-relied-on-its-crypto-industry-connections"
+        "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins",
+        "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization",
+        "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
       "asset": "OTHER",
-      "bias": "POSITIVE",
+      "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Tokenization adoption advancing with BlackRock ETFs on Base and WisdomTree SEC relief for tokenized ETF shares, representing institutional infrastructure progress",
+      "rationale": "Turkey's arrests over crypto prediction markets and Dutch unrealized-gains tax add regulatory friction for non-BTC/ETH crypto sectors.",
       "source_urls": [
-        "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base",
-        "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization"
+        "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
+        "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     }
   ],
-  "future_news_forecasts": [],
+  "future_news_forecasts": [
+    {
+      "forecast": "Regulatory scrutiny of crypto prediction markets and CFTC oversight will intensify following Turkey arrests and Sherrod Brown's Senate Agriculture Committee leadership.",
+      "topic": "REGULATION",
+      "evaluation_question": "Will a U.S. or Turkish regulatory action or official statement specifically targeting crypto prediction markets be reported within 7 days?",
+      "success_criteria": "A news article or official release reports a new enforcement action, charge, hearing, or regulatory statement concerning crypto prediction markets after Dec 16, 2026.",
+      "evaluation_deadline_utc": "2026-12-23T21:00:38.606730+00:00",
+      "time_window": "7D",
+      "probability_pct": 65,
+      "direction": "NEGATIVE",
+      "confidence": "MEDIUM",
+      "rationale": "Turkey made first-known arrests over prediction-market promotion and Brown now leads the panel overseeing CFTC crypto/prediction-market efforts, suggesting continued regulatory focus.",
+      "supporting_source_urls": [
+        "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
+        "https://www.coindesk.com/policy/2026/12/15/u-s-senator-sherrod-brown-wins-leadership-of-senate-panel-overseeing-cftc"
+      ],
+      "invalidation_conditions": "No new prediction-market enforcement, charge, hearing, or official regulatory statement appears within 7 days."
+    },
+    {
+      "forecast": "Tokenized ETF and RWA adoption coverage will expand as WisdomTree SEC relief and BlackRock-Coinbase Base tokenization are implemented.",
+      "topic": "ETF_FLOWS",
+      "evaluation_question": "Will a news article report a new asset manager, ETF, or blockchain-based share launch relying on the WisdomTree no-action relief or Base tokenization within 7 days?",
+      "success_criteria": "A news report names another firm issuing tokenized ETF shares or blockchain-based funds citing the WisdomTree relief or Coinbase Base rollout.",
+      "evaluation_deadline_utc": "2026-12-23T21:00:38.606730+00:00",
+      "time_window": "7D",
+      "probability_pct": 55,
+      "direction": "POSITIVE",
+      "confidence": "LOW",
+      "rationale": "The WisdomTree letter is framed as a blueprint and BlackRock is expanding tokenized iShares ETFs, creating momentum for copycat announcements.",
+      "supporting_source_urls": [
+        "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization",
+        "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base"
+      ],
+      "invalidation_conditions": "No follow-up tokenized ETF or RWA issuance news appears within 7 days."
+    },
+    {
+      "forecast": "Quantum-computing security narratives will continue to affect crypto sentiment despite an AI paper downplaying immediate Bitcoin threats.",
+      "topic": "SECURITY",
+      "evaluation_question": "Will a major exchange, insurer, or protocol announce a post-quantum migration, upgrade, or security warning within 7 days?",
+      "success_criteria": "News reports a post-quantum wallet migration, protocol upgrade, insurer scrutiny, or explicit quantum-security warning from a major crypto firm.",
+      "evaluation_deadline_utc": "2026-12-23T21:00:38.606730+00:00",
+      "time_window": "7D",
+      "probability_pct": 50,
+      "direction": "NEGATIVE",
+      "confidence": "LOW",
+      "rationale": "Quantum fears were cited in the bitcoin decline; Zcash's quantum-resistant upgrade and insurer scrutiny stories show active security-theme coverage.",
+      "supporting_source_urls": [
+        "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins",
+        "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      ],
+      "invalidation_conditions": "No quantum-security announcement or migration news from a major crypto firm appears within 7 days."
+    },
+    {
+      "forecast": "Macro data releases (PPI Dec 17; BEA GDP/Personal Income Dec 23) will shape rate-hike expectations and crypto risk sentiment.",
+      "topic": "MACRO",
+      "evaluation_question": "Will PPI, GDP, or Personal Income releases within the next 7 days be accompanied by news linking the data to Fed rate plans or crypto market moves?",
+      "success_criteria": "A news article explicitly connects the scheduled PPI/GDP/Personal Income release to interest-rate expectations and crypto price or risk-asset behavior.",
+      "evaluation_deadline_utc": "2026-12-23T21:00:38.606730+00:00",
+      "time_window": "7D",
+      "probability_pct": 60,
+      "direction": "MIXED",
+      "confidence": "MEDIUM",
+      "rationale": "Existing coverage links dollar strength, Fed tightening, and rate hikes to crypto declines; the BLS calendar lists PPI on Dec 17 and BEA lists GDP/Personal Income on Dec 23.",
+      "supporting_source_urls": [
+        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+        "https://www.bea.gov/news/schedule",
+        "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain"
+      ],
+      "invalidation_conditions": "The releases occur without any news tying them to rate expectations or crypto market direction."
+    }
+  ],
   "upcoming_events": [
     {
-      "event": "U.S. Bureau of Economic Analysis: GDP (Third Estimate), Corporate Profits, State GDP for Q3 2026",
-      "scheduled_at": "2026-12-23T13:30:00+00:00",
+      "event": "U.S. Bureau of Labor Statistics Producer Price Index for November 2026 release",
+      "scheduled_at": "2026-12-17T08:30:00-05:00",
       "importance": "HIGH",
-      "what_to_watch": "Final Q3 GDP reading and corporate profits data for macro recession signals",
+      "what_to_watch": "PPI data and any news linking it to Federal Reserve rate expectations and crypto/risk-asset sentiment.",
+      "source_urls": [
+        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+      ]
+    },
+    {
+      "event": "U.S. Bureau of Economic Analysis GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 release",
+      "scheduled_at": "2026-12-23T08:30:00-05:00",
+      "importance": "MEDIUM",
+      "what_to_watch": "GDP revision and corporate profits data for signals on U.S. economic strength and monetary policy outlook.",
       "source_urls": [
         "https://www.bea.gov/news/schedule"
       ]
     },
     {
-      "event": "U.S. Bureau of Economic Analysis: Personal Income and Outlays for November 2026",
-      "scheduled_at": "2026-12-23T13:30:00+00:00",
+      "event": "U.S. Bureau of Economic Analysis Personal Income and Outlays, November 2026 release",
+      "scheduled_at": "2026-12-23T08:30:00-05:00",
       "importance": "MEDIUM",
-      "what_to_watch": "Consumer spending and inflation trajectory for Fed policy outlook",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
-      ]
-    },
-    {
-      "event": "U.S. Bureau of Economic Analysis: U.S. International Transactions and Investment Position Q3 2026",
-      "scheduled_at": "2026-12-18T13:30:00+00:00",
-      "importance": "MEDIUM",
-      "what_to_watch": "Capital flows and dollar dynamics affecting crypto risk appetite",
+      "what_to_watch": "Personal income and spending data for consumer-strength and inflation signals.",
       "source_urls": [
         "https://www.bea.gov/news/schedule"
       ]
     }
   ],
   "limitations": [
-    "Analysis based solely on provided news articles from Dec 14-16, 2026; no real-time price data or on-chain metrics beyond reported figures",
-    "FOMC calendar shows no meetings in next 7 days (last was Dec 8-9, next scheduled for 2027)",
-    "BLS schedule shows no major employment/inflation releases in next 7 days (last PPI was Dec 15)",
-    "Turkey arrest details limited to CoinDesk summary; full legal scope unclear",
-    "Strategy floor price calculation methodology not fully detailed in sources",
-    "Quantum threat timeline highly speculative; AI paper claims not independently verified",
-    "OCC stablecoin application window deadline not explicitly dated in sources",
-    "ZKsync governance change implications for protocol security not fully analyzed",
-    "5 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-    "4 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+    "No official FOMC meeting occurs within the next seven days per the supplied Fed calendar; the last 2026 meeting was Dec 8-9.",
+    "Price references in article summaries are treated as untrusted reported claims, not independently verified market data.",
+    "Forecasts are probabilistic and based solely on supplied article text; no trading signals, price targets, or entries are implied.",
+    "Calendar times are Eastern Time per the BLS notice and are represented with -05:00 offset; no DST adjustment was independently verified."
   ],
-  "generated_at": "2026-12-16T17:55:13.589773+00:00",
+  "generated_at": "2026-12-16T21:01:19.795377+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 169.688,
+  "ai_latency_seconds": 41.188,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
     "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
     "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/aave-proposal-scale-back-token-borrowing-risks-revenue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/ava-labs-ceo-denies-promoting-prediction-markets-amid-turkey-probe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/bank-of-england-final-rules-systemic-sterling-stablecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/drift-frozen-crypto-assets-recovery-efforts-velocity?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/ethereum-staking-holds-up-exit-queue-figment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/wisdomtree-gets-sec-no-action-letter-for-tokenized-etf-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://www.bea.gov/news/schedule",
     "https://www.coindesk.com/business/2026/12/15/gemini-says-it-may-sell-bitcoin-to-meet-redemptions-on-proposed-usd50-million-retail-yield-product",
     "https://www.coindesk.com/business/2026/12/15/kraken-pulls-backing-from-usd345-million-spac-that-relied-on-its-crypto-industry-connections",
     "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
+    "https://www.coindesk.com/business/2026/12/16/ukraine-raises-usd7-7-million-for-war-effort-with-first-ever-sale-of-seized-crypto",
     "https://www.coindesk.com/coindesk-indices/2026/12/16/crypto-long-and-short-pre-ipo-perpetuals-called-anthropic-s-open-within-0-2",
     "https://www.coindesk.com/daybook-us/2026/12/15/australia-sold-half-its-gold-and-that-makes-bitcoin-s-future-at-central-banks-look-shakier",
     "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token",
@@ -187,13 +255,12 @@
     "https://www.coindesk.com/markets/2026/12/16/2026-in-review-war-in-iran-ai-euphoria-and-crypto-capitulation",
     "https://www.coindesk.com/markets/2026/12/16/a-100-year-old-wall-street-signal-flashes-red-as-u-s-rates-head-higher-may-foretell-deeper-slide",
     "https://www.coindesk.com/markets/2026/12/16/china-s-10-year-yield-hits-record-low-and-bank-of-america-flags-recession-risk",
+    "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins",
     "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks",
     "https://www.coindesk.com/opinion/2026/12/15/treasury-s-financial-surveillance-dragnet-just-hit-a-wall",
     "https://www.coindesk.com/opinion/2026/12/16/bitcoin-s-obituaries-are-back-and-that-s-a-good-thing",
-    "https://www.coindesk.com/policy/2026/12/14/massachusetts-top-court-re-opens-door-for-state-to-halt-kalshi-sports-betting",
-    "https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule",
-    "https://www.coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
     "https://www.coindesk.com/policy/2026/12/15/u-s-cftc-weighs-wider-trading-hours-hearing-from-crypto-veterans-in-24-7-action",
+    "https://www.coindesk.com/policy/2026/12/15/u-s-senator-sherrod-brown-wins-leadership-of-senate-panel-overseeing-cftc",
     "https://www.coindesk.com/policy/2026/12/15/u-s-senator-warren-previews-next-year-grilling-trump-banking-chief-over-world-liberty",
     "https://www.coindesk.com/tech/2026/12/15/quantum-computers-are-noisy-researchers-may-have-a-way-to-fix-that",
     "https://www.coindesk.com/tech/2026/12/16/live-updates-bitcoin-re-testing-lows-as-stocks-and-u-s-dollar-surge",
@@ -202,11 +269,6 @@
     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   ],
   "telegram_notification": {
-    "status": "SENT",
-    "message_id": 716,
-    "chat_type": "private",
-    "chat_title": null,
-    "chat_username": "Raashid289711",
-    "chat_matches_config": true
+    "status": "SKIPPED"
   }
 }
