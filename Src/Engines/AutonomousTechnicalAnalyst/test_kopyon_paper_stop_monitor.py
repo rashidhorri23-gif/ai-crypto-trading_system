@@ -82,16 +82,17 @@ class PaperStopMonitorTests(unittest.TestCase):
         self.assertEqual(trade["exit_trigger_price"], 96.0)
         self.assertGreater(trade["exit_price_gap_percent"], 0)
 
-    def test_legacy_trade_only_checks_latest_candle_on_first_run(self):
-        ledger = {"trades": [self.trade("LONG")]}
+    def test_candles_before_trade_open_are_ignored(self):
+        trade = self.trade("LONG")
+        trade["opened_at"] = "2026-12-16T12:00:00+00:00"
+        ledger = {"trades": [trade]}
         candles = {"BTC-USDT-SWAP": [
-            self.candle(ts=1797422100000, low=90),
-            self.candle(ts=1797422160000, low=90),
-            self.candle(ts=1797422220000, low=99),
+            self.candle(ts=1797422340000, low=90),
+            self.candle(ts=1797422400000, low=99),
+            self.candle(ts=1797422460000, low=99),
         ]}
         update_paper_trades(ledger, candles, self.now)
         self.assertEqual(ledger["trades"][0]["status"], "OPEN")
-        self.assertEqual(ledger["trades"][0]["last_stop_monitor_candle_ts"], 1797422220000)
 
     def test_monitor_uses_one_public_fetch_per_unique_instrument_and_no_kopyon(self):
         ledger = {"trades": [self.trade("LONG"), {**self.trade("SHORT"), "trade_key": "second"}]}
