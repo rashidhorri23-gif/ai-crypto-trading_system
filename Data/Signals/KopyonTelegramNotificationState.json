@@ -83,7 +83,10 @@
     "binance-copy-trading:5289279989880956161:GMTUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:MAGICUSDT|SHORT|None",
     "okx-copy-trading:7D34F0975D241797:4190159689722961920",
-    "okx-copy-trading:7D34F0975D241797:4190159328274620416"
+    "okx-copy-trading:7D34F0975D241797:4190159328274620416",
+    "binance-copy-trading:5289279989880956161:TRUMPUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:ASTERUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:CRVUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
@@ -94,7 +97,8 @@
     "paper-close:2026-12-15T07:53:06.183714+00:00:1",
     "paper-close:2026-12-15T12:05:12.911806+00:00:1",
     "paper-open:2026-12-16T03:18:41.964785+00:00:1",
-    "paper-close:2026-12-16T03:18:41.964785+00:00:9"
+    "paper-close:2026-12-16T03:18:41.964785+00:00:9",
+    "paper-open:2026-12-16T14:40:36.951221+00:00:1"
   ],
   "sent_diagnostic_keys": [
     "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0",
