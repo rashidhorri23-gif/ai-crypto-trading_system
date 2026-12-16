@@ -114,25 +114,18 @@ def update_paper_trades(ledger, candles_by_instrument, observed_at=None):
             errors.append({"instrument": instrument, "reason": "NO_CONFIRMED_CANDLES"})
             continue
 
-        previous_ts = trade.get("last_stop_monitor_candle_ts")
-        if previous_ts is None:
-            # For legacy positions, never replay old candles on first monitor startup.
-            new_candles = candles[-1:]
+        opened_at = trade.get("opened_at")
+        if opened_at:
+            opened_ms = int(datetime.fromisoformat(str(opened_at).replace("Z", "+00:00")).timestamp() * 1000)
+            new_candles = [c for c in candles if c["timestamp_ms"] >= opened_ms]
         else:
-            new_candles = [c for c in candles if c["timestamp_ms"] > int(previous_ts)]
+            # Legacy records without an opening timestamp are checked only against the latest candle.
+            new_candles = candles[-1:]
         if not new_candles:
             continue
 
         for candle in new_candles:
             checked += 1
-            trade["last_stop_monitor_candle_ts"] = candle["timestamp_ms"]
-            trade["last_price"] = candle["close"]
-            trade["last_roi_percent"] = _paper_roi(
-                float(trade["entry_price"]), candle["close"],
-                float(trade["leverage"]), trade["side"],
-            ) * 100.0
-            trade["last_checked_at"] = observed_at.isoformat()
-            trade["last_price_status"] = "OK"
             outcome = _candle_exit(trade, candle)
             if outcome is None:
                 continue
