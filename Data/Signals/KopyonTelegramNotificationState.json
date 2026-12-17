@@ -70,7 +70,8 @@
     "binance-copy-trading:5289279989880956161:BOMEUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:1000PEPEUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:LTCUSDT|SHORT|None:prices-v2",
-    "binance-copy-trading:5289279989880956161:LITUSDT|SHORT|None:prices-v2"
+    "binance-copy-trading:5289279989880956161:LITUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:FILUSDT|SHORT|None:prices-v2"
   ],
   "sent_signal_keys": [
     "okx-copy-trading:7D34F0975D241797:4178300648256249856",
