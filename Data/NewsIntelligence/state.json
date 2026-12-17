@@ -2,6 +2,156 @@
   "version": 1,
   "articles": [
     {
+      "id": "168b390388c88cd3a7a257802372c6b4764016f550b4262cf0668190410f4bd0",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats",
+      "summary": "The Ethereum layer-2 network is targeting the first quarter of 2027 for accounts that can use quantum-resistant signatures.",
+      "url": "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
+      "published_at": "Thu, 17 Dec 2026 18:00:00 +0000",
+      "collected_at": "2026-12-17T20:32:24.174750+00:00"
+    },
+    {
+      "id": "a04b11fcafd9c2737e69a687634d3ef7edf956ecf824cb077c91990b30e75a95",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets",
+      "summary": "",
+      "url": "https://www.coindesk.com/coindesk-indices/2026/12/17/crypto-for-advisors-payments-trust-and-ai-the-year-in-digital-assets",
+      "published_at": "Thu, 17 Dec 2026 16:11:38 +0000",
+      "collected_at": "2026-12-17T20:32:24.174811+00:00"
+    },
+    {
+      "id": "a9e8aa329331f8bebe92c62e6b8f9e26c67e76ad91dbbbe5fa59f01b2267a702",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package",
+      "summary": "Crypto exchange KuCoin rejected the allegations that it had undermined EU sanctions and reiterated its intention to challenge the decision.",
+      "url": "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
+      "published_at": "Thu, 17 Dec 2026 16:09:17 +0000",
+      "collected_at": "2026-12-17T20:32:24.174835+00:00"
+    },
+    {
+      "id": "cdc7cef00240114ac2ee430fbeb7cb1fe4a18ecf94e9d5cf46a8f7daee683c24",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
+      "summary": "S&P Global Ratings assessed four major blockchains, highlighting concerns over network security, reliability and centralization as DeFi faces market pressure.",
+      "url": "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Thu, 17 Dec 2026 20:05:06 +0000",
+      "collected_at": "2026-12-17T20:32:24.219337+00:00"
+    },
+    {
+      "id": "d10a8e0b0b49b55ac201ffdfcf3f113a5c0b655ee411aa6c7085f3c818ac2fe5",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Russia, Brazil move to close gaps in crypto regulation",
+      "summary": "Russian lawmakers approved a stablecoin tax exemption, while Brazil’s Senate passed a bill to shield customers’ crypto assets from corporate creditors.",
+      "url": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Thu, 17 Dec 2026 18:45:33 +0000",
+      "collected_at": "2026-12-17T20:32:24.219389+00:00"
+    },
+    {
+      "id": "7107fe8fb713f882089d0662f83e936685f2c81e1a11045111ca11bee40ce120",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+      "summary": "Bitcoin jumped nearly 5% on Thursday despite tighter monetary policy in Europe and over $1 billion in ETF outflows across five trading sessions.",
+      "url": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Thu, 17 Dec 2026 17:35:38 +0000",
+      "collected_at": "2026-12-17T20:32:24.219427+00:00"
+    },
+    {
+      "id": "697124b89eb1b80997fd5affde5e5c2cc11bf504dcf967f41d8fba76f4ee0446",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
+      "summary": "With sweeping crypto legislation unlikely to advance, advocacy groups are prioritizing lawmaker education, bipartisan engagement and federal rulemaking.",
+      "url": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Thu, 17 Dec 2026 17:12:06 +0000",
+      "collected_at": "2026-12-17T20:32:24.219447+00:00"
+    },
+    {
+      "id": "1407b669a9f18ac9e411b6c968a9815e6f40bc902f659fa6245edf138f8c690c",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%",
+      "summary": "Bitcoin Magazine Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10% The bitcoin price held above $46,000 Thursday afternoon after reaching $46,444.44 at 1:15 p.m. ET, as Strategy and Strive rose about 10% and a chip-led rally lifted the S&#038;P 500 2.8%. This post Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10% first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-above-46000",
+      "published_at": "Thu, 17 Dec 2026 19:19:08 +0000",
+      "collected_at": "2026-12-17T20:32:24.467339+00:00"
+    },
+    {
+      "id": "762bf9f1319d471754dd64b3deb006d8865b729e8dc24b49270a8cbc82ad36c4",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Solo Bitcoin Miner Wins 3.1379 BTC Block as Bitcoin’s Smallest Rigs Beat Long Odds",
+      "summary": "Bitcoin Magazine Solo Bitcoin Miner Wins 3.1379 BTC Block as Bitcoin’s Smallest Rigs Beat Long Odds A solo miner running a Bitaxe, an open-source home mining device, found&#160;Bitcoin block 980,373&#160;through Public Pool at 12:56 a.m. ET on Wednesday and collected the full reward of 3.13790601 BTC, worth about $141,000 at the time, against odds of about 1 in 402 million per block. The reward is the 3.125 BTC block subsidy plus [&#8230;] This post Solo Bitcoin Miner Wins 3.1379 BTC Block as Bitcoin’s Smallest Rigs Beat Long Odds first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/solo-bitcoin-miner-wins-3-1379-btc-block",
+      "published_at": "Thu, 17 Dec 2026 19:09:08 +0000",
+      "collected_at": "2026-12-17T20:32:24.467404+00:00"
+    },
+    {
+      "id": "1aab6d504338bfaa732a7b52556ec3ab14d9171cf94f6a31a08f8667135da41e",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Bitcoin’s “Existential Crisis” is A Buying Opportunity | Frank Corva",
+      "summary": "&#9654; Bitcoin Magazine Bitcoin’s “Existential Crisis” is A Buying Opportunity | Frank Corva Bitcoin journalist and Fedi content producer Frank Corva explains why the Bitcoin community feels like it is in an existential crisis. This post Bitcoin’s “Existential Crisis” is A Buying Opportunity | Frank Corva first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/bitcoins-existential-crisis-is-a-buying-opportunity-frank-corva",
+      "published_at": "Thu, 17 Dec 2026 18:35:29 +0000",
+      "collected_at": "2026-12-17T20:32:24.467459+00:00"
+    },
+    {
+      "id": "3fa05b3e6e516ca4d8e3043dd802d83e0ff242dffcffcd6fe3e7903302e58c43",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin",
+      "summary": "Bitcoin Magazine European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin The European Central Bank raised its deposit rate to 2.75% on Thursday as staff lifted their inflation forecasts, while the Bank of England held at 4% but said a further increase “as soon as February is possible.” This post European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england",
+      "published_at": "Thu, 17 Dec 2026 16:55:00 +0000",
+      "collected_at": "2026-12-17T20:32:24.467499+00:00"
+    },
+    {
+      "id": "cba9c488bb789bfba5acdbbd0caa0ee9586d54adbee0d9e54849c92f3854217f",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000",
+      "summary": "Bitcoin Magazine US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000 Initial jobless claims fell by 14,000 to 181,000 last week, while November housing starts dropped 7.1% and the Philadelphia Fed’s factory index slid to 2.3, and the bitcoin price climbed above $46,000 after the stock market open. This post US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000",
+      "published_at": "Thu, 17 Dec 2026 15:45:00 +0000",
+      "collected_at": "2026-12-17T20:32:24.467531+00:00"
+    },
+    {
+      "id": "8180dba282188de8894965218fad4ac6950895f87cb054187a78256b8e3027b4",
+      "source": "Federal Reserve",
+      "source_type": "official_macro",
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "published_at": "Thu, 17 Dec 2026 20:30:00 GMT",
+      "collected_at": "2026-12-17T20:32:24.508389+00:00"
+    },
+    {
+      "id": "1908d4b44d849fd5465a8b5b4ce8bfd426cb99e49355fdaa12d9e8eb228ee7af",
+      "source": "Federal Reserve",
+      "source_type": "official_macro",
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "collected_at": "2026-12-17T20:32:24.508436+00:00"
+    },
+    {
+      "id": "716d09a45ee613454462f4ec66f73da12eeddb5e79c928bbe29fb50c9b18309d",
+      "source": "Federal Reserve",
+      "source_type": "official_macro",
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "collected_at": "2026-12-17T20:32:24.508456+00:00"
+    },
+    {
       "id": "cf764b22d50962824fbb11b09c66763e177a80e3c5ee555c3c4ea4fa61771878",
       "source": "Cointelegraph",
       "source_type": "crypto_media",
@@ -6281,266 +6431,119 @@
     }
   ],
   "last_report": {
-    "executive_summary": "On Dec. 17, 2026, Bitcoin reclaimed $45,000 alongside tech stocks and a weaker dollar, while later news showed Bitcoin falling below $43,000 with $780 million in ETF outflows on Dec. 16. The news flow is mixed: tokenization growth (Kraken parent/Payward xPO, BlackRock Coinbase Base tokens), quantum-resistant upgrades by Zcash, SEC staff guidance on DeFi lending, and record $10 billion crypto theft in 2026 create opposing forces. Official calendars show today’s U.S. Import and Export Price Indexes release and upcoming BEA releases on Dec. 18–23; no FOMC meeting occurs within the next seven days. Alert level is MEDIUM due to security headlines, ETF outflows, macro data timing, and lack of near‑term scheduled Fed events.",
+    "executive_summary": "Today's crypto news landscape is dominated by quantum security upgrades across multiple Layer-2 and privacy networks, significant EU sanctions actions targeting crypto firms tied to Kyrgyzstan and Russia, and mixed regulatory developments including Dutch tax reforms and US political appointments affecting crypto oversight. There is also notable activity in tokenization, ETF outflows, and security incidents highlighting ongoing maturation and risk themes.",
     "overall_news_bias": "MIXED",
     "alert_level": "MEDIUM",
     "bias_horizon": "7D",
     "confidence": "MEDIUM",
     "key_facts": [
       {
-        "fact": "Bitcoin reclaimed $45,000 on Dec. 17, 2026 as the dollar eased and tech stocks rallied; the Crypto Fear & Greed Index remained in extreme fear ahead of the ECB rate decision.",
+        "fact": "Coinbase's Base layer-2 network is targeting Q1 2027 for quantum-resistant signature accounts, enlisting Aave, Uniswap and 31 others.",
         "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
+          "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats"
         ]
       },
       {
-        "fact": "Bitcoin later sank below $43,000 on Dec. 16 as investors pulled $780 million from ETFs, with rate hike expectations in the UK and Japan and renewed US‑China trade tensions cited.",
+        "fact": "EU's 22nd Russia sanctions package targets crypto payment networks linked to A7 and bans transactions with platforms in Kyrgyzstan.",
         "source_urls": []
       },
       {
-        "fact": "Crypto theft reached a record $10 billion in 2026; suspected North Korean hackers stole nearly $8 billion as new AI models coincided with more code‑related exploits.",
+        "fact": "Zcash has activated quantum-resistant payments in its latest network upgrade (NU8), enabling hash-based signature secured fund movements.",
         "source_urls": []
       },
       {
-        "fact": "Zcash Network Upgrade 8 added quantum‑resistant protection to public wallets on Dec. 17, 2026; new Sapling deposits will halt and node operators were urged to install Zebra 8.0.0.",
-        "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch"
-        ]
-      },
-      {
-        "fact": "SEC staff stated certain DeFi lending activities do not require registration; decentralized lending protocols hold nearly $37 billion TVL, with Aave and Morpho over half.",
+        "fact": "Solana co-founder has proposed quantum-resistant block finality for Q1 2027, allowing validators to use quantum-resistant signatures without changing user transaction signing.",
         "source_urls": []
       },
       {
-        "fact": "Kraken’s parent Payward extended tokenized stock offerings to private markets via xPO, with three firms lined up to raise $1 billion without an IPO.",
+        "fact": "Kraken's parent company (Payward) is extending its tokenized stock business (xPO platform) into private markets, aiming to help three firms raise $1 billion without an IPO.",
         "source_urls": [
           "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public"
         ]
       },
       {
-        "fact": "BlackRock expanded iShares ETF reach via Coinbase tokenized funds on Base, covering 11 BlackRock ETFs.",
+        "fact": "EU cuts off Kyrgyzstan's entire crypto sector in latest Russia sanctions package, with KuCoin rejecting allegations of undermining sanctions.",
         "source_urls": [
-          "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base"
+          "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
         ]
       },
       {
-        "fact": "The U.S. Import and Export Price Indexes for November 2026 are scheduled for release today, Dec. 17, 2026, at 8:30 AM ET.",
+        "fact": "Dutch Senate passed tax reform keeping crypto subject to unrealized gains tax in 2029, with a shift to taxing only realized gains pending further legislation.",
+        "source_urls": []
+      },
+      {
+        "fact": "U.S. Senator Sherrod Brown wins leadership of Senate panel overseeing CFTC, which will play a major role in crypto and prediction market oversight.",
         "source_urls": [
-          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+          "https://www.coindesk.com/policy/2026/12/15/u-s-senator-sherrod-brown-wins-leadership-of-senate-panel-overseeing-cftc"
         ]
       },
       {
-        "fact": "The BEA calendar lists U.S. International Transactions and Investment Position (Q3 2026) on Dec. 18 at 8:30 AM and GDP third estimate, corporate profits, state GDP and state personal income on Dec. 23 at 8:30 AM.",
-        "source_urls": [
-          "https://www.bea.gov/news/schedule"
-        ]
+        "fact": "Robinhood has joined crypto firms seeking US national bank charters, following OKX and MoonPay.",
+        "source_urls": []
       },
       {
-        "fact": "The next scheduled FOMC meeting after the Dec. 8–9, 2026 meeting is not within the next seven days; no FOMC meeting is listed between Dec. 17 and Dec. 24, 2026.",
-        "source_urls": [
-          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-        ]
+        "fact": "Fireblocks claims its security tool prevented $500M in potential crypto theft by detecting AI-powered attack tools in over half of API key compromise incidents since September.",
+        "source_urls": []
       }
     ],
     "asset_impacts": [
       {
         "asset": "BTC",
         "bias": "MIXED",
-        "horizon": "24H",
-        "rationale": "Same‑day headlines show Bitcoin reclaiming $45,000 with tech stocks and a weaker dollar, while prior‑day coverage reports a drop below $43,000 on $780 million ETF outflows and extreme fear readings.",
-        "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
-        ]
-      },
-      {
-        "asset": "BTC",
-        "bias": "NEGATIVE",
         "horizon": "7D",
-        "rationale": "Record 2026 crypto theft, quantum‑related warnings, Bitcoin falling harder than other coins for the first time in three years, and heavy ETF outflows weigh on Bitcoin over the week.",
-        "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins"
-        ]
+        "rationale": "Bitcoin shows price volatility with reclaiming $45K and sinking below $43K in same day coverage; ETF outflows of $780M and mixed market sentiment create short-term pressure, but tech stock rallies and ECB rate decisions provide offsetting support. Quantum security upgrades across ecosystems may boost long-term confidence but not immediate price action.",
+        "source_urls": []
       },
       {
         "asset": "ETH",
-        "bias": "MIXED",
+        "bias": "NEUTRAL",
         "horizon": "7D",
-        "rationale": "Ethereum’s slump left USDT as crypto’s second‑largest token, yet staking held up despite a 1.52 million ETH exit queue and the Glamsterdam upgrade may cut exit waits.",
-        "source_urls": [
-          "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token"
-        ]
+        "rationale": "Ethereum staking exit queue at 1.52M ETH; S&P Global rates Ethereum lowest risk for DeFi lending; no major protocol changes or price catalysts in today's headlines. Focus on exit queue dynamics and institutional rating.",
+        "source_urls": []
+      },
+      {
+        "asset": "SOL",
+        "bias": "NEUTRAL",
+        "horizon": "7D",
+        "rationale": "Solana co-founder's quantum-resistant proposal is a long-term tech development with no immediate price impact observed. Tokenized stocks growing via memecoin pairings per Birdeye report, but SOL-specific catalysts are absent today.",
+        "source_urls": []
       },
       {
         "asset": "MARKET",
         "bias": "MIXED",
         "horizon": "7D",
-        "rationale": "Tokenization and quantum‑resistant tech announcements are constructive, while record theft, ETF outflows, ETH slump, and Turkey arrests over prediction markets create downside risks.",
-        "source_urls": [
-          "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public",
-          "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base"
-        ]
+        "rationale": "Macro backdrop: ECB hiked rates as expected, Bank of England held steady, Nasdaq up 3% on Nvidia surge. Crypto markets correlate with risk-on/off sentiment. ETF outflows ($780M+), quantum security upgrades, and regulatory shifts (Dutch tax, EU sanctions) create divergent forces. US political appointment (Brown to CFTC panel) may shift regulatory tone.",
+        "source_urls": []
       }
     ],
-    "future_news_forecasts": [
-      {
-        "forecast": "Macroeconomic data releases scheduled for Dec. 18–23 will influence crypto news coverage and sentiment, particularly inflation/growth releases and ECB/UK/Japan rate developments mentioned in recent articles.",
-        "topic": "MACRO",
-        "evaluation_question": "Will a BEA or BLS macro data release between Dec. 18 and Dec. 23, 2026 be covered in crypto news with explicit linkage to Bitcoin, crypto ETFs, or market sentiment?",
-        "success_criteria": "A published crypto news article from Dec. 18–23 explicitly connects a scheduled BEA/BLS release (e.g., GDP, personal income, international transactions) to crypto market moves, ETF flows, or trader sentiment.",
-        "evaluation_deadline_utc": "2026-12-24T00:00:00+00:00",
-        "time_window": "7D",
-        "probability_pct": 65,
-        "direction": "MIXED",
-        "confidence": "MEDIUM",
-        "rationale": "Official BEA and BLS calendars establish releases on Dec. 18 and Dec. 23; recent crypto coverage already ties ECB, UK, Japan rate decisions and chip/trade tensions to Bitcoin, suggesting macro links will continue, but explicit coverage is not guaranteed.",
-        "supporting_source_urls": [
-          "https://www.bea.gov/news/schedule",
-          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
-        ],
-        "invalidation_conditions": [
-          "No crypto news article between Dec. 18–23 mentions any scheduled BEA/BLS macro release in connection with crypto markets, ETF flows, or sentiment."
-        ]
-      },
-      {
-        "forecast": "Crypto security and theft narratives will remain prominent through year‑end following Chainalysis’s record $10 billion theft report and Fireblocks’ AI‑theft prevention claims.",
-        "topic": "SECURITY",
-        "evaluation_question": "Will at least two additional crypto news articles between Dec. 18 and Dec. 23 report on theft, hacks, AI‑driven exploits, or security prevention?",
-        "success_criteria": "Two or more distinct crypto news articles published Dec. 18–23 cover crypto theft, hacking, AI‑related security threats, or security tools preventing theft.",
-        "evaluation_deadline_utc": "2026-12-24T00:00:00+00:00",
-        "time_window": "7D",
-        "probability_pct": 60,
-        "direction": "NEGATIVE",
-        "confidence": "MEDIUM",
-        "rationale": "The record $10 billion theft figure and AI‑related threat coverage establish a current security news theme; recurrence is plausible but not guaranteed.",
-        "supporting_source_urls": [],
-        "invalidation_conditions": [
-          "Fewer than two crypto news articles on theft, hacks, AI exploits, or security prevention are published between Dec. 18 and Dec. 23."
-        ]
-      },
-      {
-        "forecast": "Quantum‑resistance news will continue with project upgrades and insurer scrutiny, though no immediate Bitcoin threat is asserted.",
-        "topic": "TECHNOLOGY",
-        "evaluation_question": "Will at least one crypto news article between Dec. 18 and Dec. 23 announce a quantum‑resistant upgrade, test, or insurance‑industry reaction to post‑quantum plans?",
-        "success_criteria": "One or more crypto news articles published Dec. 18–23 cover a quantum‑resistant network upgrade, consensus change, or insurer underwriting stance on post‑quantum cryptography.",
-        "evaluation_deadline_utc": "2026-12-24T00:00:00+00:00",
-        "time_window": "7D",
-        "probability_pct": 50,
-        "direction": "NEUTRAL",
-        "confidence": "LOW",
-        "rationale": "Zcash NU8, Solana’s Q1 2027 quantum‑resistant finality proposal, and insurer scrutiny articles show an active quantum theme, but no scheduled event forces continuation.",
-        "supporting_source_urls": [
-          "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch"
-        ],
-        "invalidation_conditions": [
-          "No crypto news article between Dec. 18–23 mentions quantum resistance, post‑quantum cryptography, or related upgrades."
-        ]
-      },
-      {
-        "forecast": "Tokenization of stocks and funds will see further announcements as issuers and platforms pursue private‑market and ETF tokenization.",
-        "topic": "ADOPTION",
-        "evaluation_question": "Will at least one crypto news article between Dec. 18 and Dec. 23 announce a new tokenized stock, fund, or private‑market issuance platform?",
-        "success_criteria": "One or more crypto news articles published Dec. 18–23 report a new tokenized equity, ETF, fund, or private‑market tokenization launch or partnership.",
-        "evaluation_deadline_utc": "2026-12-24T00:00:00+00:00",
-        "time_window": "7D",
-        "probability_pct": 45,
-        "direction": "POSITIVE",
-        "confidence": "LOW",
-        "rationale": "Payward/xPO and BlackRock/Coinbase Base tokenization articles show momentum, but no upcoming scheduled tokenization event is established in the supplied sources.",
-        "supporting_source_urls": [
-          "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public",
-          "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base"
-        ],
-        "invalidation_conditions": [
-          "No crypto news article between Dec. 18–23 announces a new tokenized stock, fund, or private‑market issuance."
-        ]
-      },
-      {
-        "forecast": "Crypto ETF coverage will remain centered on outflows, product closures, and uncertain 2027 recovery rather than new inflows.",
-        "topic": "ETF_FLOWS",
-        "evaluation_question": "Will crypto news between Dec. 18 and Dec. 23 report ETF outflows, closures, or weak 2027 recovery without offsetting reports of large new crypto ETF inflows?",
-        "success_criteria": "Crypto news articles published Dec. 18–23 emphasize ETF withdrawals, product closures, or uncertain 2027 recovery, with no major new inflow announcements outweighing them.",
-        "evaluation_deadline_utc": "2026-12-24T00:00:00+00:00",
-        "time_window": "7D",
-        "probability_pct": 55,
-        "direction": "NEGATIVE",
-        "confidence": "LOW",
-        "rationale": "Recent coverage of $780 million ETF outflows and uncertain 2027 ETF recovery sets a negative near‑term tone; reversal is possible but not evidenced by scheduled events.",
-        "supporting_source_urls": [],
-        "invalidation_conditions": [
-          "Multiple crypto news articles between Dec. 18–23 report significant new crypto ETF inflows that clearly offset prior outflows."
-        ]
-      }
-    ],
-    "upcoming_events": [
-      {
-        "event": "U.S. Import and Export Price Indexes for November 2026 release",
-        "scheduled_at": "2026-12-17T08:30:00-05:00",
-        "importance": "MEDIUM",
-        "what_to_watch": "Crypto news reaction to import/export price data and any linkage to dollar strength, trade tensions, or Bitcoin price moves.",
-        "source_urls": [
-          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
-        ]
-      },
-      {
-        "event": "BEA release: U.S. International Transactions and Investment Position, 3rd Quarter 2026",
-        "scheduled_at": "2026-12-18T08:30:00-05:00",
-        "importance": "MEDIUM",
-        "what_to_watch": "Whether crypto media connects the international transactions release to crypto market sentiment, dollar, or capital flows.",
-        "source_urls": [
-          "https://www.bea.gov/news/schedule"
-        ]
-      },
-      {
-        "event": "BEA release: Experimental Quarterly Consumer Spending by State data",
-        "scheduled_at": "2026-12-18T10:00:00-05:00",
-        "importance": "LOW",
-        "what_to_watch": "Minor macro data release; watch for any crypto‑related commentary tying state consumer spending to digital assets.",
-        "source_urls": [
-          "https://www.bea.gov/news/schedule"
-        ]
-      },
-      {
-        "event": "BEA release: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-        "scheduled_at": "2026-12-23T08:30:00-05:00",
-        "importance": "MEDIUM",
-        "what_to_watch": "Crypto news coverage linking third‑quarter GDP or corporate profits to Bitcoin, Ethereum, or ETF flows.",
-        "source_urls": [
-          "https://www.bea.gov/news/schedule"
-        ]
-      },
-      {
-        "event": "BEA release: Personal Income and Outlays, November 2026",
-        "scheduled_at": "2026-12-23T08:30:00-05:00",
-        "importance": "MEDIUM",
-        "what_to_watch": "Crypto news reaction to personal income/outlays data and potential implications for risk assets.",
-        "source_urls": [
-          "https://www.bea.gov/news/schedule"
-        ]
-      }
-    ],
+    "future_news_forecasts": [],
+    "upcoming_events": [],
     "limitations": [
-      "Analysis is restricted to supplied article summaries and calendar extracts; full article contents were not available, so some details rely on summaries only.",
-      "Price movements described in articles are treated as reported news claims, not independently verified market data; no price charts or external market data were used.",
-      "No FOMC meeting occurs within the next seven days per the supplied Fed calendar; the most recent meeting was Dec. 8–9, 2026, so no rate decision is forecast in this window.",
-      "Forecasts are probabilistic and based on recent news themes rather than scheduled crypto‑specific events; actual news may diverge.",
-      "19 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+      "No officially scheduled crypto-specific events (token launches, hard forks, regulatory hearings) were found in the supplied calendars for the next 7 days from 2026-12-17T20:32:25+00:00.",
+      "Federal Reserve FOMC calendar shows next meeting is January 27-28, 2027, outside the 7-day window.",
+      "BLS and BEA release schedules contain macroeconomic data releases but no direct crypto market events within the window.",
+      "All forecasts are derived from article content and calendar metadata only; no external market data, price charts, or trader sentiment was used.",
+      "Invalidation conditions are defined per forecast but may not cover all possible outcomes.",
+      "The official event calendars provided do not list any crypto-asset specific scheduled events in the next seven days.",
+      "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+      "16 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
     ],
-    "generated_at": "2026-12-17T15:03:14.618409+00:00",
+    "generated_at": "2026-12-17T20:32:55.197563+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 64.601,
+    "ai_latency_seconds": 29.211,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
       "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
       "https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/commodity-markets-split-24-trading-crypto-platforms-gain-ground?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/drift-frozen-crypto-assets-recovery-efforts-velocity?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -6550,19 +6553,18 @@
       "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/justin-drake-urges-tornado-cash-users-to-exit-over-the-coming-days?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/robinhood-joins-crypto-firms-seeking-us-national-bank-charters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/tokenized-stocks-find-unlikely-growth-engine-memecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://www.bea.gov/news/schedule",
-      "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets",
       "https://www.coindesk.com/business/2026/12/16/ukraine-raises-usd7-7-million-for-war-effort-with-first-ever-sale-of-seized-crypto",
       "https://www.coindesk.com/coindesk-indices/2026/12/16/crypto-long-and-short-pre-ipo-perpetuals-called-anthropic-s-open-within-0-2",
-      "https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token",
+      "https://www.coindesk.com/coindesk-indices/2026/12/17/crypto-for-advisors-payments-trust-and-ai-the-year-in-digital-assets",
       "https://www.coindesk.com/daybook-us/2026/12/17/bitcoin-s-scariest-signal-is-here-and-it-has-a-bullish-history",
       "https://www.coindesk.com/markets/2026/12/16/2026-in-review-war-in-iran-ai-euphoria-and-crypto-capitulation",
       "https://www.coindesk.com/markets/2026/12/16/for-the-first-time-in-three-years-bitcoin-is-falling-harder-than-other-coins",
@@ -6570,9 +6572,10 @@
       "https://www.coindesk.com/opinion/2026/12/16/bitcoin-s-obituaries-are-back-and-that-s-a-good-thing",
       "https://www.coindesk.com/policy/2026/12/15/u-s-senator-sherrod-brown-wins-leadership-of-senate-panel-overseeing-cftc",
       "https://www.coindesk.com/policy/2026/12/16/next-u-s-house-speaker-pushing-ai-bill-of-rights-that-starts-with-power-to-switch-it-off",
+      "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
+      "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
       "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally",
       "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch",
-      "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base",
       "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public",
       "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     ],
@@ -6580,9 +6583,9 @@
       "status": "SKIPPED"
     }
   },
-  "updated_at": "2026-12-17T15:03:14.618778+00:00",
+  "updated_at": "2026-12-17T20:32:55.197762+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-17T15:03:14.619826+00:00",
+    "generated_at": "2026-12-17T20:32:55.198312+00:00",
     "total_forecasts": 44,
     "resolved_forecasts": 8,
     "inconclusive_forecasts": 13,
