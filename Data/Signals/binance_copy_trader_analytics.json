@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T03:33:00.151258+00:00",
-  "performance_date": "2026-12-16",
+  "updated_at": "2026-12-17T10:33:00.222473+00:00",
+  "performance_date": "2026-12-17",
   "traders": {
     "5292846940217951489": {
       "trader_id": "5292846940217951489",
@@ -16718,9 +16718,54 @@
       "trader_id": "5289279989880956161",
       "name": "Liqwall",
       "snapshots": {
-        "7D": [],
-        "30D": [],
-        "90D": []
+        "7D": [
+          {
+            "period": "7D",
+            "roi": 0.0568998355,
+            "pnl": 57.10068189,
+            "copier_pnl": 1.46559095,
+            "max_drawdown": 0.013025617,
+            "win_rate": 0.578947,
+            "wins": 11,
+            "trades": 19,
+            "losses": 8,
+            "sharpe_ratio": 8.84595914,
+            "observed_at": "2026-12-17T10:33:00.222473+00:00",
+            "observed_date": "2026-12-17"
+          }
+        ],
+        "30D": [
+          {
+            "period": "30D",
+            "roi": 0.1048398822,
+            "pnl": 256.90562199,
+            "copier_pnl": 1.46559095,
+            "max_drawdown": 0.0049321899,
+            "win_rate": 0.79661,
+            "wins": 47,
+            "trades": 59,
+            "losses": 12,
+            "sharpe_ratio": 8.84595914,
+            "observed_at": "2026-12-17T10:33:00.222473+00:00",
+            "observed_date": "2026-12-17"
+          }
+        ],
+        "90D": [
+          {
+            "period": "90D",
+            "roi": 0.1517783909,
+            "pnl": 356.76927409,
+            "copier_pnl": 1.46559095,
+            "max_drawdown": 0.007964009,
+            "win_rate": 0.802469,
+            "wins": 65,
+            "trades": 81,
+            "losses": 16,
+            "sharpe_ratio": 8.84595914,
+            "observed_at": "2026-12-17T10:33:00.222473+00:00",
+            "observed_date": "2026-12-17"
+          }
+        ]
       },
       "history_trades": {
         "1185370947961909248": {
@@ -17237,11 +17282,65 @@
             }
           }
         }
-      }
+      },
+      "scorecard": {
+        "latest_by_period": {
+          "7D": {
+            "period": "7D",
+            "roi": 0.0568998355,
+            "pnl": 57.10068189,
+            "copier_pnl": 1.46559095,
+            "max_drawdown": 0.013025617,
+            "win_rate": 0.578947,
+            "wins": 11,
+            "trades": 19,
+            "losses": 8,
+            "sharpe_ratio": 8.84595914,
+            "observed_at": "2026-12-17T10:33:00.222473+00:00",
+            "observed_date": "2026-12-17"
+          },
+          "30D": {
+            "period": "30D",
+            "roi": 0.1048398822,
+            "pnl": 256.90562199,
+            "copier_pnl": 1.46559095,
+            "max_drawdown": 0.0049321899,
+            "win_rate": 0.79661,
+            "wins": 47,
+            "trades": 59,
+            "losses": 12,
+            "sharpe_ratio": 8.84595914,
+            "observed_at": "2026-12-17T10:33:00.222473+00:00",
+            "observed_date": "2026-12-17"
+          },
+          "90D": {
+            "period": "90D",
+            "roi": 0.1517783909,
+            "pnl": 356.76927409,
+            "copier_pnl": 1.46559095,
+            "max_drawdown": 0.007964009,
+            "win_rate": 0.802469,
+            "wins": 65,
+            "trades": 81,
+            "losses": 16,
+            "sharpe_ratio": 8.84595914,
+            "observed_at": "2026-12-17T10:33:00.222473+00:00",
+            "observed_date": "2026-12-17"
+          }
+        },
+        "positive_periods": 3,
+        "periods_available": 3,
+        "consistency_ratio": 1.0,
+        "data_complete": true
+      },
+      "performance_last_attempt_date": "2026-12-17",
+      "performance_last_attempt_at": "2026-12-17T10:33:00.222473+00:00",
+      "performance_observed_at": "2026-12-17T10:33:00.222473+00:00",
+      "performance_status": "complete"
     }
   },
-  "selected_trader_count": 1,
-  "performance_attempt_date": "2026-12-16",
+  "selected_trader_count": 2,
+  "performance_attempt_date": "2026-12-17",
   "performance_status": "complete",
-  "performance_last_attempt_at": "2026-12-16T17:26:11.084914+00:00"
+  "performance_last_attempt_at": "2026-12-17T10:33:00.222473+00:00"
 }
