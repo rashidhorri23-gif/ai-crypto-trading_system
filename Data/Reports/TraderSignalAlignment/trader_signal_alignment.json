@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T06:07:29.780760+00:00",
+  "generated_at": "2026-12-17T13:27:11.471129+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -21,9 +21,19 @@
       "SHORT": 0,
       "WAIT": 16
     },
-    "selected_traders_available": 1,
-    "selected_traders_with_analytics": 1,
+    "selected_traders_available": 2,
+    "selected_traders_with_analytics": 2,
     "trader_coverage": [
+      {
+        "trader_name": "Liqwall",
+        "history_rows_stored": 20,
+        "btc_closed_rows_stored": 0,
+        "open_btc_positions_visible": 0,
+        "portfolio_hidden": false,
+        "history_last_fetched_at": "2026-12-17T03:33:00.151258+00:00",
+        "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
+        "provider_history_total": 76
+      },
       {
         "trader_name": "丸子ovo",
         "history_rows_stored": 32,
