@@ -66,7 +66,10 @@
     "binance-copy-trading:5289279989880956161:UNIUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:CRVUSDT|SHORT|None:prices-v2",
     "okx-copy-trading:7D34F0975D241797:4190159328274620416:prices-v2",
-    "binance-copy-trading:5289279989880956161:1000FLOKIUSDT|SHORT|None:prices-v2"
+    "binance-copy-trading:5289279989880956161:1000FLOKIUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:BOMEUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:1000PEPEUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:LTCUSDT|SHORT|None:prices-v2"
   ],
   "sent_signal_keys": [
     "okx-copy-trading:7D34F0975D241797:4178300648256249856",
@@ -88,7 +91,9 @@
     "binance-copy-trading:5289279989880956161:TRUMPUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:ASTERUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:CRVUSDT|SHORT|None",
-    "binance-copy-trading:5289279989880956161:LTCUSDT|SHORT|None"
+    "binance-copy-trading:5289279989880956161:LTCUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:LITUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:1000FLOKIUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
