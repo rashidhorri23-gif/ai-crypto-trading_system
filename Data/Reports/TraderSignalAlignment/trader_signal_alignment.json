@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T00:18:48.323672+00:00",
+  "generated_at": "2026-12-17T06:07:29.780760+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -26,21 +26,21 @@
     "trader_coverage": [
       {
         "trader_name": "丸子ovo",
-        "history_rows_stored": 20,
-        "btc_closed_rows_stored": 0,
+        "history_rows_stored": 32,
+        "btc_closed_rows_stored": 1,
         "open_btc_positions_visible": 0,
         "portfolio_hidden": true,
-        "history_last_fetched_at": "2026-12-16T06:00:30.957322+00:00",
+        "history_last_fetched_at": "2026-12-17T03:33:00.151258+00:00",
         "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 30
+        "provider_history_total": 32
       }
     ]
   },
   "trader_btc_activity": {
-    "btc_trades_observed": 0,
-    "closed_btc_trades_observed": 0,
+    "btc_trades_observed": 1,
+    "closed_btc_trades_observed": 1,
     "open_btc_positions_observed": 0,
-    "copyable_leverage_trades": 0,
+    "copyable_leverage_trades": 1,
     "above_10x_trades_excluded_from_copyable_benchmark": 0,
     "unknown_leverage_trades_excluded_from_copyable_benchmark": 0,
     "explicit_trader_tpsl_records": 0,
@@ -57,13 +57,13 @@
           "negative_roi_count": 0
         },
         "SHORT": {
-          "trades": 0,
-          "closed_trades": 0,
-          "profitable_closed_trades": 0,
+          "trades": 1,
+          "closed_trades": 1,
+          "profitable_closed_trades": 1,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 0,
-          "gross_pnl": 0,
-          "positive_roi_count": 0,
+          "gross_pnl_known_trades": 1,
+          "gross_pnl": 17.0390884,
+          "positive_roi_count": 1,
           "negative_roi_count": 0
         }
       },
@@ -79,18 +79,18 @@
           "negative_roi_count": 0
         },
         "SHORT": {
-          "trades": 0,
-          "closed_trades": 0,
-          "profitable_closed_trades": 0,
+          "trades": 1,
+          "closed_trades": 1,
+          "profitable_closed_trades": 1,
           "losing_closed_trades": 0,
-          "gross_pnl_known_trades": 0,
-          "gross_pnl": 0,
-          "positive_roi_count": 0,
+          "gross_pnl_known_trades": 1,
+          "gross_pnl": 17.0390884,
+          "positive_roi_count": 1,
           "negative_roi_count": 0
         }
       }
     },
-    "closed_copyable_trade_gross_pnl": 0
+    "closed_copyable_trade_gross_pnl": 17.0390884
   },
   "ai_signal_comparison": {
     "actionable_signal_count": 1,
