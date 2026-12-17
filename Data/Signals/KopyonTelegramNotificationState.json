@@ -87,7 +87,8 @@
     "okx-copy-trading:7D34F0975D241797:4190159328274620416",
     "binance-copy-trading:5289279989880956161:TRUMPUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:ASTERUSDT|SHORT|None",
-    "binance-copy-trading:5289279989880956161:CRVUSDT|SHORT|None"
+    "binance-copy-trading:5289279989880956161:CRVUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:LTCUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
