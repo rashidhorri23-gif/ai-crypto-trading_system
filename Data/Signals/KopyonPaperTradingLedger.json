@@ -507,12 +507,20 @@
       "quantity": 1133.2728921124208,
       "take_profit_roi_percent": 30.0,
       "stop_loss_roi_percent": -20.0,
-      "status": "OPEN",
+      "status": "CLOSED_STOP_LOSS",
       "opened_at": "2026-12-17T22:15:42.604451+00:00",
       "last_checked_at": "2026-12-18T19:51:27.812418+00:00",
       "last_roi_percent": -5.43970988213965,
       "pnl_model": "gross_before_fees_and_funding",
-      "last_price_status": "OK"
+      "last_price_status": "OK",
+      "exit_price": 0.4646,
+      "exit_trigger_price": 0.458848,
+      "exit_roi_percent": -26.518585675430685,
+      "realized_pnl_usdt_gross": -26.518585675430685,
+      "exit_price_gap_percent": 1.2535741683520545,
+      "exit_candle_timestamp_ms": 1797633660000,
+      "exit_detection": "CONFIRMED_1M_OHLC",
+      "closed_at": "2026-12-18T22:51:00.578554+00:00"
     },
     {
       "trade_key": "binance-copy-trading:5289279989880956161:fallback:AVNTUSDT:SHORT:",
