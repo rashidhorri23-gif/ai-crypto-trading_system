@@ -101,7 +101,9 @@
     "binance-copy-trading:5289279989880956161:1000FLOKIUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:1000PEPEUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:FILUSDT|SHORT|None",
-    "binance-copy-trading:5289279989880956161:VIRTUALUSDT|SHORT|None"
+    "binance-copy-trading:5289279989880956161:VIRTUALUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:TAOUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:HYPEUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",

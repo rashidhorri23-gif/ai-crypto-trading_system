@@ -438,7 +438,7 @@
       "side": "SHORT",
       "okx_instrument": "LTC-USDT-SWAP",
       "entry_price": 42.32,
-      "last_price": 41.71,
+      "last_price": 40.53,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -447,8 +447,8 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-16T03:18:41.964785+00:00",
-      "last_checked_at": "2026-12-17T22:15:42.604451+00:00",
-      "last_roi_percent": 7.206994328922489,
+      "last_checked_at": "2026-12-18T05:37:26.604557+00:00",
+      "last_roi_percent": 21.148393194706987,
       "pnl_model": "gross_before_fees_and_funding",
       "last_price_status": "OK"
     },
@@ -465,7 +465,7 @@
       "side": "SHORT",
       "okx_instrument": "TRUMP-USDT-SWAP",
       "entry_price": 0.8041,
-      "last_price": 0.8002,
+      "last_price": 0.7632,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -474,8 +474,8 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-16T14:40:36.951221+00:00",
-      "last_checked_at": "2026-12-17T22:15:42.604451+00:00",
-      "last_roi_percent": 2.4250715085188497,
+      "last_checked_at": "2026-12-18T05:37:26.604557+00:00",
+      "last_roi_percent": 25.43216017908223,
       "pnl_model": "gross_before_fees_and_funding",
       "last_price_status": "OK"
     },
@@ -492,7 +492,7 @@
       "side": "SHORT",
       "okx_instrument": "FIL-USDT-SWAP",
       "entry_price": 0.4412,
-      "last_price": 0.4412,
+      "last_price": 0.4329,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -501,9 +501,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-17T22:15:42.604451+00:00",
-      "last_checked_at": "2026-12-17T22:15:42.604451+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-18T05:37:26.604557+00:00",
+      "last_roi_percent": 9.406165004533062,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     }
   ]
 }
