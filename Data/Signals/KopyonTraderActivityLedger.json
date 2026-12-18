@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_poll_at": "2026-12-17T15:55:44.218271+00:00",
+  "last_poll_at": "2026-12-18T19:51:33.425051+00:00",
   "events": [
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1182551513925001216",
@@ -943,9 +943,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1182130391793819648",
@@ -988,9 +988,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1182027081124438016",
@@ -1033,9 +1033,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181520986345857024",
@@ -1078,9 +1078,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181425146126163968",
@@ -1123,9 +1123,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181366114426314752",
@@ -1168,9 +1168,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181366096659243008",
@@ -1213,9 +1213,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181366050542870528",
@@ -1258,9 +1258,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181300770395414528",
@@ -1303,9 +1303,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181294779268358144",
@@ -1348,9 +1348,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181226430547124224",
@@ -1393,9 +1393,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181222491391025152",
@@ -1438,9 +1438,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181179175811178496",
@@ -1483,9 +1483,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1181176357574434816",
@@ -5423,9 +5423,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1182517243378941952",
@@ -5468,9 +5468,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1182517036050300928",
@@ -5513,9 +5513,9 @@
         }
       },
       "first_seen_at": "2026-12-08T07:40:05.357214+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 11
+      "snapshot_count": 12
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1182314419894370304",
@@ -9024,9 +9024,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:e3950272-b109-4b1a-804f-5c61194da4c6",
@@ -9070,9 +9070,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:61210041-6921-41dc-9627-b32048e51228",
@@ -9116,9 +9116,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:21b0c387-f6fd-4a60-b3c6-88df3699f122",
@@ -9162,9 +9162,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:50611466-6a4b-4cba-81ee-240891fefd07",
@@ -9208,9 +9208,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:977d0303-5dfe-4feb-bb2a-5ff8acada820",
@@ -9254,9 +9254,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:5e8fd720-2567-4b24-b15a-3804b6ccb17b",
@@ -9300,9 +9300,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:456416a5-bc9d-40ca-90c2-9268bdb4280e",
@@ -9346,9 +9346,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:e1ffa95e-f4e4-4c05-af74-2f6999197558",
@@ -9392,9 +9392,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:f01b58f8-2105-4d49-b938-1706c673423b",
@@ -9438,9 +9438,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:f2fa1351-7496-4df5-8edd-4aba94a30d06",
@@ -9484,9 +9484,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:dd651a71-d8c7-4700-b2c0-6b0721c5d26c",
@@ -9530,9 +9530,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:bb5e0a55-6c57-4ade-9e1d-489e2e79d1ee",
@@ -9576,9 +9576,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:24ccbb31-f68b-4bd1-9197-8b12772be303",
@@ -9622,9 +9622,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:a62ba0f9-b648-4726-b135-2d9e3af58750",
@@ -9668,9 +9668,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:7f9d1eca-207e-410f-824a-903f0e3e88eb",
@@ -9714,9 +9714,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:876005e1-aec6-476f-acb7-ecc8766c1c25",
@@ -9760,9 +9760,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:d67b2e5c-abd0-4d58-a36a-85080ccfe036",
@@ -9806,9 +9806,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:926e593b-ce8d-456b-97ab-c531a0f64782",
@@ -9852,9 +9852,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bybit-copy-trading:hQQ1aRCgt7K4B7YP9zwxMA==:id:d9d104df-b8ef-419b-8819-580531c771d9",
@@ -9898,9 +9898,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1183006003295182848",
@@ -9943,9 +9943,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1182997672652464128",
@@ -9988,9 +9988,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1182948590001086464",
@@ -10033,9 +10033,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1183003904382181376",
@@ -10213,9 +10213,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1182913018328006656",
@@ -10258,9 +10258,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1182684540320104448",
@@ -10303,9 +10303,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1182683593619554304",
@@ -10348,9 +10348,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "gate-copy-trading:26095:id:23781094",
@@ -10396,9 +10396,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "gate-copy-trading:26095:id:23781093",
@@ -10444,9 +10444,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "gate-copy-trading:26095:id:23781092",
@@ -10492,9 +10492,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "gate-copy-trading:26095:id:23726193",
@@ -10540,9 +10540,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "gate-copy-trading:26095:id:23683676",
@@ -10588,9 +10588,9 @@
         }
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "gate-copy-trading:26095:id:23601537",
@@ -12211,9 +12211,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1509439638362869760",
@@ -12254,9 +12254,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1509320815274053632",
@@ -12297,9 +12297,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1509142783217324032",
@@ -12340,9 +12340,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1507667137685311488",
@@ -12383,9 +12383,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1507662187345432576",
@@ -12426,9 +12426,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1505538121671069696",
@@ -12469,9 +12469,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1505515997069791232",
@@ -12512,9 +12512,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1505515646908321792",
@@ -12555,9 +12555,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1505484765720170496",
@@ -12598,9 +12598,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1504761695946625024",
@@ -12641,9 +12641,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1504761481504444417",
@@ -12684,9 +12684,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1503697953213337600",
@@ -12727,9 +12727,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1503047603481432064",
@@ -12770,9 +12770,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1502994444625072128",
@@ -12813,9 +12813,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1502985238270398464",
@@ -13071,9 +13071,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514393228693979136",
@@ -13114,9 +13114,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514393221442027520",
@@ -13157,9 +13157,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514393214445928448",
@@ -13200,9 +13200,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378196996308992",
@@ -13243,9 +13243,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378190209925120",
@@ -13286,9 +13286,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378182840532992",
@@ -13329,9 +13329,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378175085264898",
@@ -13372,9 +13372,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378168118525952",
@@ -13415,9 +13415,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378160937877504",
@@ -13458,9 +13458,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378153237135360",
@@ -13501,9 +13501,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514378145507033088",
@@ -13544,9 +13544,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514363052845154304",
@@ -13587,9 +13587,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514347974347440128",
@@ -13630,9 +13630,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514347966420205568",
@@ -13673,9 +13673,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1514056308851982336",
@@ -13716,9 +13716,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1513572708754898944",
@@ -13759,9 +13759,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1513332581919080448",
@@ -13802,9 +13802,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1513087022062878720",
@@ -13845,9 +13845,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "bitget-copy-trading:1485370906944425984:id:1512879225006178307",
@@ -13888,9 +13888,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-09T19:30:18.607311+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": false,
-      "snapshot_count": 8
+      "snapshot_count": 9
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1183407958723555328",
@@ -14068,9 +14068,9 @@
         }
       },
       "first_seen_at": "2026-12-10T20:37:16.728422+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 7
+      "snapshot_count": 8
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1183400160380600320",
@@ -14113,9 +14113,9 @@
         }
       },
       "first_seen_at": "2026-12-10T20:37:16.728422+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 7
+      "snapshot_count": 8
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1183399733224292352",
@@ -14158,9 +14158,9 @@
         }
       },
       "first_seen_at": "2026-12-10T20:37:16.728422+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 7
+      "snapshot_count": 8
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1183399417145737216",
@@ -14203,9 +14203,9 @@
         }
       },
       "first_seen_at": "2026-12-10T20:37:16.728422+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 7
+      "snapshot_count": 8
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1514937845701132288",
@@ -14334,9 +14334,9 @@
         }
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177490022839689216",
@@ -14377,9 +14377,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177447250233466880",
@@ -14551,9 +14551,9 @@
         }
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1183723009426956288",
@@ -14596,9 +14596,9 @@
         }
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1183635177119260672",
@@ -14641,9 +14641,9 @@
         }
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515286544159588352",
@@ -14684,9 +14684,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515284454347620352",
@@ -14727,9 +14727,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515259436066652160",
@@ -14770,9 +14770,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515190242675507200",
@@ -14813,9 +14813,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515181089533968384",
@@ -14856,9 +14856,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515173543918157824",
@@ -14899,9 +14899,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515155303632453632",
@@ -14942,9 +14942,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515150357721759744",
@@ -14985,9 +14985,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515132316384477184",
@@ -15200,9 +15200,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1515308644332425216",
@@ -15243,9 +15243,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1515223475323883520",
@@ -15286,9 +15286,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-11T23:44:03.371145+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 6
+      "snapshot_count": 7
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4178300648256249856",
@@ -15329,9 +15329,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177843093914591232",
@@ -15372,9 +15372,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177842537447890944",
@@ -15415,9 +15415,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177775880494981120",
@@ -15458,9 +15458,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177757412169162752",
@@ -15501,9 +15501,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177699557315518464",
@@ -15544,9 +15544,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177608763485265920",
@@ -15587,9 +15587,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177603338102710272",
@@ -15630,9 +15630,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4177561458782576640",
@@ -15673,9 +15673,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184356524405399552",
@@ -15718,9 +15718,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184353762317803520",
@@ -15763,9 +15763,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184279004188352512",
@@ -15808,9 +15808,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184277988986429440",
@@ -15853,9 +15853,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184134654322122752",
@@ -15898,9 +15898,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184004172796239872",
@@ -15943,9 +15943,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1184364340860436480",
@@ -15988,9 +15988,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1184363551618252800",
@@ -16033,9 +16033,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1184362996078493696",
@@ -16078,9 +16078,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "gate-copy-trading:26095:id:23846846",
@@ -16126,9 +16126,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "gate-copy-trading:26095:id:23843175",
@@ -16174,9 +16174,9 @@
         }
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515861735457669120",
@@ -16217,9 +16217,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-13T06:00:40.862538+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 5
+      "snapshot_count": 6
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184434802088374272",
@@ -16352,9 +16352,9 @@
         }
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4183450800449200128",
@@ -16395,9 +16395,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4183450228044144640",
@@ -16438,9 +16438,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4183447467588132864",
@@ -16481,9 +16481,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4183170816128131072",
@@ -16524,9 +16524,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4181034220624879616",
@@ -16567,9 +16567,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4180581725352042496",
@@ -16610,9 +16610,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184710609109360640",
@@ -16655,9 +16655,9 @@
         }
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1184432652579520512",
@@ -16700,9 +16700,9 @@
         }
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1184402580824932352",
@@ -16745,9 +16745,9 @@
         }
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1184402401023508480",
@@ -16790,9 +16790,9 @@
         }
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1516212175445671937",
@@ -16833,9 +16833,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1516049684090568705",
@@ -16876,9 +16876,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1516047953667538945",
@@ -16919,9 +16919,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515971742937366528",
@@ -16962,9 +16962,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1515963553185513472",
@@ -17005,9 +17005,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-14T10:29:36.573980+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 4
+      "snapshot_count": 5
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184978367398965248",
@@ -17050,9 +17050,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184797177228455936",
@@ -17095,9 +17095,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184661285318848512",
@@ -17230,9 +17230,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184495834290876416",
@@ -17275,9 +17275,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184419690908643328",
@@ -17365,9 +17365,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1184072381633032192",
@@ -17455,9 +17455,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1185081397574475776",
@@ -17500,9 +17500,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184866873407807488",
@@ -17545,9 +17545,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1184865119618310144",
@@ -17590,9 +17590,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "gate-copy-trading:26095:id:23877859",
@@ -17638,9 +17638,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "gate-copy-trading:26095:id:23877854",
@@ -17686,9 +17686,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "gate-copy-trading:26095:id:23877756",
@@ -17734,9 +17734,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "gate-copy-trading:26095:id:23877749",
@@ -17782,9 +17782,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "gate-copy-trading:26095:id:23877747",
@@ -17830,9 +17830,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "gate-copy-trading:26095:id:23877745",
@@ -17878,9 +17878,9 @@
         }
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1516420452091674624",
@@ -17921,9 +17921,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1516417140809486336",
@@ -17964,9 +17964,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "bitget-copy-trading:1489472893763932160:id:1516412750690209792",
@@ -18007,9 +18007,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-15T12:05:19.575930+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 3
+      "snapshot_count": 4
     },
     {
       "event_key": "binance-copy-trading:4908633203782592768:id:1185431481687760896",
@@ -18052,9 +18052,9 @@
         }
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4190159689722961920",
@@ -18095,9 +18095,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "okx-copy-trading:7D34F0975D241797:id:4190159328274620416",
@@ -18138,9 +18138,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1185349415277797376",
@@ -18183,9 +18183,9 @@
         }
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1185244436773224448",
@@ -18228,9 +18228,9 @@
         }
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "gate-copy-trading:26095:id:23899429",
@@ -18276,9 +18276,9 @@
         }
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1516748602990379008",
@@ -18319,9 +18319,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1516716212691648512",
@@ -18362,9 +18362,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-16T14:40:43.335617+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 2
+      "snapshot_count": 3
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1185778732121878528",
@@ -18407,9 +18407,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1185491754960711680",
@@ -18452,9 +18452,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1185461551676944384",
@@ -18497,9 +18497,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "binance-copy-trading:5289279989880956161:id:1185370947961909248",
@@ -18542,9 +18542,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "binance-copy-trading:5277243204565124353:id:1185933204714528768",
@@ -18587,9 +18587,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1185819805922377728",
@@ -18632,9 +18632,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "binance-copy-trading:5235947457426718464:id:1185601641401827328",
@@ -18677,9 +18677,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "gate-copy-trading:26095:id:23924047",
@@ -18725,9 +18725,9 @@
         }
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1517323748469882880",
@@ -18768,9 +18768,9 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
-      "snapshot_count": 1
+      "snapshot_count": 2
     },
     {
       "event_key": "bitget-copy-trading:1508304524058513408:id:1517195321616089089",
@@ -18811,7 +18811,1096 @@
         "sourceDetails": {}
       },
       "first_seen_at": "2026-12-17T15:55:44.218271+00:00",
-      "last_seen_at": "2026-12-17T15:55:44.218271+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 2
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1186080598848335872",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1186080598848335872",
+      "symbol": "1000PEPEUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.00383101,
+      "close_price": 0.0037538,
+      "opened_at": 1797548451077,
+      "closed_at": 1797572276292,
+      "pnl": 3.32522035,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 45060,
+      "raw": {
+        "positionId": "1186080598848335872",
+        "symbol": "1000PEPEUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.09631317,
+        "entryPrice": 0.00383101,
+        "closePrice": 0.0037538,
+        "openedAt": 1797548451077,
+        "closedAt": 1797572276292,
+        "updatedAt": 1797572276291,
+        "closedVolume": 45060,
+        "maxOpenInterest": 45060,
+        "grossPnl": 3.32522035,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1186065539887689728",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1186065539887689728",
+      "symbol": "HYPEUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 63.928,
+      "close_price": 63.444,
+      "opened_at": 1797544860741,
+      "closed_at": 1797572297708,
+      "pnl": 0.8489331,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 2.03,
+      "raw": {
+        "positionId": "1186065539887689728",
+        "symbol": "HYPEUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.03270817,
+        "entryPrice": 63.928,
+        "closePrice": 63.444,
+        "openedAt": 1797544860741,
+        "closedAt": 1797572297708,
+        "updatedAt": 1797572297707,
+        "closedVolume": 2.03,
+        "maxOpenInterest": 2.03,
+        "grossPnl": 0.8489331,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1186065535634665472",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1186065535634665472",
+      "symbol": "VIRTUALUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.2767,
+      "close_price": 0.2688,
+      "opened_at": 1797544859727,
+      "closed_at": 1797572475471,
+      "pnl": 5.89065942,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 769.6,
+      "raw": {
+        "positionId": "1186065535634665472",
+        "symbol": "VIRTUALUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.13831194,
+        "entryPrice": 0.2767,
+        "closePrice": 0.2688,
+        "openedAt": 1797544859727,
+        "closedAt": 1797572475471,
+        "updatedAt": 1797572475471,
+        "closedVolume": 769.6,
+        "maxOpenInterest": 769.6,
+        "grossPnl": 5.89065942,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1186035563868090368",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1186035563868090368",
+      "symbol": "AVAXUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 6.03,
+      "close_price": 5.894,
+      "opened_at": 1797537713901,
+      "closed_at": 1797572280255,
+      "pnl": 6.27023107,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 48,
+      "raw": {
+        "positionId": "1186035563868090368",
+        "symbol": "AVAXUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.10831659,
+        "entryPrice": 6.03,
+        "closePrice": 5.894,
+        "openedAt": 1797537713901,
+        "closedAt": 1797572280255,
+        "updatedAt": 1797572280254,
+        "closedVolume": 48,
+        "maxOpenInterest": 48,
+        "grossPnl": 6.27023107,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1186020939739328512",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1186020939739328512",
+      "symbol": "FILUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.4445,
+      "close_price": 0.4331,
+      "opened_at": 1797534227237,
+      "closed_at": 1797572286070,
+      "pnl": 2.43675558,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 222.9,
+      "raw": {
+        "positionId": "1186020939739328512",
+        "symbol": "FILUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.12297027,
+        "entryPrice": 0.4445,
+        "closePrice": 0.4331,
+        "openedAt": 1797534227237,
+        "closedAt": 1797572286070,
+        "updatedAt": 1797572286070,
+        "closedVolume": 222.9,
+        "maxOpenInterest": 222.9,
+        "grossPnl": 2.43675558,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1185990477872525312",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1185990477872525312",
+      "symbol": "TAOUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 161.15202797,
+      "close_price": 159.66,
+      "opened_at": 1797526964562,
+      "closed_at": 1797572470551,
+      "pnl": 1.93879278,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 1.43,
+      "raw": {
+        "positionId": "1185990477872525312",
+        "symbol": "TAOUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.04206584,
+        "entryPrice": 161.15202797,
+        "closePrice": 159.66,
+        "openedAt": 1797526964562,
+        "closedAt": 1797572470551,
+        "updatedAt": 1797572470551,
+        "closedVolume": 1.43,
+        "maxOpenInterest": 1.43,
+        "grossPnl": 1.93879278,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1185975132721934336",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1185975132721934336",
+      "symbol": "ENAUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.11721815,
+      "close_price": 0.11706,
+      "opened_at": 1797523305993,
+      "closed_at": 1797572282834,
+      "pnl": 0.09400806,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 1605,
+      "raw": {
+        "positionId": "1185975132721934336",
+        "symbol": "ENAUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.00249841,
+        "entryPrice": 0.11721815,
+        "closePrice": 0.11706,
+        "openedAt": 1797523305993,
+        "closedAt": 1797572282834,
+        "updatedAt": 1797572282833,
+        "closedVolume": 1605,
+        "maxOpenInterest": 1605,
+        "grossPnl": 0.09400806,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1185929733936148480",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1185929733936148480",
+      "symbol": "FILUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.4162,
+      "close_price": 0.4414,
+      "opened_at": 1797512482079,
+      "closed_at": 1797525909063,
+      "pnl": -10.73092357,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 419.4,
+      "raw": {
+        "positionId": "1185929733936148480",
+        "symbol": "FILUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": -0.3073807,
+        "entryPrice": 0.4162,
+        "closePrice": 0.4414,
+        "openedAt": 1797512482079,
+        "closedAt": 1797525909063,
+        "updatedAt": 1797525909063,
+        "closedVolume": 419.4,
+        "maxOpenInterest": 419.4,
+        "grossPnl": -10.73092357,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1185854156944338944",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1185854156944338944",
+      "symbol": "BOMEUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.00041572,
+      "close_price": 0.00043579,
+      "opened_at": 1797494463120,
+      "closed_at": 1797525608083,
+      "pnl": -11.19604507,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 547455,
+      "raw": {
+        "positionId": "1185854156944338944",
+        "symbol": "BOMEUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": -0.24597153,
+        "entryPrice": 0.00041572,
+        "closePrice": 0.00043579,
+        "openedAt": 1797494463120,
+        "closedAt": 1797525608083,
+        "updatedAt": 1797525608082,
+        "closedVolume": 547455,
+        "maxOpenInterest": 547455,
+        "grossPnl": -11.19604507,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1185808975104733184",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1185808975104733184",
+      "symbol": "LITUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 2.47694089,
+      "close_price": 2.44968424,
+      "opened_at": 1797483690930,
+      "closed_at": 1797572301777,
+      "pnl": 2.07312953,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 81.2,
+      "raw": {
+        "positionId": "1185808975104733184",
+        "symbol": "LITUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": 0.05153766,
+        "entryPrice": 2.47694089,
+        "closePrice": 2.44968424,
+        "openedAt": 1797483690930,
+        "closedAt": 1797572301777,
+        "updatedAt": 1797572301776,
+        "closedVolume": 81.2,
+        "maxOpenInterest": 81.2,
+        "grossPnl": 2.07312953,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5289279989880956161:id:1185612553629626368",
+      "source": "binance-copy-trading",
+      "trader_id": "5289279989880956161",
+      "trader_name": "Liqwall",
+      "position_id": "1185612553629626368",
+      "symbol": "1000FLOKIUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.01462,
+      "close_price": 0.01559,
+      "opened_at": 1797436860401,
+      "closed_at": 1797557543064,
+      "pnl": -10.82619547,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 10953,
+      "raw": {
+        "positionId": "1185612553629626368",
+        "symbol": "1000FLOKIUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "ISOLATED",
+        "leverage": 5,
+        "roi": -0.33803791,
+        "entryPrice": 0.01462,
+        "closePrice": 0.01559,
+        "openedAt": 1797436860401,
+        "closedAt": 1797557543064,
+        "updatedAt": 1797557543063,
+        "closedVolume": 10953,
+        "maxOpenInterest": 10953,
+        "grossPnl": -10.82619547,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "okx-copy-trading:7D34F0975D241797:id:4196002556756434944",
+      "source": "okx-copy-trading",
+      "trader_id": "7D34F0975D241797",
+      "trader_name": "186***7315",
+      "position_id": "4196002556756434944",
+      "symbol": "LTCUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 40.98,
+      "close_price": 40.72,
+      "opened_at": 1797605152123,
+      "closed_at": 1797607061234,
+      "pnl": 74.3235,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 300,
+      "raw": {
+        "positionId": "4196002556756434944",
+        "symbol": "LTCUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": 0.0302275500244021,
+        "entryPrice": 40.98,
+        "closePrice": 40.72,
+        "openedAt": 1797605152123,
+        "closedAt": 1797607061234,
+        "updatedAt": 1797607061234,
+        "closedVolume": 300,
+        "grossPnl": 74.3235,
+        "pnlCurrency": "USDT",
+        "margin": 2458.8,
+        "sourceDetails": {}
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "okx-copy-trading:7D34F0975D241797:id:4195974155312111616",
+      "source": "okx-copy-trading",
+      "trader_id": "7D34F0975D241797",
+      "trader_name": "186***7315",
+      "position_id": "4195974155312111616",
+      "symbol": "LTCUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 41.28,
+      "close_price": 41.02,
+      "opened_at": 1797552959354,
+      "closed_at": 1797553320848,
+      "pnl": 74.2965,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 300,
+      "raw": {
+        "positionId": "4195974155312111616",
+        "symbol": "LTCUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": 0.0299969718992248,
+        "entryPrice": 41.28,
+        "closePrice": 41.02,
+        "openedAt": 1797552959354,
+        "closedAt": 1797553320848,
+        "updatedAt": 1797553320848,
+        "closedVolume": 300,
+        "grossPnl": 74.2965,
+        "pnlCurrency": "USDT",
+        "margin": 2476.8,
+        "sourceDetails": {}
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5277243204565124353:id:1186315364076199936",
+      "source": "binance-copy-trading",
+      "trader_id": "5277243204565124353",
+      "trader_name": "华美世界的trytogo",
+      "position_id": "1186315364076199936",
+      "symbol": "EDENUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.08130849,
+      "close_price": 0.08107159,
+      "opened_at": 1797604423469,
+      "closed_at": 1797605164230,
+      "pnl": 0.55005318,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 2764,
+      "raw": {
+        "positionId": "1186315364076199936",
+        "symbol": "EDENUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": 0.01223772,
+        "entryPrice": 0.08130849,
+        "closePrice": 0.08107159,
+        "openedAt": 1797604423469,
+        "closedAt": 1797605164230,
+        "updatedAt": 1797605164230,
+        "closedVolume": 2764,
+        "maxOpenInterest": 2142,
+        "grossPnl": 0.55005318,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5277243204565124353:id:1186169736859852800",
+      "source": "binance-copy-trading",
+      "trader_id": "5277243204565124353",
+      "trader_name": "华美世界的trytogo",
+      "position_id": "1186169736859852800",
+      "symbol": "FRAXUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.3429332,
+      "close_price": 0.34205433,
+      "opened_at": 1797569703235,
+      "closed_at": 1797572532737,
+      "pnl": 0.34304024,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 497,
+      "raw": {
+        "positionId": "1186169736859852800",
+        "symbol": "FRAXUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": 0.0100635,
+        "entryPrice": 0.3429332,
+        "closePrice": 0.34205433,
+        "openedAt": 1797569703235,
+        "closedAt": 1797572532737,
+        "updatedAt": 1797572532736,
+        "closedVolume": 497,
+        "maxOpenInterest": 497,
+        "grossPnl": 0.34304024,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5277243204565124353:id:1186140133156036608",
+      "source": "binance-copy-trading",
+      "trader_id": "5277243204565124353",
+      "trader_name": "华美世界的trytogo",
+      "position_id": "1186140133156036608",
+      "symbol": "INITUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.23785,
+      "close_price": 0.23659,
+      "opened_at": 1797562645162,
+      "closed_at": 1797562731247,
+      "pnl": 0.23718378,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 210,
+      "raw": {
+        "positionId": "1186140133156036608",
+        "symbol": "INITUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": 0.02374283,
+        "entryPrice": 0.23785,
+        "closePrice": 0.23659,
+        "openedAt": 1797562645162,
+        "closedAt": 1797562731247,
+        "updatedAt": 1797562731246,
+        "closedVolume": 210,
+        "maxOpenInterest": 210,
+        "grossPnl": 0.23718378,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5277243204565124353:id:1186063401870794752",
+      "source": "binance-copy-trading",
+      "trader_id": "5277243204565124353",
+      "trader_name": "华美世界的trytogo",
+      "position_id": "1186063401870794752",
+      "symbol": "FRAXUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.36065162,
+      "close_price": 0.35861471,
+      "opened_at": 1797544350998,
+      "closed_at": 1797545069579,
+      "pnl": 0.75759152,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 401,
+      "raw": {
+        "positionId": "1186063401870794752",
+        "symbol": "FRAXUSDT",
+        "side": "SHORT",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": 0.02619225,
+        "entryPrice": 0.36065162,
+        "closePrice": 0.35861471,
+        "openedAt": 1797544350998,
+        "closedAt": 1797545069579,
+        "updatedAt": 1797545069579,
+        "closedVolume": 401,
+        "maxOpenInterest": 401,
+        "grossPnl": 0.75759152,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "binance-copy-trading:5277243204565124353:id:1186056667915722752",
+      "source": "binance-copy-trading",
+      "trader_id": "5277243204565124353",
+      "trader_name": "华美世界的trytogo",
+      "position_id": "1186056667915722752",
+      "symbol": "AKEUSDT",
+      "side": "LONG",
+      "status": "CLOSED",
+      "leverage": 5,
+      "entry_price": 0.0006024,
+      "close_price": 0.00059623,
+      "opened_at": 1797542745498,
+      "closed_at": 1797561765013,
+      "pnl": -0.2675333,
+      "pnl_basis": "gross",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 41500,
+      "raw": {
+        "positionId": "1186056667915722752",
+        "symbol": "AKEUSDT",
+        "side": "LONG",
+        "status": "CLOSED",
+        "marginMode": "CROSS",
+        "leverage": 5,
+        "roi": -0.05350751,
+        "entryPrice": 0.0006024,
+        "closePrice": 0.00059623,
+        "openedAt": 1797542745498,
+        "closedAt": 1797561765013,
+        "updatedAt": 1797561765012,
+        "closedVolume": 41500,
+        "maxOpenInterest": 41500,
+        "grossPnl": -0.2675333,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {
+          "marketType": "UM"
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "gate-copy-trading:26095:id:23959302",
+      "source": "gate-copy-trading",
+      "trader_id": "26095",
+      "trader_name": "Buyx_ink",
+      "position_id": "23959302",
+      "symbol": "SOLUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 3,
+      "entry_price": 58.4,
+      "close_price": 57.83,
+      "opened_at": 1797531118000,
+      "closed_at": 1797618700000,
+      "pnl": 7.79,
+      "pnl_basis": "net",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 15,
+      "raw": {
+        "positionId": "23959302",
+        "symbol": "SOLUSDT",
+        "side": "SHORT",
+        "marginMode": "ISOLATED",
+        "leverage": 3,
+        "roi": 0.0266,
+        "entryPrice": 58.4,
+        "closePrice": 57.83,
+        "openedAt": 1797531118000,
+        "closedAt": 1797618700000,
+        "updatedAt": 1797618700000,
+        "closedVolume": 15,
+        "maxOpenInterest": 15,
+        "grossPnl": 8.55,
+        "fundingPnl": 0.11,
+        "tradingFee": 0.87,
+        "netPnl": 7.79,
+        "pnlCurrency": "USDT",
+        "margin": 292.65,
+        "sourceDetails": {
+          "dividend": 0
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "gate-copy-trading:26095:id:23959209",
+      "source": "gate-copy-trading",
+      "trader_id": "26095",
+      "trader_name": "Buyx_ink",
+      "position_id": "23959209",
+      "symbol": "BTCUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 3,
+      "entry_price": 46409.9,
+      "close_price": 45948.6,
+      "opened_at": 1797531121000,
+      "closed_at": 1797617904000,
+      "pnl": 8.15,
+      "pnl_basis": "net",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 0.0193,
+      "raw": {
+        "positionId": "23959209",
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "marginMode": "ISOLATED",
+        "leverage": 3,
+        "roi": 0.0272,
+        "entryPrice": 46409.9,
+        "closePrice": 45948.6,
+        "openedAt": 1797531121000,
+        "closedAt": 1797617904000,
+        "updatedAt": 1797617904000,
+        "closedVolume": 0.0193,
+        "maxOpenInterest": 0.0193,
+        "grossPnl": 8.9,
+        "fundingPnl": 0.14,
+        "tradingFee": 0.89,
+        "netPnl": 8.15,
+        "pnlCurrency": "USDT",
+        "margin": 299.24,
+        "sourceDetails": {
+          "dividend": 0
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "gate-copy-trading:26095:id:23954075",
+      "source": "gate-copy-trading",
+      "trader_id": "26095",
+      "trader_name": "Buyx_ink",
+      "position_id": "23954075",
+      "symbol": "XRPUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 3,
+      "entry_price": 0.7777,
+      "close_price": 0.7699,
+      "opened_at": 1797531119000,
+      "closed_at": 1797605298000,
+      "pnl": 8.14,
+      "pnl_basis": "net",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 1150,
+      "raw": {
+        "positionId": "23954075",
+        "symbol": "XRPUSDT",
+        "side": "SHORT",
+        "marginMode": "ISOLATED",
+        "leverage": 3,
+        "roi": 0.0272,
+        "entryPrice": 0.7777,
+        "closePrice": 0.7699,
+        "openedAt": 1797531119000,
+        "closedAt": 1797605298000,
+        "updatedAt": 1797605298000,
+        "closedVolume": 1150,
+        "maxOpenInterest": 1150,
+        "grossPnl": 8.97,
+        "fundingPnl": 0.06,
+        "tradingFee": 0.88,
+        "netPnl": 8.14,
+        "pnlCurrency": "USDT",
+        "margin": 298.78,
+        "sourceDetails": {
+          "dividend": 0
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "gate-copy-trading:26095:id:23953865",
+      "source": "gate-copy-trading",
+      "trader_id": "26095",
+      "trader_name": "Buyx_ink",
+      "position_id": "23953865",
+      "symbol": "ADAUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 3,
+      "entry_price": 0.12958,
+      "close_price": 0.1284,
+      "opened_at": 1797509467000,
+      "closed_at": 1797605194000,
+      "pnl": 9.07,
+      "pnl_basis": "net",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 8320,
+      "raw": {
+        "positionId": "23953865",
+        "symbol": "ADAUSDT",
+        "side": "SHORT",
+        "marginMode": "ISOLATED",
+        "leverage": 3,
+        "roi": 0.0251,
+        "entryPrice": 0.12958,
+        "closePrice": 0.1284,
+        "openedAt": 1797509467000,
+        "closedAt": 1797605194000,
+        "updatedAt": 1797605194000,
+        "closedVolume": 8320,
+        "maxOpenInterest": 8320,
+        "grossPnl": 9.84,
+        "fundingPnl": 0.3,
+        "tradingFee": 1.07,
+        "netPnl": 9.07,
+        "pnlCurrency": "USDT",
+        "margin": 360.18,
+        "sourceDetails": {
+          "dividend": 0
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "gate-copy-trading:26095:id:23943855",
+      "source": "gate-copy-trading",
+      "trader_id": "26095",
+      "trader_name": "Buyx_ink",
+      "position_id": "23943855",
+      "symbol": "SUIUSDT",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "leverage": 3,
+      "entry_price": 0.577,
+      "close_price": 0.5714,
+      "opened_at": 1797531122000,
+      "closed_at": 1797557041000,
+      "pnl": 8.05,
+      "pnl_basis": "net",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 1558,
+      "raw": {
+        "positionId": "23943855",
+        "symbol": "SUIUSDT",
+        "side": "SHORT",
+        "marginMode": "ISOLATED",
+        "leverage": 3,
+        "roi": 0.0268,
+        "entryPrice": 0.577,
+        "closePrice": 0.5714,
+        "openedAt": 1797531122000,
+        "closedAt": 1797557041000,
+        "updatedAt": 1797557041000,
+        "closedVolume": 1558,
+        "maxOpenInterest": 1558,
+        "grossPnl": 8.86,
+        "fundingPnl": 0.08,
+        "tradingFee": 0.89,
+        "netPnl": 8.05,
+        "pnlCurrency": "USDT",
+        "margin": 300.37,
+        "sourceDetails": {
+          "dividend": 0
+        }
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "new_since_tracking_started": true,
+      "snapshot_count": 1
+    },
+    {
+      "event_key": "bitget-copy-trading:1508304524058513408:id:1517828471207739392",
+      "source": "bitget-copy-trading",
+      "trader_id": "1508304524058513408",
+      "trader_name": "VALOR1",
+      "position_id": "1517828471207739392",
+      "symbol": "ETHUSDT",
+      "side": "LONG",
+      "status": "CLOSED",
+      "leverage": 75,
+      "entry_price": 1431.78,
+      "close_price": 1438.29,
+      "opened_at": 1797598736250,
+      "closed_at": 1797604428068,
+      "pnl": 3.49520934,
+      "pnl_basis": "net",
+      "pnl_currency": "USDT",
+      "size": null,
+      "closed_volume": 0.73,
+      "raw": {
+        "positionId": "1517828471207739392",
+        "symbol": "ETHUSDT",
+        "side": "LONG",
+        "marginMode": "CROSS",
+        "leverage": 75,
+        "entryPrice": 1431.78,
+        "closePrice": 1438.29,
+        "openedAt": 1797598736250,
+        "closedAt": 1797604428068,
+        "updatedAt": 1797604428068,
+        "closedVolume": 0.73,
+        "grossPnl": 4.7523,
+        "fundingPnl": 0,
+        "tradingFee": 1.25709066,
+        "netPnl": 3.49520934,
+        "pnlCurrency": "USDT",
+        "sourceDetails": {}
+      },
+      "first_seen_at": "2026-12-18T19:51:33.425051+00:00",
+      "last_seen_at": "2026-12-18T19:51:33.425051+00:00",
       "new_since_tracking_started": true,
       "snapshot_count": 1
     }
