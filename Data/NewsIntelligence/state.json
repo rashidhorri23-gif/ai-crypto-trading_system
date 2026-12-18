@@ -2,6 +2,86 @@
   "version": 1,
   "articles": [
     {
+      "id": "44e9bee62aa7a37acde78807d448ac4b384660786002024eea44d55ea5b6fed9",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+      "summary": "The Digital Share Bridge, slated for early 2027, aims to allow investors to convert traditional shares into blockchain-based digital ones within seconds without changing ownership rights.",
+      "url": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares",
+      "published_at": "Fri, 18 Dec 2026 19:09:13 +0000",
+      "collected_at": "2026-12-18T20:29:39.303641+00:00"
+    },
+    {
+      "id": "cf0a15c78b09cabf9f01549e8f9dcfbaf907f421c0c62eb46789c9134853ffa4",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
+      "summary": "Strijers will report directly to CEO Brian Armstrong as Coinbase moves the exchange out of its institutional division. Two senior executives have also left the company.",
+      "url": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization",
+      "published_at": "Fri, 18 Dec 2026 19:02:37 +0000",
+      "collected_at": "2026-12-18T20:29:39.303682+00:00"
+    },
+    {
+      "id": "0cf35f833a51dfa9781225f9a6de66e4b4f0a9b2346fb5ef96b508566cadf17c",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+      "summary": "Bitcoin recovered above $45,000 as Japan raised interest rates to their highest level since 1995.",
+      "url": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Fri, 18 Dec 2026 17:40:44 +0000",
+      "collected_at": "2026-12-18T20:29:39.348485+00:00"
+    },
+    {
+      "id": "bb8ca22992e71022a22e4c8a989dff2fb85eec5594f381d50a176a4d97e46bb9",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades",
+      "summary": "&#9654; Bitcoin Magazine Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades UTXO Management co-founder and CIO Tyler Evans says a lot of institutional capital is sitting on the sidelines waiting on Bitcoin's post-quantum upgrade. This post Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/tyler-evans-institutional-capital-will-come-only-after-bitcoin-upgrades",
+      "published_at": "Fri, 18 Dec 2026 19:16:12 +0000",
+      "collected_at": "2026-12-18T20:29:39.611895+00:00"
+    },
+    {
+      "id": "37ac5cf6a1ea30071b78dc355030254c7330a72da6a18a628e4967fb6623aab0",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "UTXO Management Says Dropping the Tripwire Makes Waystone Bullish for Bitcoin",
+      "summary": "Bitcoin Magazine UTXO Management Says Dropping the Tripwire Makes Waystone Bullish for Bitcoin UTXO Management said dropping the built-in Tripwire from Bitcoin’s revised cryptography proposal removed its most contentious piece and showed institutions that developers chose consensus over speed. This post UTXO Management Says Dropping the Tripwire Makes Waystone Bullish for Bitcoin first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/utxo-management-says-dropping-the-tripwire",
+      "published_at": "Fri, 18 Dec 2026 16:55:00 +0000",
+      "collected_at": "2026-12-18T20:29:39.611949+00:00"
+    },
+    {
+      "id": "af08a628ed6897cab55ec828ac1dbf694ba0cc751084630c2e71c0a56e508366",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Bitcoin Developers Publish Waystone Proposal to Upgrade Bitcoin’s Cryptography, Dropping Tripwire",
+      "summary": "Bitcoin Magazine Bitcoin Developers Publish Waystone Proposal to Upgrade Bitcoin’s Cryptography, Dropping Tripwire Several Bitcoin developers published Waystone, a revised proposal for upgrading Bitcoin’s cryptography. This post Bitcoin Developers Publish Waystone Proposal to Upgrade Bitcoin’s Cryptography, Dropping Tripwire first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/bitcoin-developers-publish-waystone",
+      "published_at": "Fri, 18 Dec 2026 16:30:00 +0000",
+      "collected_at": "2026-12-18T20:29:39.611980+00:00"
+    },
+    {
+      "id": "ae3ba8ca7c3eacd467a686005fa5f4f5bd38522a9b68efd086e19f75e50a9f18",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
+      "summary": "Bitcoin Magazine Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal Block (XYZ) was charged with a willful violation of the Bank Secrecy Act at Cash App and agreed to a three-year deferred prosecution agreement with a $964.4 million penalty. This post Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "url": "https://bitcoinmagazine.com/news/block-xyz-charged-with-bank-secrecy",
+      "published_at": "Fri, 18 Dec 2026 15:45:00 +0000",
+      "collected_at": "2026-12-18T20:29:39.612011+00:00"
+    },
+    {
+      "id": "f2c33fabb68baf0fd8e3246f1cc3a898785d5b3311cd2ca377a26b6f23b53c71",
+      "source": "SEC Press Releases",
+      "source_type": "official_regulatory",
+      "title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
+      "summary": "The Securities and Exchange Commission’s Division of Economic and Risk Analysis (DERA) published updated statistics and data visualizations covering key segments of the U.S. capital markets, including a notable increase in the proceeds raised through…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
+      "published_at": "Fri, 18 Dec 2026 08:50:00 -0500",
+      "collected_at": "2026-12-18T20:29:39.745080+00:00"
+    },
+    {
       "id": "03d814c4b95cca049117b0cd00b80a4cfd5a8c00def0e9f4ab011452f900e31c",
       "source": "Cointelegraph",
       "source_type": "crypto_media",
@@ -6801,62 +6881,46 @@
     }
   ],
   "last_report": {
-    "executive_summary": "On Dec. 18, 2026, crypto news is mixed with macro pressures dominating: Bitcoin slipped to around $44,000 while tech stocks held gains; Japan raised rates to a 31-year height and observers cited global tightening as a headwind; Block agreed to a roughly $1 billion Bank Secrecy Act settlement; stablecoin initiatives advanced with UBS joining the reserve race and Japanese megabanks nearing trading approval; quantum-resistant upgrades were prominent across Bitcoin, Zcash, Base, and Solana; EU sanctions cut off Kyrgyzstan's crypto sector; crypto theft hit a record $10 billion in 2026, mostly tied to suspected North Korean hackers. No official calendar events fall within the next seven days from the supplied timestamp, though BEA's GDP release is scheduled for Dec. 23 outside that window.",
+    "executive_summary": "The week's crypto news is dominated by a mix of regulatory actions, institutional developments, and technological advancements. Key regulatory events include the EU's sanctions targeting Kyrgyzstan's crypto sector and the U.S. Department of Justice settlement with Block over anti-money laundering failures. Institutional activity includes Coinbase's executive reorganization, Kraken's parent company expanding tokenization services for private capital raising, and UBS launching a stablecoin reserve fund ahead of the GENIUS Act. Technological developments feature multiple quantum-resistant proposals (Bitcoin's Waystone, Coinbase's Base, Solana's quantum finality, Zcash's quantum-resistant payments) and the Digital Share Bridge project by Bullish and Equiniti aiming to tokenize traditional stocks. Market dynamics show Bitcoin fluctuating between $44,000-$46,000 with mixed technical signals, while Ethereum regained its second-largest position amid ETF inflows. The overall sentiment is cautiously positive for institutional adoption but constrained by regulatory and macroeconomic headwinds.",
     "overall_news_bias": "MIXED",
     "alert_level": "MEDIUM",
     "bias_horizon": "7D",
     "confidence": "MEDIUM",
     "key_facts": [
       {
-        "fact": "Bitcoin slipped to around $44,000 while tech stocks held most of Thursday's gains; Micron fell 5% despite beating earnings and Nvidia retained most of an 11% rally; the dollar index remained near 106.",
+        "fact": "Bullish and Equiniti plan to make traditional stocks convertible into digital shares via the Digital Share Bridge, slated for early 2027.",
         "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains"
+          "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
         ]
       },
       {
-        "fact": "Bank of Japan lifted rates to a 31-year high as global tightening picked up; Bitcoin was lower by 2% overnight and observers called global tightening a serious headwind for cryptocurrencies.",
+        "fact": "Coinbase appointed former Deribit CEO Luuk Strijers to lead its exchange business in a reorganization, reporting directly to CEO Brian Armstrong.",
         "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
+          "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
         ]
       },
       {
-        "fact": "Block agreed to pay about $1 billion to settle Bank Secrecy Act violations related to Cash App anti-money laundering failures.",
+        "fact": "Block agreed to a $1 billion settlement with the DOJ for Bank Secrecy Act violations due to inadequate anti-money laundering programs.",
         "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
-          "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+          "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations"
         ]
       },
       {
-        "fact": "UBS joined the stablecoin reserve race with a new fund and plans tokenized shares for 2027 ahead of the GENIUS Act taking effect in January.",
+        "fact": "The EU imposed sanctions cutting off Kyrgyzstan's entire crypto sector as part of its 22nd Russia sanctions package.",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
+        ]
+      },
+      {
+        "fact": "Kraken's parent company (Payward) launched xPO platform to help private companies raise capital through tokenization without IPOs, with three issuers targeting $1 billion.",
+        "source_urls": [
+          "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public"
+        ]
+      },
+      {
+        "fact": "UBS launched a new fund targeting stablecoin issuers ahead of the GENIUS Act taking effect in January 2027.",
         "source_urls": [
           "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027"
-        ]
-      },
-      {
-        "fact": "Japan's megabanks are near stablecoin trading approval and aim to begin commercial transactions with their joint stablecoin by March 2027.",
-        "source_urls": [
-          "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ]
-      },
-      {
-        "fact": "Bitcoin developers pitched Waystone, pairing a stronger elliptic curve with an optional hash-based backup to guard against future quantum attacks; Zcash activated quantum-resistant payments in its latest mainnet upgrade; Base and Solana are targeting Q1 2027 quantum-resistant upgrades.",
-        "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
-          "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch",
-          "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ]
-      },
-      {
-        "fact": "EU adopted its 22nd Russia sanctions package targeting crypto firms and cut off Kyrgyzstan's entire crypto sector.",
-        "source_urls": [
-          "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
-          "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ]
-      },
-      {
-        "fact": "Crypto theft hit a record $10 billion in 2026 as AI reshaped security threats; suspected North Korean hackers stole nearly $8 billion.",
-        "source_urls": [
-          "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
         ]
       }
     ],
@@ -6865,164 +6929,44 @@
         "asset": "BTC",
         "bias": "NEGATIVE",
         "horizon": "24H",
-        "rationale": "Bitcoin slipped toward $44,000 after the Bank of Japan's rate hike and global tightening news; market observers described tightening as a serious headwind for cryptocurrencies.",
+        "rationale": "Bitcoin experienced 2% decline following Bank of Japan's rate hike to a 31-year high, with global tightening described as a serious headwind for cryptocurrencies.",
         "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
           "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
         ]
       },
       {
         "asset": "ETH",
         "bias": "POSITIVE",
-        "horizon": "24H",
-        "rationale": "Ether reclaimed the No. 2 spot from USDT as Bitcoin slipped below $45K; ETH ETF inflows rebounded and social media optimism reached a five-month high.",
-        "source_urls": [
-          "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ]
-      },
-      {
-        "asset": "XRP",
-        "bias": "NEUTRAL",
-        "horizon": "24H",
-        "rationale": "No specific XRP news was found in the supplied articles.",
-        "source_urls": []
-      },
-      {
-        "asset": "SOL",
-        "bias": "POSITIVE",
         "horizon": "7D",
-        "rationale": "Solana's co-founder proposed quantum-resistant block finality targeting Q1 2027, a positive technology development with no immediate negative SOL-specific news.",
-        "source_urls": [
-          "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ]
+        "rationale": "Ethereum reclaimed its position as the second-largest cryptocurrency amid rebounding ETF inflows and social media optimism reaching five-month highs.",
+        "source_urls": []
       },
       {
         "asset": "MARKET",
         "bias": "MIXED",
         "horizon": "7D",
-        "rationale": "Negative factors include record crypto theft, macro rate hikes, EU sanctions, and ETF outflows; positive factors include stablecoin adoption by UBS and Japanese megabanks, exchange licensing in Dubai, and quantum-security upgrades.",
+        "rationale": "Mixed market signals with Bitcoin fluctuating between $44,000-$46,000, Nasdaq rising 4.2%, and S&P 500 gaining 3.2% despite ECB rate hike and significant ETF outflows.",
         "source_urls": [
-          "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
-          "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ]
-      }
-    ],
-    "future_news_forecasts": [
-      {
-        "forecast": "Regulatory and enforcement scrutiny of crypto firms will continue, with additional sanctions-related actions or settlements possible.",
-        "topic": "REGULATION",
-        "evaluation_question": "Will a new crypto-related regulatory enforcement action, settlement, or sanctions designation be reported in the next 7 days?",
-        "success_criteria": "A news article from a supplied or comparable source reports a new enforcement action, penalty, settlement, or sanctions action targeting a crypto firm, exchange, or stablecoin issuer between 2026-12-18 and 2026-12-25.",
-        "evaluation_deadline_utc": "2026-12-25T14:57:34.739975+00:00",
-        "time_window": "7D",
-        "probability_pct": 65,
-        "direction": "NEGATIVE",
-        "confidence": "MEDIUM",
-        "rationale": "Recent news includes Block's $1 billion BSA settlement, EU sanctions on Kyrgyzstan's crypto sector, and crypto firms seeking regulatory flexibility, indicating an active enforcement and regulatory environment.",
-        "supporting_source_urls": [
-          "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
-          "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
-          "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ],
-        "invalidation_conditions": [
-          "No new crypto-related enforcement action, settlement, or sanctions designation is reported by 2026-12-25."
-        ]
-      },
-      {
-        "forecast": "Macro monetary policy developments will remain headwinds for crypto markets.",
-        "topic": "MACRO",
-        "evaluation_question": "Will a major central bank rate hike or tightening signal be reported as a headwind for crypto assets in the next 7 days?",
-        "success_criteria": "A news article reports a central bank rate hike or tightening policy and explicitly characterizes it as a headwind for cryptocurrencies between 2026-12-18 and 2026-12-25.",
-        "evaluation_deadline_utc": "2026-12-25T14:57:34.739975+00:00",
-        "time_window": "7D",
-        "probability_pct": 55,
-        "direction": "NEGATIVE",
-        "confidence": "MEDIUM",
-        "rationale": "The Bank of Japan raised rates to a 31-year high and observers called global tightening a serious headwind for cryptocurrencies, while ECB hiked rates and the Bank of England held steady.",
-        "supporting_source_urls": [
-          "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
           "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
-        ],
-        "invalidation_conditions": [
-          "No central bank tightening is reported as a crypto headwind by 2026-12-25."
-        ]
-      },
-      {
-        "forecast": "Quantum-resistant blockchain upgrades will continue to be announced across major networks.",
-        "topic": "TECHNOLOGY",
-        "evaluation_question": "Will another quantum-resistant upgrade, proposal, or coalition be announced for a major crypto network in the next 7 days?",
-        "success_criteria": "A news article announces a new quantum-resistant upgrade, proposal, or industry group for Bitcoin, Ethereum, Solana, Zcash, Base, or another major crypto network between 2026-12-18 and 2026-12-25.",
-        "evaluation_deadline_utc": "2026-12-25T14:57:34.739975+00:00",
-        "time_window": "7D",
-        "probability_pct": 60,
-        "direction": "POSITIVE",
-        "confidence": "MEDIUM",
-        "rationale": "Waystone was pitched for Bitcoin, Zcash activated quantum-resistant payments, Base formed a quantum security group, and Solana proposed quantum-resistant finality for Q1 2027.",
-        "supporting_source_urls": [
-          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
-          "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-          "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ],
-        "invalidation_conditions": [
-          "No new quantum-resistant upgrade or coalition is announced by 2026-12-25."
-        ]
-      },
-      {
-        "forecast": "Crypto ETF recovery will remain uncertain amid outflows and possible product closures.",
-        "topic": "ETF_FLOWS",
-        "evaluation_question": "Will a report of additional crypto ETF outflows, fund closures, or weak 2027 ETF recovery be published in the next 7 days?",
-        "success_criteria": "A news article reports further crypto ETF outflows, product closures, or an uncertain ETF recovery outlook between 2026-12-18 and 2026-12-25.",
-        "evaluation_deadline_utc": "2026-12-25T14:57:34.739975+00:00",
-        "time_window": "7D",
-        "probability_pct": 50,
-        "direction": "NEGATIVE",
-        "confidence": "LOW",
-        "rationale": "One article stated Bitcoin and Ether ETFs suffered heavy withdrawals in 2026 and further product closures are expected in 2027, but no specific near-term outflow data was supplied.",
-        "supporting_source_urls": [
-          "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ],
-        "invalidation_conditions": [
-          "No additional ETF outflow, closure, or recovery-outlook news is reported by 2026-12-25."
-        ]
-      },
-      {
-        "forecast": "Security incidents and thefts will remain elevated in crypto markets.",
-        "topic": "SECURITY",
-        "evaluation_question": "Will a major crypto hack, theft, or security breach be reported in the next 7 days?",
-        "success_criteria": "A news article reports a significant crypto theft, hack, or security incident between 2026-12-18 and 2026-12-25.",
-        "evaluation_deadline_utc": "2026-12-25T14:57:34.739975+00:00",
-        "time_window": "7D",
-        "probability_pct": 55,
-        "direction": "NEGATIVE",
-        "confidence": "MEDIUM",
-        "rationale": "Crypto theft hit a record $10 billion in 2026 and suspected North Korean hackers stole nearly $8 billion; AI-powered attack tools were detected in over half of API key compromise incidents investigated by Fireblocks.",
-        "supporting_source_urls": [
-          "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-          "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-        ],
-        "invalidation_conditions": [
-          "No major crypto hack, theft, or security breach is reported by 2026-12-25."
         ]
       }
     ],
+    "future_news_forecasts": [],
     "upcoming_events": [],
     "limitations": [
-      "Price and market data in article summaries were treated as untrusted reported claims, not independently verified market observations.",
-      "No official calendar events fall within the next seven days from the supplied 2026-12-18 timestamp; BEA's GDP release on 2026-12-23 is outside that window and therefore excluded.",
-      "Forecasts are probabilistic and based solely on the supplied news articles; they do not constitute trading advice or price predictions.",
-      "Some summaries contained minimal content, limiting the depth of verifiable evidence for those items."
+      "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+      "2 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
     ],
-    "generated_at": "2026-12-18T14:58:29.037748+00:00",
+    "generated_at": "2026-12-18T20:29:57.155784+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 54.297,
+    "ai_latency_seconds": 16.189,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
       "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
       "https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -7048,29 +6992,29 @@
       "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://www.bea.gov/news/schedule",
       "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
+      "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization",
       "https://www.coindesk.com/coindesk-indices/2026/12/17/crypto-for-advisors-payments-trust-and-ai-the-year-in-digital-assets",
       "https://www.coindesk.com/daybook-us/2026/12/17/bitcoin-s-scariest-signal-is-here-and-it-has-a-bullish-history",
       "https://www.coindesk.com/daybook-us/2026/12/18/bitcoin-s-year-in-summary-more-pain-less-gain",
       "https://www.coindesk.com/markets/2026/12/17/nobody-is-leaving-bitcoin-futures-even-at-bear-market-depths-here-s-why-that-matters",
       "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
-      "https://www.coindesk.com/policy/2026/12/16/next-u-s-house-speaker-pushing-ai-bill-of-rights-that-starts-with-power-to-switch-it-off",
       "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
       "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
       "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
       "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally",
-      "https://www.coindesk.com/tech/2026/12/17/major-privacy-coin-debuts-quantum-defenses-on-its-mainnet-with-a-catch",
       "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
       "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
       "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public",
+      "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares",
       "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     ],
     "telegram_notification": {
       "status": "SKIPPED"
     }
   },
-  "updated_at": "2026-12-18T14:58:29.037980+00:00",
+  "updated_at": "2026-12-18T20:29:57.155986+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-18T14:58:29.038652+00:00",
+    "generated_at": "2026-12-18T20:29:57.156523+00:00",
     "total_forecasts": 49,
     "resolved_forecasts": 8,
     "inconclusive_forecasts": 15,
@@ -7135,5 +7079,5 @@
     },
     "calibration_note": "Only resolved forecasts are included. Empty groups have null metrics. Historical forecasts without an explicit topic are UNCLASSIFIED."
   },
-  "calendar_digest": "473c323d14479fc45c6b75b6e7cb269b67345242f0754bd1c4f42966ca39faa2"
+  "calendar_digest": "f7f244f32af85f7d825cd52ff668ec19d2344701e1936f98976933c2871d17d2"
 }
