@@ -1,7 +1,7 @@
 {
   "version": 2,
   "initialized": true,
-  "updated_at": "2026-12-19T17:55:00.845920+00:00",
+  "updated_at": "2026-12-19T21:02:52.340181+00:00",
   "diagnostics_date": "2026-12-19",
   "selection": [
     {
@@ -10,10 +10,10 @@
       "name": "APOLLOPLAN",
       "sharpe_ratio": 14.91230514,
       "max_drawdown": 0.001359195,
-      "win_rate": 0.993631,
-      "copier_pnl": 0.04097851,
-      "roi": 0.0716708537,
-      "pnl": 71.95482867,
+      "win_rate": 0.993671,
+      "copier_pnl": 0.22691717,
+      "roi": 0.0720370459,
+      "pnl": 72.32247179,
       "copy_quality": {
         "qualified": true,
         "reason": null,
@@ -36,8 +36,8 @@
       "max_drawdown": 0.0016349275,
       "win_rate": 0.965517,
       "copier_pnl": 2.1126246,
-      "roi": 0.3727079273,
-      "pnl": 187.4691648,
+      "roi": 0.382491534,
+      "pnl": 192.39024223,
       "copy_quality": {
         "qualified": true,
         "reason": null,
@@ -53,7 +53,7 @@
       }
     }
   ],
-  "selection_updated_at": "2026-12-19T17:55:00.845920+00:00",
+  "selection_updated_at": "2026-12-19T21:02:52.340181+00:00",
   "selection_policy_version": 3,
   "selection_diagnostics": {
     "ranking_rows_30d": 20,
@@ -116,11 +116,11 @@
         "weighted_rank": 2.0,
         "ranking_30d": {
           "rank": 2,
-          "pnl": 71.95482867,
-          "roi": 0.0716708537,
-          "copier_pnl": 0.04097851,
+          "pnl": 72.32247179,
+          "roi": 0.0720370459,
+          "copier_pnl": 0.22691717,
           "sharpe_ratio": 14.91230514,
-          "win_rate": 0.993631,
+          "win_rate": 0.993671,
           "max_drawdown": 0.001359195,
           "trades": null,
           "wins": null,
@@ -128,11 +128,11 @@
         },
         "ranking_90d": {
           "rank": 2,
-          "pnl": 75.91703777,
-          "roi": 0.0759170377,
-          "copier_pnl": -3.32570875,
+          "pnl": 76.28468089,
+          "roi": 0.0762846808,
+          "copier_pnl": -3.13977009,
           "sharpe_ratio": 14.91230514,
-          "win_rate": 0.994253,
+          "win_rate": 0.994286,
           "max_drawdown": 0.001359195,
           "trades": null,
           "wins": null,
@@ -140,9 +140,9 @@
         },
         "sharpe_ratio": 14.91230514,
         "max_drawdown": 0.001359195,
-        "win_rate": 0.993631,
-        "pnl": 71.95482867,
-        "copier_pnl": 0.04097851,
+        "win_rate": 0.993671,
+        "pnl": 72.32247179,
+        "copier_pnl": 0.22691717,
         "decision": "SELECTED",
         "rejection_reason": null,
         "copy_quality": {
@@ -249,9 +249,9 @@
         "weighted_rank": 5.0,
         "ranking_30d": {
           "rank": 5,
-          "pnl": 132.5713594,
-          "roi": 0.0654590227,
-          "copier_pnl": 88.65359213,
+          "pnl": 135.47021013,
+          "roi": 0.0668903721,
+          "copier_pnl": 90.89494922,
           "sharpe_ratio": 12.45251206,
           "win_rate": 0.86,
           "max_drawdown": 0.0033914673,
@@ -261,9 +261,9 @@
         },
         "ranking_90d": {
           "rank": 5,
-          "pnl": 132.3308276,
-          "roi": 0.0653324973,
-          "copier_pnl": 88.65359213,
+          "pnl": 135.22967833,
+          "roi": 0.0667636767,
+          "copier_pnl": 90.89494922,
           "sharpe_ratio": 12.45251206,
           "win_rate": 0.86,
           "max_drawdown": 0.0033914671,
@@ -274,8 +274,8 @@
         "sharpe_ratio": 12.45251206,
         "max_drawdown": 0.0033914673,
         "win_rate": 0.86,
-        "pnl": 132.5713594,
-        "copier_pnl": 88.65359213,
+        "pnl": 135.47021013,
+        "copier_pnl": 90.89494922,
         "decision": "REJECTED",
         "rejection_reason": "insufficient_closed_usdt_history",
         "copy_quality": {
@@ -381,9 +381,9 @@
         "weighted_rank": 8.0,
         "ranking_30d": {
           "rank": 8,
-          "pnl": 93808.97064564,
-          "roi": 0.9110602823,
-          "copier_pnl": 220168.66760948,
+          "pnl": 93170.82484671,
+          "roi": 0.9048626949,
+          "copier_pnl": 221402.74266246,
           "sharpe_ratio": 9.81370198,
           "win_rate": 0.9375,
           "max_drawdown": 0.076728097,
@@ -393,9 +393,9 @@
         },
         "ranking_90d": {
           "rank": 8,
-          "pnl": 211426.50667254,
-          "roi": 7.895544414,
-          "copier_pnl": 229940.1484054,
+          "pnl": 210788.36087361,
+          "roi": 7.8717133978,
+          "copier_pnl": 231174.22345838,
           "sharpe_ratio": 9.81370198,
           "win_rate": 0.818182,
           "max_drawdown": 0.16758478,
@@ -406,8 +406,8 @@
         "sharpe_ratio": 9.81370198,
         "max_drawdown": 0.16758478,
         "win_rate": 0.818182,
-        "pnl": 211426.50667254,
-        "copier_pnl": 229940.1484054,
+        "pnl": 210788.36087361,
+        "copier_pnl": 231174.22345838,
         "decision": "REJECTED",
         "rejection_reason": "noncopyable_portfolio",
         "copy_quality": null,
@@ -421,8 +421,8 @@
         "weighted_rank": 9.0,
         "ranking_30d": {
           "rank": 9,
-          "pnl": 187.4691648,
-          "roi": 0.3727079273,
+          "pnl": 192.39024223,
+          "roi": 0.382491534,
           "copier_pnl": 2.1126246,
           "sharpe_ratio": 9.10730673,
           "win_rate": 0.965517,
@@ -433,8 +433,8 @@
         },
         "ranking_90d": {
           "rank": 9,
-          "pnl": 240.8866171,
-          "roi": 0.4817732342,
+          "pnl": 245.80769453,
+          "roi": 0.491615389,
           "copier_pnl": 2.1126246,
           "sharpe_ratio": 9.10730673,
           "win_rate": 0.96875,
@@ -446,7 +446,7 @@
         "sharpe_ratio": 9.10730673,
         "max_drawdown": 0.0016349275,
         "win_rate": 0.965517,
-        "pnl": 187.4691648,
+        "pnl": 192.39024223,
         "copier_pnl": 2.1126246,
         "decision": "SELECTED",
         "rejection_reason": null,
@@ -594,9 +594,9 @@
         "weighted_rank": 13.0,
         "ranking_30d": {
           "rank": 13,
-          "pnl": 7092.11517882,
-          "roi": 0.9956240845,
-          "copier_pnl": 1480.37079626,
+          "pnl": 7033.42240562,
+          "roi": 0.9873845203,
+          "copier_pnl": 1504.57219534,
           "sharpe_ratio": 8.47010306,
           "win_rate": 0.538462,
           "max_drawdown": 0.11886464,
@@ -606,9 +606,9 @@
         },
         "ranking_90d": {
           "rank": 13,
-          "pnl": 13715.40125522,
-          "roi": 27.4308025104,
-          "copier_pnl": 1481.75595811,
+          "pnl": 13656.70848202,
+          "roi": 27.313416964,
+          "copier_pnl": 1505.95735719,
           "sharpe_ratio": 8.47010306,
           "win_rate": 0.538462,
           "max_drawdown": 0.11886464,
@@ -619,8 +619,8 @@
         "sharpe_ratio": 8.47010306,
         "max_drawdown": 0.11886464,
         "win_rate": 0.538462,
-        "pnl": 7092.11517882,
-        "copier_pnl": 1480.37079626,
+        "pnl": 7033.42240562,
+        "copier_pnl": 1504.57219534,
         "decision": "REJECTED",
         "rejection_reason": "low_win_rate",
         "copy_quality": null,
@@ -674,11 +674,11 @@
         "weighted_rank": 15.0,
         "ranking_30d": {
           "rank": 15,
-          "pnl": 258.20029144,
-          "roi": 0.234841054,
-          "copier_pnl": 40.69949111,
+          "pnl": 258.22888362,
+          "roi": 0.2348670595,
+          "copier_pnl": 16.79220812,
           "sharpe_ratio": 8.32987079,
-          "win_rate": 0.999112,
+          "win_rate": 0.999113,
           "max_drawdown": 0.0097278744,
           "trades": null,
           "wins": null,
@@ -686,11 +686,11 @@
         },
         "ranking_90d": {
           "rank": 15,
-          "pnl": 857.66857854,
-          "roi": 0.8576685785,
-          "copier_pnl": 823.45902372,
+          "pnl": 857.69717072,
+          "roi": 0.8576971707,
+          "copier_pnl": 799.55174073,
           "sharpe_ratio": 8.32987079,
-          "win_rate": 0.998532,
+          "win_rate": 0.998533,
           "max_drawdown": 0.045526462,
           "trades": null,
           "wins": null,
@@ -698,9 +698,9 @@
         },
         "sharpe_ratio": 8.32987079,
         "max_drawdown": 0.045526462,
-        "win_rate": 0.998532,
-        "pnl": 857.66857854,
-        "copier_pnl": 823.45902372,
+        "win_rate": 0.998533,
+        "pnl": 857.69717072,
+        "copier_pnl": 799.55174073,
         "decision": "REJECTED",
         "rejection_reason": "noncopyable_portfolio",
         "copy_quality": null,
@@ -754,8 +754,8 @@
         "weighted_rank": 17.0,
         "ranking_30d": {
           "rank": 17,
-          "pnl": 369.95114176,
-          "roi": 0.3771239334,
+          "pnl": 371.33636773,
+          "roi": 0.3785360168,
           "copier_pnl": 0,
           "sharpe_ratio": 7.81267695,
           "win_rate": 0.041667,
@@ -766,8 +766,8 @@
         },
         "ranking_90d": {
           "rank": 17,
-          "pnl": 347.43383846,
-          "roi": 0.3473805155,
+          "pnl": 348.81906443,
+          "roi": 0.3487655289,
           "copier_pnl": 0,
           "sharpe_ratio": 7.81267695,
           "win_rate": 0.041667,
@@ -779,7 +779,7 @@
         "sharpe_ratio": 7.81267695,
         "max_drawdown": 0.036122429,
         "win_rate": 0.041667,
-        "pnl": 347.43383846,
+        "pnl": 348.81906443,
         "copier_pnl": 0,
         "decision": "REJECTED",
         "rejection_reason": "low_win_rate",
@@ -846,8 +846,8 @@
         "weighted_rank": 19.0,
         "ranking_30d": {
           "rank": 19,
-          "pnl": 962.28859221,
-          "roi": 0.2287533068,
+          "pnl": 954.09412424,
+          "roi": 0.2268053344,
           "copier_pnl": 0,
           "sharpe_ratio": 7.7269299,
           "win_rate": 0.914573,
@@ -858,8 +858,8 @@
         },
         "ranking_90d": {
           "rank": 19,
-          "pnl": 994.14005821,
-          "roi": 0.238127999,
+          "pnl": 985.94559024,
+          "roi": 0.2361651646,
           "copier_pnl": 0,
           "sharpe_ratio": 7.7269299,
           "win_rate": 0.912088,
@@ -871,7 +871,7 @@
         "sharpe_ratio": 7.7269299,
         "max_drawdown": 0.039581843,
         "win_rate": 0.914573,
-        "pnl": 962.28859221,
+        "pnl": 954.09412424,
         "copier_pnl": 0,
         "decision": "REJECTED",
         "rejection_reason": "nonpositive_copier_pnl",
@@ -934,7 +934,7 @@
       "name": "安稳复利",
       "weighted_rank": 5.0,
       "rejection_reason": "insufficient_closed_usdt_history",
-      "last_seen_at": "2026-12-19T17:55:00.845920+00:00"
+      "last_seen_at": "2026-12-19T21:02:52.340181+00:00"
     },
     {
       "trader_id": "5317737148348833793",
@@ -947,7 +947,7 @@
       "name": "老恶魔龙头股",
       "weighted_rank": 18.0,
       "rejection_reason": "insufficient_closed_usdt_history",
-      "last_seen_at": "2026-12-19T17:55:00.845920+00:00"
+      "last_seen_at": "2026-12-19T21:02:52.340181+00:00"
     }
   ],
   "candidate_research_profiles": {
@@ -1074,8 +1074,8 @@
   },
   "candidate_research_last_attempt_date": "2026-12-19",
   "candidate_research_last_trader_id": "5315992307212052225",
-  "poll_index": 1,
-  "last_polled_trader_id": "5315992307212052225",
+  "poll_index": 0,
+  "last_polled_trader_id": "5317706287016793089",
   "traders": {
     "5292846940217951489": {
       "trader": {
@@ -3050,10 +3050,10 @@
         "name": "马丁低波",
         "sharpe_ratio": 9.10730673,
         "max_drawdown": 0.0016349275,
-        "win_rate": 0.931034,
-        "copier_pnl": 1.8749558,
-        "roi": 0.3731906159,
-        "pnl": 187.71195337,
+        "win_rate": 0.965517,
+        "copier_pnl": 2.1126246,
+        "roi": 0.382491534,
+        "pnl": 192.39024223,
         "copy_quality": {
           "qualified": true,
           "reason": null,
@@ -3068,53 +3068,8 @@
           "max_copy_leverage": 20.0
         }
       },
-      "positions": {
-        "ETHUSDT:SHORT": {
-          "symbol": "ETHUSDT",
-          "side": "SHORT",
-          "size": 0.319,
-          "entryPrice": 1564.45,
-          "markPrice": 1559.41985271,
-          "leverage": 10,
-          "marginMode": "CROSS",
-          "unrealizedPnl": 1.60461698,
-          "pnlCurrency": "USDT",
-          "margin": 49.745493301,
-          "roi": 0.0322565297,
-          "sourceDetails": {
-            "marketType": "UM",
-            "notional": -497.45493301,
-            "realizedPnl": -1409.69265072,
-            "breakEvenPrice": 1563.6677750000001
-          }
-        }
-      },
-      "excluded_positions": [
-        {
-          "position": {
-            "symbol": "ETHUSDT",
-            "side": "SHORT",
-            "size": 0.319,
-            "entryPrice": 1564.45,
-            "markPrice": 1559.41985271,
-            "leverage": 10,
-            "marginMode": "CROSS",
-            "unrealizedPnl": 1.60461698,
-            "pnlCurrency": "USDT",
-            "margin": 49.745493301,
-            "roi": 0.0322565297,
-            "sourceDetails": {
-              "marketType": "UM",
-              "notional": -497.45493301,
-              "realizedPnl": -1409.69265072,
-              "breakEvenPrice": 1563.6677750000001
-            }
-          },
-          "filter": {
-            "reason": "missing_or_invalid_source_open_time"
-          }
-        }
-      ],
+      "positions": {},
+      "excluded_positions": [],
       "hidden": false,
       "diagnostics": {
         "profile": {
@@ -3691,11 +3646,16 @@
         "observed_at": "2026-12-19T17:55:00.845920+00:00",
         "equity_usdt": 10000.0,
         "total_net_pnl_usdt": 0
+      },
+      {
+        "observed_at": "2026-12-19T21:02:52.340181+00:00",
+        "equity_usdt": 10000.0,
+        "total_net_pnl_usdt": 0
       }
     ],
-    "updated_at": "2026-12-19T17:55:00.845920+00:00",
+    "updated_at": "2026-12-19T21:02:52.340181+00:00",
     "completed_at": "2026-12-14T00:41:58.417559+00:00"
   },
   "telegram_outbox": [],
-  "last_heartbeat_at": "2026-12-19T17:55:00.845920+00:00"
+  "last_heartbeat_at": "2026-12-19T21:02:52.340181+00:00"
 }
