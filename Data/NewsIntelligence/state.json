@@ -2,6 +2,86 @@
   "version": 1,
   "articles": [
     {
+      "id": "77e013516f145c367913876a8aebba9e6d173885594266d31c58978857daadd5",
+      "source": "CoinDesk",
+      "source_type": "crypto_media",
+      "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+      "summary": "Master Sergeant Gannon Ken Van Dyke was tried on five charges, including theft of \"nonpublic government information\" and commodities fraud.",
+      "url": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
+      "published_at": "Fri, 18 Dec 2026 23:42:28 +0000",
+      "collected_at": "2026-12-19T04:59:51.969742+00:00"
+    },
+    {
+      "id": "182ca08196fce6b445d45188a02d598730972a88b841fe7299500eeb80723aaa",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Binance restricts KuCoin transactions following EU sanctions",
+      "summary": "The crypto exchange warned that attempted transactions involving sanctioned entities could trigger compliance reviews and wallet restrictions.",
+      "url": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Fri, 18 Dec 2026 22:05:48 +0000",
+      "collected_at": "2026-12-19T04:59:52.047278+00:00"
+    },
+    {
+      "id": "4fcde2da4ca2a1001b5c2f7ba1d7257974359d4bfad50aab7aa54a68a08484d8",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
+      "summary": "The decentralized AI network says it has secured its core infrastructure against quantum threats without requiring TAO holders to migrate their wallets.",
+      "url": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Fri, 18 Dec 2026 21:31:21 +0000",
+      "collected_at": "2026-12-19T04:59:52.047370+00:00"
+    },
+    {
+      "id": "df5701d50ff779ec7a5c2fdf6f905e666d8b94eb6aba4599963dac2cf03b8b66",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
+      "summary": "The rules could drive up electricity costs for large power users, despite opposition from the Trump family-backed mining company American Bitcoin.",
+      "url": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Fri, 18 Dec 2026 21:09:22 +0000",
+      "collected_at": "2026-12-19T04:59:52.047400+00:00"
+    },
+    {
+      "id": "e568cd5039d6d5fa2e015077b27cd8cf605d8f481714272d105974b9202011bf",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "French Parliament passes 2027 budget without stablecoin swap tax",
+      "summary": "A separate bill would tax gains on swaps into certain stablecoins and require wallet reporting if self-custodied holdings exceed 50,000 euros.",
+      "url": "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Fri, 18 Dec 2026 20:49:01 +0000",
+      "collected_at": "2026-12-19T04:59:52.047427+00:00"
+    },
+    {
+      "id": "319cd91e6e6043549fa2abccdaefc882acf39064593668736356264ffed9493c",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
+      "summary": "The decision marks the second instance of regulatory relief involving tokenized securities this week, following a similar move involving asset manager WisdomTree.",
+      "url": "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Fri, 18 Dec 2026 20:42:03 +0000",
+      "collected_at": "2026-12-19T04:59:52.047457+00:00"
+    },
+    {
+      "id": "5398fe53fa2b67c1cbfaf65c83a6a7875c0d7edbe2a60f031c3e2f53b1da04af",
+      "source": "Bitcoin Magazine",
+      "source_type": "crypto_media",
+      "title": "Marty Bent: The Real Endgame Behind the AI and Quantum Panic",
+      "summary": "&#9654; Bitcoin Magazine Marty Bent: The Real Endgame Behind the AI and Quantum Panic TFTC founder Marty Bent argues frontier AI labs and the government have a strong incentive to fearmonger about AI and quantum threats. This post Marty Bent: The Real Endgame Behind the AI and Quantum Panic first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "url": "https://bitcoinmagazine.com/videos/marty-bent-the-real-endgame-behind-the-ai-and-quantum-panic",
+      "published_at": "Fri, 18 Dec 2026 21:00:02 +0000",
+      "collected_at": "2026-12-19T04:59:52.322142+00:00"
+    },
+    {
+      "id": "46f33337fe9748e40d075077a134443e654a5576764f73032cf41020c23e480e",
+      "source": "SEC Press Releases",
+      "source_type": "official_regulatory",
+      "title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
+      "summary": "The Securities and Exchange Commission today adopted amendments to rescind Rules 611 and 610(e) of Regulation NMS.Rule 611 of Regulation NMS restricted trade-throughs for all national market system stocks. Rule 610(e) contains restrictions on locking and…",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+      "published_at": "Fri, 18 Dec 2026 16:12:39 -0500",
+      "collected_at": "2026-12-19T04:59:52.546189+00:00"
+    },
+    {
       "id": "44e9bee62aa7a37acde78807d448ac4b384660786002024eea44d55ea5b6fed9",
       "source": "CoinDesk",
       "source_type": "crypto_media",
@@ -6292,7 +6372,15 @@
           "Positive AI infrastructure funding news"
         ]
       },
-      "evaluation_status": "PENDING"
+      "evaluation_status": "PENDING",
+      "last_evaluation_attempt": {
+        "attempted_at": "2026-12-19T05:00:23.496682+00:00",
+        "status": "RETRY_PENDING",
+        "errors": [
+          "nvidia/nemotron-3-ultra-550b-a55b:free: invalid evaluation: Forecast evaluator cited evidence not supplied for that forecast.",
+          "nvidia/nemotron-3.5-lightning:free: invalid evaluation: Forecast evaluator cited evidence not supplied for that forecast."
+        ]
+      }
     },
     {
       "id": "a463c7b4dc0c88538ea2555cc4c727af6cd0e065146ecbaeb2848d5384e74f43",
@@ -6881,86 +6969,88 @@
     }
   ],
   "last_report": {
-    "executive_summary": "The week's crypto news is dominated by a mix of regulatory actions, institutional developments, and technological advancements. Key regulatory events include the EU's sanctions targeting Kyrgyzstan's crypto sector and the U.S. Department of Justice settlement with Block over anti-money laundering failures. Institutional activity includes Coinbase's executive reorganization, Kraken's parent company expanding tokenization services for private capital raising, and UBS launching a stablecoin reserve fund ahead of the GENIUS Act. Technological developments feature multiple quantum-resistant proposals (Bitcoin's Waystone, Coinbase's Base, Solana's quantum finality, Zcash's quantum-resistant payments) and the Digital Share Bridge project by Bullish and Equiniti aiming to tokenize traditional stocks. Market dynamics show Bitcoin fluctuating between $44,000-$46,000 with mixed technical signals, while Ethereum regained its second-largest position amid ETF inflows. The overall sentiment is cautiously positive for institutional adoption but constrained by regulatory and macroeconomic headwinds.",
+    "executive_summary": "The crypto news cycle this week is dominated by regulatory scrutiny, institutional tokenization advances, and quantum security preparations. Key developments include Block's $1B settlement over Bank Secrecy Act violations, UBS entering the stablecoin reserve race ahead of the GENIUS Act, and multiple exchanges (Coinbase, Base, OKX) rolling out quantum-resistant infrastructure. EU sanctions on Kyrgyzstan's crypto sector and France's 2027 budget stablecoin provisions add regulatory pressure. Market sentiment is mixed with Bitcoin fluctuating around $45K amid Japan's rate hikes and ECB policy shifts.",
     "overall_news_bias": "MIXED",
     "alert_level": "MEDIUM",
     "bias_horizon": "7D",
     "confidence": "MEDIUM",
     "key_facts": [
       {
-        "fact": "Bullish and Equiniti plan to make traditional stocks convertible into digital shares via the Digital Share Bridge, slated for early 2027.",
-        "source_urls": [
-          "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
-        ]
-      },
-      {
-        "fact": "Coinbase appointed former Deribit CEO Luuk Strijers to lead its exchange business in a reorganization, reporting directly to CEO Brian Armstrong.",
-        "source_urls": [
-          "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
-        ]
-      },
-      {
-        "fact": "Block agreed to a $1 billion settlement with the DOJ for Bank Secrecy Act violations due to inadequate anti-money laundering programs.",
+        "fact": "Block (Cash App builder) agreed to pay $1 billion to settle Bank Secrecy Act violations, failing to maintain an effective anti-money laundering program.",
         "source_urls": [
           "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations"
         ]
       },
       {
-        "fact": "The EU imposed sanctions cutting off Kyrgyzstan's entire crypto sector as part of its 22nd Russia sanctions package.",
+        "fact": "UBS launched a new fund targeting stablecoin issuers ahead of the GENIUS Act taking effect in January, planning tokenized shares for 2027.",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027"
+        ]
+      },
+      {
+        "fact": "EU sanctions cut off Kyrgyzstan's entire crypto sector, with KuCoin rejecting allegations of sanctions evasion.",
         "source_urls": [
           "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
         ]
       },
       {
-        "fact": "Kraken's parent company (Payward) launched xPO platform to help private companies raise capital through tokenization without IPOs, with three issuers targeting $1 billion.",
+        "fact": "Coinbase tapped former Deribit CEO Luuk Strijers to lead exchange business in reorganization; two senior executives departed.",
         "source_urls": [
-          "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public"
+          "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
         ]
       },
       {
-        "fact": "UBS launched a new fund targeting stablecoin issuers ahead of the GENIUS Act taking effect in January 2027.",
+        "fact": "Multiple Layer-2 networks (Base, OKX, Bitget) are developing quantum-resistant signature infrastructure targeting Q1 2027 rollouts.",
         "source_urls": [
-          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027"
+          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers"
         ]
+      },
+      {
+        "fact": "France adopted 2027 budget without stablecoin swap tax, but a separate bill would tax gains on stablecoin swaps and require wallet reporting for holdings over 50,000 euros.",
+        "source_urls": []
       }
     ],
     "asset_impacts": [
       {
         "asset": "BTC",
-        "bias": "NEGATIVE",
+        "bias": "NEUTRAL",
         "horizon": "24H",
-        "rationale": "Bitcoin experienced 2% decline following Bank of Japan's rate hike to a 31-year high, with global tightening described as a serious headwind for cryptocurrencies.",
+        "rationale": "Bitcoin price fluctuated near $45K with Japan rate hikes providing short-term downward pressure but ECB/European equity gains providing offsetting risk-on flow. Institutional settlement news (Block) and regulatory developments (EU sanctions, France budget) create noise but no clear directional catalyst in the immediate 24h window.",
         "source_urls": [
           "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
         ]
       },
       {
         "asset": "ETH",
-        "bias": "POSITIVE",
-        "horizon": "7D",
-        "rationale": "Ethereum reclaimed its position as the second-largest cryptocurrency amid rebounding ETF inflows and social media optimism reaching five-month highs.",
+        "bias": "NEUTRAL",
+        "horizon": "24H",
+        "rationale": "Ether reclaimed No. 2 spot from USDT on social media optimism and ETF inflow rebounds, but remains sensitive to Ethereum quantum upgrade discussions and broader risk-off sentiment from regulatory settlements.",
         "source_urls": []
       },
       {
         "asset": "MARKET",
         "bias": "MIXED",
         "horizon": "7D",
-        "rationale": "Mixed market signals with Bitcoin fluctuating between $44,000-$46,000, Nasdaq rising 4.2%, and S&P 500 gaining 3.2% despite ECB rate hike and significant ETF outflows.",
+        "rationale": "Regulatory clarity is split: EU sanctions increase pressure on certain jurisdictions, while US institutional developments (Block settlement, UBS stablecoin fund, Coinbase reorganization) signal maturation. Quantum infrastructure projects across Base, OKX, Bitget indicate technical preparedness but market impact is contingent on adoption timelines. ETF outflows continue to weigh on sentiment per Cointelegraph ETF recovery analysis.",
         "source_urls": [
-          "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
+          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers"
         ]
       }
     ],
     "future_news_forecasts": [],
     "upcoming_events": [],
     "limitations": [
+      "No official calendar events found in the next 7 days from supplied sources. Federal Reserve FOMC calendar shows meetings in 2026; December 2026 meeting already passed. BLS and BEA release schedules contain past dates or dates outside the 7-day window from current UTC 2026-12-19T04:59:53.447462+00:00.",
+      "All source material treated as untrusted evidence; no price charts, technical indicators, or market prices used.",
+      "Forecast probabilities reflect analyst assessment based solely on supplied article metadata and calendar content.",
+      "Invalidation conditions defined for each forecast; actual news may differ from expectations.",
       "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-      "2 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+      "5 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
     ],
-    "generated_at": "2026-12-18T20:29:57.155784+00:00",
+    "generated_at": "2026-12-19T05:00:12.700539+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 16.189,
+    "ai_latency_seconds": 19.252,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
@@ -6970,36 +7060,36 @@
       "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/tokenized-stocks-find-unlikely-growth-engine-memecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://www.bea.gov/news/schedule",
       "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
       "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization",
       "https://www.coindesk.com/coindesk-indices/2026/12/17/crypto-for-advisors-payments-trust-and-ai-the-year-in-digital-assets",
       "https://www.coindesk.com/daybook-us/2026/12/17/bitcoin-s-scariest-signal-is-here-and-it-has-a-bullish-history",
       "https://www.coindesk.com/daybook-us/2026/12/18/bitcoin-s-year-in-summary-more-pain-less-gain",
-      "https://www.coindesk.com/markets/2026/12/17/nobody-is-leaving-bitcoin-futures-even-at-bear-market-depths-here-s-why-that-matters",
       "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
       "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
       "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
+      "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
       "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
       "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally",
       "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
@@ -7012,9 +7102,9 @@
       "status": "SKIPPED"
     }
   },
-  "updated_at": "2026-12-18T20:29:57.155986+00:00",
+  "updated_at": "2026-12-19T05:00:12.700742+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-18T20:29:57.156523+00:00",
+    "generated_at": "2026-12-19T05:00:23.496808+00:00",
     "total_forecasts": 49,
     "resolved_forecasts": 8,
     "inconclusive_forecasts": 15,
