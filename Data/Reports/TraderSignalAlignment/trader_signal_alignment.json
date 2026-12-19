@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T00:41:03.541831+00:00",
+  "generated_at": "2026-12-19T06:27:48.974814+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -26,11 +26,11 @@
     "trader_coverage": [
       {
         "trader_name": "花下成千成百的蜜蜂嗡嗡地闹着飞着yy1111马丁二爽歪歪了低倍复老恶魔",
-        "history_rows_stored": 20,
+        "history_rows_stored": 30,
         "btc_closed_rows_stored": 0,
         "open_btc_positions_visible": 0,
         "portfolio_hidden": false,
-        "history_last_fetched_at": "2026-12-18T00:48:20.042352+00:00",
+        "history_last_fetched_at": "2026-12-19T01:42:06.579590+00:00",
         "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "provider_history_total": 30
       }
