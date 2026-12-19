@@ -104,7 +104,8 @@
     "binance-copy-trading:5289279989880956161:VIRTUALUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:TAOUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:HYPEUSDT|SHORT|None",
-    "binance-copy-trading:5289279989880956161:AVNTUSDT|SHORT|None"
+    "binance-copy-trading:5289279989880956161:AVNTUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:JASMYUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",
@@ -124,7 +125,8 @@
     "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0",
     "api-scan-error:2026-12-08T21:00:07.368455+00:00:10:0",
     "api-scan-error:2026-12-10T09:47:54.209583+00:00:1:0",
-    "api-scan-error:2026-12-17T10:05:16.053683+00:00:1:0"
+    "api-scan-error:2026-12-17T10:05:16.053683+00:00:1:0",
+    "api-scan-error:2026-12-19T00:41:07.250988+00:00:1:0"
   ],
   "sent_adoption_keys": [
     "okx-copy-trading:7D34F0975D241797:4177699557315518464:paper-loss-adoption-v1",
