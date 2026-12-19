@@ -1,61 +1,37 @@
 {
-  "executive_summary": "The crypto landscape on December 18-19, 2026 is marked by significant regulatory and institutional developments. Key themes include U.S. regulatory actions against major players like Block/Cash App, EU sanctions impacting crypto sectors in third countries, institutional adoption of tokenization and stablecoin reserves, and ongoing quantum-resistant infrastructure upgrades across multiple networks. There is a clear bifurcation between negative regulatory news and positive institutional adoption trends.",
+  "executive_summary": "The crypto landscape on December 19, 2026 features significant regulatory developments and security concerns alongside market movements. Key themes include Japan's regulatory approvals for stablecoin trading, EU sanctions impacting crypto sectors, major exchange reorganizations, and substantial security incidents. Market shows mixed signals with Bitcoin near $47K and regulatory pressures mounting on stablecoin backing and exchange operations.",
   "overall_news_bias": "MIXED",
   "alert_level": "MEDIUM",
-  "bias_horizon": "7D",
+  "bias_horizon": "24H",
   "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Block/Cash App builder Block agreed to pay $1 billion to settle Bank Secrecy Act violations, with DOJ citing ineffective AML program.",
+      "fact": "Japan's megabanks near stablecoin trading approval, aiming to begin commercial transactions with joint stablecoin by March 2027 per Cointelegraph report.",
+      "source_urls": [
+        "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      ]
+    },
+    {
+      "fact": "EU sanctions cut off Kyrgyzstan's entire crypto sector, with KuCoin rejecting allegations of undermining sanctions per Cointelegraph report.",
+      "source_urls": []
+    },
+    {
+      "fact": "Block (Cash App builder) to pay $1 billion to settle Bank Secrecy Act violations, DOJ cited ineffective AML program per CoinDesk report.",
       "source_urls": [
         "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations"
       ]
     },
     {
-      "fact": "EU sanctions cut off Kyrgyzstan's entire crypto sector, with KuCoin rejecting allegations of undermining sanctions.",
+      "fact": "North Korean hackers stole nearly $8 billion in crypto in 2026, record annual haul per Cointelegraph report.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
+        "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
-      "fact": "Tether stated it can put more money behind USDT after scrutiny of risky bitcoin and gold bets, pointing to a separate $20 billion portfolio.",
-      "source_urls": [
-        "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
-      ]
-    },
-    {
-      "fact": "Bullish and Equiniti received SEC no-action relief to make traditional stocks convertible into digital shares, slated for early 2027.",
-      "source_urls": [
-        "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
-      ]
-    },
-    {
-      "fact": "Coinbase tapped former Deribit CEO Luuk Strijers to lead exchange business in reorganization, with two senior executives departing.",
+      "fact": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization per CoinDesk report.",
       "source_urls": [
         "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
       ]
-    },
-    {
-      "fact": "UBS joined stablecoin reserve race with new fund and plans tokenized shares for 2027, targeting stablecoin issuers ahead of GENIUS Act taking effect in January.",
-      "source_urls": [
-        "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027"
-      ]
-    },
-    {
-      "fact": "Japan's megabanks are near stablecoin trading approval, aiming to begin commercial transactions with joint stablecoin by March 2027.",
-      "source_urls": []
-    },
-    {
-      "fact": "North Korean hackers stole nearly $8 billion in crypto in 2026, with AI models coinciding with rise in code-related exploits.",
-      "source_urls": []
-    },
-    {
-      "fact": "Bitcoin reclaimed $45K level amid Japan raising interest rates to 31-year high, with BTC down 2% overnight.",
-      "source_urls": []
-    },
-    {
-      "fact": "Texas adopted new power grid fees for Bitcoin miners and AI data centers, potentially driving up electricity costs despite opposition from American Bitcoin (Trump-backed).",
-      "source_urls": []
     }
   ],
   "asset_impacts": [
@@ -63,53 +39,66 @@
       "asset": "BTC",
       "bias": "MIXED",
       "horizon": "24H",
-      "rationale": "Bitcoin showed price volatility swinging between $44K-$47K range. Japan rate hike initially pressured BTC down 2%, but BTC reclaimed $45K level. Mixed regulatory and macro factors creating short-term price pressure.",
+      "rationale": "Bitcoin traded near $47,000 after 6% jump, but faced Japan rate hike headwinds and mixed regulatory news. Short covering drove gains while ETH short liquidation wiped $313M. Japan rate hikes strong headwind for risk assets.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
+        "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
       ]
     },
     {
       "asset": "ETH",
       "bias": "MIXED",
       "horizon": "24H",
-      "rationale": "Ethereum reclaimed No. 2 spot from USDT as ETH ETF inflows rebounded. However, ETH open interest grew 0.71% vs BTC's 1.74% decline, indicating different market dynamics. Quantum upgrade flexibility debates ongoing.",
-      "source_urls": []
+      "rationale": "Ether reclaimed No. 2 spot from USDT as ETH ETF inflows rebounded, but faced Japan rate hike pressure and mixed market dynamics. Open interest grew 0.71% vs BTC's 1.74% decline.",
+      "source_urls": [
+        "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+      ]
+    },
+    {
+      "asset": "MARKET",
+      "bias": "NEGATIVE",
+      "horizon": "24H",
+      "rationale": "Japan Bank of Japan rate hike to 31-year strong headwind for crypto. Global tightening cycle called serious headwind. Bitcoin lower by 2% overnight. ETF outflows totaling billions in 2026.",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
+        "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      ]
     },
     {
       "asset": "USDT",
       "bias": "NEGATIVE",
       "horizon": "24H",
-      "rationale": "Tether facing renewed scrutiny of risky bitcoin/gold bets. Experts call for bigger capital cushion. Falling asset prices renew concerns about USDT backing. Tether pointed to separate $20 billion portfolio as potential source.",
+      "rationale": "Tether scrutiny intensifies as experts call for bigger capital cushion after risky bitcoin, gold bets revive scrutiny. Falling asset prices renew concerns about USDT's backing.",
       "source_urls": [
         "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
       ]
     },
     {
-      "asset": "MARKET",
-      "bias": "MIXED",
-      "horizon": "7D",
-      "rationale": "Regulatory clarity emerging in some regions (Japan stablecoin approval nearing, EU sanctions on Kyrgyzstan sector) but enforcement actions against US entities (Block $1B BSA penalty). Institutional adoption progressing via tokenization and stablecoin reserves. Texas mining fees could increase operational costs.",
+      "asset": "SOL",
+      "bias": "NEGATIVE",
+      "horizon": "24H",
+      "rationale": "Hylo SOL token backing manipulated via direct transfers and exploited stored price discrepancies using flash loans, costing depositors $9.9 million. Auditor downgraded pricing flaw 5 months prior.",
       "source_urls": [
-        "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
-        "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
+        "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
       ]
     }
   ],
   "future_news_forecasts": [],
   "upcoming_events": [],
   "limitations": [
-    "No official calendar events found in the next 7 days from Federal Reserve FOMC or BLS/US calendars that directly impact crypto markets.",
-    "All forecasts are based on article references and legislative timelines mentioned in sources, not guaranteed outcomes.",
-    "Price impacts cannot be determined from the supplied evidence - only thematic asset bias directions are provided.",
-    "Invalidation conditions are specified for each forecast but actual outcomes may differ from expectations.",
-    "The 'upcoming_events' list is empty as no explicitly scheduled crypto-specific events were found in official calendars within the 7-day window from 2026-12-19T13:01:04+00:00.",
-    "4 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-    "8 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+    "No official calendar events found in next 7 days from current UTC timestamp 2026-12-19T19:47:31.450659+00:00",
+    "Calendar data retrieved from Federal Reserve, BLS, and BEA sources contain no crypto-specific scheduled events",
+    "All asset impact analyses rely on news article content which may contain unverified claims",
+    "Forecast probabilities based on article sentiment trends, not guaranteed outcomes",
+    "No market consensus data or expected values provided in supplied evidence",
+    "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+    "1 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
   ],
-  "generated_at": "2026-12-19T13:01:37.685954+00:00",
+  "generated_at": "2026-12-19T19:48:22.878184+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 32.763,
+  "ai_latency_seconds": 51.427,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
@@ -142,6 +131,7 @@
     "https://www.bea.gov/news/schedule",
     "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
     "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization",
+    "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
     "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
     "https://www.coindesk.com/coindesk-indices/2026/12/17/crypto-for-advisors-payments-trust-and-ai-the-year-in-digital-assets",
     "https://www.coindesk.com/daybook-us/2026/12/18/bitcoin-s-year-in-summary-more-pain-less-gain",
@@ -153,16 +143,10 @@
     "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
     "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
     "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
-    "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public",
     "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares",
     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   ],
   "telegram_notification": {
-    "status": "SENT",
-    "message_id": 759,
-    "chat_type": "private",
-    "chat_title": null,
-    "chat_username": "Raashid289711",
-    "chat_matches_config": true
+    "status": "SKIPPED"
   }
 }
