@@ -77,7 +77,8 @@
     "binance-copy-trading:5289279989880956161:HYPEUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:JASMYUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:1000SHIBUSDT|SHORT|None:prices-v2",
-    "binance-copy-trading:5289279989880956161:FFUSDT|SHORT|None:prices-v2"
+    "binance-copy-trading:5289279989880956161:FFUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:AVNTUSDT|SHORT|None:prices-v2"
   ],
   "sent_signal_keys": [
     "okx-copy-trading:7D34F0975D241797:4178300648256249856",
