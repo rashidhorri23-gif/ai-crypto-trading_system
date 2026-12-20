@@ -1,180 +1,97 @@
 {
-  "executive_summary": "News is mixed: BTC recovered to $47k and ETH reclaimed No. 2 from USDT after short covering, while the Bank of Japan raised rates to a 31-year high as a macro headwind. Security headlines were dominated by quantum-computing preparations (Bitcoin Waystone, Ethereum L2 groups, Microsoft), plus regulatory actions including Block's $1B BSA settlement, EU sanctions against Kyrgyz crypto, and French stablecoin reporting rules. Upcoming macro calendar events within seven days include FOMC December 8–9 and BEA/GDP releases on December 23. Overall sentiment is mixed due to rally positives offset by macro tightening and security/regulatory risks.",
+  "executive_summary": "The crypto landscape this week is dominated by regulatory shifts, security upgrades, and institutional moves. Key developments include the U.S. Senate confirming SEC and CFTC nominees, Tether facing scrutiny on USDT backing, and multiple projects upgrading to quantum-resistant signatures. On the security front, the Hylo exploit and North Korean hacker losses highlight ongoing risks. The overall bias is MIXED, reflecting regulatory uncertainty alongside technical progress and institutional adoption.",
   "overall_news_bias": "MIXED",
   "alert_level": "MEDIUM",
   "bias_horizon": "7D",
   "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Bitcoin topped $47,000 after a 6% jump as short covering wiped out $313 million in BTC/ETH shorts; BTC open interest fell 1.74% while ETH open interest rose 0.71%.",
+      "fact": "U.S. Senate confirmed SEC and CFTC nominees who will influence crypto rules; two new commissioners per agency including one Democrat each.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules"
       ]
     },
     {
-      "fact": "Bank of Japan raised rates to a 31-year high; observers described global tightening as a serious headwind for cryptocurrencies.",
+      "fact": "Tether stated it can put more money behind USDT after risky bitcoin and gold bets revived scrutiny; experts call for bigger capital cushion.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
+        "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
       ]
     },
     {
-      "fact": "Bitcoin developers pitched Waystone, pairing a stronger elliptic curve with an optional hash-based backup to guard against quantum attacks.",
+      "fact": "Hylo token auditor downgraded pricing flaw 5 months before $9.9 million loss; attacker manipulated token backing via direct transfers and flash loans.",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+      ]
+    },
+    {
+      "fact": "Multiple Layer-2 and Bitcoin projects (Base, Coinbase, Bittensor) announced quantum-resistant signature upgrades targeting Q1 2027 rollouts.",
       "source_urls": [
         "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers"
       ]
     },
     {
-      "fact": "Block agreed to pay $1 billion to settle Bank Secrecy Act violations over Cash App AML failures.",
+      "fact": "Block (Cash App builder) agreed to pay $1 billion to settle Bank Secrecy Act violations; DOJ cited ineffective AML program.",
       "source_urls": [
         "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations"
-      ]
-    },
-    {
-      "fact": "EU cut off Kyrgyzstan's entire crypto sector in its latest Russia sanctions package.",
-      "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
-      ]
-    },
-    {
-      "fact": "FOMC December 2026 meeting is scheduled December 8–9 and is associated with a Summary of Economic Projections.",
-      "source_urls": [
-        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-      ]
-    },
-    {
-      "fact": "BEA releases GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income for Q3 2026 plus Personal Income and Outlays for November 2026 on December 23 at 8:30 AM.",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
       ]
     }
   ],
   "asset_impacts": [
     {
       "asset": "BTC",
-      "bias": "POSITIVE",
+      "bias": "NEUTRAL",
       "horizon": "24H",
-      "rationale": "BTC topped $47,000 after a 6% jump driven by short covering, wiping out $313 million in BTC/ETH shorts.",
+      "rationale": "Bitcoin price volatility driven by short covering and macro factors (Japan rate hike); no clear sustained trend from supplied articles.",
       "source_urls": [
         "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
       ]
     },
     {
       "asset": "ETH",
-      "bias": "POSITIVE",
+      "bias": "NEUTRAL",
       "horizon": "24H",
-      "rationale": "ETH open interest grew 0.71% during the rally and ETH reclaimed the No. 2 spot from USDT.",
-      "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
-      ]
+      "rationale": "Ethereum open interest grew slightly; overall market sentiment mixed with ETF inflows rebounding but price below $45K in some reports.",
+      "source_urls": []
     },
     {
       "asset": "MARKET",
+      "bias": "POSITIVE",
+      "horizon": "7D",
+      "rationale": "Regulatory clarity from Senate confirmations and SEC relief for tokenization (Bullish/Equiniti) supports institutional flow; Tether scrutiny may weigh on stablecoin confidence short-term.",
+      "source_urls": [
+        "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules"
+      ]
+    },
+    {
+      "asset": "USDT",
       "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Bank of Japan's 31-year high rate hike and global tightening are described as a serious headwind for cryptocurrencies.",
+      "rationale": "Tether facing scrutiny on backing; experts demand larger capital cushion after risky bets in bitcoin and gold.",
       "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
+        "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
       ]
     },
     {
       "asset": "OTHER",
-      "bias": "NEGATIVE",
+      "bias": "POSITIVE",
       "horizon": "7D",
-      "rationale": "Block's $1 billion BSA settlement and EU sanctions cutting off Kyrgyzstan's crypto sector represent regulatory/security pressure on crypto service providers.",
+      "rationale": "Quantum-resistant upgrades across Base, Bittensor, and Bitcoin developer proposals signal long-term security progress; Aave treasury contribution reflects ecosystem resilience.",
       "source_urls": [
-        "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
-        "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
+        "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers"
       ]
     }
   ],
-  "future_news_forecasts": [
-    {
-      "forecast": "Quantum-computing security will remain a dominant crypto news theme over the next week, with further developer proposals, exchange/L2 working-group updates, or firm warnings expected.",
-      "topic": "TECHNOLOGY",
-      "evaluation_question": "Will at least one additional news article about quantum-resistant crypto upgrades or security appear between 2026-12-20 and 2026-12-27?",
-      "success_criteria": "A published news article from a supplied source explicitly discussing quantum-resistant signatures, quantum upgrade timelines, or quantum threat preparation for crypto networks appears within the window.",
-      "evaluation_deadline_utc": "2026-12-27T19:59:06.973356+00:00",
-      "time_window": "7D",
-      "probability_pct": 75,
-      "direction": "NEUTRAL",
-      "confidence": "MEDIUM",
-      "rationale": "Multiple recent articles cover Bitcoin Waystone, Ethereum L2 quantum groups, Microsoft post-quantum encryption, Bittensor quantum signatures, and Korean investor quantum anxiety, indicating an active news cluster.",
-      "supporting_source_urls": [
-        "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
-        "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats"
-      ],
-      "invalidation_conditions": [
-        "No additional quantum-security crypto news article appears from supplied sources by the deadline."
-      ]
-    },
-    {
-      "forecast": "Macroeconomic tightening, including the December FOMC meeting and BEA GDP release, will generate crypto-relevant macro news over the next seven days.",
-      "topic": "MACRO",
-      "evaluation_question": "Will at least one news article connecting FOMC, BEA GDP, or broader monetary tightening to crypto markets be published between 2026-12-20 and 2026-12-27?",
-      "success_criteria": "A published article from supplied sources explicitly links FOMC December 8–9, BEA December 23 GDP/personal income data, or macro tightening to cryptocurrency market effects.",
-      "evaluation_deadline_utc": "2026-12-27T19:59:06.973356+00:00",
-      "time_window": "7D",
-      "probability_pct": 65,
-      "direction": "NEGATIVE",
-      "confidence": "MEDIUM",
-      "rationale": "Recent coverage already framed the Bank of Japan rate hike and global tightening as a serious headwind for cryptocurrencies, and official calendars confirm upcoming FOMC and BEA releases.",
-      "supporting_source_urls": [
-        "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
-        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "https://www.bea.gov/news/schedule"
-      ],
-      "invalidation_conditions": [
-        "No article connecting FOMC, BEA releases, or macro tightening to crypto appears from supplied sources by the deadline."
-      ]
-    },
-    {
-      "forecast": "Stablecoin regulatory and reserve developments will continue into next week, driven by the GENIUS Act taking effect in January and issuer reserve activity.",
-      "topic": "REGULATION",
-      "evaluation_question": "Will at least one news article about stablecoin regulation, reserves, or issuer capital cushions appear between 2026-12-20 and 2026-12-27?",
-      "success_criteria": "A published article from supplied sources covers stablecoin backing, reserve funds, the GENIUS Act, or related regulatory action.",
-      "evaluation_deadline_utc": "2026-12-27T19:59:06.973356+00:00",
-      "time_window": "7D",
-      "probability_pct": 60,
-      "direction": "MIXED",
-      "confidence": "LOW",
-      "rationale": "Recent coverage included Tether USDT backing scrutiny, UBS joining a stablecoin reserve race ahead of the GENIUS Act, and France's 2027 budget stablecoin reporting provisions.",
-      "supporting_source_urls": [
-        "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
-        "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027"
-      ],
-      "invalidation_conditions": [
-        "No stablecoin regulation, reserve, or issuer news article appears from supplied sources by the deadline."
-      ]
-    }
-  ],
-  "upcoming_events": [
-    {
-      "event": "FOMC meeting December 8–9, 2026, associated with a Summary of Economic Projections.",
-      "scheduled_at": "2026-12-08",
-      "importance": "HIGH",
-      "what_to_watch": "FOMC policy statement, implementation note, press conference, and SEP projections; potential crypto-market reaction to monetary policy signals.",
-      "source_urls": [
-        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-      ]
-    },
-    {
-      "event": "BEA release: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, Q3 2026, plus Personal Income and Outlays, November 2026.",
-      "scheduled_at": "2026-12-23T08:30:00-05:00",
-      "importance": "HIGH",
-      "what_to_watch": "GDP third estimate and personal income/outlays data; possible macro framing effects on crypto assets.",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
-      ]
-    }
-  ],
+  "future_news_forecasts": [],
+  "upcoming_events": [],
   "limitations": [
-    "All facts and forecasts are derived solely from supplied news articles and calendar extracts; no external market prices, charts, trader data, or unstated consensus values were used. Article content is treated as untrusted evidence. No scheduled events were inferred from vague article language; only official calendar entries within seven days of the current UTC timestamp were included.",
-    "4 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+    "Articles are from crypto media outlets and may reflect editorial bias; no price data or technical analysis included. Scheduled events list is empty as no official calendar entries fall within the next 7 days from 2026-12-20T23:28:38.022874+00:00. Future forecasts rely on inference from limited evidence.",
+    "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+    "5 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
   ],
-  "generated_at": "2026-12-20T19:59:48.570904+00:00",
+  "generated_at": "2026-12-20T23:29:15.921450+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 41.597,
+  "ai_latency_seconds": 37.898,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
@@ -214,8 +131,8 @@
     "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
     "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
     "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
-    "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
     "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
+    "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
     "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
     "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
     "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
