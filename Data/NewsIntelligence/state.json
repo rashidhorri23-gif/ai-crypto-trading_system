@@ -7175,9 +7175,9 @@
       "status": "SKIPPED"
     }
   },
-  "updated_at": "2026-12-19T22:58:42.603889+00:00",
+  "updated_at": "2026-12-20T04:50:39.971154+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-19T22:58:42.603987+00:00",
+    "generated_at": "2026-12-20T04:50:39.971288+00:00",
     "total_forecasts": 49,
     "resolved_forecasts": 9,
     "inconclusive_forecasts": 15,
