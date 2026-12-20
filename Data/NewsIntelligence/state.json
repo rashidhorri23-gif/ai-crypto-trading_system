@@ -2,6 +2,36 @@
   "version": 1,
   "articles": [
     {
+      "id": "3258cc31ae9cff12b5f8a6c3e2fe71dda89317a0ce4a552cb1bedaceff538cad",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Microsoft accelerates post-quantum encryption development: Reuters",
+      "summary": "Microsoft ​will advance its transition ​to hybrid cryptography to end-2027 from 2029.",
+      "url": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Sun, 20 Dec 2026 11:53:00 +0000",
+      "collected_at": "2026-12-20T13:08:57.710948+00:00"
+    },
+    {
+      "id": "70e9c8d4c446888192d88132e816510def8902357b985f15812cc8c9f9316bf8",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+      "summary": "Developers have scheduled two upgrades for the Hegótá fork next year",
+      "url": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Sun, 20 Dec 2026 09:05:00 +0000",
+      "collected_at": "2026-12-20T13:08:57.710968+00:00"
+    },
+    {
+      "id": "11007efaf68de76e3e3ed44bd6d33cb20184050df0a57648ee5a75d5581a8c0b",
+      "source": "Cointelegraph",
+      "source_type": "crypto_media",
+      "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+      "summary": "Investors 40 and above make up about 80 percent of crypto holdings in Korea.",
+      "url": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published_at": "Sun, 20 Dec 2026 07:43:00 +0000",
+      "collected_at": "2026-12-20T13:08:57.710985+00:00"
+    },
+    {
       "id": "f15fb033cc19d72fe48a493ddedac5fc4c2fdf4bfde2106b234d3ba7c8d993e0",
       "source": "CoinDesk",
       "source_type": "crypto_media",
@@ -7021,41 +7051,179 @@
         ]
       },
       "evaluation_status": "PENDING"
+    },
+    {
+      "id": "1cdec7e7229eb7fb0a6c5a7ef0474b7845df376a2d1c36e4bbe1439dfd9380ee",
+      "generated_at": "2026-12-20T13:09:58.357796+00:00",
+      "forecast": {
+        "forecast": "Quantum-resistant cryptography will remain a dominant crypto technology news theme over the next seven days, with further developer proposals, wallet upgrades, or industry group announcements likely.",
+        "topic": "TECHNOLOGY",
+        "evaluation_question": "Will at least one additional news article about quantum-resistant signatures, quantum-safe wallets, or quantum-security industry coordination be published within the next 7 days?",
+        "success_criteria": "Observable news publication from a supplied or tracked source announcing a quantum-resistant upgrade, quantum-safe wallet feature, or quantum-security working group within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 75,
+        "direction": "NEUTRAL",
+        "confidence": "MEDIUM",
+        "rationale": "Multiple independent articles in the last three days covered Bitcoin Waystone, Ethereum L2 quantum preparation, Base quantum group, Bittensor quantum signatures, Microsoft post-quantum acceleration, and Korean investor quantum anxiety, indicating an active news cluster.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
+          "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats"
+        ],
+        "invalidation_conditions": [
+          "No new quantum-security crypto news article appears by the evaluation deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "42f76c915fdd3f1e7943b74cd91cf515db2ca84b30d9506d635d224d64106751",
+      "generated_at": "2026-12-20T13:09:58.357796+00:00",
+      "forecast": {
+        "forecast": "Stablecoin and tokenized-asset regulatory/adoption news will continue through early 2027, with possible further issuer reserve announcements or banking integrations.",
+        "topic": "REGULATION",
+        "evaluation_question": "Will at least one additional news article about stablecoin reserves, bank stablecoin approvals, or tokenized securities regulatory relief appear within the next 7 days?",
+        "success_criteria": "Observable news publication from a supplied or tracked source reporting a stablecoin reserve move, bank stablecoin trading approval, or tokenized-securities regulatory action within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 60,
+        "direction": "POSITIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Recent news includes UBS stablecoin reserves, Japanese megabanks nearing stablecoin trading approval, SEC staff relief for Bullish/Equiniti tokenization, and France’s 2027 budget stablecoin debate, showing an ongoing regulatory-adoption theme.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
+          "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        ],
+        "invalidation_conditions": [
+          "No new stablecoin or tokenized-securities regulatory/adoption article appears by the evaluation deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "0ebb212dbc598654aff6727ae2878f2bd1cb6429afa600b43f55dff743e0454e",
+      "generated_at": "2026-12-20T13:09:58.357796+00:00",
+      "forecast": {
+        "forecast": "Macro monetary policy news may remain a headwind risk for crypto if new central bank statements or inflation data emerge, though no major official event is scheduled in the next seven days.",
+        "topic": "MACRO",
+        "evaluation_question": "Will any major central bank rate decision or high-impact inflation/employment release occur within the next 7 days according to the supplied official calendars?",
+        "success_criteria": "An official calendar listing or news report confirms a scheduled central bank meeting or major macro release within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 15,
+        "direction": "NEGATIVE",
+        "confidence": "LOW",
+        "rationale": "The supplied FOMC calendar shows the final 2026 meeting was Dec. 8-9; the supplied BLS calendar shows no releases after Dec. 17 except Dec. 25; the supplied BEA schedule shows Dec. 23, all outside the next seven days.",
+        "supporting_source_urls": [
+          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+          "https://www.bea.gov/news/schedule"
+        ],
+        "invalidation_conditions": [
+          "A scheduled FOMC, BLS, or BEA event is announced within the next seven days that was not present in the supplied calendar extracts."
+        ]
+      },
+      "evaluation_status": "PENDING"
+    },
+    {
+      "id": "04d172273c9cacb6ddece9bce89ce0808c8508effda2cbd16ce6a2a14a40a28a",
+      "generated_at": "2026-12-20T13:09:58.357796+00:00",
+      "forecast": {
+        "forecast": "Exchange and enforcement news may continue with incremental licensing, sanctions-related restrictions, or settlements.",
+        "topic": "EXCHANGE",
+        "evaluation_question": "Will at least one additional exchange licensing, sanctions restriction, or enforcement settlement article appear within the next 7 days?",
+        "success_criteria": "Observable news publication from a supplied or tracked source about an exchange license, sanctions-related action, or crypto enforcement settlement within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 50,
+        "direction": "MIXED",
+        "confidence": "LOW",
+        "rationale": "Recent exchange-related news includes Bitget’s Dubai VASP license, Binance restricting KuCoin after EU sanctions, Coinbase/OKX retail perpetual futures in Australia, and Block’s BSA settlement, indicating ongoing but uneven enforcement and licensing flow.",
+        "supporting_source_urls": [],
+        "invalidation_conditions": [
+          "No new exchange licensing, sanctions, or enforcement article appears by the evaluation deadline."
+        ]
+      },
+      "evaluation_status": "PENDING"
     }
   ],
   "last_report": {
-    "executive_summary": "The crypto landscape on December 19, 2026 features significant regulatory developments and security concerns alongside market movements. Key themes include Japan's regulatory approvals for stablecoin trading, EU sanctions impacting crypto sectors, major exchange reorganizations, and substantial security incidents. Market shows mixed signals with Bitcoin near $47K and regulatory pressures mounting on stablecoin backing and exchange operations.",
+    "executive_summary": "News over the past 72 hours shows a mixed crypto environment. Bitcoin rebounded above $45,000 after a short squeeze, but remains under pressure from macro tightening (Bank of Japan rate hike to a 31-year high, ECB rate hike). Regulation was mixed: U.S. SEC staff granted tokenization relief for Bullish/Equiniti, while Block paid roughly $1 billion for BSA/AML failures and Binance restricted KuCoin following EU sanctions. Security/technology themes dominated, with multiple quantum-resistant upgrades proposed for Bitcoin, Ethereum L2s, and Bittensor. Adoption advanced via UBS stablecoin reserves and Bitget’s Dubai VASP license. No official calendar events fall within the next seven days after Dec. 20, 2026. The FOMC’s last 2026 meeting was Dec. 8-9, and scheduled BLS/BEA releases occurred earlier in December or on Dec. 23, outside the seven-day window. Weaknesses include limited forward guidance and no explicit scheduled crypto-specific events in the official calendars supplied.",
     "overall_news_bias": "MIXED",
     "alert_level": "MEDIUM",
-    "bias_horizon": "24H",
+    "bias_horizon": "7D",
     "confidence": "MEDIUM",
     "key_facts": [
       {
-        "fact": "Japan's megabanks near stablecoin trading approval, aiming to begin commercial transactions with joint stablecoin by March 2027 per Cointelegraph report.",
+        "fact": "An auditor downgraded a Hylo pricing flaw five months before an attacker exploited it, costing Hylo depositors $9.9 million via direct token transfers and flash loans.",
         "source_urls": [
-          "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+          "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
         ]
       },
       {
-        "fact": "EU sanctions cut off Kyrgyzstan's entire crypto sector, with KuCoin rejecting allegations of undermining sanctions per Cointelegraph report.",
-        "source_urls": []
+        "fact": "Tether said it can add more backing for USDT after risky bitcoin and gold bets revived scrutiny; experts called for a bigger capital cushion as falling asset prices renewed concerns.",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        ]
       },
       {
-        "fact": "Block (Cash App builder) to pay $1 billion to settle Bank Secrecy Act violations, DOJ cited ineffective AML program per CoinDesk report.",
+        "fact": "Bitcoin topped $47,000 after a 6% jump as short covering wiped out $313 million in BTC and ETH shorts; BTC open interest fell 1.74% while ETH open interest grew 0.71%.",
+        "source_urls": [
+          "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        ]
+      },
+      {
+        "fact": "Bank of Japan lifted rates to a 31-year high; bitcoin was lower by 2% overnight and observers called global tightening a serious headwind for cryptocurrencies.",
+        "source_urls": [
+          "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
+        ]
+      },
+      {
+        "fact": "Block agreed to pay $1 billion to settle Bank Secrecy Act violations over Cash App AML program failures.",
         "source_urls": [
           "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations"
         ]
       },
       {
-        "fact": "North Korean hackers stole nearly $8 billion in crypto in 2026, record annual haul per Cointelegraph report.",
+        "fact": "SEC staff granted no-action relief for Bullish and Equiniti’s Digital Share Bridge, allowing traditional shares to convert to blockchain-based digital shares around the clock, slated for early 2027.",
         "source_urls": [
-          "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+          "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
         ]
       },
       {
-        "fact": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization per CoinDesk report.",
+        "fact": "Bitcoin developers pitched Waystone, pairing a stronger elliptic curve with an optional hash-based backup to guard against quantum attacks.",
         "source_urls": [
-          "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
+          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers"
+        ]
+      },
+      {
+        "fact": "UBS joined the stablecoin reserve race with a new fund targeting stablecoin issuers ahead of the GENIUS Act taking effect in January; it plans tokenized shares for 2027.",
+        "source_urls": [
+          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027"
+        ]
+      },
+      {
+        "fact": "EU cut off Kyrgyzstan’s entire crypto sector in its latest Russia sanctions package; KuCoin rejected the allegations.",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package"
+        ]
+      },
+      {
+        "fact": "The supplied official Federal Reserve FOMC calendar shows the final 2026 FOMC meeting was December 8-9; no FOMC meeting is listed in the next seven days from December 20, 2026.",
+        "source_urls": [
+          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        ]
+      },
+      {
+        "fact": "The supplied official BLS December 2026 calendar lists releases through December 17, 2026, plus a Christmas Day note on December 25; no BLS release is scheduled in the next seven days after December 20, 2026.",
+        "source_urls": [
+          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+        ]
+      },
+      {
+        "fact": "The supplied official BEA schedule lists releases on December 23, 2026, which is outside the next seven days from December 20, 2026.",
+        "source_urls": [
+          "https://www.bea.gov/news/schedule"
         ]
       }
     ],
@@ -7063,67 +7231,149 @@
       {
         "asset": "BTC",
         "bias": "MIXED",
-        "horizon": "24H",
-        "rationale": "Bitcoin traded near $47,000 after 6% jump, but faced Japan rate hike headwinds and mixed regulatory news. Short covering drove gains while ETH short liquidation wiped $313M. Japan rate hikes strong headwind for risk assets.",
+        "horizon": "7D",
+        "rationale": "Short covering pushed BTC above $47,000 and shorts were liquidated, but macro tightening from Bank of Japan and ECB rate hikes acted as a headwind, and BTC slipped below $45K in some sessions.",
         "source_urls": [
           "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
-          "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+          "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges"
         ]
       },
       {
         "asset": "ETH",
         "bias": "MIXED",
-        "horizon": "24H",
-        "rationale": "Ether reclaimed No. 2 spot from USDT as ETH ETF inflows rebounded, but faced Japan rate hike pressure and mixed market dynamics. Open interest grew 0.71% vs BTC's 1.74% decline.",
+        "horizon": "7D",
+        "rationale": "ETH open interest grew while BTC open interest fell, and ETH reclaimed the No. 2 spot from USDT with rebounding ETH ETF inflows, but the market remains exposed to broader macro tightening.",
         "source_urls": [
-          "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
           "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
         ]
       },
       {
         "asset": "MARKET",
-        "bias": "NEGATIVE",
-        "horizon": "24H",
-        "rationale": "Japan Bank of Japan rate hike to 31-year strong headwind for crypto. Global tightening cycle called serious headwind. Bitcoin lower by 2% overnight. ETF outflows totaling billions in 2026.",
+        "bias": "MIXED",
+        "horizon": "7D",
+        "rationale": "Positive adoption and regulatory relief signals (tokenization, stablecoin reserves, Dubai license, quantum upgrades) were offset by security failures (Hylo exploit, Block BSA settlement, USDT backing scrutiny, EU sanctions on Kyrgyzstan/KuCoin) and macro tightening.",
         "source_urls": [
-          "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
-          "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
+          "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
+          "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations"
         ]
       },
       {
-        "asset": "USDT",
-        "bias": "NEGATIVE",
-        "horizon": "24H",
-        "rationale": "Tether scrutiny intensifies as experts call for bigger capital cushion after risky bitcoin, gold bets revive scrutiny. Falling asset prices renew concerns about USDT's backing.",
-        "source_urls": [
-          "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
-        ]
+        "asset": "XRP",
+        "bias": "NEUTRAL",
+        "horizon": "7D",
+        "rationale": "No supplied article specifically discusses XRP.",
+        "source_urls": []
       },
       {
         "asset": "SOL",
-        "bias": "NEGATIVE",
-        "horizon": "24H",
-        "rationale": "Hylo SOL token backing manipulated via direct transfers and exploited stored price discrepancies using flash loans, costing depositors $9.9 million. Auditor downgraded pricing flaw 5 months prior.",
+        "bias": "NEUTRAL",
+        "horizon": "7D",
+        "rationale": "No supplied article specifically discusses SOL; Hylo involved hyloSOL but the article describes a protocol exploit rather than SOL network fundamentals.",
         "source_urls": [
+          "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        ]
+      },
+      {
+        "asset": "OTHER",
+        "bias": "NEGATIVE",
+        "horizon": "7D",
+        "rationale": "Block’s $1 billion BSA/AML settlement and the Hylo $9.9 million depositor loss represent concrete security and compliance negatives for crypto service providers.",
+        "source_urls": [
+          "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
           "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
         ]
       }
     ],
-    "future_news_forecasts": [],
+    "future_news_forecasts": [
+      {
+        "forecast": "Quantum-resistant cryptography will remain a dominant crypto technology news theme over the next seven days, with further developer proposals, wallet upgrades, or industry group announcements likely.",
+        "topic": "TECHNOLOGY",
+        "evaluation_question": "Will at least one additional news article about quantum-resistant signatures, quantum-safe wallets, or quantum-security industry coordination be published within the next 7 days?",
+        "success_criteria": "Observable news publication from a supplied or tracked source announcing a quantum-resistant upgrade, quantum-safe wallet feature, or quantum-security working group within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 75,
+        "direction": "NEUTRAL",
+        "confidence": "MEDIUM",
+        "rationale": "Multiple independent articles in the last three days covered Bitcoin Waystone, Ethereum L2 quantum preparation, Base quantum group, Bittensor quantum signatures, Microsoft post-quantum acceleration, and Korean investor quantum anxiety, indicating an active news cluster.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
+          "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats"
+        ],
+        "invalidation_conditions": [
+          "No new quantum-security crypto news article appears by the evaluation deadline."
+        ]
+      },
+      {
+        "forecast": "Stablecoin and tokenized-asset regulatory/adoption news will continue through early 2027, with possible further issuer reserve announcements or banking integrations.",
+        "topic": "REGULATION",
+        "evaluation_question": "Will at least one additional news article about stablecoin reserves, bank stablecoin approvals, or tokenized securities regulatory relief appear within the next 7 days?",
+        "success_criteria": "Observable news publication from a supplied or tracked source reporting a stablecoin reserve move, bank stablecoin trading approval, or tokenized-securities regulatory action within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 60,
+        "direction": "POSITIVE",
+        "confidence": "MEDIUM",
+        "rationale": "Recent news includes UBS stablecoin reserves, Japanese megabanks nearing stablecoin trading approval, SEC staff relief for Bullish/Equiniti tokenization, and France’s 2027 budget stablecoin debate, showing an ongoing regulatory-adoption theme.",
+        "supporting_source_urls": [
+          "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027",
+          "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        ],
+        "invalidation_conditions": [
+          "No new stablecoin or tokenized-securities regulatory/adoption article appears by the evaluation deadline."
+        ]
+      },
+      {
+        "forecast": "Macro monetary policy news may remain a headwind risk for crypto if new central bank statements or inflation data emerge, though no major official event is scheduled in the next seven days.",
+        "topic": "MACRO",
+        "evaluation_question": "Will any major central bank rate decision or high-impact inflation/employment release occur within the next 7 days according to the supplied official calendars?",
+        "success_criteria": "An official calendar listing or news report confirms a scheduled central bank meeting or major macro release within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 15,
+        "direction": "NEGATIVE",
+        "confidence": "LOW",
+        "rationale": "The supplied FOMC calendar shows the final 2026 meeting was Dec. 8-9; the supplied BLS calendar shows no releases after Dec. 17 except Dec. 25; the supplied BEA schedule shows Dec. 23, all outside the next seven days.",
+        "supporting_source_urls": [
+          "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm",
+          "https://www.bea.gov/news/schedule"
+        ],
+        "invalidation_conditions": [
+          "A scheduled FOMC, BLS, or BEA event is announced within the next seven days that was not present in the supplied calendar extracts."
+        ]
+      },
+      {
+        "forecast": "Exchange and enforcement news may continue with incremental licensing, sanctions-related restrictions, or settlements.",
+        "topic": "EXCHANGE",
+        "evaluation_question": "Will at least one additional exchange licensing, sanctions restriction, or enforcement settlement article appear within the next 7 days?",
+        "success_criteria": "Observable news publication from a supplied or tracked source about an exchange license, sanctions-related action, or crypto enforcement settlement within the deadline.",
+        "evaluation_deadline_utc": "2026-12-27T13:08:59.351692+00:00",
+        "time_window": "7D",
+        "probability_pct": 50,
+        "direction": "MIXED",
+        "confidence": "LOW",
+        "rationale": "Recent exchange-related news includes Bitget’s Dubai VASP license, Binance restricting KuCoin after EU sanctions, Coinbase/OKX retail perpetual futures in Australia, and Block’s BSA settlement, indicating ongoing but uneven enforcement and licensing flow.",
+        "supporting_source_urls": [],
+        "invalidation_conditions": [
+          "No new exchange licensing, sanctions, or enforcement article appears by the evaluation deadline."
+        ]
+      }
+    ],
     "upcoming_events": [],
     "limitations": [
-      "No official calendar events found in next 7 days from current UTC timestamp 2026-12-19T19:47:31.450659+00:00",
-      "Calendar data retrieved from Federal Reserve, BLS, and BEA sources contain no crypto-specific scheduled events",
-      "All asset impact analyses rely on news article content which may contain unverified claims",
-      "Forecast probabilities based on article sentiment trends, not guaranteed outcomes",
-      "No market consensus data or expected values provided in supplied evidence",
-      "3 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
-      "1 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
+      "Analysis is restricted to supplied article text and official calendar extracts; no external market prices, charts, or unstated facts were used.",
+      "Article summaries may be incomplete or untrusted; facts are treated as reported claims, not independently verified.",
+      "No official calendar events fall within the next seven days from the supplied current UTC timestamp of 2026-12-20T13:08:59.351692+00:00, so upcoming_events is empty.",
+      "Forecast probabilities are subjective assessments based on recent news volume, not guarantees or market consensus.",
+      "No price targets, trading signals, entries, stops, or predicted asset values are included.",
+      "9 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
     ],
-    "generated_at": "2026-12-19T19:48:22.878184+00:00",
+    "generated_at": "2026-12-20T13:09:58.357796+00:00",
     "ai_provider": "openrouter",
     "ai_model": "openrouter/free",
-    "ai_latency_seconds": 51.427,
+    "ai_latency_seconds": 59.005,
     "source_article_count": 40,
     "calendar_source_count": 3,
     "source_urls": [
@@ -7140,12 +7390,12 @@
       "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -7172,16 +7422,17 @@
       "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     ],
     "telegram_notification": {
-      "status": "SKIPPED"
+      "status": "FAILED",
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
     }
   },
-  "updated_at": "2026-12-20T04:50:39.971154+00:00",
+  "updated_at": "2026-12-20T13:09:58.358049+00:00",
   "forecast_scorecard": {
-    "generated_at": "2026-12-20T04:50:39.971288+00:00",
-    "total_forecasts": 49,
+    "generated_at": "2026-12-20T13:10:01.229598+00:00",
+    "total_forecasts": 53,
     "resolved_forecasts": 9,
     "inconclusive_forecasts": 15,
-    "pending_forecasts": 25,
+    "pending_forecasts": 29,
     "brier_score": 0.226144,
     "brier_interpretation": "Lower is better; 0 is perfect and 1 is worst for binary outcomes.",
     "outcomes": {
@@ -7242,5 +7493,5 @@
     },
     "calibration_note": "Only resolved forecasts are included. Empty groups have null metrics. Historical forecasts without an explicit topic are UNCLASSIFIED."
   },
-  "calendar_digest": "336537c78628878c95c5697d8dd0e902d5dbd076cb16a1b4c747907ded1449c3"
+  "calendar_digest": "1d8c85a647b770dc1fc5138f30a01b67608ca320388ae088d9fd1f627f3beeed"
 }
