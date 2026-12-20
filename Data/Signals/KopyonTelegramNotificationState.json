@@ -114,7 +114,8 @@
     "binance-copy-trading:5289279989880956161:WLDUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:LDOUSDT|SHORT|None",
     "binance-copy-trading:5289279989880956161:1000SHIBUSDT|SHORT|None",
-    "binance-copy-trading:5289279989880956161:SUIUSDT|SHORT|None"
+    "binance-copy-trading:5289279989880956161:SUIUSDT|SHORT|None",
+    "binance-copy-trading:5289279989880956161:ARUSDT|SHORT|None"
   ],
   "sent_paper_keys": [
     "paper-open:2026-12-11T23:43:57.911464+00:00:9",

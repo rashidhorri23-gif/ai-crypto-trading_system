@@ -578,7 +578,7 @@
       "side": "SHORT",
       "okx_instrument": "WLD-USDT-SWAP",
       "entry_price": 0.261,
-      "last_price": 0.252,
+      "last_price": 0.2455,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -587,8 +587,8 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-19T08:49:28.496580+00:00",
-      "last_checked_at": "2026-12-20T12:37:02.671142+00:00",
-      "last_roi_percent": 17.24137931034484,
+      "last_checked_at": "2026-12-20T19:24:37.073801+00:00",
+      "last_roi_percent": 29.693486590038336,
       "pnl_model": "gross_before_fees_and_funding",
       "last_price_status": "OK"
     },
@@ -605,7 +605,7 @@
       "side": "SHORT",
       "okx_instrument": "SUI-USDT-SWAP",
       "entry_price": 0.5955,
-      "last_price": 0.5955,
+      "last_price": 0.5934,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -614,9 +614,10 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-20T12:37:02.671142+00:00",
-      "last_checked_at": "2026-12-20T12:37:02.671142+00:00",
-      "last_roi_percent": 0.0,
-      "pnl_model": "gross_before_fees_and_funding"
+      "last_checked_at": "2026-12-20T19:24:37.073801+00:00",
+      "last_roi_percent": 1.7632241813601937,
+      "pnl_model": "gross_before_fees_and_funding",
+      "last_price_status": "OK"
     }
   ]
 }
