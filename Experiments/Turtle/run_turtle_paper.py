@@ -247,71 +247,88 @@ def process_symbol(state, symbol, candles):
 
     last_processed = asset.get("last_processed_ts")
     if last_processed is None:
-        # Start the forward test on the latest completed candle only.
-        # Earlier candles are indicator warm-up data, not simulated trades.
-        asset["last_processed_ts"] = candles[completed[-2]]["ts"] if len(completed) > 1 else None
-        last_processed = asset.get("last_processed_ts")
+        # Use the latest completed candle only as the initial observation.
+        # The forward test starts with the next daily candle, not historical trades.
+        asset["last_processed_ts"] = candles[completed[-1]]["ts"]
+        last_processed = asset["last_processed_ts"]
+
     new_indices = [
         i for i in completed
-        if last_processed is None or candles[i]["ts"] > last_processed
+        if candles[i]["ts"] > last_processed
     ]
 
     for index in new_indices:
         candle = candles[index]
         timestamp = candle["ts"]
-        raw_open = candle["open"]
-
-        pending = asset.get("pending")
-        if pending:
-            if pending["action"] == "EXIT":
-                execute_exit(state, symbol, asset, raw_open, timestamp, pending["reason"])
-            elif pending["action"] == "ENTRY" and asset.get("position") is None:
-                execute_entry(
-                    state, symbol, asset, pending["side"], raw_open,
-                    pending["atr"], timestamp
-                )
-
-        position = asset.get("position")
-        if position:
-            stop = position["stop_price"]
-            if position["side"] == "LONG" and candle["low"] <= stop:
-                fill = candle["open"] if candle["open"] < stop else stop
-                execute_exit(state, symbol, asset, fill, timestamp, "ATR_2N_STOP")
-            elif position["side"] == "SHORT" and candle["high"] >= stop:
-                fill = candle["open"] if candle["open"] > stop else stop
-                execute_exit(state, symbol, asset, fill, timestamp, "ATR_2N_STOP")
-
-        asset["last_price"] = candle["close"]
         upper20, lower20 = channel_levels(candles, index, ENTRY_DAYS)
         upper10, lower10 = channel_levels(candles, index, EXIT_DAYS)
-        atr = atrs[index]
-
+        atr = atrs[index - 1] if index > 0 else None
         position = asset.get("position")
-        if position:
-            if position["side"] == "LONG" and lower10 is not None and candle["close"] < lower10:
-                asset["pending"] = {"action": "EXIT", "reason": "DONCHIAN_10_EXIT"}
-            elif position["side"] == "SHORT" and upper10 is not None and candle["close"] > upper10:
-                asset["pending"] = {"action": "EXIT", "reason": "DONCHIAN_10_EXIT"}
-        elif atr is not None and upper20 is not None and lower20 is not None:
-            if candle["close"] > upper20:
-                asset["pending"] = {"action": "ENTRY", "side": "LONG", "atr": atr}
-            elif candle["close"] < lower20:
-                asset["pending"] = {"action": "ENTRY", "side": "SHORT", "atr": atr}
 
+        if position:
+            candidates = []
+            if position["side"] == "LONG":
+                if candle["low"] <= position["stop_price"]:
+                    candidates.append((position["stop_price"], "ATR_2N_STOP"))
+                if lower10 is not None and candle["low"] <= lower10:
+                    candidates.append((lower10, "DONCHIAN_10_EXIT"))
+                if candidates:
+                    level, reason = max(candidates, key=lambda item: item[0])
+                    fill = candle["open"] if candle["open"] <= level else level
+                    execute_exit(state, symbol, asset, fill, timestamp, reason)
+            else:
+                if candle["high"] >= position["stop_price"]:
+                    candidates.append((position["stop_price"], "ATR_2N_STOP"))
+                if upper10 is not None and candle["high"] >= upper10:
+                    candidates.append((upper10, "DONCHIAN_10_EXIT"))
+                if candidates:
+                    level, reason = min(candidates, key=lambda item: item[0])
+                    fill = candle["open"] if candle["open"] >= level else level
+                    execute_exit(state, symbol, asset, fill, timestamp, reason)
+
+        elif upper20 is not None and lower20 is not None and atr is not None:
+            long_hit = candle["high"] >= upper20
+            short_hit = candle["low"] <= lower20
+
+            if long_hit and short_hit:
+                asset["ambiguous_bars"] = int(asset.get("ambiguous_bars", 0)) + 1
+            elif long_hit:
+                fill = candle["open"] if candle["open"] >= upper20 else upper20
+                execute_entry(state, symbol, asset, "LONG", fill, atr, timestamp)
+            elif short_hit:
+                fill = candle["open"] if candle["open"] <= lower20 else lower20
+                execute_entry(state, symbol, asset, "SHORT", fill, atr, timestamp)
+
+            # A newly opened position can hit its initial 2N stop on the same
+            # daily candle. With OHLC-only data, assume the stop was hit.
+            position = asset.get("position")
+            if position:
+                candidates = []
+                if position["side"] == "LONG":
+                    if candle["low"] <= position["stop_price"]:
+                        candidates.append((position["stop_price"], "ATR_2N_STOP"))
+                    if lower10 is not None and candle["low"] <= lower10:
+                        candidates.append((lower10, "DONCHIAN_10_EXIT"))
+                    if candidates:
+                        level, reason = max(candidates, key=lambda item: item[0])
+                        fill = candle["open"] if candle["open"] <= level else level
+                        execute_exit(state, symbol, asset, fill, timestamp, reason)
+                else:
+                    if candle["high"] >= position["stop_price"]:
+                        candidates.append((position["stop_price"], "ATR_2N_STOP"))
+                    if upper10 is not None and candle["high"] >= upper10:
+                        candidates.append((upper10, "DONCHIAN_10_EXIT"))
+                    if candidates:
+                        level, reason = min(candidates, key=lambda item: item[0])
+                        fill = candle["open"] if candle["open"] >= level else level
+                        execute_exit(state, symbol, asset, fill, timestamp, reason)
+
+        asset["last_price"] = candle["close"]
         asset["last_processed_ts"] = timestamp
 
-    current = next((item for item in reversed(candles) if item["confirm"] != "1"), None)
-    if current and asset.get("pending"):
-        pending = asset["pending"]
-        if pending["action"] == "EXIT":
-            execute_exit(state, symbol, asset, current["open"], current["ts"], pending["reason"])
-        elif pending["action"] == "ENTRY" and asset.get("position") is None:
-            execute_entry(
-                state, symbol, asset, pending["side"], current["open"],
-                pending["atr"], current["ts"]
-            )
-    if current:
-        asset["last_price"] = current["open"]
+    if not new_indices:
+        latest = candles[completed[-1]]
+        asset["last_price"] = latest["close"]
 
 
 def summarize(state):
@@ -397,12 +414,13 @@ def summarize(state):
             "exit_channel_days": EXIT_DAYS,
             "atr_period": ATR_PERIOD,
             "stop_distance": "2 x ATR(20), fixed from entry",
-            "entry_exit_confirmation": "Daily close; execute at next daily open",
+            "entry_exit_execution": "Intraday Donchian stop trigger; fill at channel level or daily open on a gap",
             "initial_capital_per_asset": ASSET_ALLOCATION,
             "leverage": 1,
             "fee_per_side": FEE_RATE,
             "slippage_per_side": SLIPPAGE_RATE,
             "pyramiding": False,
+            "ambiguous_same_day_double_breakout": "Skip both directions when daily high and low cross both entry channels",
             "live_orders": False
         }
     }
