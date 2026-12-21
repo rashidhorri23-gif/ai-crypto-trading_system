@@ -1,4 +1,4 @@
-name: Turtle Trading 10-Asset Paper Test
+name: Turtle Trading 50-Crypto Paper Test
 
 on:
   workflow_dispatch:
@@ -38,9 +38,19 @@ jobs:
           python -m unittest discover -s Experiments/Turtle -p 'test_*.py'
 
       - name: Run Turtle paper test
+        id: turtle
         run: python Experiments/Turtle/run_turtle_paper.py
 
+      - name: Send trade alerts and daily report to Telegram
+        if: steps.turtle.outcome == 'success'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python Experiments/Turtle/send_turtle_telegram.py
+
       - name: Commit experiment state and reports
+        if: steps.turtle.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -48,7 +58,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No experiment state changes."
           else
-            git commit -m "Update Turtle 10-asset paper test"
+            git commit -m "Update Turtle 50-crypto paper test and Telegram ledger"
             git push origin HEAD:experiment/turtle-10-assets-30d
           fi
 
