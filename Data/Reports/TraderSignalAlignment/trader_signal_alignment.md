@@ -1,8 +1,8 @@
 # BTC AI Signal vs Top-Trader Alignment
 
-- Generated: 2026-12-21T09:10:19.363987+00:00
+- Generated: 2026-12-21T19:11:39.374511+00:00
 - AI analyses: 17
-- Selected traders: 2
+- Selected traders: 3
 - BTC trades observed: 0
 - Copyable-leverage BTC trades: 0
 - Above-10x trades excluded: 0
