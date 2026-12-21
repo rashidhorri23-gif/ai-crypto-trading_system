@@ -15,7 +15,9 @@ EQUITY_FILE = ROOT / "daily_equity.csv"
 SUMMARY_FILE = ROOT / "summary.json"
 
 INITIAL_CAPITAL = 10000.0
-ASSET_ALLOCATION = INITIAL_CAPITAL / 10
+TARGET_ASSETS = 50
+UNIVERSE_VERSION = 2
+ASSET_ALLOCATION = INITIAL_CAPITAL / TARGET_ASSETS
 ENTRY_DAYS = 20
 EXIT_DAYS = 10
 ATR_PERIOD = 20
@@ -51,15 +53,34 @@ def api_get(path, params=None):
 
 
 def select_top_symbols():
-    instruments = api_get("/api/v5/public/instruments", {"instType": "SWAP"})
+    swap_instruments = api_get("/api/v5/public/instruments", {"instType": "SWAP"})
+    spot_instruments = api_get("/api/v5/public/instruments", {"instType": "SPOT"})
     tickers = api_get("/api/v5/market/tickers", {"instType": "SWAP"})
+
+    # Require a matching live USDT spot market to reduce the risk of selecting
+    # equity-linked or synthetic non-crypto contracts.
+    spot_bases = {
+        item.get("baseCcy")
+        for item in spot_instruments
+        if item.get("state") == "live"
+        and item.get("quoteCcy") == "USDT"
+        and item.get("instId", "").endswith("-USDT")
+    }
+    non_crypto_bases = {
+        "SOXL", "NVDA", "SNDK", "ANTHROPIC", "TSLA", "AAPL", "MSFT",
+        "MSTR", "COIN", "AMZN", "GOOGL", "META", "PLTR", "INTC",
+        "AMD", "SMCI", "NFLX", "BABA", "ORCL", "AVGO", "HOOD",
+        "TQQQ", "SPY", "QQQ"
+    }
     live = {
         item["instId"]: item
-        for item in instruments
+        for item in swap_instruments
         if item.get("state") == "live"
         and item.get("settleCcy") == "USDT"
         and item.get("ctType") == "linear"
         and item.get("instId", "").endswith("-USDT-SWAP")
+        and item.get("baseCcy") in spot_bases
+        and item.get("baseCcy") not in non_crypto_bases
     }
     ranked = []
     for ticker in tickers:
@@ -72,11 +93,14 @@ def select_top_symbols():
         if turnover > 0 and last > 0:
             ranked.append((turnover, symbol))
     ranked.sort(reverse=True)
-    symbols = [symbol for _, symbol in ranked[:10]]
-    if len(symbols) != 10:
-        raise RuntimeError("OKX returned fewer than 10 eligible USDT linear swaps.")
+    symbols = [symbol for _, symbol in ranked[:TARGET_ASSETS]]
+    if len(symbols) != TARGET_ASSETS:
+        raise RuntimeError(
+            "OKX returned fewer than " + str(TARGET_ASSETS) +
+            " eligible crypto USDT linear swaps after spot-market validation."
+        )
     return symbols, [{"symbol": symbol, "turnover_24h_usdt_est": round(value, 2)}
-                     for value, symbol in ranked[:10]]
+                     for value, symbol in ranked[:TARGET_ASSETS]]
 
 
 def fetch_daily_candles(symbol):
@@ -416,6 +440,8 @@ def summarize(state):
             "stop_distance": "2 x ATR(20), fixed from entry",
             "entry_exit_execution": "Intraday Donchian stop trigger; fill at channel level or daily open on a gap",
             "initial_capital_per_asset": ASSET_ALLOCATION,
+            "target_assets": TARGET_ASSETS,
+            "universe_validation": "Live USDT spot base-asset intersection plus equity-linked base-asset denylist",
             "leverage": 1,
             "fee_per_side": FEE_RATE,
             "slippage_per_side": SLIPPAGE_RATE,
@@ -438,11 +464,21 @@ def summarize(state):
 def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     state = load_state()
+    if state is not None and state.get("universe_version") != UNIVERSE_VERSION:
+        # Discard the invalid 10-asset preliminary run before starting the
+        # corrected 50-crypto experiment; its ledgers must not contaminate results.
+        for path in (STATE_FILE, TRADES_FILE, EQUITY_FILE, SUMMARY_FILE):
+            if path.exists():
+                path.unlink()
+        state = None
+
     if state is None:
         symbols, ranking = select_top_symbols()
         started = utc_now()
         state = {
             "strategy": "Turtle Trading",
+            "universe_version": UNIVERSE_VERSION,
+            "target_assets": TARGET_ASSETS,
             "status": "RUNNING",
             "started_at": started.isoformat(),
             "started_ts": int(started.timestamp() * 1000),
