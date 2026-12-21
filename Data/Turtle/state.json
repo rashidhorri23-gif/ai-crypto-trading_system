@@ -1,0 +1,134 @@
+{
+  "strategy": "Turtle Trading",
+  "status": "RUNNING",
+  "started_at": "2026-12-21T15:40:22.973859+00:00",
+  "started_ts": 1797867622973,
+  "scheduled_end_at": "2027-01-20T15:40:22.973859+00:00",
+  "end_ts": 1800459622973,
+  "symbols": [
+    "BTC-USDT-SWAP",
+    "ETH-USDT-SWAP",
+    "SOXL-USDT-SWAP",
+    "SOL-USDT-SWAP",
+    "ZEC-USDT-SWAP",
+    "ANTHROPIC-USDT-SWAP",
+    "NVDA-USDT-SWAP",
+    "SNDK-USDT-SWAP",
+    "BTW-USDT-SWAP",
+    "STRK-USDT-SWAP"
+  ],
+  "universe_snapshot": [
+    {
+      "symbol": "BTC-USDT-SWAP",
+      "turnover_24h_usdt_est": 6172172604.84
+    },
+    {
+      "symbol": "ETH-USDT-SWAP",
+      "turnover_24h_usdt_est": 5684430973.37
+    },
+    {
+      "symbol": "SOXL-USDT-SWAP",
+      "turnover_24h_usdt_est": 863892423.98
+    },
+    {
+      "symbol": "SOL-USDT-SWAP",
+      "turnover_24h_usdt_est": 619746063.04
+    },
+    {
+      "symbol": "ZEC-USDT-SWAP",
+      "turnover_24h_usdt_est": 578323832.12
+    },
+    {
+      "symbol": "ANTHROPIC-USDT-SWAP",
+      "turnover_24h_usdt_est": 576350672.77
+    },
+    {
+      "symbol": "NVDA-USDT-SWAP",
+      "turnover_24h_usdt_est": 345430080.31
+    },
+    {
+      "symbol": "SNDK-USDT-SWAP",
+      "turnover_24h_usdt_est": 344094843.77
+    },
+    {
+      "symbol": "BTW-USDT-SWAP",
+      "turnover_24h_usdt_est": 335178729.31
+    },
+    {
+      "symbol": "STRK-USDT-SWAP",
+      "turnover_24h_usdt_est": 267609918.73
+    }
+  ],
+  "assets": {
+    "BTC-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 46421.0,
+      "last_processed_ts": 1797724800000
+    },
+    "ETH-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 1540.96,
+      "last_processed_ts": 1797724800000
+    },
+    "SOXL-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 44.55,
+      "last_processed_ts": 1797724800000
+    },
+    "SOL-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 59.46,
+      "last_processed_ts": 1797724800000
+    },
+    "ZEC-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 667.45,
+      "last_processed_ts": 1797724800000
+    },
+    "ANTHROPIC-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 151.39,
+      "last_processed_ts": 1797724800000
+    },
+    "NVDA-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 140.67,
+      "last_processed_ts": 1797724800000
+    },
+    "SNDK-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 92.16,
+      "last_processed_ts": 1797724800000
+    },
+    "BTW-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 1.7636,
+      "last_processed_ts": 1797724800000
+    },
+    "STRK-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.0539,
+      "last_processed_ts": 1797724800000
+    }
+  }
+}

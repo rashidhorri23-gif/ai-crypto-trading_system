@@ -1,0 +1,102 @@
+{
+  "strategy": "Turtle Trading",
+  "status": "RUNNING",
+  "started_at": "2026-12-21T15:40:22.973859+00:00",
+  "scheduled_end_at": "2027-01-20T15:40:22.973859+00:00",
+  "symbols": [
+    "BTC-USDT-SWAP",
+    "ETH-USDT-SWAP",
+    "SOXL-USDT-SWAP",
+    "SOL-USDT-SWAP",
+    "ZEC-USDT-SWAP",
+    "ANTHROPIC-USDT-SWAP",
+    "NVDA-USDT-SWAP",
+    "SNDK-USDT-SWAP",
+    "BTW-USDT-SWAP",
+    "STRK-USDT-SWAP"
+  ],
+  "initial_capital_usdt": 10000.0,
+  "current_equity_usdt": 10000.0,
+  "net_pnl_usdt": 0.0,
+  "return_percent": 0.0,
+  "closed_trades": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate_percent": 0,
+  "profit_factor": null,
+  "max_drawdown_percent": 0.0,
+  "total_fees_usdt": 0.0,
+  "estimated_slippage_cost_usdt": 0.0,
+  "performance_by_side": {
+    "LONG": {
+      "trades": 0,
+      "net_pnl_usdt": 0,
+      "wins": 0,
+      "win_rate_percent": 0
+    },
+    "SHORT": {
+      "trades": 0,
+      "net_pnl_usdt": 0,
+      "wins": 0,
+      "win_rate_percent": 0
+    }
+  },
+  "performance_by_symbol": {
+    "BTC-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ETH-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "SOXL-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "SOL-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ZEC-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ANTHROPIC-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "NVDA-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "SNDK-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "BTW-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "STRK-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    }
+  },
+  "open_positions": {},
+  "assumptions": {
+    "timeframe": "1Dutc",
+    "entry_channel_days": 20,
+    "exit_channel_days": 10,
+    "atr_period": 20,
+    "stop_distance": "2 x ATR(20), fixed from entry",
+    "entry_exit_execution": "Intraday Donchian stop trigger; fill at channel level or daily open on a gap",
+    "initial_capital_per_asset": 1000.0,
+    "leverage": 1,
+    "fee_per_side": 0.0005,
+    "slippage_per_side": 0.0002,
+    "pyramiding": false,
+    "ambiguous_same_day_double_breakout": "Skip both directions when daily high and low cross both entry channels",
+    "live_orders": false
+  }
+}
