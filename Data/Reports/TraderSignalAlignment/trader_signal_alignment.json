@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T02:19:32.743545+00:00",
+  "generated_at": "2026-12-21T09:10:19.363987+00:00",
   "symbol": "BTC-USDT",
   "methodology": {
     "comparison_scope": "Selected top traders only; BTCUSDT trades only",
@@ -26,13 +26,13 @@
     "trader_coverage": [
       {
         "trader_name": "APOLLOPLAN",
-        "history_rows_stored": 40,
+        "history_rows_stored": 60,
         "btc_closed_rows_stored": 0,
         "open_btc_positions_visible": 0,
         "portfolio_hidden": false,
-        "history_last_fetched_at": "2026-12-20T10:24:37.642299+00:00",
+        "history_last_fetched_at": "2026-12-21T02:21:37.685759+00:00",
         "history_coverage": "PARTIAL_INCREMENTAL_SAMPLE",
-        "provider_history_total": 176
+        "provider_history_total": 182
       },
       {
         "trader_name": "马丁低波",
