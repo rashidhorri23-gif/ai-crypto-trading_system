@@ -246,6 +246,11 @@ def process_symbol(state, symbol, candles):
         raise RuntimeError("No completed daily candles for " + symbol)
 
     last_processed = asset.get("last_processed_ts")
+    if last_processed is None:
+        # Start the forward test on the latest completed candle only.
+        # Earlier candles are indicator warm-up data, not simulated trades.
+        asset["last_processed_ts"] = candles[completed[-2]]["ts"] if len(completed) > 1 else None
+        last_processed = asset.get("last_processed_ts")
     new_indices = [
         i for i in completed
         if last_processed is None or candles[i]["ts"] > last_processed
