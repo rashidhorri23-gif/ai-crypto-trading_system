@@ -32,6 +32,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
+      - name: Validate Turtle engine
+        run: |
+          python -m py_compile Experiments/Turtle/run_turtle_paper.py
+          python -m unittest discover -s Experiments/Turtle -p 'test_*.py'
+
       - name: Run Turtle paper test
         run: python Experiments/Turtle/run_turtle_paper.py
 
