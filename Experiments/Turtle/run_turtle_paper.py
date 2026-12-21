@@ -325,6 +325,43 @@ def summarize(state):
     wins = sum(1 for row in closed if float(row["net_pnl"] or 0) > 0)
     losses = sum(1 for row in closed if float(row["net_pnl"] or 0) < 0)
     equity = mark_to_market(state)
+    by_side = {}
+    by_symbol = {}
+    total_fees = 0.0
+    total_slippage = 0.0
+    for side in ("LONG", "SHORT"):
+        side_rows = [row for row in closed if row["side"] == side]
+        side_pnl = sum(float(row["net_pnl"] or 0) for row in side_rows)
+        side_wins = sum(1 for row in side_rows if float(row["net_pnl"] or 0) > 0)
+        by_side[side] = {
+            "trades": len(side_rows),
+            "net_pnl_usdt": round(side_pnl, 4),
+            "wins": side_wins,
+            "win_rate_percent": round(side_wins / len(side_rows) * 100, 2) if side_rows else 0
+        }
+    for symbol in state["symbols"]:
+        rows = [row for row in closed if row["symbol"] == symbol]
+        by_symbol[symbol] = {
+            "trades": len(rows),
+            "net_pnl_usdt": round(sum(float(row["net_pnl"] or 0) for row in rows), 4)
+        }
+    for row in closed:
+        total_fees += float(row["fees"] or 0)
+        total_slippage += float(row["slippage_cost"] or 0)
+    equity_points = []
+    if EQUITY_FILE.exists():
+        with EQUITY_FILE.open(encoding="utf-8") as handle:
+            equity_points = [float(row["equity_usdt"]) for row in csv.DictReader(handle)]
+    if equity_points:
+        equity_points.append(equity)
+        peak = equity_points[0]
+        max_drawdown = 0.0
+        for point in equity_points:
+            peak = max(peak, point)
+            if peak > 0:
+                max_drawdown = max(max_drawdown, (peak - point) / peak * 100)
+    else:
+        max_drawdown = 0.0
     summary = {
         "strategy": "Turtle Trading",
         "status": state["status"],
@@ -340,6 +377,11 @@ def summarize(state):
         "losses": losses,
         "win_rate_percent": round(wins / len(closed) * 100, 2) if closed else 0,
         "profit_factor": round(gross_wins / gross_losses, 4) if gross_losses else None,
+        "max_drawdown_percent": round(max_drawdown, 4),
+        "total_fees_usdt": round(total_fees, 4),
+        "estimated_slippage_cost_usdt": round(total_slippage, 4),
+        "performance_by_side": by_side,
+        "performance_by_symbol": by_symbol,
         "open_positions": {
             symbol: {
                 "side": asset["position"]["side"],
