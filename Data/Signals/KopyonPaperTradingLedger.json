@@ -620,12 +620,20 @@
       "quantity": 839.6305625524768,
       "take_profit_roi_percent": 30.0,
       "stop_loss_roi_percent": -20.0,
-      "status": "OPEN",
+      "status": "CLOSED_TAKE_PROFIT",
       "opened_at": "2026-12-20T12:37:02.671142+00:00",
       "last_checked_at": "2026-12-21T18:01:00.451164+00:00",
       "last_roi_percent": 28.79932829554995,
       "pnl_model": "gross_before_fees_and_funding",
-      "last_price_status": "OK"
+      "last_price_status": "OK",
+      "exit_price": 0.5595,
+      "exit_trigger_price": 0.55977,
+      "exit_roi_percent": 30.226700251889195,
+      "realized_pnl_usdt_gross": 30.2267002518892,
+      "exit_price_gap_percent": 0.0482340961466303,
+      "exit_candle_timestamp_ms": 1797886860000,
+      "exit_detection": "CONFIRMED_1M_OHLC",
+      "closed_at": "2026-12-21T21:10:23.149936+00:00"
     },
     {
       "trade_key": "binance-copy-trading:5289279989880956161:fallback:ARUSDT:SHORT:",
@@ -640,7 +648,7 @@
       "side": "SHORT",
       "okx_instrument": "AR-USDT-SWAP",
       "entry_price": 2.11,
-      "last_price": 1.989,
+      "last_price": 2.0,
       "leverage": 5.0,
       "margin_usdt": 100.0,
       "notional_usdt": 500.0,
@@ -649,8 +657,8 @@
       "stop_loss_roi_percent": -20.0,
       "status": "OPEN",
       "opened_at": "2026-12-21T00:30:08.608814+00:00",
-      "last_checked_at": "2026-12-21T18:01:00.451164+00:00",
-      "last_roi_percent": 28.67298578199047,
+      "last_checked_at": "2026-12-21T21:10:23.676317+00:00",
+      "last_roi_percent": 26.066350710900444,
       "pnl_model": "gross_before_fees_and_funding",
       "last_price_status": "OK"
     }
