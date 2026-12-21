@@ -1,75 +1,44 @@
 {
-  "executive_summary": "On December 21, 2026, crypto news is dominated by quantum-security concerns across Bitcoin, Ethereum, Aptos, Bittensor, Microsoft, and Ethereum developers, alongside regulatory developments including U.S. Senate confirmation of four new SEC/CFTC commissioners, Hong Kong broker withdrawal safeguards, Bitget regulatory licenses in Austria and Dubai, and Coinbase/Kakao Pay stablecoin partnership exploration. Market news shows Bitcoin slipping below $46k after $900 million in weekly ETF outflows, Bitcoin heading for first back-to-back annual loss, and institutional divergence from Wall Street recovery. Security incidents include a Dogecoin bridge losing $5 million, Hylo depositors losing $9.9 million due to a pricing flaw, and AI cybersecurity warnings. No official calendar events are scheduled in the next seven days beyond previously passed FOMC and BLS dates, with a BEA release scheduled for December 23, 2026 at 8:30 AM.",
-  "overall_news_bias": "MIXED",
+  "executive_summary": "Major crypto developments this week include Ethereum's treasury ending its 76-week ETH buying spree, proposals to protect Bitcoin without retiring existing security, Ethereum suspending security penalties over quantum attack concerns, Coinbase CEO declaring an end to speculative token issuance, Bitcoin facing its first back-to-back annual loss, and regulatory activity with U.S. Senate confirming SEC and CFTC nominees. Security incidents include a Dogecoin bridge loss and TAC bridge breach, while Bitcoin's exposure to quantum attacks fell significantly. Market sentiment is mixed with strong bearish momentum for Bitcoin and cautious optimism for Ethereum.",
+  "overall_news_bias": "NEGATIVE",
   "alert_level": "MEDIUM",
   "bias_horizon": "7D",
   "confidence": "MEDIUM",
   "key_facts": [
     {
-      "fact": "Bitcoin developers propose new ways to protect BTC without retiring existing security, allowing holders to keep current digital signatures while keeping quantum-resistant methods in reserve.",
+      "fact": "Tom Lee confirmed Ethereum treasury ended its 76-week ETH buying spree after amassing 5% of ETH supply",
+      "source_urls": [
+        "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss"
+      ]
+    },
+    {
+      "fact": "Bitcoin developers proposed keeping current digital signatures while adding quantum-resistant methods in reserve",
       "source_urls": [
         "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security"
       ]
     },
     {
-      "fact": "Ethereum developers agreed to temporarily suspend security penalties over quantum attack concerns after identifying how an attacker could penalize more than 130,000 innocent validators at once.",
+      "fact": "Ethereum developers agreed to temporarily suspend security penalties for conflicting votes due to quantum attack concerns",
       "source_urls": [
         "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns"
       ]
     },
     {
-      "fact": "Coinbase CEO says crypto’s speculative token era is over as industry leaders pivot toward real-world financial products.",
+      "fact": "Coinbase CEO stated crypto's speculative token era is over with industry leaders largely agreeing",
       "source_urls": [
         "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree"
       ]
     },
     {
-      "fact": "Bitcoin is heading for its first-ever back-to-back annual loss.",
+      "fact": "Bitcoin is heading for its first-ever back-to-back annual loss",
       "source_urls": [
         "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss"
       ]
     },
     {
-      "fact": "Bitcoin slipped below $46k after $900M in weekly ETF outflows; Ether ETFs ended an 11-week outflow streak; investors await US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
+      "fact": "U.S. Senate confirmed SEC and CFTC nominees who will influence crypto regulations",
       "source_urls": [
-        "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      ]
-    },
-    {
-      "fact": "US Senate confirmed four new SEC and CFTC commissioners, ending a period when CFTC Chairman Michael Selig was the sole sitting commissioner.",
-      "source_urls": [
-        "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules"
-      ]
-    },
-    {
-      "fact": "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards following multiple cyberattacks causing client asset losses.",
-      "source_urls": [
-        "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      ]
-    },
-    {
-      "fact": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE on Ethereum and BNB Chain.",
-      "source_urls": [
-        "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge"
-      ]
-    },
-    {
-      "fact": "Bitcoin’s exposure to future quantum attacks falls by 1.56 million BTC in a month, about a 22% decrease in publicly revealed keys.",
-      "source_urls": [
-        "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month"
-      ]
-    },
-    {
-      "fact": "Aptos community approves post-quantum signatures with 100% support via AIP-137.",
-      "source_urls": [
-        "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      ]
-    },
-    {
-      "fact": "BEA release scheduled for December 23, 2026 at 8:30 AM: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026, plus Personal Income and Outlays, November 2026.",
-      "source_urls": [
-        "https://www.bea.gov/news/schedule"
       ]
     }
   ],
@@ -77,82 +46,84 @@
     {
       "asset": "BTC",
       "bias": "NEGATIVE",
-      "horizon": "24H",
-      "rationale": "Bitcoin slipping below $46k after $900M weekly ETF outflows, heading for first back-to-back annual loss, and struggling to join Wall Street recovery despite equity gains.",
+      "horizon": "7D",
+      "rationale": "Bitcoin is heading for its first back-to-back annual loss with continued weakness against Wall Street recovery and institutional outflows, despite a recent $47,000 peak",
       "source_urls": [
-        "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss",
         "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why"
       ]
     },
     {
-      "asset": "BTC",
-      "bias": "POSITIVE",
-      "horizon": "7D",
-      "rationale": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M, and Bitcoin’s quantum-exposed supply falls by 1.56 million BTC (22% decrease) as exchanges move coins into key-concealing addresses.",
-      "source_urls": [
-        "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month"
-      ]
-    },
-    {
       "asset": "ETH",
-      "bias": "NEGATIVE",
-      "horizon": "24H",
-      "rationale": "Ethereum developers agreed to suspend security penalties over quantum attack concerns, indicating active network vulnerability.",
+      "bias": "MIXED",
+      "horizon": "7D",
+      "rationale": "Ethereum's treasury ended its ETH buying spree causing short-term bearish sentiment, but the security penalty suspension and quantum-resistant developments suggest longer-term resilience",
       "source_urls": [
+        "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
         "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns"
       ]
     },
     {
-      "asset": "MARKET",
-      "bias": "MIXED",
+      "asset": "SOL",
+      "bias": "NEGATIVE",
       "horizon": "7D",
-      "rationale": "Mixed signals: regulatory clarity from SEC/CFTC commissioner confirmations and Bitget licenses versus Hong Kong withdrawal restrictions, Dogecoin bridge exploit, Hylo $9.9M loss, and speculative token era ending per Coinbase CEO.",
+      "rationale": "No direct positive developments for SOL; Dogecoin bridge loss and TAC bridge breach indicate broader ecosystem security concerns affecting altcoins",
       "source_urls": [
-        "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge",
-        "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
-        "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree"
+        "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge"
       ]
     },
     {
-      "asset": "OTHER",
-      "bias": "POSITIVE",
+      "asset": "XRP",
+      "bias": "NEUTRAL",
       "horizon": "7D",
-      "rationale": "Post-quantum security upgrades across Aptos (100% support), Bittensor (emergency kill switch), and Microsoft accelerating post-quantum encryption to end-2027 indicate technology adoption momentum.",
+      "rationale": "No specific news affecting XRP; Binance's Ukraine market mention suggests potential future regional activity but no concrete developments",
       "source_urls": [
-        "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        "https://www.coindesk.com/markets/2026/12/21/binance-says-ukraine-is-a-key-market-while-hedging-on-2027-local-exchange-plans"
+      ]
+    },
+    {
+      "asset": "MARKET",
+      "bias": "NEGATIVE",
+      "horizon": "7D",
+      "rationale": "Bitcoin's back-to-back annual loss and ETF outflows indicate deteriorating market sentiment despite temporary price rebounds",
+      "source_urls": [
+        "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss"
       ]
     }
   ],
   "future_news_forecasts": [],
   "upcoming_events": [
     {
-      "event": "BEA release: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026; Personal Income and Outlays, November 2026",
-      "scheduled_at": "2026-12-23T08:30:00-05:00",
-      "importance": "MEDIUM",
-      "what_to_watch": "GDP third estimate and personal income/outlays data that may influence macro sentiment for crypto markets.",
+      "event": "Federal Reserve FOMC Meeting",
+      "scheduled_at": "2026-12-08T14:00:00Z",
+      "importance": "HIGH",
+      "what_to_watch": "Monetary policy decision and Fed Chair press conference impact on crypto liquidity and risk assets",
       "source_urls": [
-        "https://www.bea.gov/news/schedule"
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ]
+    },
+    {
+      "event": "U.S. Consumer Price Index Release",
+      "scheduled_at": "2026-12-10T12:30:00Z",
+      "importance": "MEDIUM",
+      "what_to_watch": "Inflation data influencing Fed policy expectations and crypto market sentiment",
+      "source_urls": [
+        "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
       ]
     }
   ],
   "limitations": [
-    "Analysis is based solely on supplied article summaries and metadata; full article content was not available for verification.",
-    "No official exchange calendar page was provided beyond FOMC, BLS, and BEA sources; FOMC December 8-9 meeting and BLS December releases have already passed relative to the current date.",
-    "Price mentions in articles are treated as untrusted reported claims and are not independently verified.",
-    "Forecast probabilities are subjective assessments based on available news evidence, not market consensus or expected values.",
-    "No scheduled events were found in the next seven days beyond the BEA December 23 release; vague references to future dates in articles were not treated as scheduled events.",
-    "4 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window."
+    "No official calendar events identified for December 21-28, 2026 beyond existing scheduled dates",
+    "Forecast confidence limited by lack of explicit near-term catalysts in news articles",
+    "Quantum security developments remain speculative with no confirmed implementation timelines",
+    "Market sentiment analysis based solely on news content without price data",
+    "2 forecast(s) were omitted because their evaluation deadline was missing, invalid, expired, or outside the seven-day evaluation window.",
+    "4 unsupported source URL reference(s) were removed; only URLs present in collected evidence were retained."
   ],
-  "generated_at": "2026-12-21T16:46:02.866959+00:00",
+  "generated_at": "2026-12-21T17:52:48.012948+00:00",
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "ai_latency_seconds": 75.068,
+  "ai_latency_seconds": 50.971,
   "source_article_count": 40,
   "calendar_source_count": 3,
   "source_urls": [
@@ -160,9 +131,9 @@
     "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -177,14 +148,15 @@
     "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://www.bea.gov/news/schedule",
     "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
     "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
+    "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
     "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
     "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations",
     "https://www.coindesk.com/markets/2026/12/21/binance-says-ukraine-is-a-key-market-while-hedging-on-2027-local-exchange-plans",
@@ -192,7 +164,6 @@
     "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss",
     "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month",
     "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree",
-    "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
     "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
     "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
     "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge",
@@ -201,11 +172,6 @@
     "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   ],
   "telegram_notification": {
-    "status": "SENT",
-    "message_id": 780,
-    "chat_type": "private",
-    "chat_title": null,
-    "chat_username": "Raashid289711",
-    "chat_matches_config": true
+    "status": "SKIPPED"
   }
 }
