@@ -16,7 +16,7 @@ SUMMARY_FILE = ROOT / "summary.json"
 
 INITIAL_CAPITAL = 10000.0
 TARGET_ASSETS = 50
-UNIVERSE_VERSION = 2
+UNIVERSE_VERSION = 3
 ASSET_ALLOCATION = INITIAL_CAPITAL / TARGET_ASSETS
 ENTRY_DAYS = 20
 EXIT_DAYS = 10
@@ -52,36 +52,50 @@ def api_get(path, params=None):
     return payload.get("data", [])
 
 
+def base_from_instrument_id(inst_id):
+    parts = str(inst_id or "").split("-")
+    return parts[0] if len(parts) >= 2 else ""
+
+
+def is_eligible_usdt_swap(instrument, spot_bases, excluded_bases):
+    inst_id = instrument.get("instId", "")
+    base = base_from_instrument_id(inst_id)
+    return (
+        instrument.get("state") == "live"
+        and instrument.get("settleCcy") == "USDT"
+        and instrument.get("ctType") == "linear"
+        and inst_id.endswith("-USDT-SWAP")
+        and base in spot_bases
+        and base not in excluded_bases
+    )
+
+
 def select_top_symbols():
     swap_instruments = api_get("/api/v5/public/instruments", {"instType": "SWAP"})
     spot_instruments = api_get("/api/v5/public/instruments", {"instType": "SPOT"})
     tickers = api_get("/api/v5/market/tickers", {"instType": "SWAP"})
 
-    # Require a matching live USDT spot market to reduce the risk of selecting
-    # equity-linked or synthetic non-crypto contracts.
+    # OKX instrument metadata can omit or inconsistently populate baseCcy.
+    # Derive the base asset from the canonical instrument ID instead.
     spot_bases = {
-        item.get("baseCcy")
+        base_from_instrument_id(item.get("instId"))
         for item in spot_instruments
         if item.get("state") == "live"
-        and item.get("quoteCcy") == "USDT"
         and item.get("instId", "").endswith("-USDT")
     }
-    non_crypto_bases = {
+    excluded_bases = {
         "SOXL", "NVDA", "SNDK", "ANTHROPIC", "TSLA", "AAPL", "MSFT",
         "MSTR", "COIN", "AMZN", "GOOGL", "META", "PLTR", "INTC",
         "AMD", "SMCI", "NFLX", "BABA", "ORCL", "AVGO", "HOOD",
-        "TQQQ", "SPY", "QQQ"
+        "TQQQ", "SPY", "QQQ", "US100", "US500", "SPX", "DJI",
+        "GOLD", "SILVER", "XAU", "XAG", "OIL", "WTI", "BRENT"
     }
     live = {
         item["instId"]: item
         for item in swap_instruments
-        if item.get("state") == "live"
-        and item.get("settleCcy") == "USDT"
-        and item.get("ctType") == "linear"
-        and item.get("instId", "").endswith("-USDT-SWAP")
-        and item.get("baseCcy") in spot_bases
-        and item.get("baseCcy") not in non_crypto_bases
+        if is_eligible_usdt_swap(item, spot_bases, excluded_bases)
     }
+
     ranked = []
     for ticker in tickers:
         symbol = ticker.get("instId")
@@ -92,15 +106,28 @@ def select_top_symbols():
         turnover = base_volume * last
         if turnover > 0 and last > 0:
             ranked.append((turnover, symbol))
+
     ranked.sort(reverse=True)
-    symbols = [symbol for _, symbol in ranked[:TARGET_ASSETS]]
-    if len(symbols) != TARGET_ASSETS:
+    selected = ranked[:TARGET_ASSETS]
+    if len(selected) != TARGET_ASSETS:
         raise RuntimeError(
-            "OKX returned fewer than " + str(TARGET_ASSETS) +
-            " eligible crypto USDT linear swaps after spot-market validation."
+            "Only " + str(len(selected)) + " eligible symbols found; "
+            + str(len(spot_bases)) + " live USDT spot bases and "
+            + str(len(live)) + " eligible USDT linear swaps were detected. "
+            + "No test was started."
         )
-    return symbols, [{"symbol": symbol, "turnover_24h_usdt_est": round(value, 2)}
-                     for value, symbol in ranked[:TARGET_ASSETS]]
+    symbols = [symbol for _, symbol in selected]
+    ranking = [
+        {"symbol": symbol, "turnover_24h_usdt_est": round(value, 2)}
+        for value, symbol in selected
+    ]
+    print(
+        "Universe validation: "
+        + str(len(spot_bases)) + " live USDT spot bases; "
+        + str(len(live)) + " eligible USDT linear swaps; "
+        + str(len(symbols)) + " selected."
+    )
+    return symbols, ranking
 
 
 def fetch_daily_candles(symbol):
@@ -441,7 +468,7 @@ def summarize(state):
             "entry_exit_execution": "Intraday Donchian stop trigger; fill at channel level or daily open on a gap",
             "initial_capital_per_asset": ASSET_ALLOCATION,
             "target_assets": TARGET_ASSETS,
-            "universe_validation": "Live USDT spot base-asset intersection plus equity-linked base-asset denylist",
+            "universe_validation": "Canonical instrument-ID base-asset match against live USDT spot markets, USDT linear swaps only, and non-crypto exclusions",
             "leverage": 1,
             "fee_per_side": FEE_RATE,
             "slippage_per_side": SLIPPAGE_RATE,
