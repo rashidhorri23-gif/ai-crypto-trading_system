@@ -9,6 +9,10 @@ SPEC.loader.exec_module(ENGINE)
 
 
 class TurtleIndicatorTests(unittest.TestCase):
+    def test_experiment_uses_fifty_assets_and_equal_allocation(self):
+        self.assertEqual(ENGINE.TARGET_ASSETS, 50)
+        self.assertAlmostEqual(ENGINE.ASSET_ALLOCATION, 200.0)
+
     def make_candles(self, count):
         return [
             {
