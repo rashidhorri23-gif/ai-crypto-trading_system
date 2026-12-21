@@ -34,7 +34,7 @@ jobs:
 
       - name: Validate Turtle engine
         run: |
-          python -m py_compile Experiments/Turtle/run_turtle_paper.py
+          python -m py_compile Experiments/Turtle/run_turtle_paper.py Experiments/Turtle/send_turtle_telegram.py
           python -m unittest discover -s Experiments/Turtle -p 'test_*.py'
 
       - name: Run Turtle paper test
