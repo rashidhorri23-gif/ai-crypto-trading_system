@@ -79,7 +79,8 @@
     "binance-copy-trading:5289279989880956161:1000SHIBUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:FFUSDT|SHORT|None:prices-v2",
     "binance-copy-trading:5289279989880956161:AVNTUSDT|SHORT|None:prices-v2",
-    "binance-copy-trading:5289279989880956161:ARUSDT|SHORT|None:prices-v2"
+    "binance-copy-trading:5289279989880956161:ARUSDT|SHORT|None:prices-v2",
+    "binance-copy-trading:5289279989880956161:PENGUUSDT|SHORT|None:prices-v2"
   ],
   "sent_signal_keys": [
     "okx-copy-trading:7D34F0975D241797:4178300648256249856",
@@ -131,7 +132,8 @@
     "paper-open:2026-12-17T22:15:42.604451+00:00:1",
     "paper-open:2026-12-18T19:51:27.812418+00:00:1",
     "paper-open:2026-12-19T08:49:28.496580+00:00:1",
-    "paper-open:2026-12-20T12:37:02.671142+00:00:1"
+    "paper-open:2026-12-20T12:37:02.671142+00:00:1",
+    "paper-open:2026-12-21T00:30:08.608814+00:00:1"
   ],
   "sent_diagnostic_keys": [
     "api-scan-error:2026-12-08T19:09:31.806016+00:00:10:0",
