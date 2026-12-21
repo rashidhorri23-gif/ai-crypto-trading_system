@@ -30,3 +30,11 @@ The workflow runs once daily at 00:20 UTC and also supports manual dispatch. The
 - `Data/Turtle/trades.csv`: closed-trade ledger.
 - `Data/Turtle/daily_equity.csv`: daily equity snapshots.
 - `Data/Turtle/summary.json`: latest performance summary.
+
+
+## Telegram notifications and audit log
+- The workflow sends a Telegram message whenever a new paper position is detected, including symbol, direction, entry price, and initial stop.
+- It sends a separate close notification with exit price, net PnL, and exit reason.
+- One daily performance report is sent per UTC day, including equity, net PnL, return, trade count, win rate, profit factor, drawdown, fees, slippage, and open positions.
+- `Data/Turtle/telegram_events.csv` records successfully sent OPEN/CLOSE notifications and Telegram message IDs. `Data/Turtle/telegram_state.json` prevents duplicate trade alerts and duplicate daily reports.
+- Configure the GitHub Actions repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. If either is missing or Telegram rejects a message, the workflow logs the notification error and still commits the experiment's market state and reports.
