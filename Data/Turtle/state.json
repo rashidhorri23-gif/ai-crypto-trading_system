@@ -1,62 +1,264 @@
 {
   "strategy": "Turtle Trading",
+  "universe_version": 3,
+  "target_assets": 50,
   "status": "RUNNING",
-  "started_at": "2026-12-21T15:40:22.973859+00:00",
-  "started_ts": 1797867622973,
-  "scheduled_end_at": "2027-01-20T15:40:22.973859+00:00",
-  "end_ts": 1800459622973,
+  "started_at": "2026-12-21T15:56:48.630352+00:00",
+  "started_ts": 1797868608630,
+  "scheduled_end_at": "2027-01-20T15:56:48.630352+00:00",
+  "end_ts": 1800460608630,
   "symbols": [
     "BTC-USDT-SWAP",
     "ETH-USDT-SWAP",
-    "SOXL-USDT-SWAP",
     "SOL-USDT-SWAP",
     "ZEC-USDT-SWAP",
-    "ANTHROPIC-USDT-SWAP",
-    "NVDA-USDT-SWAP",
-    "SNDK-USDT-SWAP",
-    "BTW-USDT-SWAP",
-    "STRK-USDT-SWAP"
+    "STRK-USDT-SWAP",
+    "HYPE-USDT-SWAP",
+    "XRP-USDT-SWAP",
+    "DOGE-USDT-SWAP",
+    "PEPE-USDT-SWAP",
+    "ONDO-USDT-SWAP",
+    "WLD-USDT-SWAP",
+    "NEAR-USDT-SWAP",
+    "TRUMP-USDT-SWAP",
+    "MMT-USDT-SWAP",
+    "UNI-USDT-SWAP",
+    "RESOLV-USDT-SWAP",
+    "ENA-USDT-SWAP",
+    "BNB-USDT-SWAP",
+    "SUI-USDT-SWAP",
+    "VVV-USDT-SWAP",
+    "LTC-USDT-SWAP",
+    "PUMP-USDT-SWAP",
+    "LINK-USDT-SWAP",
+    "BCH-USDT-SWAP",
+    "FIL-USDT-SWAP",
+    "ARB-USDT-SWAP",
+    "ADA-USDT-SWAP",
+    "KAT-USDT-SWAP",
+    "AAVE-USDT-SWAP",
+    "LIT-USDT-SWAP",
+    "ALGO-USDT-SWAP",
+    "AVAX-USDT-SWAP",
+    "TAO-USDT-SWAP",
+    "PONS-USDT-SWAP",
+    "LUNA-USDT-SWAP",
+    "OKB-USDT-SWAP",
+    "XDP-USDT-SWAP",
+    "XPL-USDT-SWAP",
+    "INJ-USDT-SWAP",
+    "OP-USDT-SWAP",
+    "ASTER-USDT-SWAP",
+    "TRX-USDT-SWAP",
+    "XLM-USDT-SWAP",
+    "DOT-USDT-SWAP",
+    "ZK-USDT-SWAP",
+    "SHIB-USDT-SWAP",
+    "ALLO-USDT-SWAP",
+    "NOT-USDT-SWAP",
+    "HUMA-USDT-SWAP",
+    "BASED-USDT-SWAP"
   ],
   "universe_snapshot": [
     {
       "symbol": "BTC-USDT-SWAP",
-      "turnover_24h_usdt_est": 6172172604.84
+      "turnover_24h_usdt_est": 6212699561.25
     },
     {
       "symbol": "ETH-USDT-SWAP",
-      "turnover_24h_usdt_est": 5684430973.37
-    },
-    {
-      "symbol": "SOXL-USDT-SWAP",
-      "turnover_24h_usdt_est": 863892423.98
+      "turnover_24h_usdt_est": 5689410383.43
     },
     {
       "symbol": "SOL-USDT-SWAP",
-      "turnover_24h_usdt_est": 619746063.04
+      "turnover_24h_usdt_est": 616576591.85
     },
     {
       "symbol": "ZEC-USDT-SWAP",
-      "turnover_24h_usdt_est": 578323832.12
-    },
-    {
-      "symbol": "ANTHROPIC-USDT-SWAP",
-      "turnover_24h_usdt_est": 576350672.77
-    },
-    {
-      "symbol": "NVDA-USDT-SWAP",
-      "turnover_24h_usdt_est": 345430080.31
-    },
-    {
-      "symbol": "SNDK-USDT-SWAP",
-      "turnover_24h_usdt_est": 344094843.77
-    },
-    {
-      "symbol": "BTW-USDT-SWAP",
-      "turnover_24h_usdt_est": 335178729.31
+      "turnover_24h_usdt_est": 588970368.66
     },
     {
       "symbol": "STRK-USDT-SWAP",
-      "turnover_24h_usdt_est": 267609918.73
+      "turnover_24h_usdt_est": 262088198.5
+    },
+    {
+      "symbol": "HYPE-USDT-SWAP",
+      "turnover_24h_usdt_est": 169188278.53
+    },
+    {
+      "symbol": "XRP-USDT-SWAP",
+      "turnover_24h_usdt_est": 151703029.61
+    },
+    {
+      "symbol": "DOGE-USDT-SWAP",
+      "turnover_24h_usdt_est": 124225986.94
+    },
+    {
+      "symbol": "PEPE-USDT-SWAP",
+      "turnover_24h_usdt_est": 89661461.23
+    },
+    {
+      "symbol": "ONDO-USDT-SWAP",
+      "turnover_24h_usdt_est": 64315707.7
+    },
+    {
+      "symbol": "WLD-USDT-SWAP",
+      "turnover_24h_usdt_est": 55155488.03
+    },
+    {
+      "symbol": "NEAR-USDT-SWAP",
+      "turnover_24h_usdt_est": 48647705.85
+    },
+    {
+      "symbol": "TRUMP-USDT-SWAP",
+      "turnover_24h_usdt_est": 46686540.52
+    },
+    {
+      "symbol": "MMT-USDT-SWAP",
+      "turnover_24h_usdt_est": 46413954.91
+    },
+    {
+      "symbol": "UNI-USDT-SWAP",
+      "turnover_24h_usdt_est": 41629233.5
+    },
+    {
+      "symbol": "RESOLV-USDT-SWAP",
+      "turnover_24h_usdt_est": 40946356.24
+    },
+    {
+      "symbol": "ENA-USDT-SWAP",
+      "turnover_24h_usdt_est": 37615209.56
+    },
+    {
+      "symbol": "BNB-USDT-SWAP",
+      "turnover_24h_usdt_est": 29373112.62
+    },
+    {
+      "symbol": "SUI-USDT-SWAP",
+      "turnover_24h_usdt_est": 29203089.8
+    },
+    {
+      "symbol": "VVV-USDT-SWAP",
+      "turnover_24h_usdt_est": 27300262.79
+    },
+    {
+      "symbol": "LTC-USDT-SWAP",
+      "turnover_24h_usdt_est": 26410112.18
+    },
+    {
+      "symbol": "PUMP-USDT-SWAP",
+      "turnover_24h_usdt_est": 23926459.2
+    },
+    {
+      "symbol": "LINK-USDT-SWAP",
+      "turnover_24h_usdt_est": 21547318.48
+    },
+    {
+      "symbol": "BCH-USDT-SWAP",
+      "turnover_24h_usdt_est": 21380274.87
+    },
+    {
+      "symbol": "FIL-USDT-SWAP",
+      "turnover_24h_usdt_est": 19309194.11
+    },
+    {
+      "symbol": "ARB-USDT-SWAP",
+      "turnover_24h_usdt_est": 18164024.17
+    },
+    {
+      "symbol": "ADA-USDT-SWAP",
+      "turnover_24h_usdt_est": 18128719.23
+    },
+    {
+      "symbol": "KAT-USDT-SWAP",
+      "turnover_24h_usdt_est": 18112375.76
+    },
+    {
+      "symbol": "AAVE-USDT-SWAP",
+      "turnover_24h_usdt_est": 16083804.36
+    },
+    {
+      "symbol": "LIT-USDT-SWAP",
+      "turnover_24h_usdt_est": 16020183.27
+    },
+    {
+      "symbol": "ALGO-USDT-SWAP",
+      "turnover_24h_usdt_est": 14675417.01
+    },
+    {
+      "symbol": "AVAX-USDT-SWAP",
+      "turnover_24h_usdt_est": 13732149.93
+    },
+    {
+      "symbol": "TAO-USDT-SWAP",
+      "turnover_24h_usdt_est": 12785517.69
+    },
+    {
+      "symbol": "PONS-USDT-SWAP",
+      "turnover_24h_usdt_est": 12538763.21
+    },
+    {
+      "symbol": "LUNA-USDT-SWAP",
+      "turnover_24h_usdt_est": 12488896.37
+    },
+    {
+      "symbol": "OKB-USDT-SWAP",
+      "turnover_24h_usdt_est": 10866304.23
+    },
+    {
+      "symbol": "XDP-USDT-SWAP",
+      "turnover_24h_usdt_est": 9761139.17
+    },
+    {
+      "symbol": "XPL-USDT-SWAP",
+      "turnover_24h_usdt_est": 8888348.92
+    },
+    {
+      "symbol": "INJ-USDT-SWAP",
+      "turnover_24h_usdt_est": 8651873.27
+    },
+    {
+      "symbol": "OP-USDT-SWAP",
+      "turnover_24h_usdt_est": 8463923.59
+    },
+    {
+      "symbol": "ASTER-USDT-SWAP",
+      "turnover_24h_usdt_est": 8410807.46
+    },
+    {
+      "symbol": "TRX-USDT-SWAP",
+      "turnover_24h_usdt_est": 7955696.14
+    },
+    {
+      "symbol": "XLM-USDT-SWAP",
+      "turnover_24h_usdt_est": 7375048.61
+    },
+    {
+      "symbol": "DOT-USDT-SWAP",
+      "turnover_24h_usdt_est": 6942635.14
+    },
+    {
+      "symbol": "ZK-USDT-SWAP",
+      "turnover_24h_usdt_est": 6879759.66
+    },
+    {
+      "symbol": "SHIB-USDT-SWAP",
+      "turnover_24h_usdt_est": 6133117.14
+    },
+    {
+      "symbol": "ALLO-USDT-SWAP",
+      "turnover_24h_usdt_est": 6081118.7
+    },
+    {
+      "symbol": "NOT-USDT-SWAP",
+      "turnover_24h_usdt_est": 5768877.26
+    },
+    {
+      "symbol": "HUMA-USDT-SWAP",
+      "turnover_24h_usdt_est": 5486710.38
+    },
+    {
+      "symbol": "BASED-USDT-SWAP",
+      "turnover_24h_usdt_est": 5136381.39
     }
   ],
   "assets": {
@@ -74,13 +276,6 @@
       "last_price": 1540.96,
       "last_processed_ts": 1797724800000
     },
-    "SOXL-USDT-SWAP": {
-      "position": null,
-      "pending": null,
-      "realized_pnl": 0.0,
-      "last_price": 44.55,
-      "last_processed_ts": 1797724800000
-    },
     "SOL-USDT-SWAP": {
       "position": null,
       "pending": null,
@@ -95,39 +290,326 @@
       "last_price": 667.45,
       "last_processed_ts": 1797724800000
     },
-    "ANTHROPIC-USDT-SWAP": {
-      "position": null,
-      "pending": null,
-      "realized_pnl": 0.0,
-      "last_price": 151.39,
-      "last_processed_ts": 1797724800000
-    },
-    "NVDA-USDT-SWAP": {
-      "position": null,
-      "pending": null,
-      "realized_pnl": 0.0,
-      "last_price": 140.67,
-      "last_processed_ts": 1797724800000
-    },
-    "SNDK-USDT-SWAP": {
-      "position": null,
-      "pending": null,
-      "realized_pnl": 0.0,
-      "last_price": 92.16,
-      "last_processed_ts": 1797724800000
-    },
-    "BTW-USDT-SWAP": {
-      "position": null,
-      "pending": null,
-      "realized_pnl": 0.0,
-      "last_price": 1.7636,
-      "last_processed_ts": 1797724800000
-    },
     "STRK-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
       "last_price": 0.0539,
+      "last_processed_ts": 1797724800000
+    },
+    "HYPE-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 67.227,
+      "last_processed_ts": 1797724800000
+    },
+    "XRP-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.7779,
+      "last_processed_ts": 1797724800000
+    },
+    "DOGE-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.04881,
+      "last_processed_ts": 1797724800000
+    },
+    "PEPE-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 4.0188e-06,
+      "last_processed_ts": 1797724800000
+    },
+    "ONDO-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.1878,
+      "last_processed_ts": 1797724800000
+    },
+    "WLD-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.2433,
+      "last_processed_ts": 1797724800000
+    },
+    "NEAR-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 2.319,
+      "last_processed_ts": 1797724800000
+    },
+    "TRUMP-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.7468,
+      "last_processed_ts": 1797724800000
+    },
+    "MMT-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.1334,
+      "last_processed_ts": 1797724800000
+    },
+    "UNI-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 4.411,
+      "last_processed_ts": 1797724800000
+    },
+    "RESOLV-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.011411,
+      "last_processed_ts": 1797724800000
+    },
+    "ENA-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.12515,
+      "last_processed_ts": 1797724800000
+    },
+    "BNB-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 451.06,
+      "last_processed_ts": 1797724800000
+    },
+    "SUI-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.5848,
+      "last_processed_ts": 1797724800000
+    },
+    "VVV-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 31.236,
+      "last_processed_ts": 1797724800000
+    },
+    "LTC-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 43.25,
+      "last_processed_ts": 1797724800000
+    },
+    "PUMP-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.002803,
+      "last_processed_ts": 1797724800000
+    },
+    "LINK-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 7.858,
+      "last_processed_ts": 1797724800000
+    },
+    "BCH-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 182.49,
+      "last_processed_ts": 1797724800000
+    },
+    "FIL-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.4449,
+      "last_processed_ts": 1797724800000
+    },
+    "ARB-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.10997,
+      "last_processed_ts": 1797724800000
+    },
+    "ADA-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.1324,
+      "last_processed_ts": 1797724800000
+    },
+    "KAT-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.002129,
+      "last_processed_ts": 1797724800000
+    },
+    "AAVE-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 94.41,
+      "last_processed_ts": 1797724800000
+    },
+    "LIT-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 2.4805,
+      "last_processed_ts": 1797724800000
+    },
+    "ALGO-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.10594,
+      "last_processed_ts": 1797724800000
+    },
+    "AVAX-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 5.977,
+      "last_processed_ts": 1797724800000
+    },
+    "TAO-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 169.43,
+      "last_processed_ts": 1797724800000
+    },
+    "PONS-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.15351,
+      "last_processed_ts": 1797724800000
+    },
+    "LUNA-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.02855,
+      "last_processed_ts": 1797724800000
+    },
+    "OKB-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 80.64,
+      "last_processed_ts": 1797724800000
+    },
+    "XDP-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.012241,
+      "last_processed_ts": 1797724800000
+    },
+    "XPL-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.02468,
+      "last_processed_ts": 1797724800000
+    },
+    "INJ-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 4.906,
+      "last_processed_ts": 1797724800000
+    },
+    "OP-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.05973,
+      "last_processed_ts": 1797724800000
+    },
+    "ASTER-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.3929,
+      "last_processed_ts": 1797724800000
+    },
+    "TRX-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.28008,
+      "last_processed_ts": 1797724800000
+    },
+    "XLM-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.11583,
+      "last_processed_ts": 1797724800000
+    },
+    "DOT-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.5822,
+      "last_processed_ts": 1797724800000
+    },
+    "ZK-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.006114,
+      "last_processed_ts": 1797724800000
+    },
+    "SHIB-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 3.192e-06,
+      "last_processed_ts": 1797724800000
+    },
+    "ALLO-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.18824,
+      "last_processed_ts": 1797724800000
+    },
+    "NOT-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.0002781,
+      "last_processed_ts": 1797724800000
+    },
+    "HUMA-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.004844,
+      "last_processed_ts": 1797724800000
+    },
+    "BASED-USDT-SWAP": {
+      "position": null,
+      "pending": null,
+      "realized_pnl": 0.0,
+      "last_price": 0.05769,
       "last_processed_ts": 1797724800000
     }
   }
