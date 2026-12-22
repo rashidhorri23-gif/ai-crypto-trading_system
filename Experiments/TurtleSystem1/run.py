@@ -29,7 +29,7 @@ def pack(p):
 
 def equity(s):
     return CAPITAL + s["cash"] + sum(
-        p["side"] * u["qty"] * (a["price"] - u["entry"])
+        p["side"] * u["qty"] * (a["price"] - u["entry"]) - u["entry_fee"]
         for a in s["assets"].values() if (p := a["position"])
         for u in p["units"])
 
