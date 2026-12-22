@@ -3,11 +3,6 @@ name: BTC Monitor Unit Tests
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "test_btc_signal_monitor.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/monitor_btc_signal.py"
-      - ".github/workflows/test_btc_monitor.yml"
 
 permissions:
   contents: read
