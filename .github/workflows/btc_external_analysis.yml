@@ -2,33 +2,6 @@ name: BTC External Technical Analysis
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
-      - ".github/workflows/btc_external_analysis.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_sources.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_engine.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_engine.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/external_analysis_telegram.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_external_analysis_telegram.py"
-      - ".github/workflows/btc_external_analysis.yml"
-  schedule:
-    - cron: "17 */4 * * *"
-
 permissions:
   contents: write
 
