@@ -1,13 +1,6 @@
 name: Crypto News Intelligence
 
 on:
-  pull_request:
-    paths:
-      - "Src/Engines/NewsIntelligence/**"
-      - ".github/workflows/news_intelligence.yml"
-  schedule:
-    - cron: "13 */4 * * *"
-    - cron: "0 7 * * *"
   workflow_dispatch:
 
 permissions:
