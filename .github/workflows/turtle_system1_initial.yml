@@ -1,0 +1,32 @@
+name: Turtle System 1 paper initial run
+on:
+  push:
+    branches:
+      - experiment/turtle-system1-book
+    paths:
+      - '.github/workflows/turtle_system1_initial.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/turtle-system1-book
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest discover -s Experiments/TurtleSystem1 -p 'test_*.py'
+      - run: python Experiments/TurtleSystem1/run.py
+      - name: Save paper state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data/TurtleSystem1
+          if ! git diff --cached --quiet; then
+            git commit -m "Save System 1 paper state"
+            git push origin HEAD:experiment/turtle-system1-book
+          fi
