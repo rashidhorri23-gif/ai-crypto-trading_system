@@ -40,6 +40,7 @@ def close(s, a, symbol, raw, ts, reason):
     net = 0.0
     for u in p["units"]:
         net += side * u["qty"] * (fill - u["entry"]) - fill * u["qty"] * FEE - u["entry_fee"]
+    s.setdefault("events", []).append({"type":"EXIT","symbol":symbol,"side":side,"ts":ts,"price":fill,"net":net,"reason":reason})
     s["cash"] += net
     s["trades"].append({"symbol": symbol, "side": side, "exit_ts": ts, "net": net, "reason": reason, "units": len(p["units"])})
     a["position"] = None
@@ -67,6 +68,30 @@ def process(s, symbol, candles):
     if a["last"] is None:
         a["last"] = candles[complete[-1]]["ts"]
         a["price"] = candles[complete[-1]]["close"]
+        # Initialize the previous-breakout filter from completed history.
+        for j in complete:
+            if j < 55 or not atr[j-1]:
+                continue
+            c = candles[j]
+            hi, lo = market.channel_levels(candles,j,20)
+            h10,l10 = market.channel_levels(candles,j,10)
+            sh = a["shadow"]
+            if sh:
+                side = sh["side"]
+                adverse = c["low"] if side == 1 else c["high"]
+                favorable = c["high"] if side == 1 else c["low"]
+                out = shadow_outcome(side,sh["entry"],sh["n"],adverse,l10,h10)
+                if out is None:
+                    out = shadow_outcome(side,sh["entry"],sh["n"],favorable,l10,h10)
+                if out:
+                    a["previous"] = out
+                    a["shadow"] = None
+                continue
+            up, down = c["high"] >= hi, c["low"] <= lo
+            if up != down:
+                side = 1 if up else -1
+                raw = max(c["open"],hi) if up else min(c["open"],lo)
+                a["shadow"] = {"side":side,"entry":raw,"n":atr[j-1]}
         return
     for i in complete:
         c = candles[i]
@@ -113,6 +138,7 @@ def process(s, symbol, candles):
                     p2 = pack(obj)
                     for j,u in enumerate(p2["units"]):
                         u["entry_fee"] = p["units"][j]["entry_fee"] if j<len(p["units"]) else fill*u["qty"]*FEE
+                    s.setdefault("events", []).append({"type":"ADD","symbol":symbol,"side":side,"ts":c["ts"],"price":fill})
                     a["position"] = p = p2
                     positions[symbol] = obj
         else:
@@ -138,6 +164,7 @@ def process(s, symbol, candles):
                             p = pack(obj)
                             p["units"][0]["entry_fee"] = fill*p["units"][0]["qty"]*FEE
                             a["position"] = p
+                            s.setdefault("events", []).append({"type":"ENTRY","symbol":symbol,"side":side,"ts":c["ts"],"price":fill})
                             stop = p["units"][0]["stop"]
                             if (c["low"] <= stop if side == 1 else c["high"] >= stop):
                                 close(s,a,symbol,stop,c["ts"],"SAME_BAR_STOP")
@@ -152,7 +179,7 @@ def main():
         source = json.loads(Path("Data/Turtle/state.json").read_text())
         t = now()
         s = {"started_at":t.isoformat(),"end_at":(t+timedelta(days=30)).isoformat(),
-             "status":"RUNNING","cash":0,"trades":[],"ambiguous":0,"peak":CAPITAL,"max_drawdown":0,
+             "status":"RUNNING","cash":0,"trades":[],"events":[],"ambiguous":0,"peak":CAPITAL,"max_drawdown":0,
              "assets":{k:{"position":None,"shadow":None,"previous":"UNKNOWN","last":None,"price":0} for k in source["symbols"]}}
     if s["status"] != "RUNNING":
         print(json.dumps(summary(s))); return
