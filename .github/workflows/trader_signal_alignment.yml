@@ -1,24 +1,7 @@
 name: BTC Trader Signal Alignment Audit
 
 on:
-  pull_request:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/trader_signal_alignment.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_trader_signal_alignment.py"
-      - ".github/workflows/trader_signal_alignment.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "Data/Signals/btc_analysis_history.json"
-      - "Data/Signals/binance_copy_trader_analytics.json"
-      - "Data/Signals/binance_copy_trader_state.json"
-      - "Src/Engines/AutonomousTechnicalAnalyst/trader_signal_alignment.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_trader_signal_alignment.py"
-      - ".github/workflows/trader_signal_alignment.yml"
   workflow_dispatch:
-  schedule:
-    - cron: "23 * * * *"
 
 permissions:
   contents: write
