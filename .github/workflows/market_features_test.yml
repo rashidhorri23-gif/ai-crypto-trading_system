@@ -4,23 +4,6 @@ name: Market Features Validation
 on:
   workflow_dispatch:
 
-  push:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/market_features.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/pattern_recognition.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_pattern_recognition.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/daily_btc_analysis.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/vision_prompt.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/vision_provider.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_vision_provider_validation.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_market_features.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/config.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/tradingview_chart.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_tradingview_chart.py"
-      - "Data/Archive/BTC_USDT_SPOT_4H.csv"
-      - "requirements.txt"
-      - ".github/workflows/market_features_test.yml"
-
 jobs:
   validate-market-features:
     runs-on: ubuntu-latest
