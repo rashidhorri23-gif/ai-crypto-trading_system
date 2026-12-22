@@ -1,0 +1,47 @@
+name: Turtle System 1 paper
+on:
+  schedule:
+    - cron: '35 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: turtle-system1-paper
+  cancel-in-progress: false
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/turtle-system1-book
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest discover -s Experiments/TurtleSystem1 -p 'test_*.py'
+      - run: python Experiments/TurtleSystem1/run.py
+      - name: Save simulation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data/TurtleSystem1
+          if ! git diff --cached --quiet; then
+            git commit -m "Update System 1 paper ledger"
+            git push origin HEAD:experiment/turtle-system1-book
+          fi
+      - name: Telegram report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python Experiments/TurtleSystem1/telegram.py
+      - name: Save notification state
+        if: always()
+        run: |
+          if [ -f Data/TurtleSystem1/telegram_sent.json ]; then
+            git add Data/TurtleSystem1/telegram_sent.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Save System 1 notification state"
+              git push origin HEAD:experiment/turtle-system1-book
+            fi
+          fi
