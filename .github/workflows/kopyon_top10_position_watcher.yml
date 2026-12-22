@@ -1,22 +1,6 @@
 name: Kopyon Top-10 Position Watcher
 
 on:
-  pull_request:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_multi_source_audit.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_multi_source_audit.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_telegram_notifications.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_telegram_notifications.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_daily_performance_report.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_daily_performance_report.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_trader_activity_history.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_trader_activity_history.py"
-      - ".github/workflows/kopyon_top10_position_watcher.yml"
-  schedule:
-    - cron: "17 */3 * * *"
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
