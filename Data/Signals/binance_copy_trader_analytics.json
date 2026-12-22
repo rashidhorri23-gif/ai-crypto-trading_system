@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T19:29:23.469002+00:00",
-  "performance_date": "2026-12-21",
+  "updated_at": "2026-12-22T01:52:08.878437+00:00",
+  "performance_date": "2026-12-22",
   "traders": {
     "5292846940217951489": {
       "trader_id": "5292846940217951489",
@@ -18316,6 +18316,20 @@
             "sharpe_ratio": 15.23979295,
             "observed_at": "2026-12-19T07:38:15.517303+00:00",
             "observed_date": "2026-12-19"
+          },
+          {
+            "period": "7D",
+            "roi": 0.0095014796,
+            "pnl": 10.14154711,
+            "copier_pnl": 0.49655119,
+            "max_drawdown": 0.001359195,
+            "win_rate": 0.96875,
+            "wins": 31,
+            "trades": 32,
+            "losses": 1,
+            "sharpe_ratio": 15.02948952,
+            "observed_at": "2026-12-22T01:52:08.878437+00:00",
+            "observed_date": "2026-12-22"
           }
         ],
         "30D": [
@@ -18332,6 +18346,20 @@
             "sharpe_ratio": 15.23979295,
             "observed_at": "2026-12-19T07:38:15.517303+00:00",
             "observed_date": "2026-12-19"
+          },
+          {
+            "period": "30D",
+            "roi": 0.0675227287,
+            "pnl": 68.15422481,
+            "copier_pnl": 0.49655119,
+            "max_drawdown": 0.001359195,
+            "win_rate": 0.993464,
+            "wins": 152,
+            "trades": 153,
+            "losses": 1,
+            "sharpe_ratio": 15.02948952,
+            "observed_at": "2026-12-22T01:52:08.878437+00:00",
+            "observed_date": "2026-12-22"
           }
         ],
         "90D": [
@@ -18348,6 +18376,20 @@
             "sharpe_ratio": 15.23979295,
             "observed_at": "2026-12-19T07:38:15.517303+00:00",
             "observed_date": "2026-12-19"
+          },
+          {
+            "period": "90D",
+            "roi": 0.0775065723,
+            "pnl": 77.50657231,
+            "copier_pnl": -2.87013607,
+            "max_drawdown": 0.001359195,
+            "win_rate": 0.994595,
+            "wins": 184,
+            "trades": 185,
+            "losses": 1,
+            "sharpe_ratio": 15.02948952,
+            "observed_at": "2026-12-22T01:52:08.878437+00:00",
+            "observed_date": "2026-12-22"
           }
         ]
       },
@@ -19611,35 +19653,455 @@
           "sourceDetails": {
             "marketType": "UM"
           }
+        },
+        "1187462072801796096": {
+          "positionId": "1187462072801796096",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15489006,
+          "entryPrice": 64.69834483,
+          "closePrice": 65.216,
+          "openedAt": 1797877820134,
+          "closedAt": 1797889884410,
+          "updatedAt": 1797889884410,
+          "closedVolume": 0.29,
+          "maxOpenInterest": 0.29,
+          "grossPnl": 0.1453064,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1187250595801178112": {
+          "positionId": "1187250595801178112",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15352774,
+          "entryPrice": 66.56284286,
+          "closePrice": 67.096,
+          "openedAt": 1797827400088,
+          "closedAt": 1797865328903,
+          "updatedAt": 1797865328903,
+          "closedVolume": 0.7,
+          "maxOpenInterest": 0.7,
+          "grossPnl": 0.35767352,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182641510086713344": {
+          "positionId": "1182641510086713344",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15485591,
+          "entryPrice": 59.826,
+          "closePrice": 60.305,
+          "openedAt": 1796728508421,
+          "closedAt": 1796732301314,
+          "updatedAt": 1796732301314,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04632205,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182603726131142656": {
+          "positionId": "1182603726131142656",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15130592,
+          "entryPrice": 58.829,
+          "closePrice": 59.3,
+          "openedAt": 1796719500024,
+          "closedAt": 1796719935860,
+          "updatedAt": 1796719935860,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04450588,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182547103085862912": {
+          "positionId": "1182547103085862912",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.151297,
+          "entryPrice": 59.207,
+          "closePrice": 59.681,
+          "openedAt": 1796706000038,
+          "closedAt": 1796709251169,
+          "updatedAt": 1796709251169,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04478921,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182528228927578112": {
+          "positionId": "1182528228927578112",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15074721,
+          "entryPrice": 58.508,
+          "closePrice": 58.977,
+          "openedAt": 1796701500088,
+          "closedAt": 1796705222200,
+          "updatedAt": 1796705222200,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04409959,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182494399189852160": {
+          "positionId": "1182494399189852160",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15529976,
+          "entryPrice": 57.832,
+          "closePrice": 58.295,
+          "openedAt": 1796693434450,
+          "closedAt": 1796695762547,
+          "updatedAt": 1796695762547,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04490648,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182430100912185344": {
+          "positionId": "1182430100912185344",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15522229,
+          "entryPrice": 57.86,
+          "closePrice": 58.323,
+          "openedAt": 1796678104546,
+          "closedAt": 1796680357059,
+          "updatedAt": 1796680357059,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04490581,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182377233895497728": {
+          "positionId": "1182377233895497728",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15542087,
+          "entryPrice": 58.147125,
+          "closePrice": 58.613,
+          "openedAt": 1796665500067,
+          "closedAt": 1796667204462,
+          "updatedAt": 1796667204462,
+          "closedVolume": 0.32,
+          "maxOpenInterest": 0.32,
+          "grossPnl": 0.14459643,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182267762414297088": {
+          "positionId": "1182267762414297088",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15538552,
+          "entryPrice": 59.18273349,
+          "closePrice": 59.657,
+          "openedAt": 1796639400032,
+          "closedAt": 1796655789840,
+          "updatedAt": 1796655789840,
+          "closedVolume": 4.24,
+          "maxOpenInterest": 4.24,
+          "grossPnl": 1.94958172,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182211139582926848": {
+          "positionId": "1182211139582926848",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15417654,
+          "entryPrice": 62.2091,
+          "closePrice": 62.707,
+          "openedAt": 1796625900097,
+          "closedAt": 1796632221775,
+          "updatedAt": 1796632221775,
+          "closedVolume": 0.3,
+          "maxOpenInterest": 0.3,
+          "grossPnl": 0.14386776,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182180943500779520": {
+          "positionId": "1182180943500779520",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15542374,
+          "entryPrice": 61.906,
+          "closePrice": 62.402,
+          "openedAt": 1796618700790,
+          "closedAt": 1796618877903,
+          "updatedAt": 1796618877902,
+          "closedVolume": 0.09,
+          "maxOpenInterest": 0.09,
+          "grossPnl": 0.04329748,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182101684975411200": {
+          "positionId": "1182101684975411200",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15531615,
+          "entryPrice": 61.76523377,
+          "closePrice": 62.26,
+          "openedAt": 1796599804085,
+          "closedAt": 1796608879630,
+          "updatedAt": 1796608879630,
+          "closedVolume": 0.77,
+          "maxOpenInterest": 0.77,
+          "grossPnl": 0.36933583,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182048827815337984": {
+          "positionId": "1182048827815337984",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15533648,
+          "entryPrice": 62.689,
+          "closePrice": 63.191,
+          "openedAt": 1796587201956,
+          "closedAt": 1796593984082,
+          "updatedAt": 1796593984082,
+          "closedVolume": 0.09,
+          "maxOpenInterest": 0.09,
+          "grossPnl": 0.0438205,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1182022402861277184": {
+          "positionId": "1182022402861277184",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15538058,
+          "entryPrice": 61.673,
+          "closePrice": 62.167,
+          "openedAt": 1796580901756,
+          "closedAt": 1796582067307,
+          "updatedAt": 1796582067307,
+          "closedVolume": 0.09,
+          "maxOpenInterest": 0.09,
+          "grossPnl": 0.04312254,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181988422002778112": {
+          "positionId": "1181988422002778112",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15129793,
+          "entryPrice": 61.709,
+          "closePrice": 62.203,
+          "openedAt": 1796572800088,
+          "closedAt": 1796573578540,
+          "updatedAt": 1796573578540,
+          "closedVolume": 0.09,
+          "maxOpenInterest": 0.09,
+          "grossPnl": 0.042014,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181965772803121152": {
+          "positionId": "1181965772803121152",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15181944,
+          "entryPrice": 62.127,
+          "closePrice": 62.626,
+          "openedAt": 1796567400098,
+          "closedAt": 1796567602844,
+          "updatedAt": 1796567602844,
+          "closedVolume": 0.09,
+          "maxOpenInterest": 0.09,
+          "grossPnl": 0.04244439,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181939348587257856": {
+          "positionId": "1181939348587257856",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15418743,
+          "entryPrice": 62.6283,
+          "closePrice": 63.13,
+          "openedAt": 1796561100074,
+          "closedAt": 1796562322937,
+          "updatedAt": 1796562322937,
+          "closedVolume": 0.3,
+          "maxOpenInterest": 0.3,
+          "grossPnl": 0.14484745,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181803453196378112": {
+          "positionId": "1181803453196378112",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15506633,
+          "entryPrice": 59.65237838,
+          "closePrice": 60.13,
+          "openedAt": 1796528700088,
+          "closedAt": 1796542124438,
+          "updatedAt": 1796542124437,
+          "closedVolume": 1.85,
+          "maxOpenInterest": 1.85,
+          "grossPnl": 0.85563199,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
+        },
+        "1181773259106525184": {
+          "positionId": "1181773259106525184",
+          "symbol": "HYPEUSDT",
+          "side": "LONG",
+          "status": "CLOSED",
+          "marginMode": "CROSS",
+          "leverage": 20,
+          "roi": 0.15534367,
+          "entryPrice": 58.94,
+          "closePrice": 59.412,
+          "openedAt": 1796521501256,
+          "closedAt": 1796522528128,
+          "updatedAt": 1796522528128,
+          "closedVolume": 0.1,
+          "maxOpenInterest": 0.1,
+          "grossPnl": 0.04577978,
+          "pnlCurrency": "USDT",
+          "sourceDetails": {
+            "marketType": "UM"
+          }
         }
       },
-      "history_provider_total": 182,
+      "history_provider_total": 184,
       "history_has_more": true,
-      "history_last_fetched_at": "2026-12-21T02:21:37.685759+00:00",
+      "history_last_fetched_at": "2026-12-22T01:52:08.878437+00:00",
       "history_latest_page_rows": 40,
-      "history_backfill_cursor": "NDhhY2QzN2NhYjQ2ZTNkNC40",
-      "history_backfill_pages_total": 5,
-      "history_backfill_last_fetched_at": "2026-12-21T02:21:37.685759+00:00",
+      "history_backfill_cursor": "NDhhY2QzN2NhYjQ2ZTNkNC41",
+      "history_backfill_pages_total": 7,
+      "history_backfill_last_fetched_at": "2026-12-22T01:52:08.878437+00:00",
       "trade_history_sample": {
-        "unique_positions_stored": 60,
-        "provider_total_latest": 182,
+        "unique_positions_stored": 80,
+        "provider_total_latest": 184,
         "latest_page_rows": 40,
         "has_more_pages": true,
         "coverage": "PARTIAL_INCREMENTAL_SAMPLE",
         "windows": {
           "7D": {
             "USDT": {
-              "closed_trades": 33,
-              "wins": 33,
+              "closed_trades": 35,
+              "wins": 35,
               "losses": 0,
               "win_rate": 1.0,
-              "gross_trade_count": 33,
-              "gross_pnl": 8.92299153,
-              "average_trade_gross": 0.2703936827272727,
-              "wins_gross": 33,
+              "gross_trade_count": 35,
+              "gross_pnl": 9.42597145,
+              "average_trade_gross": 0.26931347,
+              "wins_gross": 35,
               "losses_gross": 0,
               "win_rate_gross": 1.0,
-              "average_win_gross": 0.2703936827272727,
+              "average_win_gross": 0.26931347,
               "average_loss_gross": null,
               "profit_factor_gross": null,
               "net_trade_count": 0,
@@ -19655,17 +20117,17 @@
           },
           "30D": {
             "USDT": {
-              "closed_trades": 60,
-              "wins": 60,
+              "closed_trades": 80,
+              "wins": 80,
               "losses": 0,
               "win_rate": 1.0,
-              "gross_trade_count": 60,
-              "gross_pnl": 17.110557959999998,
-              "average_trade_gross": 0.28517596599999995,
-              "wins_gross": 60,
+              "gross_trade_count": 80,
+              "gross_pnl": 21.751406769999996,
+              "average_trade_gross": 0.27189258462499993,
+              "wins_gross": 80,
               "losses_gross": 0,
               "win_rate_gross": 1.0,
-              "average_win_gross": 0.28517596599999995,
+              "average_win_gross": 0.27189258462499993,
               "average_loss_gross": null,
               "profit_factor_gross": null,
               "net_trade_count": 0,
@@ -19681,17 +20143,17 @@
           },
           "90D": {
             "USDT": {
-              "closed_trades": 60,
-              "wins": 60,
+              "closed_trades": 80,
+              "wins": 80,
               "losses": 0,
               "win_rate": 1.0,
-              "gross_trade_count": 60,
-              "gross_pnl": 17.110557959999998,
-              "average_trade_gross": 0.28517596599999995,
-              "wins_gross": 60,
+              "gross_trade_count": 80,
+              "gross_pnl": 21.751406769999996,
+              "average_trade_gross": 0.27189258462499993,
+              "wins_gross": 80,
               "losses_gross": 0,
               "win_rate_gross": 1.0,
-              "average_win_gross": 0.28517596599999995,
+              "average_win_gross": 0.27189258462499993,
               "average_loss_gross": null,
               "profit_factor_gross": null,
               "net_trade_count": 0,
@@ -19711,45 +20173,45 @@
         "latest_by_period": {
           "7D": {
             "period": "7D",
-            "roi": 0.008428092,
-            "pnl": 8.99139883,
-            "copier_pnl": 0.16008294,
-            "max_drawdown": 0.0013591951,
-            "win_rate": 0.971429,
-            "wins": 34,
-            "trades": 35,
+            "roi": 0.0095014796,
+            "pnl": 10.14154711,
+            "copier_pnl": 0.49655119,
+            "max_drawdown": 0.001359195,
+            "win_rate": 0.96875,
+            "wins": 31,
+            "trades": 32,
             "losses": 1,
-            "sharpe_ratio": 15.23979295,
-            "observed_at": "2026-12-19T07:38:15.517303+00:00",
-            "observed_date": "2026-12-19"
+            "sharpe_ratio": 15.02948952,
+            "observed_at": "2026-12-22T01:52:08.878437+00:00",
+            "observed_date": "2026-12-22"
           },
           "30D": {
             "period": "30D",
-            "roi": 0.0715823764,
-            "pnl": 71.86600083,
-            "copier_pnl": 0.16008294,
+            "roi": 0.0675227287,
+            "pnl": 68.15422481,
+            "copier_pnl": 0.49655119,
             "max_drawdown": 0.001359195,
-            "win_rate": 0.993631,
-            "wins": 156,
-            "trades": 157,
+            "win_rate": 0.993464,
+            "wins": 152,
+            "trades": 153,
             "losses": 1,
-            "sharpe_ratio": 15.23979295,
-            "observed_at": "2026-12-19T07:38:15.517303+00:00",
-            "observed_date": "2026-12-19"
+            "sharpe_ratio": 15.02948952,
+            "observed_at": "2026-12-22T01:52:08.878437+00:00",
+            "observed_date": "2026-12-22"
           },
           "90D": {
             "period": "90D",
-            "roi": 0.0758282099,
-            "pnl": 75.82820993,
-            "copier_pnl": -3.20660432,
+            "roi": 0.0775065723,
+            "pnl": 77.50657231,
+            "copier_pnl": -2.87013607,
             "max_drawdown": 0.001359195,
-            "win_rate": 0.994253,
-            "wins": 173,
-            "trades": 174,
+            "win_rate": 0.994595,
+            "wins": 184,
+            "trades": 185,
             "losses": 1,
-            "sharpe_ratio": 15.23979295,
-            "observed_at": "2026-12-19T07:38:15.517303+00:00",
-            "observed_date": "2026-12-19"
+            "sharpe_ratio": 15.02948952,
+            "observed_at": "2026-12-22T01:52:08.878437+00:00",
+            "observed_date": "2026-12-22"
           }
         },
         "positive_periods": 3,
@@ -19757,9 +20219,9 @@
         "consistency_ratio": 1.0,
         "data_complete": true
       },
-      "performance_last_attempt_date": "2026-12-19",
-      "performance_last_attempt_at": "2026-12-19T07:38:15.517303+00:00",
-      "performance_observed_at": "2026-12-19T07:38:15.517303+00:00",
+      "performance_last_attempt_date": "2026-12-22",
+      "performance_last_attempt_at": "2026-12-22T01:52:08.878437+00:00",
+      "performance_observed_at": "2026-12-22T01:52:08.878437+00:00",
       "performance_status": "complete"
     },
     "5321111056247361537": {
@@ -20682,7 +21144,7 @@
     }
   },
   "selected_trader_count": 3,
-  "performance_attempt_date": "2026-12-21",
+  "performance_attempt_date": "2026-12-22",
   "performance_status": "complete",
-  "performance_last_attempt_at": "2026-12-21T19:29:23.469002+00:00"
+  "performance_last_attempt_at": "2026-12-22T01:52:08.878437+00:00"
 }
