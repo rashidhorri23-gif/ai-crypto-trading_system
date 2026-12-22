@@ -8,6 +8,7 @@ class Unit:
     entry: float
     stop: float
     qty: float
+    entry_fee: float = 0.0
 
 @dataclass
 class Position:
