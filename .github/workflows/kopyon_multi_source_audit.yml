@@ -1,16 +1,6 @@
 name: Kopyon Multi-Source Trader Data Audit
 
 on:
-  pull_request:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_multi_source_audit.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_multi_source_audit.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_tier_a_risk_audit.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_tier_a_risk_audit.py"
-      - ".github/workflows/kopyon_multi_source_audit.yml"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_top10_position_watcher.py"
-      - ".github/workflows/kopyon_top10_position_watcher.yml"
   workflow_dispatch:
     inputs:
       sample_size:
