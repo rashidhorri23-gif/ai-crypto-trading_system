@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T02:06:14.919641+00:00",
+  "generated_at": "2026-12-22T11:27:52.177786+00:00",
   "total_forecasts": 64,
-  "resolved_forecasts": 9,
-  "inconclusive_forecasts": 16,
-  "pending_forecasts": 39,
-  "brier_score": 0.226144,
+  "resolved_forecasts": 11,
+  "inconclusive_forecasts": 19,
+  "pending_forecasts": 34,
+  "brier_score": 0.235255,
   "brier_interpretation": "Lower is better; 0 is perfect and 1 is worst for binary outcomes.",
   "outcomes": {
-    "yes": 5,
+    "yes": 7,
     "no": 4
   },
   "topic_performance": {
@@ -16,6 +16,18 @@
       "mean_probability_pct": 68.0,
       "observed_yes_rate_pct": 40.0,
       "brier_score": 0.29
+    },
+    "SECURITY": {
+      "resolved_forecasts": 1,
+      "mean_probability_pct": 50.0,
+      "observed_yes_rate_pct": 100.0,
+      "brier_score": 0.25
+    },
+    "TECHNOLOGY": {
+      "resolved_forecasts": 1,
+      "mean_probability_pct": 45.0,
+      "observed_yes_rate_pct": 100.0,
+      "brier_score": 0.3025
     },
     "UNCLASSIFIED": {
       "resolved_forecasts": 4,
@@ -26,16 +38,16 @@
   },
   "probability_calibration": {
     "0-49": {
-      "resolved_forecasts": 1,
-      "mean_probability_pct": 40.0,
-      "observed_yes_rate_pct": 0.0,
-      "brier_score": 0.16
+      "resolved_forecasts": 2,
+      "mean_probability_pct": 42.5,
+      "observed_yes_rate_pct": 50.0,
+      "brier_score": 0.23125
     },
     "50-59": {
-      "resolved_forecasts": 0,
-      "mean_probability_pct": null,
-      "observed_yes_rate_pct": null,
-      "brier_score": null
+      "resolved_forecasts": 1,
+      "mean_probability_pct": 50.0,
+      "observed_yes_rate_pct": 100.0,
+      "brier_score": 0.25
     },
     "60-69": {
       "resolved_forecasts": 3,
