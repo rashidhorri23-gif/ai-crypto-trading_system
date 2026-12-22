@@ -1,0 +1,34 @@
+{
+  "TurtleSystem1": {
+    "strategy": "Turtle System 1 daily OHLC paper",
+    "started_at": "2026-12-22T12:04:48.438480+00:00",
+    "end_at": "2027-01-21T12:04:48.438480+00:00",
+    "status": "RUNNING",
+    "equity": 10000.0,
+    "net_pnl": 0.0,
+    "return_percent": 0.0,
+    "closed_trades": 0,
+    "win_rate": 0,
+    "profit_factor": null,
+    "open_positions": 0,
+    "max_drawdown_percent": 0,
+    "ambiguous_bars": 0,
+    "notes": "Daily OHLC approximation; conservative common correlation group (6 units); no funding; no live orders."
+  },
+  "TurtleSystem2": {
+    "strategy": "Turtle System 2 daily OHLC paper",
+    "started_at": "2026-12-22T22:10:57.606219+00:00",
+    "end_at": "2027-01-21T22:10:57.606219+00:00",
+    "status": "RUNNING",
+    "equity": 10000.0,
+    "net_pnl": 0.0,
+    "return_percent": 0.0,
+    "closed_trades": 0,
+    "win_rate": 0,
+    "profit_factor": null,
+    "open_positions": 0,
+    "max_drawdown_percent": 0,
+    "ambiguous_bars": 0,
+    "notes": "Daily OHLC approximation; conservative common correlation group (6 units); no funding; no live orders."
+  }
+}
