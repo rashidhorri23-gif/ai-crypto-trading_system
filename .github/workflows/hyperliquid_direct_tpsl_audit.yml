@@ -1,16 +1,6 @@
 name: Hyperliquid Direct TP SL Audit
 
 on:
-  pull_request:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/hyperliquid_direct_tpsl_audit.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_hyperliquid_direct_tpsl_audit.py"
-      - ".github/workflows/hyperliquid_direct_tpsl_audit.yml"
-  push:
-    branches: [main]
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/hyperliquid_direct_tpsl_audit.py"
-      - ".github/workflows/hyperliquid_direct_tpsl_audit.yml"
   workflow_dispatch:
     inputs:
       sample_size:
