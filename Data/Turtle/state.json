@@ -266,351 +266,362 @@
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 46421.0,
-      "last_processed_ts": 1797724800000
+      "last_price": 45028.1,
+      "last_processed_ts": 1797811200000
     },
     "ETH-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 1540.96,
-      "last_processed_ts": 1797724800000
+      "last_price": 1486.77,
+      "last_processed_ts": 1797811200000
     },
     "SOL-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 59.46,
-      "last_processed_ts": 1797724800000
+      "last_price": 58.01,
+      "last_processed_ts": 1797811200000
     },
     "ZEC-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 667.45,
-      "last_processed_ts": 1797724800000
+      "last_price": 610.29,
+      "last_processed_ts": 1797811200000
     },
     "STRK-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.0539,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.04873,
+      "last_processed_ts": 1797811200000
     },
     "HYPE-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 67.227,
-      "last_processed_ts": 1797724800000
+      "last_price": 65.231,
+      "last_processed_ts": 1797811200000
     },
     "XRP-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.7779,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.7539,
+      "last_processed_ts": 1797811200000
     },
     "DOGE-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.04881,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.04772,
+      "last_processed_ts": 1797811200000
     },
     "PEPE-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 4.0188e-06,
-      "last_processed_ts": 1797724800000
+      "last_price": 3.9151e-06,
+      "last_processed_ts": 1797811200000
     },
     "ONDO-USDT-SWAP": {
-      "position": null,
+      "position": {
+        "side": "SHORT",
+        "entry_time": "2026-12-21T00:00:00+00:00",
+        "entry_ts": 1797811200000,
+        "entry_price": 0.18676264,
+        "raw_entry_price": 0.1868,
+        "quantity": 1070.8779871606012,
+        "stop_price": 0.22789870729107994,
+        "entry_atr": 0.020568033645539965,
+        "entry_fee": 0.09999999999999999,
+        "entry_slippage_cost": 0.04000800160030538
+      },
       "pending": null,
-      "realized_pnl": 0.0,
-      "last_price": 0.1878,
-      "last_processed_ts": 1797724800000
+      "realized_pnl": -0.09999999999999999,
+      "last_price": 0.1473,
+      "last_processed_ts": 1797811200000
     },
     "WLD-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.2433,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.2392,
+      "last_processed_ts": 1797811200000
     },
     "NEAR-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 2.319,
-      "last_processed_ts": 1797724800000
+      "last_price": 2.177,
+      "last_processed_ts": 1797811200000
     },
     "TRUMP-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.7468,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.727,
+      "last_processed_ts": 1797811200000
     },
     "MMT-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.1334,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.1308,
+      "last_processed_ts": 1797811200000
     },
     "UNI-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 4.411,
-      "last_processed_ts": 1797724800000
+      "last_price": 4.288,
+      "last_processed_ts": 1797811200000
     },
     "RESOLV-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.011411,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.00925,
+      "last_processed_ts": 1797811200000
     },
     "ENA-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.12515,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.12182,
+      "last_processed_ts": 1797811200000
     },
     "BNB-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 451.06,
-      "last_processed_ts": 1797724800000
+      "last_price": 441.2,
+      "last_processed_ts": 1797811200000
     },
     "SUI-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.5848,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.5594,
+      "last_processed_ts": 1797811200000
     },
     "VVV-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 31.236,
-      "last_processed_ts": 1797724800000
+      "last_price": 29.144,
+      "last_processed_ts": 1797811200000
     },
     "LTC-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 43.25,
-      "last_processed_ts": 1797724800000
+      "last_price": 41.64,
+      "last_processed_ts": 1797811200000
     },
     "PUMP-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.002803,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.002593,
+      "last_processed_ts": 1797811200000
     },
     "LINK-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 7.858,
-      "last_processed_ts": 1797724800000
+      "last_price": 7.691,
+      "last_processed_ts": 1797811200000
     },
     "BCH-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 182.49,
-      "last_processed_ts": 1797724800000
+      "last_price": 176.73,
+      "last_processed_ts": 1797811200000
     },
     "FIL-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.4449,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.4488,
+      "last_processed_ts": 1797811200000
     },
     "ARB-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.10997,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.10368,
+      "last_processed_ts": 1797811200000
     },
     "ADA-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.1324,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.1259,
+      "last_processed_ts": 1797811200000
     },
     "KAT-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.002129,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.002589,
+      "last_processed_ts": 1797811200000
     },
     "AAVE-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 94.41,
-      "last_processed_ts": 1797724800000
+      "last_price": 91.74,
+      "last_processed_ts": 1797811200000
     },
     "LIT-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 2.4805,
-      "last_processed_ts": 1797724800000
+      "last_price": 2.3847,
+      "last_processed_ts": 1797811200000
     },
     "ALGO-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.10594,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.09654,
+      "last_processed_ts": 1797811200000
     },
     "AVAX-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 5.977,
-      "last_processed_ts": 1797724800000
+      "last_price": 5.728,
+      "last_processed_ts": 1797811200000
     },
     "TAO-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 169.43,
-      "last_processed_ts": 1797724800000
+      "last_price": 166.74,
+      "last_processed_ts": 1797811200000
     },
     "PONS-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.15351,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.14114,
+      "last_processed_ts": 1797811200000
     },
     "LUNA-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.02855,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.02687,
+      "last_processed_ts": 1797811200000
     },
     "OKB-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 80.64,
-      "last_processed_ts": 1797724800000
+      "last_price": 78.53,
+      "last_processed_ts": 1797811200000
     },
     "XDP-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.012241,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.013237,
+      "last_processed_ts": 1797811200000
     },
     "XPL-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.02468,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.02316,
+      "last_processed_ts": 1797811200000
     },
     "INJ-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 4.906,
-      "last_processed_ts": 1797724800000
+      "last_price": 4.905,
+      "last_processed_ts": 1797811200000
     },
     "OP-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.05973,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.05854,
+      "last_processed_ts": 1797811200000
     },
     "ASTER-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.3929,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.3876,
+      "last_processed_ts": 1797811200000
     },
     "TRX-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.28008,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.27756,
+      "last_processed_ts": 1797811200000
     },
     "XLM-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.11583,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.11143,
+      "last_processed_ts": 1797811200000
     },
     "DOT-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.5822,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.5517,
+      "last_processed_ts": 1797811200000
     },
     "ZK-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.006114,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.00596,
+      "last_processed_ts": 1797811200000
     },
     "SHIB-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 3.192e-06,
-      "last_processed_ts": 1797724800000
+      "last_price": 3.13e-06,
+      "last_processed_ts": 1797811200000
     },
     "ALLO-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.18824,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.17557,
+      "last_processed_ts": 1797811200000
     },
     "NOT-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.0002781,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.0002766,
+      "last_processed_ts": 1797811200000
     },
     "HUMA-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.004844,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.005047,
+      "last_processed_ts": 1797811200000
     },
     "BASED-USDT-SWAP": {
       "position": null,
       "pending": null,
       "realized_pnl": 0.0,
-      "last_price": 0.05769,
-      "last_processed_ts": 1797724800000
+      "last_price": 0.05606,
+      "last_processed_ts": 1797811200000
     }
   }
 }

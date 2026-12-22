@@ -56,9 +56,9 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 10000.0,
-  "net_pnl_usdt": 0.0,
-  "return_percent": 0.0,
+  "current_equity_usdt": 10042.1597,
+  "net_pnl_usdt": 42.1597,
+  "return_percent": 0.4216,
   "closed_trades": 0,
   "wins": 0,
   "losses": 0,
@@ -283,7 +283,13 @@
       "net_pnl_usdt": 0
     }
   },
-  "open_positions": {},
+  "open_positions": {
+    "ONDO-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 0.18676264,
+      "stop_price": 0.22789870729107994
+    }
+  },
   "assumptions": {
     "timeframe": "1Dutc",
     "entry_channel_days": 20,

@@ -1,0 +1,2 @@
+logged_at_utc,event_type,symbol,side,event_time_utc,details,telegram_message_id
+2026-12-22T06:52:27.015814+00:00,OPEN,ONDO-USDT-SWAP,SHORT,2026-12-21T00:00:00+00:00,entry_price=0.18676264;stop_price=0.22789870729107994,787
