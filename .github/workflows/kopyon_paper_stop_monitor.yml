@@ -1,14 +1,7 @@
 name: Kopyon Paper Trading Stop Monitor
 
 on:
-  pull_request:
-    paths:
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_paper_stop_monitor.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/test_kopyon_paper_stop_monitor.py"
-      - "Src/Engines/AutonomousTechnicalAnalyst/kopyon_top10_position_watcher.py"
-      - ".github/workflows/kopyon_paper_stop_monitor.yml"
-  schedule:
-    - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
