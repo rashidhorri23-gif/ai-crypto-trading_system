@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: experiment/turtle-intraday-paper
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -27,7 +27,7 @@ jobs:
           git add Data/TurtleSystem1 Data/TurtleSystem2
           if ! git diff --cached --quiet; then
             git commit -m "Update intraday paper ledgers"
-            git push origin HEAD:experiment/turtle-intraday-paper
+            git push origin HEAD:main
           fi
       - name: Telegram
         env:
@@ -44,5 +44,5 @@ jobs:
           git add Data/TurtleSystem1 Data/TurtleSystem2
           if ! git diff --cached --quiet; then
             git commit -m "Save intraday notification cursors"
-            git push origin HEAD:experiment/turtle-intraday-paper
+            git push origin HEAD:main
           fi
