@@ -65,6 +65,7 @@ def run(number):
             # Existing process uses the last element as the event bar, and
             # preceding daily bars for N and Donchian levels.
             mod.process(s, symbol, history + [bar])
+            a["price"] = bar["close"]
             a["minute_cursor"] = bar["ts"]
         time.sleep(0.12)
     e = mod.equity(s)
