@@ -56,17 +56,17 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 10042.1597,
-  "net_pnl_usdt": 42.1597,
-  "return_percent": 0.4216,
-  "closed_trades": 0,
+  "current_equity_usdt": 9980.5673,
+  "net_pnl_usdt": -19.4327,
+  "return_percent": -0.1943,
+  "closed_trades": 1,
   "wins": 0,
-  "losses": 0,
-  "win_rate_percent": 0,
-  "profit_factor": null,
-  "max_drawdown_percent": 0.0,
-  "total_fees_usdt": 0.0,
-  "estimated_slippage_cost_usdt": 0.0,
+  "losses": 1,
+  "win_rate_percent": 0.0,
+  "profit_factor": 0.0,
+  "max_drawdown_percent": 0.6133,
+  "total_fees_usdt": 0.2264,
+  "estimated_slippage_cost_usdt": 0.0905,
   "performance_by_side": {
     "LONG": {
       "trades": 0,
@@ -75,10 +75,10 @@
       "win_rate_percent": 0
     },
     "SHORT": {
-      "trades": 0,
-      "net_pnl_usdt": 0,
+      "trades": 1,
+      "net_pnl_usdt": -52.9757,
       "wins": 0,
-      "win_rate_percent": 0
+      "win_rate_percent": 0.0
     }
   },
   "performance_by_symbol": {
@@ -95,8 +95,8 @@
       "net_pnl_usdt": 0
     },
     "ZEC-USDT-SWAP": {
-      "trades": 0,
-      "net_pnl_usdt": 0
+      "trades": 1,
+      "net_pnl_usdt": -52.9757
     },
     "STRK-USDT-SWAP": {
       "trades": 0,
@@ -284,10 +284,30 @@
     }
   },
   "open_positions": {
+    "HYPE-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 68.3656704,
+      "stop_price": 59.01708931449065
+    },
     "ONDO-USDT-SWAP": {
       "side": "SHORT",
       "entry_price": 0.18676264,
       "stop_price": 0.22789870729107994
+    },
+    "NEAR-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 2.1185762,
+      "stop_price": 2.663598202875054
+    },
+    "RESOLV-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 0.008588282000000001,
+      "stop_price": 0.01140420027323974
+    },
+    "BASED-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 0.06331265999999999,
+      "stop_price": 0.05214721863194484
     }
   },
   "assumptions": {

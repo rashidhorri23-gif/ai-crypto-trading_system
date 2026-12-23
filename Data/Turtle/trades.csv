@@ -1,0 +1,2 @@
+symbol,side,entry_time,entry_price,exit_time,exit_price,quantity,gross_pnl,fees,slippage_cost,net_pnl,exit_reason
+ZEC-USDT-SWAP,SHORT,2026-12-22T00:00:00+00:00,593.101356,2026-12-22T00:00:00+00:00,749.529876,0.3372104919,-52.749338,0.226375,0.090548,-52.975713,DONCHIAN_10_EXIT
