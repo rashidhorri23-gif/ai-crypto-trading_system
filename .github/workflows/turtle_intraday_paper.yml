@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
+      - run: python -m py_compile Experiments/TurtleIntraday/run.py Experiments/TurtleSystem1/run.py Experiments/TurtleSystem2/run.py
       - run: python Experiments/TurtleIntraday/run.py
       - name: Save ledgers
         run: |
