@@ -65,7 +65,7 @@ def process(s, symbol, candles):
     complete = [i for i,c in enumerate(candles) if c["confirm"] == "1"]
     if not complete:
         raise ValueError("No completed candles")
-    if a["last"] is None or (a["previous"] == "UNKNOWN" and a["shadow"] is None and a["position"] is None):
+    if a["last"] is None:
         a["last"] = candles[complete[-1]]["ts"]
         a["price"] = candles[complete[-1]]["close"]
         # Initialize the previous-breakout filter from completed history.
