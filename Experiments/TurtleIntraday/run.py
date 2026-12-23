@@ -20,17 +20,26 @@ def load_system(number):
     return mod
 
 def minutes(symbol, after, end):
-    rows = market.api_get("/api/v5/market/candles", {
-        "instId": symbol, "bar": "1m", "limit": "100"
-    })
-    out = []
-    for row in rows:
-        ts = int(row[0])
-        if str(row[8]) == "1" and after < ts <= end:
-            out.append(dict(ts=ts, open=float(row[1]), high=float(row[2]),
-                            low=float(row[3]), close=float(row[4]),
-                            volume=float(row[5]), confirm="1"))
-    return sorted(out, key=lambda x: x["ts"])
+    # OKX 'after' requests records older than the supplied timestamp.
+    cursor = end + MINUTE
+    found = {}
+    while cursor > after + MINUTE:
+        rows = market.api_get("/api/v5/market/history-candles", {
+            "instId": symbol, "bar": "1m", "limit": "100", "after": str(cursor)
+        })
+        if not rows:
+            break
+        oldest = min(int(row[0]) for row in rows)
+        if oldest >= cursor:
+            raise RuntimeError("Pagination stalled: " + symbol)
+        for row in rows:
+            ts = int(row[0])
+            if str(row[8]) == "1" and after < ts <= end:
+                found[ts] = dict(ts=ts, open=float(row[1]), high=float(row[2]),
+                                 low=float(row[3]), close=float(row[4]),
+                                 volume=float(row[5]), confirm="1")
+        cursor = oldest
+    return [found[k] for k in sorted(found)]
 
 def run(number):
     mod = load_system(number)
