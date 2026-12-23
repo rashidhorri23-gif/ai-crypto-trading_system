@@ -1,0 +1,8 @@
+name: Retired turtle_system1_paper.yml
+on:
+  workflow_dispatch:
+jobs:
+  retired:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Replaced by Turtle intraday paper workflow'
