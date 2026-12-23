@@ -1,0 +1,310 @@
+{
+  "strategy": "Turtle Trading",
+  "status": "RUNNING",
+  "started_at": "2026-12-21T15:56:48.630352+00:00",
+  "scheduled_end_at": "2027-01-20T15:56:48.630352+00:00",
+  "symbols": [
+    "BTC-USDT-SWAP",
+    "ETH-USDT-SWAP",
+    "SOL-USDT-SWAP",
+    "ZEC-USDT-SWAP",
+    "STRK-USDT-SWAP",
+    "HYPE-USDT-SWAP",
+    "XRP-USDT-SWAP",
+    "DOGE-USDT-SWAP",
+    "PEPE-USDT-SWAP",
+    "ONDO-USDT-SWAP",
+    "WLD-USDT-SWAP",
+    "NEAR-USDT-SWAP",
+    "TRUMP-USDT-SWAP",
+    "MMT-USDT-SWAP",
+    "UNI-USDT-SWAP",
+    "RESOLV-USDT-SWAP",
+    "ENA-USDT-SWAP",
+    "BNB-USDT-SWAP",
+    "SUI-USDT-SWAP",
+    "VVV-USDT-SWAP",
+    "LTC-USDT-SWAP",
+    "PUMP-USDT-SWAP",
+    "LINK-USDT-SWAP",
+    "BCH-USDT-SWAP",
+    "FIL-USDT-SWAP",
+    "ARB-USDT-SWAP",
+    "ADA-USDT-SWAP",
+    "KAT-USDT-SWAP",
+    "AAVE-USDT-SWAP",
+    "LIT-USDT-SWAP",
+    "ALGO-USDT-SWAP",
+    "AVAX-USDT-SWAP",
+    "TAO-USDT-SWAP",
+    "PONS-USDT-SWAP",
+    "LUNA-USDT-SWAP",
+    "OKB-USDT-SWAP",
+    "XDP-USDT-SWAP",
+    "XPL-USDT-SWAP",
+    "INJ-USDT-SWAP",
+    "OP-USDT-SWAP",
+    "ASTER-USDT-SWAP",
+    "TRX-USDT-SWAP",
+    "XLM-USDT-SWAP",
+    "DOT-USDT-SWAP",
+    "ZK-USDT-SWAP",
+    "SHIB-USDT-SWAP",
+    "ALLO-USDT-SWAP",
+    "NOT-USDT-SWAP",
+    "HUMA-USDT-SWAP",
+    "BASED-USDT-SWAP"
+  ],
+  "initial_capital_usdt": 10000.0,
+  "current_equity_usdt": 10042.1597,
+  "net_pnl_usdt": 42.1597,
+  "return_percent": 0.4216,
+  "closed_trades": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate_percent": 0,
+  "profit_factor": null,
+  "max_drawdown_percent": 0.0,
+  "total_fees_usdt": 0.0,
+  "estimated_slippage_cost_usdt": 0.0,
+  "performance_by_side": {
+    "LONG": {
+      "trades": 0,
+      "net_pnl_usdt": 0,
+      "wins": 0,
+      "win_rate_percent": 0
+    },
+    "SHORT": {
+      "trades": 0,
+      "net_pnl_usdt": 0,
+      "wins": 0,
+      "win_rate_percent": 0
+    }
+  },
+  "performance_by_symbol": {
+    "BTC-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ETH-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "SOL-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ZEC-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "STRK-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "HYPE-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "XRP-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "DOGE-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "PEPE-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ONDO-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "WLD-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "NEAR-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "TRUMP-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "MMT-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "UNI-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "RESOLV-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ENA-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "BNB-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "SUI-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "VVV-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "LTC-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "PUMP-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "LINK-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "BCH-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "FIL-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ARB-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ADA-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "KAT-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "AAVE-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "LIT-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ALGO-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "AVAX-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "TAO-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "PONS-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "LUNA-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "OKB-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "XDP-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "XPL-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "INJ-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "OP-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ASTER-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "TRX-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "XLM-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "DOT-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ZK-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "SHIB-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "ALLO-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "NOT-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "HUMA-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    },
+    "BASED-USDT-SWAP": {
+      "trades": 0,
+      "net_pnl_usdt": 0
+    }
+  },
+  "open_positions": {
+    "ONDO-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 0.18676264,
+      "stop_price": 0.22789870729107994
+    }
+  },
+  "assumptions": {
+    "timeframe": "1Dutc",
+    "entry_channel_days": 20,
+    "exit_channel_days": 10,
+    "atr_period": 20,
+    "stop_distance": "2 x ATR(20), fixed from entry",
+    "entry_exit_execution": "Intraday Donchian stop trigger; fill at channel level or daily open on a gap",
+    "initial_capital_per_asset": 200.0,
+    "target_assets": 50,
+    "universe_validation": "Canonical instrument-ID base-asset match against live USDT spot markets, USDT linear swaps only, and non-crypto exclusions",
+    "leverage": 1,
+    "fee_per_side": 0.0005,
+    "slippage_per_side": 0.0002,
+    "pyramiding": false,
+    "ambiguous_same_day_double_breakout": "Skip both directions when daily high and low cross both entry channels",
+    "live_orders": false
+  }
+}
