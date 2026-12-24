@@ -21,11 +21,15 @@ jobs:
       - run: pip install requests
       - run: python -m py_compile Experiments/TurtleIntraday/run.py Experiments/TurtleSystem1/run.py Experiments/TurtleSystem2/run.py
       - run: python Experiments/TurtleIntraday/run.py
+      - name: Run System 3 paper
+        continue-on-error: true
+        run: python Experiments/TurtleSystem3/run.py
       - name: Save ledgers
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Data/TurtleSystem1 Data/TurtleSystem2
+          if [ -d Data/TurtleSystem3 ]; then git add Data/TurtleSystem3; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update intraday paper ledgers"
             git push origin HEAD:main
@@ -37,12 +41,14 @@ jobs:
         run: |
           python Experiments/TurtleSystem1/telegram.py
           python Experiments/TurtleSystem2/telegram.py
+          if [ -f Data/TurtleSystem3/summary.json ]; then python Experiments/TurtleSystem3/telegram.py; fi
       - name: Save notification cursors
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Data/TurtleSystem1 Data/TurtleSystem2
+          if [ -d Data/TurtleSystem3 ]; then git add Data/TurtleSystem3; fi
           if ! git diff --cached --quiet; then
             git commit -m "Save intraday notification cursors"
             git push origin HEAD:main
