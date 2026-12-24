@@ -1,0 +1,413 @@
+{
+  "started_at": "2026-12-24T16:10:02.688841+00:00",
+  "end_at": "2027-01-21T12:04:48.438480+00:00",
+  "status": "RUNNING",
+  "cash": 0,
+  "trades": [],
+  "events": [],
+  "ambiguous": 0,
+  "peak": 10000.0,
+  "max_drawdown": 0,
+  "assets": {
+    "BTC-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 49665.2,
+      "minute_cursor": 1798128540000
+    },
+    "ETH-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 1582.93,
+      "minute_cursor": 1798128540000
+    },
+    "SOL-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 61.65,
+      "minute_cursor": 1798128540000
+    },
+    "ZEC-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 770.02,
+      "minute_cursor": 1798128540000
+    },
+    "STRK-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.06382,
+      "minute_cursor": 1798128540000
+    },
+    "HYPE-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 69.134,
+      "minute_cursor": 1798128540000
+    },
+    "XRP-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "UNKNOWN",
+      "last": 1798128540000,
+      "price": 0.8187,
+      "minute_cursor": 1798128540000
+    },
+    "DOGE-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.05101,
+      "minute_cursor": 1798128540000
+    },
+    "PEPE-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 3.9389e-06,
+      "minute_cursor": 1798128540000
+    },
+    "ONDO-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "UNKNOWN",
+      "last": 1798128540000,
+      "price": 0.1677,
+      "minute_cursor": 1798128540000
+    },
+    "WLD-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.2632,
+      "minute_cursor": 1798128540000
+    },
+    "NEAR-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 2.256,
+      "minute_cursor": 1798128540000
+    },
+    "TRUMP-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.7771,
+      "minute_cursor": 1798128540000
+    },
+    "MMT-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.1568,
+      "minute_cursor": 1798128540000
+    },
+    "UNI-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 4.469,
+      "minute_cursor": 1798128540000
+    },
+    "RESOLV-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.007982,
+      "minute_cursor": 1798128540000
+    },
+    "ENA-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.13113,
+      "minute_cursor": 1798128540000
+    },
+    "BNB-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 468.6,
+      "minute_cursor": 1798128540000
+    },
+    "SUI-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.5908,
+      "minute_cursor": 1798128540000
+    },
+    "VVV-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 33.777,
+      "minute_cursor": 1798128540000
+    },
+    "LTC-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 42.3,
+      "minute_cursor": 1798128540000
+    },
+    "PUMP-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.003043,
+      "minute_cursor": 1798128540000
+    },
+    "LINK-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 8.033,
+      "minute_cursor": 1798128540000
+    },
+    "BCH-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 186.23,
+      "minute_cursor": 1798128540000
+    },
+    "FIL-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.454,
+      "minute_cursor": 1798128540000
+    },
+    "ARB-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.11069,
+      "minute_cursor": 1798128540000
+    },
+    "ADA-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.1336,
+      "minute_cursor": 1798128540000
+    },
+    "KAT-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.002434,
+      "minute_cursor": 1798128540000
+    },
+    "AAVE-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 95.51,
+      "minute_cursor": 1798128540000
+    },
+    "LIT-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 2.4542,
+      "minute_cursor": 1798128540000
+    },
+    "ALGO-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.11235,
+      "minute_cursor": 1798128540000
+    },
+    "AVAX-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 6.077,
+      "minute_cursor": 1798128540000
+    },
+    "TAO-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 170.88,
+      "minute_cursor": 1798128540000
+    },
+    "PONS-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.14173,
+      "minute_cursor": 1798128540000
+    },
+    "LUNA-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.02832,
+      "minute_cursor": 1798128540000
+    },
+    "OKB-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 83.45,
+      "minute_cursor": 1798128540000
+    },
+    "XDP-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.013078,
+      "minute_cursor": 1798128540000
+    },
+    "XPL-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.02574,
+      "minute_cursor": 1798128540000
+    },
+    "INJ-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "UNKNOWN",
+      "last": 1798128540000,
+      "price": 5.299,
+      "minute_cursor": 1798128540000
+    },
+    "OP-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.06698,
+      "minute_cursor": 1798128540000
+    },
+    "ASTER-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.4106,
+      "minute_cursor": 1798128540000
+    },
+    "TRX-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.28647,
+      "minute_cursor": 1798128540000
+    },
+    "XLM-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.12025,
+      "minute_cursor": 1798128540000
+    },
+    "DOT-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.5749,
+      "minute_cursor": 1798128540000
+    },
+    "ZK-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.006393,
+      "minute_cursor": 1798128540000
+    },
+    "SHIB-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "UNKNOWN",
+      "last": 1798128540000,
+      "price": 3.278e-06,
+      "minute_cursor": 1798128540000
+    },
+    "ALLO-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.16265,
+      "minute_cursor": 1798128540000
+    },
+    "NOT-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.0002861,
+      "minute_cursor": 1798128540000
+    },
+    "HUMA-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "WIN",
+      "last": 1798128540000,
+      "price": 0.005421,
+      "minute_cursor": 1798128540000
+    },
+    "BASED-USDT-SWAP": {
+      "position": null,
+      "shadow": null,
+      "previous": "LOSS",
+      "last": 1798128540000,
+      "price": 0.05914,
+      "minute_cursor": 1798128540000
+    }
+  }
+}

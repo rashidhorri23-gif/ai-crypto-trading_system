@@ -1,0 +1,16 @@
+{
+  "strategy": "System 3 Pure Breakout paper",
+  "started_at": "2026-12-24T16:10:02.688841+00:00",
+  "end_at": "2027-01-21T12:04:48.438480+00:00",
+  "status": "RUNNING",
+  "equity": 10000.0,
+  "net_pnl": 0.0,
+  "return_percent": 0.0,
+  "closed_trades": 0,
+  "win_rate": 0,
+  "profit_factor": null,
+  "open_positions": 0,
+  "max_drawdown_percent": 0,
+  "ambiguous_bars": 0,
+  "notes": "No previous-outcome entry filter. System 1 risk limits, sizing and exits retained. No live orders."
+}
