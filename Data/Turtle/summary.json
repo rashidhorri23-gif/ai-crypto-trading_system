@@ -56,15 +56,15 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9980.5673,
-  "net_pnl_usdt": -19.4327,
-  "return_percent": -0.1943,
+  "current_equity_usdt": 9949.4757,
+  "net_pnl_usdt": -50.5243,
+  "return_percent": -0.5052,
   "closed_trades": 1,
   "wins": 0,
   "losses": 1,
   "win_rate_percent": 0.0,
   "profit_factor": 0.0,
-  "max_drawdown_percent": 0.6133,
+  "max_drawdown_percent": 0.9229,
   "total_fees_usdt": 0.2264,
   "estimated_slippage_cost_usdt": 0.0905,
   "performance_by_side": {
@@ -303,6 +303,16 @@
       "side": "SHORT",
       "entry_price": 0.008588282000000001,
       "stop_price": 0.01140420027323974
+    },
+    "VVV-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 32.676534000000004,
+      "stop_price": 27.201377004200708
+    },
+    "ALLO-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 0.194078808,
+      "stop_price": 0.15928357883120198
     },
     "BASED-USDT-SWAP": {
       "side": "LONG",
