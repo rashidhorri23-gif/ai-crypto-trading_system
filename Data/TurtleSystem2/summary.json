@@ -3,14 +3,14 @@
   "started_at": "2026-12-22T22:10:57.606219+00:00",
   "end_at": "2027-01-21T22:10:57.606219+00:00",
   "status": "RUNNING",
-  "equity": 10003.692929360712,
-  "net_pnl": 3.692929360711787,
-  "return_percent": 0.03692929360712416,
+  "equity": 9990.0003765759,
+  "net_pnl": -9.999623424100719,
+  "return_percent": -0.09999623424100657,
   "closed_trades": 0,
   "win_rate": 0,
   "profit_factor": null,
   "open_positions": 1,
-  "max_drawdown_percent": 0.3819558394708335,
+  "max_drawdown_percent": 0.5183080183731299,
   "ambiguous_bars": 0,
   "notes": "Daily OHLC approximation; conservative common correlation group (6 units); no funding; no live orders."
 }
