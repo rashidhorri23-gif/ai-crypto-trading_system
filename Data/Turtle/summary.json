@@ -56,23 +56,23 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9949.4757,
-  "net_pnl_usdt": -50.5243,
-  "return_percent": -0.5052,
-  "closed_trades": 1,
+  "current_equity_usdt": 9945.7395,
+  "net_pnl_usdt": -54.2605,
+  "return_percent": -0.5426,
+  "closed_trades": 2,
   "wins": 0,
-  "losses": 1,
+  "losses": 2,
   "win_rate_percent": 0.0,
   "profit_factor": 0.0,
-  "max_drawdown_percent": 0.9229,
-  "total_fees_usdt": 0.2264,
-  "estimated_slippage_cost_usdt": 0.0905,
+  "max_drawdown_percent": 0.9602,
+  "total_fees_usdt": 0.4084,
+  "estimated_slippage_cost_usdt": 0.1634,
   "performance_by_side": {
     "LONG": {
-      "trades": 0,
-      "net_pnl_usdt": 0,
+      "trades": 1,
+      "net_pnl_usdt": -36.0717,
       "wins": 0,
-      "win_rate_percent": 0
+      "win_rate_percent": 0.0
     },
     "SHORT": {
       "trades": 1,
@@ -267,8 +267,8 @@
       "net_pnl_usdt": 0
     },
     "ALLO-USDT-SWAP": {
-      "trades": 0,
-      "net_pnl_usdt": 0
+      "trades": 1,
+      "net_pnl_usdt": -36.0717
     },
     "NOT-USDT-SWAP": {
       "trades": 0,
@@ -309,10 +309,15 @@
       "entry_price": 32.676534000000004,
       "stop_price": 27.201377004200708
     },
-    "ALLO-USDT-SWAP": {
+    "PUMP-USDT-SWAP": {
       "side": "LONG",
-      "entry_price": 0.194078808,
-      "stop_price": 0.15928357883120198
+      "entry_price": 0.0029345867999999997,
+      "stop_price": 0.0023951986462217075
+    },
+    "TRX-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 0.28530705,
+      "stop_price": 0.27389596962815393
     },
     "BASED-USDT-SWAP": {
       "side": "LONG",
