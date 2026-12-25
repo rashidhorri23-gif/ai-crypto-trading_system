@@ -3,14 +3,14 @@
   "started_at": "2026-12-24T16:10:02.688841+00:00",
   "end_at": "2027-01-21T12:04:48.438480+00:00",
   "status": "RUNNING",
-  "equity": 10018.83891153291,
-  "net_pnl": 18.83891153291006,
-  "return_percent": 0.18838911532910174,
+  "equity": 9958.344854351464,
+  "net_pnl": -41.655145648535836,
+  "return_percent": -0.41655145648535896,
   "closed_trades": 0,
   "win_rate": 0,
   "profit_factor": null,
   "open_positions": 4,
-  "max_drawdown_percent": 0.5781701054457881,
+  "max_drawdown_percent": 0.6038030725477563,
   "ambiguous_bars": 0,
   "notes": "No previous-outcome entry filter. System 1 risk limits, sizing and exits retained. No live orders."
 }
