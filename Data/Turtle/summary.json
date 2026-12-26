@@ -56,15 +56,15 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9945.7395,
-  "net_pnl_usdt": -54.2605,
-  "return_percent": -0.5426,
+  "current_equity_usdt": 9944.6433,
+  "net_pnl_usdt": -55.3567,
+  "return_percent": -0.5536,
   "closed_trades": 2,
   "wins": 0,
   "losses": 2,
   "win_rate_percent": 0.0,
   "profit_factor": 0.0,
-  "max_drawdown_percent": 0.9602,
+  "max_drawdown_percent": 0.9711,
   "total_fees_usdt": 0.4084,
   "estimated_slippage_cost_usdt": 0.1634,
   "performance_by_side": {
@@ -284,6 +284,11 @@
     }
   },
   "open_positions": {
+    "ETH-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 1604.190774,
+      "stop_price": 1401.1874472870377
+    },
     "HYPE-USDT-SWAP": {
       "side": "LONG",
       "entry_price": 68.3656704,
@@ -304,6 +309,11 @@
       "entry_price": 0.008588282000000001,
       "stop_price": 0.01140420027323974
     },
+    "BNB-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 472.14441,
+      "stop_price": 422.8258981000132
+    },
     "VVV-USDT-SWAP": {
       "side": "LONG",
       "entry_price": 32.676534000000004,
@@ -313,6 +323,11 @@
       "side": "LONG",
       "entry_price": 0.0029345867999999997,
       "stop_price": 0.0023951986462217075
+    },
+    "LIT-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 2.67033396,
+      "stop_price": 2.139723577735949
     },
     "TRX-USDT-SWAP": {
       "side": "LONG",
