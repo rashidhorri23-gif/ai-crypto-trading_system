@@ -46,6 +46,13 @@
       "side": 1,
       "ts": 1798194300000,
       "price": 1604.190774
+    },
+    {
+      "type": "ENTRY",
+      "symbol": "RESOLV-USDT-SWAP",
+      "side": -1,
+      "ts": 1798410780000,
+      "price": 0.0074255146
     }
   ],
   "ambiguous": 0,
@@ -56,9 +63,9 @@
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 50169.2,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 49029.0,
+      "minute_cursor": 1798414200000
     },
     "ETH-USDT-SWAP": {
       "position": {
@@ -75,33 +82,33 @@
       },
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 1606.99,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 1570.68,
+      "minute_cursor": 1798414200000
     },
     "SOL-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 61.12,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 59.33,
+      "minute_cursor": 1798414200000
     },
     "ZEC-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 827.0,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 791.27,
+      "minute_cursor": 1798414200000
     },
     "STRK-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 0.06142,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.05858,
+      "minute_cursor": 1798414200000
     },
     "HYPE-USDT-SWAP": {
       "position": {
@@ -118,113 +125,124 @@
       },
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 70.334,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 68.985,
+      "minute_cursor": 1798414200000
     },
     "XRP-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "UNKNOWN",
-      "last": 1798401360000,
-      "price": 0.8067,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.7864,
+      "minute_cursor": 1798414200000
     },
     "DOGE-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 0.04904,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.04777,
+      "minute_cursor": 1798414200000
     },
     "PEPE-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 3.8421e-06,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 3.7191e-06,
+      "minute_cursor": 1798414200000
     },
     "ONDO-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "UNKNOWN",
-      "last": 1798401360000,
-      "price": 0.156,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.1502,
+      "minute_cursor": 1798414200000
     },
     "WLD-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 0.2556,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.246,
+      "minute_cursor": 1798414200000
     },
     "NEAR-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 2.24,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 2.174,
+      "minute_cursor": 1798414200000
     },
     "TRUMP-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 0.7518,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.7248,
+      "minute_cursor": 1798414200000
     },
     "MMT-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 0.1433,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.1386,
+      "minute_cursor": 1798414200000
     },
     "UNI-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 4.643,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 4.505,
+      "minute_cursor": 1798414200000
     },
     "RESOLV-USDT-SWAP": {
-      "position": null,
+      "position": {
+        "side": -1,
+        "n": 0.0012766571729612816,
+        "units": [
+          {
+            "entry": 0.0074255146,
+            "stop": 0.009978828945922563,
+            "qty": 79094.92693121586,
+            "entry_fee": 0.29366026735683826
+          }
+        ]
+      },
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401360000,
-      "price": 0.007623,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.007206,
+      "minute_cursor": 1798414200000
     },
     "ENA-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401360000,
-      "price": 0.13123,
-      "minute_cursor": 1798401360000
+      "last": 1798414200000,
+      "price": 0.12552,
+      "minute_cursor": 1798414200000
     },
     "BNB-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 471.66,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 462.12,
+      "minute_cursor": 1798414200000
     },
     "SUI-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.5755,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.5598,
+      "minute_cursor": 1798414200000
     },
     "VVV-USDT-SWAP": {
       "position": {
@@ -241,17 +259,17 @@
       },
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 32.846,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 32.044,
+      "minute_cursor": 1798414200000
     },
     "LTC-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 42.58,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 41.5,
+      "minute_cursor": 1798414200000
     },
     "PUMP-USDT-SWAP": {
       "position": {
@@ -274,161 +292,161 @@
       },
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.003367,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.00333,
+      "minute_cursor": 1798414200000
     },
     "LINK-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 7.931,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 7.638,
+      "minute_cursor": 1798414200000
     },
     "BCH-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 188.46,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 184.2,
+      "minute_cursor": 1798414200000
     },
     "FIL-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.4407,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.4248,
+      "minute_cursor": 1798414200000
     },
     "ARB-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.10418,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.10017,
+      "minute_cursor": 1798414200000
     },
     "ADA-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.1266,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.1227,
+      "minute_cursor": 1798414200000
     },
     "KAT-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.002387,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.00234,
+      "minute_cursor": 1798414200000
     },
     "AAVE-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 96.02,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 93.77,
+      "minute_cursor": 1798414200000
     },
     "LIT-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 2.6902,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 2.5872,
+      "minute_cursor": 1798414200000
     },
     "ALGO-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.1066,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.10152,
+      "minute_cursor": 1798414200000
     },
     "AVAX-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 5.813,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 5.667,
+      "minute_cursor": 1798414200000
     },
     "TAO-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 187.41,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 179.76,
+      "minute_cursor": 1798414200000
     },
     "PONS-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.12504,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.11978,
+      "minute_cursor": 1798414200000
     },
     "LUNA-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.02766,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.02689,
+      "minute_cursor": 1798414200000
     },
     "OKB-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 84.42,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 83.4,
+      "minute_cursor": 1798414200000
     },
     "XDP-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.011203,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.01079,
+      "minute_cursor": 1798414200000
     },
     "XPL-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.02412,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.02335,
+      "minute_cursor": 1798414200000
     },
     "INJ-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "UNKNOWN",
-      "last": 1798401420000,
-      "price": 5.16,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 5.017,
+      "minute_cursor": 1798414200000
     },
     "OP-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.06347,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.06171,
+      "minute_cursor": 1798414200000
     },
     "ASTER-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.3995,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.3942,
+      "minute_cursor": 1798414200000
     },
     "TRX-USDT-SWAP": {
       "position": {
@@ -445,73 +463,73 @@
       },
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.28647,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.28628,
+      "minute_cursor": 1798414200000
     },
     "XLM-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.11523,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.11261,
+      "minute_cursor": 1798414200000
     },
     "DOT-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.5418,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.526,
+      "minute_cursor": 1798414200000
     },
     "ZK-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.006288,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.006039,
+      "minute_cursor": 1798414200000
     },
     "SHIB-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "UNKNOWN",
-      "last": 1798401420000,
-      "price": 3.212e-06,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 3.122e-06,
+      "minute_cursor": 1798414200000
     },
     "ALLO-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.17878,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.1765,
+      "minute_cursor": 1798414200000
     },
     "NOT-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.0002853,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.0002751,
+      "minute_cursor": 1798414200000
     },
     "HUMA-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "WIN",
-      "last": 1798401420000,
-      "price": 0.005267,
-      "minute_cursor": 1798401420000
+      "last": 1798414200000,
+      "price": 0.005118,
+      "minute_cursor": 1798414200000
     },
     "BASED-USDT-SWAP": {
       "position": null,
       "shadow": null,
       "previous": "LOSS",
-      "last": 1798401420000,
-      "price": 0.05833,
-      "minute_cursor": 1798401420000
+      "last": 1798414260000,
+      "price": 0.05646,
+      "minute_cursor": 1798414260000
     }
   }
 }
