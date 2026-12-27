@@ -56,9 +56,9 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9944.6433,
-  "net_pnl_usdt": -55.3567,
-  "return_percent": -0.5536,
+  "current_equity_usdt": 9956.4181,
+  "net_pnl_usdt": -43.5819,
+  "return_percent": -0.4358,
   "closed_trades": 2,
   "wins": 0,
   "losses": 2,
@@ -328,6 +328,11 @@
       "side": "LONG",
       "entry_price": 2.67033396,
       "stop_price": 2.139723577735949
+    },
+    "TAO-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 182.966586,
+      "stop_price": 157.722784820246
     },
     "TRX-USDT-SWAP": {
       "side": "LONG",
