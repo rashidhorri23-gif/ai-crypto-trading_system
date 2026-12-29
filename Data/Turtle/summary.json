@@ -56,9 +56,9 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9964.4036,
-  "net_pnl_usdt": -35.5964,
-  "return_percent": -0.356,
+  "current_equity_usdt": 9984.9951,
+  "net_pnl_usdt": -15.0049,
+  "return_percent": -0.15,
   "closed_trades": 2,
   "wins": 0,
   "losses": 2,
@@ -343,6 +343,26 @@
       "side": "LONG",
       "entry_price": 0.28530705,
       "stop_price": 0.27389596962815393
+    },
+    "XLM-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 0.109848026,
+      "stop_price": 0.12413262631287247
+    },
+    "DOT-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 0.5126974400000001,
+      "stop_price": 0.5965357560461376
+    },
+    "SHIB-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 3.024395e-06,
+      "stop_price": 3.379919992365817e-06
+    },
+    "HUMA-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 0.005826165,
+      "stop_price": 0.004314500654172767
     },
     "BASED-USDT-SWAP": {
       "side": "LONG",
