@@ -56,27 +56,27 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9922.8029,
-  "net_pnl_usdt": -77.1971,
-  "return_percent": -0.772,
-  "closed_trades": 2,
+  "current_equity_usdt": 9957.2324,
+  "net_pnl_usdt": -42.7676,
+  "return_percent": -0.4277,
+  "closed_trades": 5,
   "wins": 0,
-  "losses": 2,
+  "losses": 5,
   "win_rate_percent": 0.0,
   "profit_factor": 0.0,
   "max_drawdown_percent": 1.1886,
-  "total_fees_usdt": 0.4084,
-  "estimated_slippage_cost_usdt": 0.1634,
+  "total_fees_usdt": 0.99,
+  "estimated_slippage_cost_usdt": 0.396,
   "performance_by_side": {
     "LONG": {
-      "trades": 1,
-      "net_pnl_usdt": -36.0717,
+      "trades": 3,
+      "net_pnl_usdt": -103.8395,
       "wins": 0,
       "win_rate_percent": 0.0
     },
     "SHORT": {
-      "trades": 1,
-      "net_pnl_usdt": -52.9757,
+      "trades": 2,
+      "net_pnl_usdt": -83.7693,
       "wins": 0,
       "win_rate_percent": 0.0
     }
@@ -127,8 +127,8 @@
       "net_pnl_usdt": 0
     },
     "NEAR-USDT-SWAP": {
-      "trades": 0,
-      "net_pnl_usdt": 0
+      "trades": 1,
+      "net_pnl_usdt": -30.7936
     },
     "TRUMP-USDT-SWAP": {
       "trades": 0,
@@ -199,8 +199,8 @@
       "net_pnl_usdt": 0
     },
     "LIT-USDT-SWAP": {
-      "trades": 0,
-      "net_pnl_usdt": 0
+      "trades": 1,
+      "net_pnl_usdt": -39.9533
     },
     "ALGO-USDT-SWAP": {
       "trades": 0,
@@ -211,8 +211,8 @@
       "net_pnl_usdt": 0
     },
     "TAO-USDT-SWAP": {
-      "trades": 0,
-      "net_pnl_usdt": 0
+      "trades": 1,
+      "net_pnl_usdt": -27.8146
     },
     "PONS-USDT-SWAP": {
       "trades": 0,
@@ -294,6 +294,11 @@
       "entry_price": 845.169,
       "stop_price": 671.6343284504482
     },
+    "STRK-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 0.06850369799999999,
+      "stop_price": 0.05308037188397804
+    },
     "HYPE-USDT-SWAP": {
       "side": "LONG",
       "entry_price": 68.3656704,
@@ -303,11 +308,6 @@
       "side": "SHORT",
       "entry_price": 0.18676264,
       "stop_price": 0.22789870729107994
-    },
-    "NEAR-USDT-SWAP": {
-      "side": "SHORT",
-      "entry_price": 2.1185762,
-      "stop_price": 2.663598202875054
     },
     "UNI-USDT-SWAP": {
       "side": "LONG",
@@ -339,20 +339,10 @@
       "entry_price": 0.094121172,
       "stop_price": 0.11213695712152688
     },
-    "LIT-USDT-SWAP": {
-      "side": "LONG",
-      "entry_price": 2.67033396,
-      "stop_price": 2.139723577735949
-    },
     "ALGO-USDT-SWAP": {
       "side": "LONG",
       "entry_price": 0.11612322,
       "stop_price": 0.09683668816800997
-    },
-    "TAO-USDT-SWAP": {
-      "side": "LONG",
-      "entry_price": 182.966586,
-      "stop_price": 157.722784820246
     },
     "OKB-USDT-SWAP": {
       "side": "LONG",
