@@ -56,9 +56,9 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9957.2324,
-  "net_pnl_usdt": -42.7676,
-  "return_percent": -0.4277,
+  "current_equity_usdt": 9955.8749,
+  "net_pnl_usdt": -44.1251,
+  "return_percent": -0.4413,
   "closed_trades": 5,
   "wins": 0,
   "losses": 5,
@@ -284,10 +284,20 @@
     }
   },
   "open_positions": {
+    "BTC-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 50696.1372,
+      "stop_price": 45347.33886534576
+    },
     "ETH-USDT-SWAP": {
       "side": "LONG",
       "entry_price": 1604.190774,
       "stop_price": 1401.1874472870377
+    },
+    "SOL-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 62.66253,
+      "stop_price": 55.434823912722905
     },
     "ZEC-USDT-SWAP": {
       "side": "LONG",
@@ -308,6 +318,11 @@
       "side": "SHORT",
       "entry_price": 0.18676264,
       "stop_price": 0.22789870729107994
+    },
+    "NEAR-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 2.6615322,
+      "stop_price": 2.193679215950771
     },
     "UNI-USDT-SWAP": {
       "side": "LONG",
@@ -334,10 +349,20 @@
       "entry_price": 0.0029345867999999997,
       "stop_price": 0.0023951986462217075
     },
+    "BCH-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 192.398472,
+      "stop_price": 169.91492422429582
+    },
     "ARB-USDT-SWAP": {
       "side": "SHORT",
       "entry_price": 0.094121172,
       "stop_price": 0.11213695712152688
+    },
+    "AAVE-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 99.96999,
+      "stop_price": 86.45161083134653
     },
     "ALGO-USDT-SWAP": {
       "side": "LONG",
@@ -348,6 +373,11 @@
       "side": "LONG",
       "entry_price": 88.697736,
       "stop_price": 79.53646621425185
+    },
+    "OP-USDT-SWAP": {
+      "side": "LONG",
+      "entry_price": 0.06771353999999999,
+      "stop_price": 0.05753636384517517
     },
     "TRX-USDT-SWAP": {
       "side": "LONG",
