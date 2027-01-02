@@ -56,21 +56,21 @@
     "BASED-USDT-SWAP"
   ],
   "initial_capital_usdt": 10000.0,
-  "current_equity_usdt": 9955.8749,
-  "net_pnl_usdt": -44.1251,
-  "return_percent": -0.4413,
-  "closed_trades": 5,
+  "current_equity_usdt": 9895.7788,
+  "net_pnl_usdt": -104.2212,
+  "return_percent": -1.0422,
+  "closed_trades": 6,
   "wins": 0,
-  "losses": 5,
+  "losses": 6,
   "win_rate_percent": 0.0,
   "profit_factor": 0.0,
-  "max_drawdown_percent": 1.1886,
-  "total_fees_usdt": 0.99,
-  "estimated_slippage_cost_usdt": 0.396,
+  "max_drawdown_percent": 1.4577,
+  "total_fees_usdt": 1.1753,
+  "estimated_slippage_cost_usdt": 0.4701,
   "performance_by_side": {
     "LONG": {
-      "trades": 3,
-      "net_pnl_usdt": -103.8395,
+      "trades": 4,
+      "net_pnl_usdt": -133.4769,
       "wins": 0,
       "win_rate_percent": 0.0
     },
@@ -279,8 +279,8 @@
       "net_pnl_usdt": 0
     },
     "BASED-USDT-SWAP": {
-      "trades": 0,
-      "net_pnl_usdt": 0
+      "trades": 1,
+      "net_pnl_usdt": -29.6374
     }
   },
   "open_positions": {
@@ -369,6 +369,11 @@
       "entry_price": 0.11612322,
       "stop_price": 0.09683668816800997
     },
+    "AVAX-USDT-SWAP": {
+      "side": "SHORT",
+      "entry_price": 5.4119174,
+      "stop_price": 6.093438003119904
+    },
     "OKB-USDT-SWAP": {
       "side": "LONG",
       "entry_price": 88.697736,
@@ -403,11 +408,6 @@
       "side": "LONG",
       "entry_price": 0.005826165,
       "stop_price": 0.004314500654172767
-    },
-    "BASED-USDT-SWAP": {
-      "side": "LONG",
-      "entry_price": 0.06331265999999999,
-      "stop_price": 0.05214721863194484
     }
   },
   "assumptions": {
